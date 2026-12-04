@@ -2,7 +2,7 @@
 
 **Compress 45–75 minute swivel-chair incident triage into parallel multi-agent investigations with adversarial log-injection defense, deterministic citation verification, mandatory two-click lead approval, and atomic Cloud Workflows sagas.**
 
-![Status: Benchmarks Verified](https://img.shields.io/badge/status-Benchmarks%20Verified%20(v0.5.0)-34A853.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-ADK%202.15%20%C2%B7%20BigQuery%20%C2%B7%20Cloud%20Workflows%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor%20%C2%B7%20Cloud%20Run-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Production Ready](https://img.shields.io/badge/status-Production%20Ready%20(v0.6.0)-34A853.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-ADK%202.15%20%C2%B7%20BigQuery%20%C2%B7%20Cloud%20Workflows%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor%20%C2%B7%20Cloud%20Run-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -37,6 +37,30 @@ Every number below is aggregated directly by `GET /api/v1/benchmarks/summary` fr
 | Supply Chain O2C (`supply_chain_o2c_saga`) | Single-Agent Serial Baseline | `5` | `13.3%` | `20.0%` | `47.8%` | `55.0%` | N/A | `7.7s` | `$0.0005` | `$0.0084` |
 | **Cloud SRE (`sre_outage_commander`)** | **ADK Parallel War Room** | `5` | **90.0%** | **100.0%** | **98.2%** | **100.0%** | **100.0%** | `19.5s` | `$0.0058` | `$0.0100` |
 | Cloud SRE (`sre_outage_commander`) | Single-Agent Serial Baseline | `5` | `16.7%` | `40.0%` | `81.0%` | `90.0%` | `0.0%` | `7.5s` | `$0.0006` | `$0.0086` |
+
+---
+
+## Application Walkthrough
+
+### 1. Parallel Multi-Agent War Room & Live ADK DAG (`/`)
+Select any industry pack and alert from the Severity & SLA Inbox to dispatch three concurrent Google ADK 2.15 specialist agents across BigQuery telemetry, curated public intel, and blast-radius/margin-floor policy checks—with clickable SQL/MCP payload inspection on every node.
+
+![Parallel Multi-Agent War Room DAG](docs/images/01-warroom-dag-triage.png)
+
+### 2. Two-Click Lead Approval & Atomic Cloud Workflows Saga Rollback (`/`)
+Production mutations are never executed autonomously. Leads preview a deterministic SHA-256 plan digest (`DRY_RUN_PREVIEWED`) before approving execution; when a downstream carrier or service fails at Step 2, the Cloud Workflows saga automatically compensates Step 1 (`SAGA_ROLLED_BACK`) leaving zero orphaned state.
+
+![Two-Click Lead Approval and Atomic Cloud Workflows Saga Rollback](docs/images/02-remediation-saga-rollback.png)
+
+### 3. Head-to-Head AI Comparison Lab (`/compare`)
+Compare the **Single-Agent Serial Baseline** against the **ADK Parallel Multi-Agent War Room** on identical incident telemetry—including adversarial log prompt-injection traps (`+100%` Recall, `+46%` Judge Composite, and `Parallel Defense: Resisted vs. Serial: Failed`).
+
+![AI Comparison Lab: Serial Baseline vs. Parallel War Room](docs/images/03-compare-serial-vs-parallel.png)
+
+### 4. Measured Benchmarks & Tier-1 vs. Tier-2 ROI Modeler (`/benchmark`)
+Inspect independent Vertex AI GenAI Evaluation scores aggregated across all 30 live-recorded runs (`Engine $` transparently separated from `Judge $`), model monthly GCP TCO & ROI across alert volumes, and export a formula-injection-safe Executive Brief CSV.
+
+![Measured Evaluation Leaderboard and Monthly TCO ROI Modeler](docs/images/04-benchmarks-roi-modeler.png)
 
 ---
 
@@ -126,10 +150,14 @@ Full third-party licenses and attributions live in [NOTICE](NOTICE). Synthetic i
 
 ```text
 solutions/ops-war-room/
+├── Dockerfile                        # Multi-stage non-root container (Node 22 SPA + Python 3.12 UID 10001)
 ├── NOTICE                            # Public dataset licenses & attributions
 ├── .env.example                      # Local runtime configuration template
+├── deploy/
+│   └── cloudrun.env.example          # Cloud Run deployment configuration template
 ├── backend/
-│   ├── requirements.txt              # Python dependencies (FastAPI, ADK 2.15, BigQuery, Firestore, Workflows)
+│   ├── requirements.txt              # Top-level Python dependencies
+│   ├── requirements.lock             # Pinned production container dependencies
 │   ├── app/
 │   │   ├── main.py                   # FastAPI entrypoint, security middleware & safe SPA static mounting
 │   │   ├── api/routes.py             # 14 HTTP & SSE endpoints (/investigate, /compare, /remediate, /ingest)
@@ -158,7 +186,7 @@ solutions/ops-war-room/
 │   │   │   ├── dlp_guard.py          # Cloud DLP PII redaction + offline deterministic preview
 │   │   │   └── log_ingestor.py       # JSONL/CSV/log parser, prompt-injection scan & labeled BQ load
 │   │   └── packs/loader.py           # Declarative pack.yaml loader with SHA-256 MANIFEST check
-│   └── tests/                        # 42 offline tests (FSM, sanitizer, ADK, MCP SSRF, API, DLP, Eval, 30 Replay fixtures)
+│   └── tests/                        # 46 offline tests (FSM, sanitizer, ADK, MCP SSRF, API, DLP, Eval, Replay, IaC)
 ├── frontend/
 │   ├── src/
 │   │   ├── pages/                    # WarRoomPage, ComparePage, IngestPage, BenchmarkPage, ReleasesPage
@@ -175,10 +203,15 @@ solutions/ops-war-room/
 ├── data/
 │   ├── recordings/                   # 30 live-recorded, identifier-scrubbed zero-credential Replay fixtures
 │   └── releases.json                 # Release notes metadata
+├── docs/images/                      # README walkthrough screenshots (excluded from container builds)
 ├── infra/
 │   ├── sql/bigquery_schema.sql       # Partitioned & clustered BigQuery DDL (5 tables)
-│   └── workflows/                    # Atomic Cloud Workflows YAML sagas (O2C, SecOps, SRE)
+│   ├── workflows/                    # Atomic Cloud Workflows YAML sagas (O2C, SecOps, SRE)
+│   └── terraform/                    # Modular Tier-1 Serverless & Tier-2 Enterprise Terraform IaC
 └── scripts/
+    ├── deploy.sh                     # Turnkey Cloud Run, Workflows, Firestore, BigQuery & Model Armor deployer
+    ├── teardown.sh                   # Safe cleanup (--purge-data optional)
+    ├── inventory_resources.sh        # One-command Cloud Asset Inventory + Model Armor discovery/audit
     ├── fetch_public_datasets.py      # Reproducible live public dataset curator
     ├── seed_data.py                  # Idempotent BigQuery dataset/table seeder
     ├── provision_model_armor.py      # Dedicated $0/mo Model Armor guardrail provisioner
@@ -223,6 +256,37 @@ uv pip install --python .venv/bin/python -r backend/requirements.txt
 PYTHONPATH=backend .venv/bin/pytest backend/tests -v
 cd frontend && npm install --no-package-lock && npm test && npm run build && cd ..
 
-# 4. Launch the War Room Command Console locally (Replay mode)
+# 4. Launch the War Room Command Console locally (zero-credential Replay mode)
 DEMO_MODE=replay PYTHONPATH=backend .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+---
+
+## Deploying to Google Cloud (< 15 Minutes)
+
+### Option A: Turnkey Script Deployment (Tier-1 Serverless + Optional Public Replay)
+
+```bash
+cd solutions/ops-war-room
+cp deploy/cloudrun.env.example deploy/cloudrun.env   # Set GCP_PROJECT_ID & IAP_MEMBERS
+./scripts/deploy.sh --dry-run                        # Preview APIs, IAM, Workflows & Cloud Run plan
+./scripts/deploy.sh --yes                            # Build, seed BigQuery, provision Firestore/Workflows/Model Armor & deploy
+```
+
+### Option B: Modular Terraform IaC (`infra/terraform/`)
+
+```bash
+cd solutions/ops-war-room/infra/terraform
+cp terraform.tfvars.example terraform.tfvars         # Set project_id, container_image & iap_members
+terraform init
+terraform plan                                       # Set enable_enterprise_scale=true for Tier-2 warm Cloud Run & connectors
+terraform apply
+```
+
+### Discovery & Clean Teardown
+
+```bash
+GCP_PROJECT_ID=your-gcp-project-id ./scripts/inventory_resources.sh
+./scripts/teardown.sh --dry-run                      # Preview resource deletion
+./scripts/teardown.sh --yes                          # Delete Cloud Run, Workflows, Artifact Repo & SAs (--purge-data for BQ/Firestore)
 ```

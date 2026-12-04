@@ -1,8 +1,20 @@
 {
   "solution_id": "acc04",
   "solution_name": "Operations & Incident War Room",
-  "current_version": "0.5.0",
+  "current_version": "0.6.0",
   "releases": [
+    {
+      "version": "0.6.0",
+      "date": "2026-12-04",
+      "tag": "Production Deploy",
+      "title": "Multi-Stage Non-Root Container, Tier-1/Tier-2 Terraform IaC & Live Dual Cloud Run Deployment",
+      "summary": "Completed production packaging and Cloud Run deployment for Operations & Incident War Room with a non-root multi-stage Dockerfile (UID 10001), pinned requirements.lock, modular Tier-1 Serverless & Tier-2 Enterprise Terraform IaC, turnkey deploy/teardown/inventory scripts, and live dual Cloud Run verification (IAP-protected Live + public zero-credential Replay).",
+      "highlights": [
+        "Multi-stage non-root Dockerfile (Node 22 SPA build + Python 3.12-slim UID 10001 runtime with /health probe and pinned 70-package requirements.lock)",
+        "Modular Terraform IaC (infra/terraform/) provisioning least-privilege runtime SA, BigQuery dataset, dedicated named Firestore Native DB, 3 atomic Cloud Workflows sagas, Artifact Registry, and dual Cloud Run v2 services with 6-key FinOps labels",
+        "Turnkey scripts/deploy.sh, scripts/inventory_resources.sh, and scripts/teardown.sh verified end-to-end on live Google Cloud Run (46 backend + 6 frontend test suites passing)"
+      ]
+    },
     {
       "version": "0.5.0",
       "date": "2026-12-04",
