@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars (git-ignored) and set your project-specific values.
+
+project_id              = "your-gcp-project-id"
+region                  = "us-central1"
+bq_location             = "US"
+bq_dataset              = "acc04_ops_war_room"
+firestore_database      = "acc04-ops-war-room"
+app_env                 = "demo"
+container_image         = "us-central1-docker.pkg.dev/your-gcp-project-id/acc04-ops-war-room/ops-war-room:v0.6.0"
+model_armor_template_id = "acc04-ops-war-room-guardrail"
+
+access_mode           = "iap"
+iap_members           = ["user:you@example.com"]
+deploy_replay_service = true
+
+# Tier-2 Enterprise upgrade toggle (warm Cloud Run min_instances=1 + enterprise connector APIs)
+enable_enterprise_scale = false
