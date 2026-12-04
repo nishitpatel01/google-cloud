@@ -23,7 +23,7 @@ function WorkspaceApp() {
   const [packs, setPacks] = useState<PackSummary[]>([]);
   const [activePackId, setActivePackId] = useState<string>("secops_siem_triage");
   const [mode, setMode] = useState<"replay" | "live">("replay");
-  const [synthesisModel, setSynthesisModel] = useState<string>("gemini-2.5-flash");
+  const [synthesisModel, setSynthesisModel] = useState<string>("gemini-4-hydrogen");
   const [theme, setTheme] = useState<ThemePreference>("system");
   const [activeJobs, setActiveJobs] = useState<ActiveJobsMap>({
     warroom: false,
@@ -49,6 +49,9 @@ function WorkspaceApp() {
         setMeta(m);
         setPacks(p);
         setMode(m.default_mode);
+        if (m.default_synthesis_model) {
+          setSynthesisModel(m.default_synthesis_model);
+        }
         if (p.length > 0) {
           setActivePackId((curr) => (p.some((x) => x.pack_id === curr) ? curr : p[0].pack_id));
         }
@@ -118,7 +121,7 @@ function WorkspaceApp() {
         <IngestPage pack={activePack} mode={mode} onRunningChange={setIngestRunning} />
       </div>
       <div className={isBenchmark ? "" : "tab-pane-hidden"} aria-hidden={!isBenchmark}>
-        <BenchmarkPage pack={activePack} synthesisModel={synthesisModel} />
+        <BenchmarkPage meta={meta} pack={activePack} synthesisModel={synthesisModel} />
       </div>
       <div className={isReleases ? "" : "tab-pane-hidden"} aria-hidden={!isReleases}>
         <ReleasesPage />

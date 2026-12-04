@@ -11,7 +11,7 @@ from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 
-from app.core.config import MODEL_CATALOG, Settings, validate_model_pair
+from app.core.config import DEFAULT_SYNTHESIS_MODEL, MODEL_CATALOG, Settings, validate_model_pair
 from app.core.gcp_clients import GCPClientPool, run_blocking
 from app.core.models import (
     INCIDENT_ID_RE,
@@ -48,7 +48,7 @@ class InvestigateStreamRequest(BaseModel):
     pack_id: str
     incident_id: str
     engine_id: EngineId = "adk_parallel_war_room"
-    synthesis_model: str = "gemini-2.5-flash"
+    synthesis_model: str = DEFAULT_SYNTHESIS_MODEL
     judge_model: str | None = "vertex-genai-eval"
     mode: Literal["replay", "live"] | None = None
 
@@ -88,7 +88,7 @@ class InvestigateStreamRequest(BaseModel):
 class CompareStreamRequest(BaseModel):
     pack_id: str
     incident_id: str
-    synthesis_model: str = "gemini-2.5-flash"
+    synthesis_model: str = DEFAULT_SYNTHESIS_MODEL
     judge_model: str | None = "vertex-genai-eval"
     mode: Literal["replay", "live"] | None = None
 
@@ -142,7 +142,7 @@ class ValidateMCPUrlRequest(BaseModel):
 class TCOEstimateRequest(BaseModel):
     pack_id: str
     monthly_alerts: int = Field(default=2000, ge=100, le=500_000)
-    synthesis_model: str = "gemini-2.5-flash"
+    synthesis_model: str = DEFAULT_SYNTHESIS_MODEL
     enable_tier2_connectors: bool = True
 
 
@@ -313,6 +313,7 @@ async def get_meta(request: Request) -> dict[str, Any]:
         "solution_name": "Operations & Incident War Room",
         "version": settings.app_version,
         "default_mode": settings.demo_mode,
+        "default_synthesis_model": DEFAULT_SYNTHESIS_MODEL,
         "live_capable": settings.live_capable,
         "model_armor_configured": settings.model_armor_configured,
         "engines": [

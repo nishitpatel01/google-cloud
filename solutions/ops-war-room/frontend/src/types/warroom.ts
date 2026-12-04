@@ -30,6 +30,7 @@ export interface MetaResponse {
   solution_name: string;
   version: string;
   default_mode: "replay" | "live";
+  default_synthesis_model?: string;
   live_capable: boolean;
   model_armor_configured: boolean;
   engines: EngineSpec[];

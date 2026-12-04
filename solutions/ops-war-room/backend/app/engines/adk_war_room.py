@@ -299,8 +299,20 @@ class ADKParallelWarRoomEngine(BaseWarRoomEngine):
                 "location": spec.location,
             },
         )
-        fast_planner = BuiltInPlanner(thinking_config=types.ThinkingConfig(thinking_budget=0))
-        critique_planner = BuiltInPlanner(thinking_config=types.ThinkingConfig(thinking_budget=512))
+        if spec.model_id.startswith("gemini-4"):
+            fast_planner = BuiltInPlanner(
+                thinking_config=types.ThinkingConfig(thinking_level="LOW")
+            )
+            critique_planner = BuiltInPlanner(
+                thinking_config=types.ThinkingConfig(thinking_level="MEDIUM")
+            )
+        else:
+            fast_planner = BuiltInPlanner(
+                thinking_config=types.ThinkingConfig(thinking_budget=0)
+            )
+            critique_planner = BuiltInPlanner(
+                thinking_config=types.ThinkingConfig(thinking_budget=512)
+            )
 
         tool_telemetry, tool_intel, tool_impact, tool_verify = tools
 
