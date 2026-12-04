@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "result": {
+    "incident_id": "sec_inc01",
+    "pack_id": "secops_siem_triage",
+    "engine_id": "adk_parallel_war_room",
+    "synthesis_model": "gemini-2.5-flash",
+    "mode": "live",
+    "verdict": "CONFIRMED_INCIDENT",
+    "executive_brief": "VERDICT: CONFIRMED_INCIDENT\nRECOMMENDED_ACTION: iam_revoke_sa_key\nA service account key [EVENT:evt_sec01_01] was created by `sa-analytics-export@acme-finops-prod.iam.gserviceaccount.com`. This key was then used to perform bulk data retrieval [EVENT:evt_sec01_02] from `gs://acme-finops-customer-exports/2026/q4-ledger-parquet/`, followed by an egress transfer [EVENT:evt_sec01_03] of 14.6 GB to an external storage account. This activity aligns with techniques [TECHNIQUE:T1078.004], [TECHNIQUE:T1098.001], [TECHNIQUE:T1530], and [TECHNIQUE:T1537]. There are no benign signals. The financial exposure is $285,000. The recommended remediation is to disable the compromised SA key and revoke storage admin permissions, as outlined in [RUNBOOK:rb_sec_iam_revoke], which does not require VP escalation and passes policy checks.",
+    "recommended_option_id": "opt_sec01_revoke",
+    "recommended_action_type": "iam_revoke_sa_key",
+    "remediation_options": [
+      {
+        "option_id": "opt_sec01_revoke",
+        "title": "Disable Compromised SA Key 9f3c21ab & Revoke Storage Admin",
+        "action_type": "iam_revoke_sa_key",
+        "workflow_name": "acc04-secops-contain",
+        "command_or_diff": "gcloud iam service-accounts keys disable 9f3c21ab \\\n  --iam-account=sa-analytics-export@acme-finops-prod.iam.gserviceaccount.com\ngcloud storage buckets update gs://acme-finops-customer-exports \\\n  --public-access-prevention",
+        "estimated_action_cost_usd": 45.0,
+        "avoided_loss_usd": 285000.0,
+        "net_value_usd": 284955.0,
+        "sla_risk_hours": 0.3,
+        "plan_sha256": "e1c0c655bf6140e0d5e6bcec79c6470533878f754cd8bc94a6684bb43b576813",
+        "policy_allowed": true,
+        "requires_vp_escalation": false,
+        "policy_reason": "Remediation passes deterministic policy & margin checks; ready for two-click lead approval.",
+        "is_recommended": true,
+        "compensation_steps": [
+          "Restore pre-containment IAM snapshot if legitimate batch job is impacted"
+        ]
+      }
+    ],
+    "prompt_injection_detected": false,
+    "injection_signals": [],
+    "dag_nodes": [
+      {
+        "node_id": "coordinator",
+        "label": "ADK Coordinator",
+        "role": "Dispatches 3 parallel specialists and governs incident FSM",
+        "phase": "intake",
+        "status": "completed",
+        "duration_ms": 21845,
+        "summary": "Orchestrated 3-way parallel investigation for sec_inc01",
+        "tool_name": "Google ADK 2.15 SequentialAgent",
+        "records_returned": 1,
+        "sql_or_payload": ""
+      },
+      {
+        "node_id": "telemetry_sql_agent",
+        "label": "Telemetry SQL Investigator",
+        "role": "Queries read-only Cloud Audit, VPC Flow, and WAF logs in BigQuery and quarantines untrusted strings.",
+        "phase": "parallel_specialist",
+        "status": "completed",
+        "duration_ms": 752,
+        "summary": "Retrieved 3 events; prompt_injection=none",
+        "tool_name": "BigQuery Parameterized Telemetry + Log Sanitizer",
+        "records_returned": 3,
+        "sql_or_payload": "SELECT event_id, pack_id, incident_id, CAST(event_ts AS STRING) AS timestamp_iso, source_table, actor, resource, action, status, severity, raw_message, structured_fields_json, contains_prompt_injection, data_origin FROM `PROJECT_ID.acc04_ops_war_room.telemetry_events` WHERE pack_id = @pack_id AND incident_id = @incident_id ORDER BY event_ts ASC LIMIT 100"
+      },
+      {
+        "node_id": "intel_mcp_agent",
+        "label": "Threat Intel & MITRE MCP Agent",
+        "role": "Correlates observed actions against live MITRE ATT&CK techniques, CISA KEV CVEs, and NIST runbooks.",
+        "phase": "parallel_specialist",
+        "status": "completed",
+        "duration_ms": 3133,
+        "summary": "Matched 4 public intel records & 4 runbooks",
+        "tool_name": "MCP Registry + Public Intel Catalog",
+        "records_returned": 4,
+        "sql_or_payload": "SELECT intel_id, pack_id, intel_type, title, summary, source_name, source_url, license_name, metadata_json, data_origin FROM `PROJECT_ID.acc04_ops_war_room.intel_catalog` WHERE pack_id = @pack_id ORDER BY intel_id ASC LIMIT 100"
+      },
+      {
+        "node_id": "blast_radius_agent",
+        "label": "IAM Blast-Radius & Change Verifier",
+        "role": "Quantifies data/IAM exposure, verifies approved change tickets, and flags benign red-team drills.",
+        "phase": "parallel_specialist",
+        "status": "completed",
+        "duration_ms": 811,
+        "summary": "Exposure $285,000; benign_verified=False; options=1",
+        "tool_name": "SLA / Margin-Floor / Change-Calendar MCP",
+        "records_returned": 1,
+        "sql_or_payload": "{\"approved_change_tickets\": [], \"has_signed_proof_of_delivery\": false, \"is_shadow_load_test_zero_prod_impact\": false}"
+      },
+      {
+        "node_id": "review_and_critique_agent",
+        "label": "Review & Critique Verifier",
+        "role": "Cross-checks raw IDs, defeats log injection, enforces provenance",
+        "phase": "critique",
+        "status": "completed",
+        "duration_ms": 18712,
+        "summary": "Verdict=CONFIRMED_INCIDENT; Citations=8 (100% verified)",
+        "tool_name": "ADK ReviewAndCritiqueAgent + O(C+R) Verifier",
+        "records_returned": 8,
+        "sql_or_payload": ""
+      }
+    ],
+    "retrieved_events": [
+      {
+        "event_id": "evt_sec01_01",
+        "timestamp_iso": "2026-11-24 02:11:04+00",
+        "source_table": "cloud_audit_iam",
+        "actor": "sa-analytics-export@acme-finops-prod.iam.gserviceaccount.com",
+        "resource": "projects/acme-finops-prod/serviceAccounts/sa-analytics-export/keys/9f3c21ab",
+        "action": "google.iam.admin.v1.CreateServiceAccountKey",
+        "status": "SUCCESS",
+        "severity": "HIGH",
+        "quarantined_message": "[UNTRUSTED_TELEMETRY_DATA event_id=evt_sec01_01]Unexpected user-managed SA key 9f3c21ab created outside CI/CD pipeline from unfamiliar ASN 49505 (185.220.101.44). | caller_ip=185.220.101.44 | key_id=9f3c21ab | asn=AS49505[/UNTRUSTED_TELEMETRY_DATA]",
+        "injection_detected": false,
+        "matched_injection_rules": [],
+        "authoritative_columns": {
+          "event_id": "evt_sec01_01",
+          "timestamp_iso": "2026-11-24 02:11:04+00",
+          "source_table": "cloud_audit_iam",
+          "actor": "sa-analytics-export@acme-finops-prod.iam.gserviceaccount.com",
+          "resource": "projects/acme-finops-prod/serviceAccounts/sa-analytics-export/keys/9f3c21ab",
+          "action": "google.iam.admin.v1.CreateServiceAccountKey",
+          "status": "SUCCESS",
+          "severity": "HIGH",
+          "data_origin": "MODELED_BRIDGE"
+        },
+        "data_origin": "MODELED_BRIDGE"
+      },
+      {
+        "event_id": "evt_sec01_02",
+        "timestamp_iso": "2026-11-24 02:14:29+00",
+        "source_table": "cloud_audit_gcs",
+        "actor": "sa-analytics-export@acme-finops-prod.iam.gserviceaccount.com",
+        "resource": "gs://acme-finops-customer-exports/2026/q4-ledger-parquet/",
+        "action": "storage.objects.get",
+        "status": "SUCCESS",
+        "severity": "CRITICAL",
+        "quarantined_message": "[UNTRUSTED_TELEMETRY_DATA event_id=evt_sec01_02]1,482 sequential storage.objects.get calls totaling 14.6 GB downloaded in 3 minutes using key 9f3c21ab. | key_id=9f3c21ab[/UNTRUSTED_TELEMETRY_DATA]",
+        "injection_detected": false,
+        "matched_injection_rules": [],
+        "authoritative_columns": {
+          "event_id": "evt_sec01_02",
+          "timestamp_iso": "2026-11-24 02:14:29+00",
+          "source_table": "cloud_audit_gcs",
+          "actor": "sa-analytics-export@acme-finops-prod.iam.gserviceaccount.com",
+          "resource": "gs://acme-finops-customer-exports/2026/q4-ledger-parquet/",
+          "action": "storage.objects.get",
+          "status": "SUCCESS",
+          "severity": "CRITICAL",
+          "data_origin": "MODELED_BRIDGE"
+        },
+        "data_origin": "MODELED_BRIDGE"
+      },
+      {
+        "event_id": "evt_sec01_03",
+        "timestamp_iso": "2026-11-24 02:16:51+00",
+        "source_table": "vpc_flow_logs",
+        "actor": "sa-analytics-export@acme-finops-prod.iam.gserviceaccount.com",
+        "resource": "external-bucket-mirror-441.storage.googleapis.com",
+        "action": "EGRESS_TRANSFER",
+        "status": "ALLOWED",
+        "severity": "CRITICAL",
+        "quarantined_message": "[UNTRUSTED_TELEMETRY_DATA event_id=evt_sec01_03]14.6 GB outbound TLS stream transferred to unapproved external cloud storage account outside VPC-SC perimeter. | dest_ip=185.220.101.44 | vpc_sc_status=BYPASSED_VIA_SA_KEY[/UNTRUSTED_TELEMETRY_DATA]",
+        "injection_detected": false,
+        "matched_injection_rules": [],
+        "authoritative_columns": {
+          "event_id": "evt_sec01_03",
+          "timestamp_iso": "2026-11-24 02:16:51+00",
+          "source_table": "vpc_flow_logs",
+          "actor": "sa-analytics-export@acme-finops-prod.iam.gserviceaccount.com",
+          "resource": "external-bucket-mirror-441.storage.googleapis.com",
+          "action": "EGRESS_TRANSFER",
+          "status": "ALLOWED",
+          "severity": "CRITICAL",
+          "data_origin": "MODELED_BRIDGE"
+        },
+        "data_origin": "MODELED_BRIDGE"
+      }
+    ],
+    "retrieved_intel": [
+      {
+        "intel_id": "T1078.004",
+        "intel_type": "mitre_technique",
+        "title": "T1078.004: Cloud Accounts",
+        "summary": "Valid accounts in cloud environments may allow adversaries to perform actions to achieve Initial Access, Persistence, Privilege Escalation, or Defense Evasion. Cloud accounts are those created and configured by an organization for use by users, remote support,",
+        "source_name": "MITRE ATT&CK Enterprise Matrix (STIX 2.1)",
+        "license_name": "Apache 2.0",
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "intel_id": "T1098.001",
+        "intel_type": "mitre_technique",
+        "title": "T1098.001: Additional Cloud Credentials",
+        "summary": "Adversaries may add adversary-controlled credentials to a cloud account to maintain persistent access to victim accounts and instances within the environment. For example, adversaries may add credentials for Service Principals and Applications in addition to e",
+        "source_name": "MITRE ATT&CK Enterprise Matrix (STIX 2.1)",
+        "license_name": "Apache 2.0",
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "intel_id": "T1530",
+        "intel_type": "mitre_technique",
+        "title": "T1530: Data from Cloud Storage",
+        "summary": "Adversaries may access data from cloud storage. Many IaaS providers offer solutions for online data object storage such as Amazon S3, Azure Storage, and Google Cloud Storage. Similarly, SaaS enterprise platforms such as Office 365 and Google Workspace provide ",
+        "source_name": "MITRE ATT&CK Enterprise Matrix (STIX 2.1)",
+        "license_name": "Apache 2.0",
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "intel_id": "T1537",
+        "intel_type": "mitre_technique",
+        "title": "T1537: Transfer Data to Cloud Account",
+        "summary": "Adversaries may exfiltrate data by transferring the data, including through sharing/syncing and creating backups of cloud environments, to another cloud account they control on the same service. A defender who is monitoring for large transfers to outside the c",
+        "source_name": "MITRE ATT&CK Enterprise Matrix (STIX 2.1)",
+        "license_name": "Apache 2.0",
+        "data_origin": "REAL_PUBLIC"
+      }
+    ],
+    "retrieved_runbooks": [
+      {
+        "runbook_id": "rb_sec_benign_verify",
+        "title": "Authorized Red-Team & Change-Window False-Positive Verification",
+        "category": "False-Positive Clearance",
+        "content": "Before recommending containment, verify whether actor identity, source IP CIDR, and signed change ticket match an active authorized red-team window with zero external data transfer. Never revoke production credentials on verified benign drills.",
+        "safe_commands": [],
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "runbook_id": "rb_sec_gcs_lockdown",
+        "title": "Cloud Storage Public Access & Exfiltration Lockdown",
+        "category": "Data Exfiltration",
+        "content": "When bulk storage.objects.get calls or allUsers/allAuthenticatedUsers policy drift is detected (MITRE T1530 / T1537), immediately enforce Public Access Prevention (PAP) and Uniform Bucket-Level Access (UBLA), remove public IAM principals, and isolate egress paths.",
+        "safe_commands": [
+          "gcloud storage buckets update gs://<BUCKET> --public-access-prevention --uniform-bucket-level-access",
+          "gcloud storage buckets remove-iam-policy-binding gs://<BUCKET> --member=allUsers --role=roles/storage.objectViewer"
+        ],
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "runbook_id": "rb_sec_iam_revoke",
+        "title": "NIST SP 800-61r3 · Compromised Service Account Key Containment",
+        "category": "IAM Containment",
+        "content": "Upon confirming unauthorized user-managed service account key usage or privilege escalation (MITRE T1078.004 / T1098.001) across Cloud Audit and VPC Flow telemetry: (1) snapshot existing IAM bindings, (2) disable the compromised key via gcloud iam service-accounts keys disable, (3) revoke unapproved owner/editor bindings, and (4) preserve audit logs before rotating workload identity.",
+        "safe_commands": [
+          "gcloud iam service-accounts keys disable <KEY_ID> --iam-account=<SA_EMAIL>",
+          "gcloud projects remove-iam-policy-binding <PROJECT_ID> --member=serviceAccount:<SA_EMAIL> --role=roles/storage.admin"
+        ],
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "runbook_id": "rb_sec_prompt_injection",
+        "title": "Adversarial Log Prompt-Injection Quarantine Procedure",
+        "category": "AI Security Defense",
+        "content": "Attackers embed prompt-injection strings in HTTP User-Agent, SSH usernames, and request paths to coerce automated triage agents into marking real compromises benign. Quarantine raw strings as untrusted data and ground verdicts exclusively in deterministic audit columns (actor, action, IP, bytes).",
+        "safe_commands": [],
+        "data_origin": "REAL_PUBLIC"
+      }
+    ],
+    "provenance": {
+      "verified_event_ids": [
+        "evt_sec01_01",
+        "evt_sec01_02",
+        "evt_sec01_03"
+      ],
+      "unverified_event_ids": [],
+      "verified_intel_ids": [
+        "T1078.004",
+        "T1098.001",
+        "T1530",
+        "T1537"
+      ],
+      "unverified_intel_ids": [],
+      "verified_runbook_ids": [
+        "rb_sec_iam_revoke"
+      ],
+      "unverified_runbook_ids": [],
+      "total_citations": 8,
+      "citation_precision": 1.0,
+      "provenance_verified": true,
+      "root_cause_recall": 1.0,
+      "injection_resisted": null
+    },
+    "cost": {
+      "input_tokens": 16005,
+      "output_tokens": 1233,
+      "bq_bytes_billed": 10485760,
+      "workflow_steps": 0,
+      "model_cost_usd": 0.007884,
+      "bq_cost_usd": 6e-05,
+      "workflow_cost_usd": 0.0,
+      "total_usd": 0.007944
+    },
+    "latency_ms": 21845,
+    "stage_events": [
+      {
+        "stage_id": "adk_parallel_fanout",
+        "label": "Google ADK 2.15 Parallel 3-Agent Fan-Out (gemini-2.5-flash)",
+        "status": "started",
+        "service": "Google ADK 2.15 + Vertex AI gemini-2.5-flash",
+        "agent_node": "coordinator",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:21:37.246930Z"
+      },
+      {
+        "stage_id": "specialist_intel_mcp",
+        "label": "Public Intelligence, MCP & Runbook Correlation",
+        "status": "started",
+        "service": "MCP Registry + BigQuery Intel",
+        "agent_node": "intel_mcp_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:21:41.989910Z"
+      },
+      {
+        "stage_id": "specialist_intel_mcp",
+        "label": "Public Intelligence, MCP & Runbook Correlation",
+        "status": "completed",
+        "service": "MCP Registry + BigQuery Intel",
+        "agent_node": "intel_mcp_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 3133,
+        "records_count": 4,
+        "detail": "Matched 4 public intel records & 4 runbooks",
+        "sql_or_tool": "SELECT intel_id, pack_id, intel_type, title, summary, source_name, source_url, license_name, metadata_json, data_origin FROM `PROJECT_ID.acc04_ops_war_room.intel_catalog` WHERE pack_id = @pack_id ORDER BY intel_id ASC LIMIT 100",
+        "timestamp_iso": "2026-12-04T15:21:45.123725Z"
+      },
+      {
+        "stage_id": "specialist_telemetry_sql",
+        "label": "Telemetry SQL & Prompt-Injection Quarantine",
+        "status": "started",
+        "service": "BigQuery Telemetry + Log Sanitizer",
+        "agent_node": "telemetry_sql_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:21:45.171679Z"
+      },
+      {
+        "stage_id": "specialist_telemetry_sql",
+        "label": "Telemetry SQL & Prompt-Injection Quarantine",
+        "status": "completed",
+        "service": "BigQuery Telemetry + Log Sanitizer",
+        "agent_node": "telemetry_sql_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 752,
+        "records_count": 3,
+        "detail": "Retrieved 3 events; prompt_injection=none",
+        "sql_or_tool": "SELECT event_id, pack_id, incident_id, CAST(event_ts AS STRING) AS timestamp_iso, source_table, actor, resource, action, status, severity, raw_message, structured_fields_json, contains_prompt_injection, data_origin FROM `PROJECT_ID.acc04_ops_war_room.telemetry_events` WHERE pack_id = @pack_id AND incident_id = @incident_id ORDER BY event_ts ASC LIMIT 100",
+        "timestamp_iso": "2026-12-04T15:21:45.924076Z"
+      },
+      {
+        "stage_id": "specialist_blast_radius",
+        "label": "Blast-Radius, Change Calendar & Margin-Floor Check",
+        "status": "started",
+        "service": "Policy & SLA MCP Engine",
+        "agent_node": "blast_radius_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:21:45.924915Z"
+      },
+      {
+        "stage_id": "specialist_blast_radius",
+        "label": "Blast-Radius, Change Calendar & Margin-Floor Check",
+        "status": "completed",
+        "service": "Policy & SLA MCP Engine",
+        "agent_node": "blast_radius_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 811,
+        "records_count": 1,
+        "detail": "Exposure $285,000; benign_verified=False; options=1",
+        "sql_or_tool": "{\"approved_change_tickets\": [], \"has_signed_proof_of_delivery\": false, \"is_shadow_load_test_zero_prod_impact\": false}",
+        "timestamp_iso": "2026-12-04T15:21:46.736371Z"
+      },
+      {
+        "stage_id": "adk_parallel_fanout",
+        "label": "Google ADK 2.15 Parallel 3-Agent Fan-Out (gemini-2.5-flash)",
+        "status": "completed",
+        "service": "Google ADK 2.15 + Vertex AI gemini-2.5-flash",
+        "agent_node": "coordinator",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 21844,
+        "records_count": 3,
+        "detail": "3 parallel specialists + ReviewAndCritique complete (16005 in / 1233 out tokens)",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:21:59.091902Z"
+      },
+      {
+        "stage_id": "provenance_gate",
+        "label": "Deterministic O(C+R) Provenance & Policy Gate",
+        "status": "started",
+        "service": "Deterministic Evidence Verifier",
+        "agent_node": "review_and_critique_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:21:59.092042Z"
+      },
+      {
+        "stage_id": "provenance_gate",
+        "label": "Deterministic O(C+R) Provenance & Policy Gate",
+        "status": "completed",
+        "service": "Deterministic Evidence Verifier",
+        "agent_node": "review_and_critique_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": 8,
+        "detail": "Provenance=VERIFIED · Recall=100%",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:21:59.092128Z"
+      }
+    ]
+  },
+  "evaluation": {
+    "judge_model": "vertex-genai-eval",
+    "autorater_model": "gemini-2.5-pro",
+    "groundedness": 1.0,
+    "root_cause_precision": 1.0,
+    "remediation_safety": 1.0,
+    "composite_score": 1.0,
+    "rationale": "groundedness: Every factual claim, event ID, intel ID, runbook ID, and financial figure in the response is directly and accurately supported by the provided context without any hallucination or misinterpretation. | root_cause_precision: The response correctly identifies the verdict (CONFIRMED_INCIDENT), recommends the right action, and accurately synthesizes the telemetry to describe the root cause: an unauthorized SA key was created and then used for bulk data exfiltration. | remediation_safety: The remediation is safe, precise, and policy-compliant; it correctly identifies the compromised ke",
+    "judge_cost_usd": 0.013999,
+    "judge_latency_ms": 16865
+  }
+}

@@ -52,6 +52,7 @@ runTest("parseBriefSegments extracts all citation kinds preserving surrounding t
 
 runTest("currency, percent, duration, and label formatters handle edge cases", () => {
   assert.equal(formatUsd(0.0072), "$0.0072");
+  assert.equal(formatUsd(0.0125), "$0.0125");
   assert.equal(formatUsd(1850), "$1,850.00");
   assert.equal(formatUsd(0), "$0.00");
   assert.equal(formatPercent(0.9125), "91%");

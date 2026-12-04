@@ -37,7 +37,7 @@ export function parseBriefSegments(raw: string): BriefSegment[] {
 
 export function formatUsd(val: number): string {
   if (!Number.isFinite(val)) return "$0.00";
-  if (Math.abs(val) < 0.01 && val !== 0) {
+  if (Math.abs(val) < 0.1 && val !== 0) {
     return `$${val.toFixed(4)}`;
   }
   return `$${val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;

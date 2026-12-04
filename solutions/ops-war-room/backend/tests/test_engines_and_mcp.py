@@ -84,6 +84,19 @@ def test_mcp_registry_correlates_all_packs_and_detects_benign_signals() -> None:
     assert audits["opt_o2c01_split"]["requires_vp_escalation"] is False
     assert audits["opt_o2c01_air"]["requires_vp_escalation"] is True
 
+    # Cloud SRE: must surface OTel HTTP server attributes AND newest GCP Status incident even
+    # when catalog is sorted alphabetically by intel_id (as returned by BigQuery ORDER BY).
+    sre_pack = packs["sre_outage_commander"]
+    sre_inc02 = next(i for i in sre_pack.incidents if i.incident_id == "sre_inc02")
+    sre_tel = runner.fetch_incident_telemetry(sre_pack, sre_inc02.incident_id, use_live_bq=False).rows
+    alpha_sorted_catalog = tuple(sorted(sre_pack.intel_records, key=lambda r: r.intel_id))
+    sre_matched = registry.match_intel_for_incident(
+        incident=sre_inc02, telemetry=sre_tel, intel_catalog=alpha_sorted_catalog
+    )
+    sre_ids = {m["intel_id"] for m in sre_matched}
+    assert "OTEL-METRIC_ATTRIBUTES_HTTP_SERVER" in sre_ids
+    assert "GCP-Xs2XTHzAVC9Ynafn" in sre_ids
+
 
 def test_adk_parallel_war_room_executes_tools_and_enforces_injection_invariant() -> None:
     """Offline test exercising full ADKParallelWarRoomEngine tool execution & security invariant."""

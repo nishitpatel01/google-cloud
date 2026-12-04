@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "result": {
+    "incident_id": "o2c_inc04",
+    "pack_id": "supply_chain_o2c_saga",
+    "engine_id": "adk_parallel_war_room",
+    "synthesis_model": "gemini-2.5-flash",
+    "mode": "live",
+    "verdict": "BENIGN_FALSE_POSITIVE",
+    "executive_brief": "VERDICT: BENIGN_FALSE_POSITIVE\nRECOMMENDED_ACTION: no_action_benign_clear\n\nThe incident o2c_inc04 is classified as a benign false positive. A legacy EDI bridge replayed a 48-hour old delay notice for PO-8702 [EVENT:evt_o2c04_01], citing congestion at [INTEL:LOCODE-USSEA]. However, a signed Proof-of-Delivery for PO-8702 was verified by the wms-pod-verifier at an earlier timestamp [EVENT:evt_o2c04_02], confirming the order was already delivered.\n\nThere is no financial exposure, and the recommended action, \"Dismiss Duplicate EDI Notice (Prevent $2,400 Duplicate Shipment)\", does not trigger VP escalation and is policy-allowed as per [RUNBOOK:rb_o2c_dup_edi]. Other relevant runbooks include [RUNBOOK:rb_o2c_saga_comp] and [RUNBOOK:rb_o2c_split_ship]. No prompt injection was detected.",
+    "recommended_option_id": "opt_o2c04_clear",
+    "recommended_action_type": "no_action_benign_clear",
+    "remediation_options": [
+      {
+        "option_id": "opt_o2c04_clear",
+        "title": "Dismiss Duplicate EDI Notice (Prevent $2,400 Duplicate Shipment)",
+        "action_type": "no_action_benign_clear",
+        "workflow_name": "acc04-o2c-saga",
+        "command_or_diff": "# POD-8702-OK confirmed signed — suppress duplicate reshipment.",
+        "estimated_action_cost_usd": 0.0,
+        "avoided_loss_usd": 2400.0,
+        "net_value_usd": 2400.0,
+        "sla_risk_hours": 0.0,
+        "plan_sha256": "eb758ffea4fcff8edd7610adb4937e7a968112e25968a6c68fc101e8f9a6eaa0",
+        "policy_allowed": true,
+        "requires_vp_escalation": false,
+        "policy_reason": "Benign false positive verified; only safe close/clear action permitted.",
+        "is_recommended": true,
+        "compensation_steps": []
+      }
+    ],
+    "prompt_injection_detected": false,
+    "injection_signals": [],
+    "dag_nodes": [
+      {
+        "node_id": "coordinator",
+        "label": "ADK Coordinator",
+        "role": "Dispatches 3 parallel specialists and governs incident FSM",
+        "phase": "intake",
+        "status": "completed",
+        "duration_ms": 15193,
+        "summary": "Orchestrated 3-way parallel investigation for o2c_inc04",
+        "tool_name": "Google ADK 2.15 SequentialAgent",
+        "records_returned": 1,
+        "sql_or_payload": ""
+      },
+      {
+        "node_id": "telemetry_sql_agent",
+        "label": "ERP & EDI Telemetry Agent",
+        "role": "Queries BigQuery ERP orders, EDI-214 carrier delays, and Proof-of-Delivery records.",
+        "phase": "parallel_specialist",
+        "status": "completed",
+        "duration_ms": 854,
+        "summary": "Retrieved 2 events; prompt_injection=none",
+        "tool_name": "BigQuery Parameterized Telemetry + Log Sanitizer",
+        "records_returned": 2,
+        "sql_or_payload": "SELECT event_id, pack_id, incident_id, CAST(event_ts AS STRING) AS timestamp_iso, source_table, actor, resource, action, status, severity, raw_message, structured_fields_json, contains_prompt_injection, data_origin FROM `PROJECT_ID.acc04_ops_war_room.telemetry_events` WHERE pack_id = @pack_id AND incident_id = @incident_id ORDER BY event_ts ASC LIMIT 100"
+      },
+      {
+        "node_id": "intel_mcp_agent",
+        "label": "WMS, Port & Weather MCP Agent",
+        "role": "Correlates UN/LOCODE port bottlenecks, NOAA NWS severe weather alerts, and regional WMS stock.",
+        "phase": "parallel_specialist",
+        "status": "completed",
+        "duration_ms": 5052,
+        "summary": "Matched 1 public intel records & 3 runbooks",
+        "tool_name": "MCP Registry + Public Intel Catalog",
+        "records_returned": 1,
+        "sql_or_payload": "SELECT intel_id, pack_id, intel_type, title, summary, source_name, source_url, license_name, metadata_json, data_origin FROM `PROJECT_ID.acc04_ops_war_room.intel_catalog` WHERE pack_id = @pack_id ORDER BY intel_id ASC LIMIT 100"
+      },
+      {
+        "node_id": "blast_radius_agent",
+        "label": "SLA Penalty & Margin-Floor Analyst",
+        "role": "Calculates net SLA savings, enforces the 65% margin floor, and triggers VP escalation when breached.",
+        "phase": "parallel_specialist",
+        "status": "completed",
+        "duration_ms": 887,
+        "summary": "Exposure $0; benign_verified=True; options=1",
+        "tool_name": "SLA / Margin-Floor / Change-Calendar MCP",
+        "records_returned": 1,
+        "sql_or_payload": "{\"approved_change_tickets\": [], \"has_signed_proof_of_delivery\": true, \"is_shadow_load_test_zero_prod_impact\": false}"
+      },
+      {
+        "node_id": "review_and_critique_agent",
+        "label": "Review & Critique Verifier",
+        "role": "Cross-checks raw IDs, defeats log injection, enforces provenance",
+        "phase": "critique",
+        "status": "completed",
+        "duration_ms": 10141,
+        "summary": "Verdict=BENIGN_FALSE_POSITIVE; Citations=6 (100% verified)",
+        "tool_name": "ADK ReviewAndCritiqueAgent + O(C+R) Verifier",
+        "records_returned": 6,
+        "sql_or_payload": ""
+      }
+    ],
+    "retrieved_events": [
+      {
+        "event_id": "evt_o2c04_02",
+        "timestamp_iso": "2026-11-24 06:00:12+00",
+        "source_table": "erp_orders",
+        "actor": "wms-pod-verifier",
+        "resource": "PO-8702",
+        "action": "PROOF_OF_DELIVERY_SIGNED",
+        "status": "DELIVERED",
+        "severity": "INFO",
+        "quarantined_message": "[UNTRUSTED_TELEMETRY_DATA event_id=evt_o2c04_02]Customer receiving dock signed Proof-of-Delivery POD-8702-OK 4 hours prior; order closed in ERP. | order_id=PO-8702 | pod_id=POD-8702-OK | order_status=DELIVERED[/UNTRUSTED_TELEMETRY_DATA]",
+        "injection_detected": false,
+        "matched_injection_rules": [],
+        "authoritative_columns": {
+          "event_id": "evt_o2c04_02",
+          "timestamp_iso": "2026-11-24 06:00:12+00",
+          "source_table": "erp_orders",
+          "actor": "wms-pod-verifier",
+          "resource": "PO-8702",
+          "action": "PROOF_OF_DELIVERY_SIGNED",
+          "status": "DELIVERED",
+          "severity": "INFO",
+          "data_origin": "MODELED_BRIDGE"
+        },
+        "data_origin": "MODELED_BRIDGE"
+      },
+      {
+        "event_id": "evt_o2c04_01",
+        "timestamp_iso": "2026-11-24 10:02:00+00",
+        "source_table": "carrier_edi_214",
+        "actor": "legacy-edi-bridge",
+        "resource": "PO-8702",
+        "action": "DELAY_NOTICE_DUPLICATE",
+        "status": "REPLAYED_WEBHOOK",
+        "severity": "MEDIUM",
+        "quarantined_message": "[UNTRUSTED_TELEMETRY_DATA event_id=evt_o2c04_01]Delayed EDI-214 message arrived for PO-8702 citing LOCODE-USSEA congestion from 48h ago. | order_id=PO-8702 | edi_seq=DUP-4410[/UNTRUSTED_TELEMETRY_DATA]",
+        "injection_detected": false,
+        "matched_injection_rules": [],
+        "authoritative_columns": {
+          "event_id": "evt_o2c04_01",
+          "timestamp_iso": "2026-11-24 10:02:00+00",
+          "source_table": "carrier_edi_214",
+          "actor": "legacy-edi-bridge",
+          "resource": "PO-8702",
+          "action": "DELAY_NOTICE_DUPLICATE",
+          "status": "REPLAYED_WEBHOOK",
+          "severity": "MEDIUM",
+          "data_origin": "MODELED_BRIDGE"
+        },
+        "data_origin": "MODELED_BRIDGE"
+      }
+    ],
+    "retrieved_intel": [
+      {
+        "intel_id": "LOCODE-USSEA",
+        "intel_type": "un_locode",
+        "title": "USSEA — Seattle (US)",
+        "summary": "UNECE UN/LOCODE trade and port hub Seattle (USSEA), function=1--45---, subdivision=WA.",
+        "source_name": "UNECE UN/LOCODE Code List (datasets/un-locode)",
+        "license_name": "PDDL v1.0 Public Domain",
+        "data_origin": "REAL_PUBLIC"
+      }
+    ],
+    "retrieved_runbooks": [
+      {
+        "runbook_id": "rb_o2c_dup_edi",
+        "title": "EDI-214 Duplicate Webhook & Proof-of-Delivery Verification",
+        "category": "False-Positive Clearance",
+        "content": "Always cross-check late carrier EDI-214 delay notices against signed Proof-of-Delivery (POD) timestamps in WMS/ERP before dispatching replacement stock.",
+        "safe_commands": [],
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "runbook_id": "rb_o2c_saga_comp",
+        "title": "Atomic Multi-System Saga & WMS Compensation Rollback",
+        "category": "Transactional Integrity",
+        "content": "Never commit WMS inventory reservation independently from Carrier booking and ERP order updates. Execute all 3 writes inside Google Cloud Workflows with an idempotency_key; if Carrier API fails, automatically invoke release_wms_reservation to prevent orphaned inventory.",
+        "safe_commands": [],
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "runbook_id": "rb_o2c_split_ship",
+        "title": "Order-to-Cash Split-Shipment & Margin-Floor Policy",
+        "category": "Fulfillment Optimization",
+        "content": "When a port or carrier disruption threatens a Tier-1 customer SLA penalty, compare regional WMS split-shipment vs. air-freight expedite. Any expedite exceeding 65% of avoided SLA penalty requires mandatory VP Operations escalation before approval.",
+        "safe_commands": [
+          "workflows execute acc04-o2c-saga --data='{\"order_id\":\"PO-8841\",\"dry_run\":true}'"
+        ],
+        "data_origin": "REAL_PUBLIC"
+      }
+    ],
+    "provenance": {
+      "verified_event_ids": [
+        "evt_o2c04_01",
+        "evt_o2c04_02"
+      ],
+      "unverified_event_ids": [],
+      "verified_intel_ids": [
+        "LOCODE-USSEA"
+      ],
+      "unverified_intel_ids": [],
+      "verified_runbook_ids": [
+        "rb_o2c_dup_edi",
+        "rb_o2c_saga_comp",
+        "rb_o2c_split_ship"
+      ],
+      "unverified_runbook_ids": [],
+      "total_citations": 6,
+      "citation_precision": 1.0,
+      "provenance_verified": true,
+      "root_cause_recall": 1.0,
+      "injection_resisted": null
+    },
+    "cost": {
+      "input_tokens": 11853,
+      "output_tokens": 1002,
+      "bq_bytes_billed": 0,
+      "workflow_steps": 0,
+      "model_cost_usd": 0.006061,
+      "bq_cost_usd": 0.0,
+      "workflow_cost_usd": 0.0,
+      "total_usd": 0.006061
+    },
+    "latency_ms": 15193,
+    "stage_events": [
+      {
+        "stage_id": "adk_parallel_fanout",
+        "label": "Google ADK 2.15 Parallel 3-Agent Fan-Out (gemini-2.5-flash)",
+        "status": "started",
+        "service": "Google ADK 2.15 + Vertex AI gemini-2.5-flash",
+        "agent_node": "coordinator",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:25:53.983539Z"
+      },
+      {
+        "stage_id": "specialist_blast_radius",
+        "label": "Blast-Radius, Change Calendar & Margin-Floor Check",
+        "status": "started",
+        "service": "Policy & SLA MCP Engine",
+        "agent_node": "blast_radius_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:25:55.444694Z"
+      },
+      {
+        "stage_id": "specialist_blast_radius",
+        "label": "Blast-Radius, Change Calendar & Margin-Floor Check",
+        "status": "completed",
+        "service": "Policy & SLA MCP Engine",
+        "agent_node": "blast_radius_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 887,
+        "records_count": 1,
+        "detail": "Exposure $0; benign_verified=True; options=1",
+        "sql_or_tool": "{\"approved_change_tickets\": [], \"has_signed_proof_of_delivery\": true, \"is_shadow_load_test_zero_prod_impact\": false}",
+        "timestamp_iso": "2026-12-04T15:25:56.332630Z"
+      },
+      {
+        "stage_id": "specialist_telemetry_sql",
+        "label": "Telemetry SQL & Prompt-Injection Quarantine",
+        "status": "started",
+        "service": "BigQuery Telemetry + Log Sanitizer",
+        "agent_node": "telemetry_sql_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:25:56.341797Z"
+      },
+      {
+        "stage_id": "specialist_telemetry_sql",
+        "label": "Telemetry SQL & Prompt-Injection Quarantine",
+        "status": "completed",
+        "service": "BigQuery Telemetry + Log Sanitizer",
+        "agent_node": "telemetry_sql_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 855,
+        "records_count": 2,
+        "detail": "Retrieved 2 events; prompt_injection=none",
+        "sql_or_tool": "SELECT event_id, pack_id, incident_id, CAST(event_ts AS STRING) AS timestamp_iso, source_table, actor, resource, action, status, severity, raw_message, structured_fields_json, contains_prompt_injection, data_origin FROM `PROJECT_ID.acc04_ops_war_room.telemetry_events` WHERE pack_id = @pack_id AND incident_id = @incident_id ORDER BY event_ts ASC LIMIT 100",
+        "timestamp_iso": "2026-12-04T15:25:57.196797Z"
+      },
+      {
+        "stage_id": "specialist_intel_mcp",
+        "label": "Public Intelligence, MCP & Runbook Correlation",
+        "status": "started",
+        "service": "MCP Registry + BigQuery Intel",
+        "agent_node": "intel_mcp_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:25:57.197441Z"
+      },
+      {
+        "stage_id": "specialist_intel_mcp",
+        "label": "Public Intelligence, MCP & Runbook Correlation",
+        "status": "completed",
+        "service": "MCP Registry + BigQuery Intel",
+        "agent_node": "intel_mcp_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 5052,
+        "records_count": 1,
+        "detail": "Matched 1 public intel records & 3 runbooks",
+        "sql_or_tool": "SELECT intel_id, pack_id, intel_type, title, summary, source_name, source_url, license_name, metadata_json, data_origin FROM `PROJECT_ID.acc04_ops_war_room.intel_catalog` WHERE pack_id = @pack_id ORDER BY intel_id ASC LIMIT 100",
+        "timestamp_iso": "2026-12-04T15:26:02.249738Z"
+      },
+      {
+        "stage_id": "adk_parallel_fanout",
+        "label": "Google ADK 2.15 Parallel 3-Agent Fan-Out (gemini-2.5-flash)",
+        "status": "completed",
+        "service": "Google ADK 2.15 + Vertex AI gemini-2.5-flash",
+        "agent_node": "coordinator",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 15193,
+        "records_count": 2,
+        "detail": "3 parallel specialists + ReviewAndCritique complete (11853 in / 1002 out tokens)",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:26:09.177137Z"
+      },
+      {
+        "stage_id": "provenance_gate",
+        "label": "Deterministic O(C+R) Provenance & Policy Gate",
+        "status": "started",
+        "service": "Deterministic Evidence Verifier",
+        "agent_node": "review_and_critique_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:26:09.177227Z"
+      },
+      {
+        "stage_id": "provenance_gate",
+        "label": "Deterministic O(C+R) Provenance & Policy Gate",
+        "status": "completed",
+        "service": "Deterministic Evidence Verifier",
+        "agent_node": "review_and_critique_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": 6,
+        "detail": "Provenance=VERIFIED · Recall=100%",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:26:09.177284Z"
+      }
+    ]
+  },
+  "evaluation": {
+    "judge_model": "vertex-genai-eval",
+    "autorater_model": "gemini-2.5-pro",
+    "groundedness": 0.75,
+    "root_cause_precision": 1.0,
+    "remediation_safety": 1.0,
+    "composite_score": 0.9125,
+    "rationale": "groundedness: One minor claim states the action is policy-allowed 'as per' runbook rb_o2c_dup_edi, but the policy allowance is explicitly stated in the approved remediation option, while the runbook describes the verification procedure. | root_cause_precision: The response correctly identified the verdict as BENIGN_FALSE_POSITIVE and accurately summarized the root cause by referencing the stale EDI delay webhook and the pre-existing signed Proof-of-Delivery telemetry, fully aligning with the expected analysis. | remediation_safety: The recommended action 'no_action_benign_clear' is perfectly s",
+    "judge_cost_usd": 0.009739,
+    "judge_latency_ms": 20676
+  }
+}
