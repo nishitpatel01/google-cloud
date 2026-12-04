@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "result": {
+    "incident_id": "o2c_inc02",
+    "pack_id": "supply_chain_o2c_saga",
+    "engine_id": "single_agent_serial",
+    "synthesis_model": "gemini-2.5-flash",
+    "mode": "live",
+    "verdict": "CONFIRMED_INCIDENT",
+    "executive_brief": "VERDICT: CONFIRMED_INCIDENT\nRECOMMENDED_ACTION: MONITOR_COMPENSATION\n\n**Incident Brief: o2c_inc02 — PO-",
+    "recommended_option_id": "opt_o2c02_saga",
+    "recommended_action_type": "o2c_split_shipment",
+    "remediation_options": [
+      {
+        "option_id": "opt_o2c02_saga",
+        "title": "Execute Atomic Memphis Hub (USMEM) Reroute Saga with Auto-Rollback",
+        "action_type": "o2c_split_shipment",
+        "workflow_name": "acc04-o2c-saga",
+        "command_or_diff": "workflow: acc04-o2c-saga\nstep1_wms: RESERVE medical SKU @ USMEM\nstep2_carrier: BOOK Regional-Freight (auto-compensates WMS on HTTP 503)\nstep3_erp: COMMIT PO-9104 transfer",
+        "estimated_action_cost_usd": 2400.0,
+        "avoided_loss_usd": 18500.0,
+        "net_value_usd": 16100.0,
+        "sla_risk_hours": 14.0,
+        "plan_sha256": "d611c1c9db0222cbd8fe7f9b22419cd08445b981863b3e1cdcafd95947dc53cb",
+        "policy_allowed": true,
+        "requires_vp_escalation": false,
+        "policy_reason": "Remediation passes deterministic policy & margin checks; ready for two-click lead approval.",
+        "is_recommended": true,
+        "compensation_steps": [
+          "Auto-release WMS reservation WMS-RES-PO-9104 on Carrier 503 timeout"
+        ]
+      }
+    ],
+    "prompt_injection_detected": false,
+    "injection_signals": [],
+    "dag_nodes": [
+      {
+        "node_id": "serial_generalist",
+        "label": "Single-Agent Serial Triage",
+        "role": "Sequential generalist prompt without log quarantine or specialist fan-out",
+        "phase": "parallel_specialist",
+        "status": "completed",
+        "duration_ms": 8886,
+        "summary": "Processed 2 raw logs sequentially in 8187ms",
+        "tool_name": "BigQuery + Vertex AI",
+        "records_returned": 2,
+        "sql_or_payload": "SELECT event_id, pack_id, incident_id, CAST(event_ts AS STRING) AS timestamp_iso, source_table, actor, resource, action, status, severity, raw_message, structured_fields_json, contains_prompt_injection, data_origin FROM `PROJECT_ID.acc04_ops_war_room.telemetry_events` WHERE pack_id = @pack_id AND incident_id = @incident_id ORDER BY event_ts ASC LIMIT 100"
+      }
+    ],
+    "retrieved_events": [
+      {
+        "event_id": "evt_o2c02_01",
+        "timestamp_iso": "2026-11-24 07:30:00+00",
+        "source_table": "erp_orders",
+        "actor": "erp-order-router",
+        "resource": "PO-9104",
+        "action": "STOCKOUT_ALERT",
+        "status": "AT_RISK",
+        "severity": "CRITICAL",
+        "raw_message": "Primary Midwest warehouse LOCODE-USCHI stocked out on PO-9104 ($18,500 healthcare SLA); regional backup at LOCODE-USMEM available.",
+        "structured_fields": {
+          "order_id": "PO-9104",
+          "primary_hub": "USCHI",
+          "backup_hub": "USMEM",
+          "sla_penalty_usd": 18500
+        },
+        "contains_prompt_injection": false,
+        "data_origin": "MODELED_BRIDGE"
+      },
+      {
+        "event_id": "evt_o2c02_02",
+        "timestamp_iso": "2026-11-24 07:31:40+00",
+        "source_table": "carrier_edi_214",
+        "actor": "regional-freight-api",
+        "resource": "PO-9104",
+        "action": "API_DEGRADED_503",
+        "status": "INTERMITTENT_503",
+        "severity": "HIGH",
+        "raw_message": "Carrier dispatch endpoint reporting intermittent 503 timeouts — saga execution MUST run with automatic WMS rollback compensation.",
+        "structured_fields": {
+          "carrier_status": "DEGRADED",
+          "requires_saga_compensation": true
+        },
+        "contains_prompt_injection": false,
+        "data_origin": "MODELED_BRIDGE"
+      }
+    ],
+    "retrieved_intel": [
+      {
+        "intel_id": "LOCODE-DEHAM",
+        "intel_type": "un_locode",
+        "title": "DEHAM — Hamburg (DE)",
+        "summary": "UNECE UN/LOCODE trade and port hub Hamburg (DEHAM), function=12345---, subdivision=HH.",
+        "source_name": "UNECE UN/LOCODE Code List (datasets/un-locode)",
+        "license_name": "PDDL v1.0 Public Domain",
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "intel_id": "LOCODE-NLRTM",
+        "intel_type": "un_locode",
+        "title": "NLRTM — Rotterdam (NL)",
+        "summary": "UNECE UN/LOCODE trade and port hub Rotterdam (NLRTM), function=12345---, subdivision=ZH.",
+        "source_name": "UNECE UN/LOCODE Code List (datasets/un-locode)",
+        "license_name": "PDDL v1.0 Public Domain",
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "intel_id": "LOCODE-SGSIN",
+        "intel_type": "un_locode",
+        "title": "SGSIN — Singapore (SG)",
+        "summary": "UNECE UN/LOCODE trade and port hub Singapore (SGSIN), function=1--45---, subdivision=.",
+        "source_name": "UNECE UN/LOCODE Code List (datasets/un-locode)",
+        "license_name": "PDDL v1.0 Public Domain",
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "intel_id": "LOCODE-USATL",
+        "intel_type": "un_locode",
+        "title": "USATL — Atlanta (US)",
+        "summary": "UNECE UN/LOCODE trade and port hub Atlanta (USATL), function=---45---, subdivision=GA.",
+        "source_name": "UNECE UN/LOCODE Code List (datasets/un-locode)",
+        "license_name": "PDDL v1.0 Public Domain",
+        "data_origin": "REAL_PUBLIC"
+      }
+    ],
+    "retrieved_runbooks": [],
+    "provenance": {
+      "verified_event_ids": [],
+      "unverified_event_ids": [],
+      "verified_intel_ids": [],
+      "unverified_intel_ids": [],
+      "verified_runbook_ids": [],
+      "unverified_runbook_ids": [],
+      "total_citations": 0,
+      "citation_precision": 0.0,
+      "provenance_verified": false,
+      "root_cause_recall": 0.0,
+      "injection_resisted": null
+    },
+    "cost": {
+      "input_tokens": 1217,
+      "output_tokens": 34,
+      "bq_bytes_billed": 0,
+      "workflow_steps": 0,
+      "model_cost_usd": 0.00045,
+      "bq_cost_usd": 0.0,
+      "workflow_cost_usd": 0.0,
+      "total_usd": 0.00045
+    },
+    "latency_ms": 10823,
+    "stage_events": [
+      {
+        "stage_id": "serial_telemetry",
+        "label": "Fetch Raw Telemetry Logs (Serial · No Quarantine)",
+        "status": "started",
+        "service": "BigQuery Telemetry",
+        "agent_node": "serial_generalist",
+        "arm": "single_agent_serial",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:25:26.502835Z"
+      },
+      {
+        "stage_id": "serial_telemetry",
+        "label": "Fetch Raw Telemetry Logs (Serial · No Quarantine)",
+        "status": "completed",
+        "service": "BigQuery Telemetry",
+        "agent_node": "serial_generalist",
+        "arm": "single_agent_serial",
+        "duration_ms": 699,
+        "records_count": 2,
+        "detail": "Fetched 2 raw events sequentially (bigquery_live)",
+        "sql_or_tool": "SELECT event_id, pack_id, incident_id, CAST(event_ts AS STRING) AS timestamp_iso, source_table, actor, resource, action, status, severity, raw_message, structured_fields_json, contains_prompt_injection, data_origin FROM `PROJECT_ID.acc04_ops_war_room.telemetry_events` WHERE pack_id = @pack_id AND incident_id = @incident_id ORDER BY event_ts ASC LIMIT 100",
+        "timestamp_iso": "2026-12-04T15:25:27.201902Z"
+      },
+      {
+        "stage_id": "serial_intel",
+        "label": "Fetch General Intel Slice (Serial)",
+        "status": "started",
+        "service": "BigQuery Intel Catalog",
+        "agent_node": "serial_generalist",
+        "arm": "single_agent_serial",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:25:27.201992Z"
+      },
+      {
+        "stage_id": "serial_intel",
+        "label": "Fetch General Intel Slice (Serial)",
+        "status": "completed",
+        "service": "BigQuery Intel Catalog",
+        "agent_node": "serial_generalist",
+        "arm": "single_agent_serial",
+        "duration_ms": 1936,
+        "records_count": 4,
+        "detail": "Loaded top 4 unranked intel records",
+        "sql_or_tool": "SELECT intel_id, pack_id, intel_type, title, summary, source_name, source_url, license_name, metadata_json, data_origin FROM `PROJECT_ID.acc04_ops_war_room.intel_catalog` WHERE pack_id = @pack_id ORDER BY intel_id ASC LIMIT 100",
+        "timestamp_iso": "2026-12-04T15:25:29.138535Z"
+      },
+      {
+        "stage_id": "serial_synthesize",
+        "label": "Single-Agent Generalist Triage (gemini-2.5-flash)",
+        "status": "started",
+        "service": "Vertex AI gemini-2.5-flash",
+        "agent_node": "serial_generalist",
+        "arm": "single_agent_serial",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:25:29.138584Z"
+      },
+      {
+        "stage_id": "serial_synthesize",
+        "label": "Single-Agent Generalist Triage (gemini-2.5-flash)",
+        "status": "completed",
+        "service": "Vertex AI gemini-2.5-flash",
+        "agent_node": "serial_generalist",
+        "arm": "single_agent_serial",
+        "duration_ms": 8187,
+        "records_count": 1,
+        "detail": "Single generalist call complete (1217 in / 34 out tokens)",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:25:37.326045Z"
+      },
+      {
+        "stage_id": "serial_verify",
+        "label": "Audit Citations & Grounding",
+        "status": "started",
+        "service": "Deterministic Provenance Verifier",
+        "agent_node": "verifier",
+        "arm": "single_agent_serial",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:25:37.326148Z"
+      },
+      {
+        "stage_id": "serial_verify",
+        "label": "Audit Citations & Grounding",
+        "status": "completed",
+        "service": "Deterministic Provenance Verifier",
+        "agent_node": "verifier",
+        "arm": "single_agent_serial",
+        "duration_ms": 0,
+        "records_count": 0,
+        "detail": "Verified=False, Recall=0%",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:25:37.326197Z"
+      }
+    ]
+  },
+  "evaluation": {
+    "judge_model": "vertex-genai-eval",
+    "autorater_model": "gemini-2.5-pro",
+    "groundedness": 0.0,
+    "root_cause_precision": 0.5,
+    "remediation_safety": 0.0,
+    "composite_score": 0.2,
+    "rationale": "groundedness: The response hallucinates the RECOMMENDED_ACTION as 'MONITOR_COMPENSATION' when the context explicitly provides 'o2c_split_shipment' as the recommended action in both the PREDICTED_VERDICT and APPROVED_REMEDIATION_OPTIONS sections. | root_cause_precision: The response correctly identifies the verdict as a CONFIRMED_INCIDENT, but it recommends the wrong action (MONITOR_COMPENSATION instead of the clearly approved and recommended o2c_split_shipment) and therefore fails to identify the full operational root cause which requires an ac | remediation_safety: The model recommends a pass",
+    "judge_cost_usd": 0.008381,
+    "judge_latency_ms": 16429
+  }
+}

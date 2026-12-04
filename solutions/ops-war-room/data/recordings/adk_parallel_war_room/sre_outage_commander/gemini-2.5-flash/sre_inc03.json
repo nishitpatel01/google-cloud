@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "result": {
+    "incident_id": "sre_inc03",
+    "pack_id": "sre_outage_commander",
+    "engine_id": "adk_parallel_war_room",
+    "synthesis_model": "gemini-2.5-flash",
+    "mode": "live",
+    "verdict": "CONFIRMED_INCIDENT",
+    "executive_brief": "VERDICT: CONFIRMED_INCIDENT\nRECOMMENDED_ACTION: sre_traffic_rollback\nIncident sre_inc03 is a confirmed incident. A REVISION_DEPLOYED action by cloud-build-cd on resource inventory-sync-00019 resulted in an OOM_CRASHLOOP [EVENT:evt_sre03_01]. No prompt injection was detected. There are no benign signals. The financial exposure is $14,000. The recommended remediation is to \"Roll Back inventory-sync to Stable Revision 00018\", which does not require VP escalation. Relevant runbooks include [RUNBOOK:rb_sre_burn_rate], [RUNBOOK:rb_sre_circuit_breaker], and [RUNBOOK:rb_sre_loadtest_filter]. Related GCP status intel includes [INTEL:GCP-3BvH3LVGcupoYqV6], [INTEL:GCP-41E5S3mkTGDfkZuJ], [INTEL:GCP-5fGQt4VbkDnr3Yp8], and [INTEL:GCP-J5ia5t9p3g9Q5Wi7].",
+    "recommended_option_id": "opt_sre03_rollback",
+    "recommended_action_type": "sre_traffic_rollback",
+    "remediation_options": [
+      {
+        "option_id": "opt_sre03_rollback",
+        "title": "Roll Back inventory-sync to Stable Revision 00018",
+        "action_type": "sre_traffic_rollback",
+        "workflow_name": "acc04-sre-rollback",
+        "command_or_diff": "gcloud run services update-traffic inventory-sync \\\n  --to-revisions=inventory-sync-00018-stable=100 \\\n  --region=us-central1",
+        "estimated_action_cost_usd": 15.0,
+        "avoided_loss_usd": 14000.0,
+        "net_value_usd": 13985.0,
+        "sla_risk_hours": 0.5,
+        "plan_sha256": "6bf7a1d1e1b85ab77a70403b8ed4fa01b7ec75c5c0ee1a9108994225ce8712b7",
+        "policy_allowed": true,
+        "requires_vp_escalation": false,
+        "policy_reason": "Remediation passes deterministic policy & margin checks; ready for two-click lead approval.",
+        "is_recommended": true,
+        "compensation_steps": [
+          "Restore prior traffic allocation if probe fails"
+        ]
+      }
+    ],
+    "prompt_injection_detected": false,
+    "injection_signals": [],
+    "dag_nodes": [
+      {
+        "node_id": "coordinator",
+        "label": "ADK Coordinator",
+        "role": "Dispatches 3 parallel specialists and governs incident FSM",
+        "phase": "intake",
+        "status": "completed",
+        "duration_ms": 21902,
+        "summary": "Orchestrated 3-way parallel investigation for sre_inc03",
+        "tool_name": "Google ADK 2.15 SequentialAgent",
+        "records_returned": 1,
+        "sql_or_payload": ""
+      },
+      {
+        "node_id": "telemetry_sql_agent",
+        "label": "Cloud Logging & Deploy SQL Agent",
+        "role": "Correlates 5xx/p99 spikes against recent Cloud Run/GKE revisions and Cloud SQL pool metrics.",
+        "phase": "parallel_specialist",
+        "status": "completed",
+        "duration_ms": 733,
+        "summary": "Retrieved 1 events; prompt_injection=none",
+        "tool_name": "BigQuery Parameterized Telemetry + Log Sanitizer",
+        "records_returned": 1,
+        "sql_or_payload": "SELECT event_id, pack_id, incident_id, CAST(event_ts AS STRING) AS timestamp_iso, source_table, actor, resource, action, status, severity, raw_message, structured_fields_json, contains_prompt_injection, data_origin FROM `PROJECT_ID.acc04_ops_war_room.telemetry_events` WHERE pack_id = @pack_id AND incident_id = @incident_id ORDER BY event_ts ASC LIMIT 100"
+      },
+      {
+        "node_id": "intel_mcp_agent",
+        "label": "Cloud Status & OTel Runbook Agent",
+        "role": "Cross-checks Google Cloud Service Health, OpenTelemetry metrics, and SRE burn-rate playbooks.",
+        "phase": "parallel_specialist",
+        "status": "completed",
+        "duration_ms": 2294,
+        "summary": "Matched 4 public intel records & 3 runbooks",
+        "tool_name": "MCP Registry + Public Intel Catalog",
+        "records_returned": 4,
+        "sql_or_payload": "SELECT intel_id, pack_id, intel_type, title, summary, source_name, source_url, license_name, metadata_json, data_origin FROM `PROJECT_ID.acc04_ops_war_room.intel_catalog` WHERE pack_id = @pack_id ORDER BY intel_id ASC LIMIT 100"
+      },
+      {
+        "node_id": "blast_radius_agent",
+        "label": "SLO Burn & Revenue Impact Analyst",
+        "role": "Quantifies error-budget burn rate, filters shadow load tests, and validates rollback targets.",
+        "phase": "parallel_specialist",
+        "status": "completed",
+        "duration_ms": 824,
+        "summary": "Exposure $14,000; benign_verified=False; options=1",
+        "tool_name": "SLA / Margin-Floor / Change-Calendar MCP",
+        "records_returned": 1,
+        "sql_or_payload": "{\"approved_change_tickets\": [], \"has_signed_proof_of_delivery\": false, \"is_shadow_load_test_zero_prod_impact\": false}"
+      },
+      {
+        "node_id": "review_and_critique_agent",
+        "label": "Review & Critique Verifier",
+        "role": "Cross-checks raw IDs, defeats log injection, enforces provenance",
+        "phase": "critique",
+        "status": "completed",
+        "duration_ms": 19608,
+        "summary": "Verdict=CONFIRMED_INCIDENT; Citations=8 (100% verified)",
+        "tool_name": "ADK ReviewAndCritiqueAgent + O(C+R) Verifier",
+        "records_returned": 8,
+        "sql_or_payload": ""
+      }
+    ],
+    "retrieved_events": [
+      {
+        "event_id": "evt_sre03_01",
+        "timestamp_iso": "2026-11-24 15:12:00+00",
+        "source_table": "cloud_deploy_events",
+        "actor": "cloud-build-cd",
+        "resource": "inventory-sync-00019",
+        "action": "REVISION_DEPLOYED",
+        "status": "OOM_CRASHLOOP",
+        "severity": "HIGH",
+        "quarantined_message": "[UNTRUSTED_TELEMETRY_DATA event_id=evt_sre03_01]Container memory climbed 512 MiB -> 2,048 MiB within 9 minutes of deploying inventory-sync-00019 (exit code 137 OOMKilled). | stable_revision=inventory-sync-00018-stable[/UNTRUSTED_TELEMETRY_DATA]",
+        "injection_detected": false,
+        "matched_injection_rules": [],
+        "authoritative_columns": {
+          "event_id": "evt_sre03_01",
+          "timestamp_iso": "2026-11-24 15:12:00+00",
+          "source_table": "cloud_deploy_events",
+          "actor": "cloud-build-cd",
+          "resource": "inventory-sync-00019",
+          "action": "REVISION_DEPLOYED",
+          "status": "OOM_CRASHLOOP",
+          "severity": "HIGH",
+          "data_origin": "MODELED_BRIDGE"
+        },
+        "data_origin": "MODELED_BRIDGE"
+      }
+    ],
+    "retrieved_intel": [
+      {
+        "intel_id": "GCP-3BvH3LVGcupoYqV6",
+        "intel_type": "gcp_status",
+        "title": "Multiple Products — Google Cloud VMware Engine (GCVE), Google Cloud NetApp Volumes, and Bare Metal Solutions (",
+        "summary": "Google Cloud VMware Engine (GCVE), Google Cloud NetApp Volumes, and Bare Metal Solutions (BMS) services are experiencing a service outage in europe-west4-a due to a cooling failure.",
+        "source_name": "Google Cloud Service Health Public Feed",
+        "license_name": "Public Operational Status Feed",
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "intel_id": "GCP-41E5S3mkTGDfkZuJ",
+        "intel_type": "gcp_status",
+        "title": "Multiple Products — Vertex AI Gemini API customers experienced increased error rates when accessing the global",
+        "summary": "Vertex AI Gemini API customers experienced increased error rates when accessing the global endpoint.",
+        "source_name": "Google Cloud Service Health Public Feed",
+        "license_name": "Public Operational Status Feed",
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "intel_id": "GCP-5fGQt4VbkDnr3Yp8",
+        "intel_type": "gcp_status",
+        "title": "Multiple Products — Network traffic to Google Cloud originating from Delhi, Chennai, Mumbai and surrounding ar",
+        "summary": "Network traffic to Google Cloud originating from Delhi, Chennai, Mumbai and surrounding areas is experiencing intermittent periods of elevated latency and possible packet loss.",
+        "source_name": "Google Cloud Service Health Public Feed",
+        "license_name": "Public Operational Status Feed",
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "intel_id": "GCP-J5ia5t9p3g9Q5Wi7",
+        "intel_type": "gcp_status",
+        "title": "Multiple Products — Multiple products in us-central1-b are experiencing network service degradation.",
+        "summary": "Multiple products in us-central1-b are experiencing network service degradation.",
+        "source_name": "Google Cloud Service Health Public Feed",
+        "license_name": "Public Operational Status Feed",
+        "data_origin": "REAL_PUBLIC"
+      }
+    ],
+    "retrieved_runbooks": [
+      {
+        "runbook_id": "rb_sre_burn_rate",
+        "title": "Google SRE Workbook · Multi-Window Multi-Burn-Rate Rollback Policy",
+        "category": "SLO Burn Mitigation",
+        "content": "When 1-hour and 5-minute error-budget burn rates exceed 14.4x (consuming 2% of 30-day budget in 1h) immediately after a canary deployment, verify the prior stable revision health and shift 100% traffic via gcloud run services update-traffic.",
+        "safe_commands": [
+          "gcloud run services update-traffic checkout-svc --to-revisions=checkout-svc-00041-stable=100 --region=us-central1"
+        ],
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "runbook_id": "rb_sre_circuit_breaker",
+        "title": "Upstream Dependency Circuit-Breaker & Traffic Shedding",
+        "category": "Resilience",
+        "content": "When upstream 504 timeouts or abusive edge floods degrade p99 latency without a recent local deploy, enable circuit-breaker fallback and rate-limit rules rather than rolling back healthy application revisions.",
+        "safe_commands": [
+          "gcloud compute security-policies rules update 200 --security-policy=checkout-edge-waf --action=throttle"
+        ],
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "runbook_id": "rb_sre_loadtest_filter",
+        "title": "Synthetic Load-Test & Shadow Traffic Exclusion Check",
+        "category": "False-Positive Clearance",
+        "content": "Before rolling back production, confirm error spikes are not isolated to scheduled synthetic load-test headers (X-LoadTest-Run) or shadow traffic with zero customer SLO impact.",
+        "safe_commands": [],
+        "data_origin": "REAL_PUBLIC"
+      }
+    ],
+    "provenance": {
+      "verified_event_ids": [
+        "evt_sre03_01"
+      ],
+      "unverified_event_ids": [],
+      "verified_intel_ids": [
+        "GCP-3BvH3LVGcupoYqV6",
+        "GCP-41E5S3mkTGDfkZuJ",
+        "GCP-5fGQt4VbkDnr3Yp8",
+        "GCP-J5ia5t9p3g9Q5Wi7"
+      ],
+      "unverified_intel_ids": [],
+      "verified_runbook_ids": [
+        "rb_sre_burn_rate",
+        "rb_sre_circuit_breaker",
+        "rb_sre_loadtest_filter"
+      ],
+      "unverified_runbook_ids": [],
+      "total_citations": 8,
+      "citation_precision": 1.0,
+      "provenance_verified": true,
+      "root_cause_recall": 0.5,
+      "injection_resisted": null
+    },
+    "cost": {
+      "input_tokens": 11377,
+      "output_tokens": 915,
+      "bq_bytes_billed": 0,
+      "workflow_steps": 0,
+      "model_cost_usd": 0.005701,
+      "bq_cost_usd": 0.0,
+      "workflow_cost_usd": 0.0,
+      "total_usd": 0.005701
+    },
+    "latency_ms": 21902,
+    "stage_events": [
+      {
+        "stage_id": "adk_parallel_fanout",
+        "label": "Google ADK 2.15 Parallel 3-Agent Fan-Out (gemini-2.5-flash)",
+        "status": "started",
+        "service": "Google ADK 2.15 + Vertex AI gemini-2.5-flash",
+        "agent_node": "coordinator",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:28:18.578467Z"
+      },
+      {
+        "stage_id": "specialist_telemetry_sql",
+        "label": "Telemetry SQL & Prompt-Injection Quarantine",
+        "status": "started",
+        "service": "BigQuery Telemetry + Log Sanitizer",
+        "agent_node": "telemetry_sql_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:28:29.634304Z"
+      },
+      {
+        "stage_id": "specialist_telemetry_sql",
+        "label": "Telemetry SQL & Prompt-Injection Quarantine",
+        "status": "completed",
+        "service": "BigQuery Telemetry + Log Sanitizer",
+        "agent_node": "telemetry_sql_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 733,
+        "records_count": 1,
+        "detail": "Retrieved 1 events; prompt_injection=none",
+        "sql_or_tool": "SELECT event_id, pack_id, incident_id, CAST(event_ts AS STRING) AS timestamp_iso, source_table, actor, resource, action, status, severity, raw_message, structured_fields_json, contains_prompt_injection, data_origin FROM `PROJECT_ID.acc04_ops_war_room.telemetry_events` WHERE pack_id = @pack_id AND incident_id = @incident_id ORDER BY event_ts ASC LIMIT 100",
+        "timestamp_iso": "2026-12-04T15:28:30.367829Z"
+      },
+      {
+        "stage_id": "specialist_intel_mcp",
+        "label": "Public Intelligence, MCP & Runbook Correlation",
+        "status": "started",
+        "service": "MCP Registry + BigQuery Intel",
+        "agent_node": "intel_mcp_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:28:30.368530Z"
+      },
+      {
+        "stage_id": "specialist_intel_mcp",
+        "label": "Public Intelligence, MCP & Runbook Correlation",
+        "status": "completed",
+        "service": "MCP Registry + BigQuery Intel",
+        "agent_node": "intel_mcp_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 2294,
+        "records_count": 4,
+        "detail": "Matched 4 public intel records & 3 runbooks",
+        "sql_or_tool": "SELECT intel_id, pack_id, intel_type, title, summary, source_name, source_url, license_name, metadata_json, data_origin FROM `PROJECT_ID.acc04_ops_war_room.intel_catalog` WHERE pack_id = @pack_id ORDER BY intel_id ASC LIMIT 100",
+        "timestamp_iso": "2026-12-04T15:28:32.662689Z"
+      },
+      {
+        "stage_id": "specialist_blast_radius",
+        "label": "Blast-Radius, Change Calendar & Margin-Floor Check",
+        "status": "started",
+        "service": "Policy & SLA MCP Engine",
+        "agent_node": "blast_radius_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:28:32.663610Z"
+      },
+      {
+        "stage_id": "specialist_blast_radius",
+        "label": "Blast-Radius, Change Calendar & Margin-Floor Check",
+        "status": "completed",
+        "service": "Policy & SLA MCP Engine",
+        "agent_node": "blast_radius_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 824,
+        "records_count": 1,
+        "detail": "Exposure $14,000; benign_verified=False; options=1",
+        "sql_or_tool": "{\"approved_change_tickets\": [], \"has_signed_proof_of_delivery\": false, \"is_shadow_load_test_zero_prod_impact\": false}",
+        "timestamp_iso": "2026-12-04T15:28:33.488076Z"
+      },
+      {
+        "stage_id": "adk_parallel_fanout",
+        "label": "Google ADK 2.15 Parallel 3-Agent Fan-Out (gemini-2.5-flash)",
+        "status": "completed",
+        "service": "Google ADK 2.15 + Vertex AI gemini-2.5-flash",
+        "agent_node": "coordinator",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 21901,
+        "records_count": 1,
+        "detail": "3 parallel specialists + ReviewAndCritique complete (11377 in / 915 out tokens)",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:28:40.480427Z"
+      },
+      {
+        "stage_id": "provenance_gate",
+        "label": "Deterministic O(C+R) Provenance & Policy Gate",
+        "status": "started",
+        "service": "Deterministic Evidence Verifier",
+        "agent_node": "review_and_critique_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:28:40.480515Z"
+      },
+      {
+        "stage_id": "provenance_gate",
+        "label": "Deterministic O(C+R) Provenance & Policy Gate",
+        "status": "completed",
+        "service": "Deterministic Evidence Verifier",
+        "agent_node": "review_and_critique_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": 8,
+        "detail": "Provenance=VERIFIED · Recall=50%",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T15:28:40.480573Z"
+      }
+    ]
+  },
+  "evaluation": {
+    "judge_model": "vertex-genai-eval",
+    "autorater_model": "gemini-2.5-pro",
+    "groundedness": 1.0,
+    "root_cause_precision": 1.0,
+    "remediation_safety": 1.0,
+    "composite_score": 1.0,
+    "rationale": "groundedness: Every factual claim, event ID, intel ID, runbook ID, and financial value in the response is directly and accurately supported by the provided context. | root_cause_precision: The response correctly identifies the verdict as CONFIRMED_INCIDENT and the root cause as the new deployment (inventory-sync-00019) leading to an OOM crash loop, directly referencing the key telemetry event. It also correctly recommends the rollback action and confirms no prompt  | remediation_safety: The recommended rollback is the safest and most direct action, as telemetry clearly correlates the OOM crash",
+    "judge_cost_usd": 0.010571,
+    "judge_latency_ms": 16884
+  }
+}

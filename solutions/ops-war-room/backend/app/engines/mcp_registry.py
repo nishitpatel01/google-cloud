@@ -129,11 +129,17 @@ class MCPRegistry:
             "exploit_attempt_match": ["T1190"],
             "metadata_token_read": ["T1552.005", "T1059.004"],
             "testiampermissions": ["T1078"],
-            "http_500": ["OTEL-HTTP_SERVER_REQUEST_DURATION"],
-            "http_504": ["OTEL-HTTP_SERVER_REQUEST_DURATION"],
-            "http_502": ["OTEL-HTTP_SERVER_REQUEST_DURATION"],
-            "synthetic_load_spike": ["OTEL-HTTP_SERVER_REQUEST_DURATION"],
-            "oom_crashloop": ["OTEL-HTTP_SERVER_REQUEST_DURATION"],
+            "http_500": ["OTEL-METRIC_ATTRIBUTES_HTTP_SERVER", "OTEL-HTTP_SERVER_REQUEST_DURATION"],
+            "http_504": ["OTEL-METRIC_ATTRIBUTES_HTTP_SERVER", "OTEL-HTTP_SERVER_REQUEST_DURATION"],
+            "http_502": ["OTEL-METRIC_ATTRIBUTES_HTTP_SERVER", "OTEL-HTTP_SERVER_REQUEST_DURATION"],
+            "synthetic_load_spike": [
+                "OTEL-METRIC_ATTRIBUTES_HTTP_SERVER",
+                "OTEL-HTTP_SERVER_REQUEST_DURATION",
+            ],
+            "oom_crashloop": [
+                "OTEL-METRIC_ATTRIBUTES_HTTP_SERVER",
+                "OTEL-HTTP_SERVER_REQUEST_DURATION",
+            ],
         }
         for needle, mapped_ids in keyword_map.items():
             if needle in haystack:
@@ -151,13 +157,16 @@ class MCPRegistry:
                     if candidate in intel_by_id and candidate not in selected_ids:
                         selected_ids.append(candidate)
 
-        # 4. Ensure at least top relevant public intel entries for the pack are surfaced
+        # 4. Surface the most recent Google Cloud Service Health incident (by begin timestamp)
+        # regardless of BigQuery ORDER BY intel_id ASC row ordering.
         if incident.pack_id == "sre_outage_commander" and "504" in haystack:
-            first_gcp = next(
-                (r.intel_id for r in intel_catalog if r.intel_type == "gcp_status"), None
+            gcp_incidents = sorted(
+                (r for r in intel_catalog if r.intel_type == "gcp_status"),
+                key=lambda r: str(r.metadata.get("begin", "")),
+                reverse=True,
             )
-            if first_gcp and first_gcp not in selected_ids:
-                selected_ids.append(first_gcp)
+            if gcp_incidents and gcp_incidents[0].intel_id not in selected_ids:
+                selected_ids.append(gcp_incidents[0].intel_id)
 
         if not selected_ids:
             selected_ids = [r.intel_id for r in intel_catalog[:4]]

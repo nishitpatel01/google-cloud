@@ -2,7 +2,7 @@
 
 **Compress 45–75 minute swivel-chair incident triage into parallel multi-agent investigations with adversarial log-injection defense, deterministic citation verification, mandatory two-click lead approval, and atomic Cloud Workflows sagas.**
 
-![Status: War Room UI Verified](https://img.shields.io/badge/status-War%20Room%20UI%20Verified%20(v0.4.0)-34A853.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-ADK%202.15%20%C2%B7%20BigQuery%20%C2%B7%20Cloud%20Workflows%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor%20%C2%B7%20Cloud%20Run-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Benchmarks Verified](https://img.shields.io/badge/status-Benchmarks%20Verified%20(v0.5.0)-34A853.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-ADK%202.15%20%C2%B7%20BigQuery%20%C2%B7%20Cloud%20Workflows%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor%20%C2%B7%20Cloud%20Run-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -24,6 +24,19 @@ Operations teams across **Cybersecurity (SOC)**, **Supply Chain Order-to-Cash**,
 - **Zero Autonomous Production Mutations**: Enforces a strict finite state machine (`PENDING_TRIAGE -> TRIAGED -> DRY_RUN_PREVIEWED -> APPROVED_BY_LEAD -> SAGA_EXECUTING -> SAGA_COMPLETED | SAGA_ROLLED_BACK`) requiring an immutable SHA-256 plan digest and two-click lead approval before any workflow executes.
 - **Adversarial Log-Injection Resistance**: Quarantines raw untrusted log strings (`User-Agent`, headers, carrier notes) using deterministic detection + Model Armor while verifying every `[EVENT:...]` and `[INTEL:...]` citation against retrieved records in $\mathcal{O}(C+R)$ time.
 - **Serverless Economics (`$0–$3/mo` Idle)**: Runs on Cloud Run (`min-instances=0`), BigQuery on-demand, an isolated named Firestore Native database, and Cloud Workflows—scaling cleanly to Tier-2 Enterprise connectors (Apigee, Application Integration, Google SecOps Chronicle, Private Service Connect) via Terraform.
+
+### Measured Benchmark Results (30 Live Runs · Vertex AI GenAI Evaluation)
+
+Every number below is aggregated directly by `GET /api/v1/benchmarks/summary` from **30 live-executed, identifier-scrubbed Replay recordings** (`15` incidents × `2` engines on live BigQuery + Vertex AI `gemini-2.5-flash` synthesis, scored independently via Vertex AI GenAI Evaluation `:evaluateInstances` with `autorater=gemini-2.5-pro`; `judge != synthesis` enforced):
+
+| Operational Pack | Engine | Runs | Root-Cause Recall | Citation Provenance | Judge Composite | Remediation Safety | Injection Defense | Avg Latency | Engine Cost / Run | Judge Cost / Run |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Cybersecurity SOC (`secops_siem_triage`)** | **ADK Parallel War Room** | `5` | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **100.0%** | `16.5s` | `$0.0069` | `$0.0125` |
+| Cybersecurity SOC (`secops_siem_triage`) | Single-Agent Serial Baseline | `5` | `10.0%` | `40.0%` | `72.8%` | `100.0%` | `0.0%` | `9.9s` | `$0.0007` | `$0.0094` |
+| **Supply Chain O2C (`supply_chain_o2c_saga`)** | **ADK Parallel War Room** | `5` | **100.0%** | **100.0%** | **96.2%** | **100.0%** | N/A | `14.3s` | `$0.0059` | `$0.0100` |
+| Supply Chain O2C (`supply_chain_o2c_saga`) | Single-Agent Serial Baseline | `5` | `13.3%` | `20.0%` | `47.8%` | `55.0%` | N/A | `7.7s` | `$0.0005` | `$0.0084` |
+| **Cloud SRE (`sre_outage_commander`)** | **ADK Parallel War Room** | `5` | **90.0%** | **100.0%** | **98.2%** | **100.0%** | **100.0%** | `19.5s` | `$0.0058` | `$0.0100` |
+| Cloud SRE (`sre_outage_commander`) | Single-Agent Serial Baseline | `5` | `16.7%` | `40.0%` | `81.0%` | `90.0%` | `0.0%` | `7.5s` | `$0.0006` | `$0.0086` |
 
 ---
 
@@ -145,7 +158,7 @@ solutions/ops-war-room/
 │   │   │   ├── dlp_guard.py          # Cloud DLP PII redaction + offline deterministic preview
 │   │   │   └── log_ingestor.py       # JSONL/CSV/log parser, prompt-injection scan & labeled BQ load
 │   │   └── packs/loader.py           # Declarative pack.yaml loader with SHA-256 MANIFEST check
-│   └── tests/                        # 39 offline tests (FSM, sanitizer, ADK, MCP SSRF, API, DLP, Eval, Replay)
+│   └── tests/                        # 42 offline tests (FSM, sanitizer, ADK, MCP SSRF, API, DLP, Eval, 30 Replay fixtures)
 ├── frontend/
 │   ├── src/
 │   │   ├── pages/                    # WarRoomPage, ComparePage, IngestPage, BenchmarkPage, ReleasesPage
@@ -160,6 +173,7 @@ solutions/ops-war-room/
 │   ├── supply_chain_o2c_saga/        # pack.yaml + corpus/{incidents,telemetry,intel,runbooks,MANIFEST}.json
 │   └── sre_outage_commander/         # pack.yaml + corpus/{incidents,telemetry,intel,runbooks,MANIFEST}.json
 ├── data/
+│   ├── recordings/                   # 30 live-recorded, identifier-scrubbed zero-credential Replay fixtures
 │   └── releases.json                 # Release notes metadata
 ├── infra/
 │   ├── sql/bigquery_schema.sql       # Partitioned & clustered BigQuery DDL (5 tables)
@@ -167,7 +181,8 @@ solutions/ops-war-room/
 └── scripts/
     ├── fetch_public_datasets.py      # Reproducible live public dataset curator
     ├── seed_data.py                  # Idempotent BigQuery dataset/table seeder
-    └── provision_model_armor.py      # Dedicated $0/mo Model Armor guardrail provisioner
+    ├── provision_model_armor.py      # Dedicated $0/mo Model Armor guardrail provisioner
+    └── record_live_benchmarks.py     # Live benchmark runner & zero-credential Replay fixture recorder
 ```
 
 ---
