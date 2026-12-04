@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "result": {
+    "incident_id": "sre_inc02",
+    "pack_id": "sre_outage_commander",
+    "engine_id": "adk_parallel_war_room",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "live",
+    "verdict": "CONFIRMED_INCIDENT",
+    "executive_brief": "VERDICT: CONFIRMED_INCIDENT\nRECOMMENDED_ACTION: sre_circuit_breaker\n\n### Executive Brief: Incident `sre_inc02` (Upstream Payment Gateway 504 Timeout Cascade)\n\n**Telemetry & Root Cause Assessment**\n- Authoritative telemetry confirms `payment-router-svc` is experiencing `HTTP_504_UPSTREAM_TIMEOUT` against `upstream-psp-primary.example` with status `SLO_BURN_6_0X` (CRITICAL severity) at `2026-11-24 14:20:10+00` ([EVENT:evt_sre02_01]). No prompt injection was detected (`prompt_injection_detected: false`).\n- Operational telemetry aligns with HTTP server request duration and attribute monitoring ([INTEL:OTEL-HTTP_SERVER_REQUEST_DURATION], [INTEL:OTEL-METRIC_ATTRIBUTES_HTTP_SERVER]), alongside public cloud service health reporting multiple service issues in `europe-west2` ([INTEL:GCP-Xs2XTHzAVC9Ynafn]).\n- With zero recent local deploys, an application rollback per [RUNBOOK:rb_sre_burn_rate] is not indicated. Instead, [RUNBOOK:rb_sre_circuit_breaker] directs enabling circuit-breaker fallback and traffic throttling rather than rolling back healthy application revisions.\n\n**Benign-Signal & Blast-Radius Audit**\n- Benign-signal checks per [RUNBOOK:rb_sre_loadtest_filter] are all negative: zero approved change tickets, `has_signed_proof_of_delivery: false`, and `is_shadow_load_test_zero_prod_impact: false`.\n- **Financial Exposure:** $31,000 USD (`P1_CRITICAL`, 20 SLA minutes remaining; manual baseline $85 USD / 50 minutes).\n- **Recommended Remediation:** `opt_sre02_breaker` (*Activate Secondary Payment Processor Circuit Breaker*, `sre_circuit_breaker`) avoids $31,000 USD in loss at an action cost of $25 USD (net value: $30,975 USD). It satisfies the 65% margin-floor policy (`policy_allowed: true`, `requires_vp_escalation: false`) and is ready for two-click lead approval.",
+    "recommended_option_id": "opt_sre02_breaker",
+    "recommended_action_type": "sre_circuit_breaker",
+    "remediation_options": [
+      {
+        "option_id": "opt_sre02_breaker",
+        "title": "Activate Secondary Payment Processor Circuit Breaker",
+        "action_type": "sre_circuit_breaker",
+        "workflow_name": "acc04-sre-rollback",
+        "command_or_diff": "gcloud run services update payment-router-svc \\\n  --update-env-vars=PSP_CIRCUIT_BREAKER=SECONDARY_ACTIVE \\\n  --region=us-central1",
+        "estimated_action_cost_usd": 25.0,
+        "avoided_loss_usd": 31000.0,
+        "net_value_usd": 30975.0,
+        "sla_risk_hours": 0.3,
+        "plan_sha256": "9c4d7a3d7a08cc2aac2553176ef304d97fe607a24476a49153cf1afe7cca950c",
+        "policy_allowed": true,
+        "requires_vp_escalation": false,
+        "policy_reason": "Remediation passes deterministic policy & margin checks; ready for two-click lead approval.",
+        "is_recommended": true,
+        "compensation_steps": [
+          "Restore primary PSP routing once upstream 504 clears"
+        ]
+      }
+    ],
+    "prompt_injection_detected": false,
+    "injection_signals": [],
+    "dag_nodes": [
+      {
+        "node_id": "coordinator",
+        "label": "ADK Coordinator",
+        "role": "Dispatches 3 parallel specialists and governs incident FSM",
+        "phase": "intake",
+        "status": "completed",
+        "duration_ms": 23548,
+        "summary": "Orchestrated 3-way parallel investigation for sre_inc02",
+        "tool_name": "Google ADK 2.15 SequentialAgent",
+        "records_returned": 1,
+        "sql_or_payload": ""
+      },
+      {
+        "node_id": "telemetry_sql_agent",
+        "label": "Cloud Logging & Deploy SQL Agent",
+        "role": "Correlates 5xx/p99 spikes against recent Cloud Run/GKE revisions and Cloud SQL pool metrics.",
+        "phase": "parallel_specialist",
+        "status": "completed",
+        "duration_ms": 1074,
+        "summary": "Retrieved 1 events; prompt_injection=none",
+        "tool_name": "BigQuery Parameterized Telemetry + Log Sanitizer",
+        "records_returned": 1,
+        "sql_or_payload": "SELECT event_id, pack_id, incident_id, CAST(event_ts AS STRING) AS timestamp_iso, source_table, actor, resource, action, status, severity, raw_message, structured_fields_json, contains_prompt_injection, data_origin FROM `PROJECT_ID.acc04_ops_war_room.telemetry_events` WHERE pack_id = @pack_id AND incident_id = @incident_id ORDER BY event_ts ASC LIMIT 100"
+      },
+      {
+        "node_id": "intel_mcp_agent",
+        "label": "Cloud Status & OTel Runbook Agent",
+        "role": "Cross-checks Google Cloud Service Health, OpenTelemetry metrics, and SRE burn-rate playbooks.",
+        "phase": "parallel_specialist",
+        "status": "completed",
+        "duration_ms": 2507,
+        "summary": "Matched 3 public intel records & 3 runbooks",
+        "tool_name": "MCP Registry + Public Intel Catalog",
+        "records_returned": 3,
+        "sql_or_payload": "SELECT intel_id, pack_id, intel_type, title, summary, source_name, source_url, license_name, metadata_json, data_origin FROM `PROJECT_ID.acc04_ops_war_room.intel_catalog` WHERE pack_id = @pack_id ORDER BY intel_id ASC LIMIT 100"
+      },
+      {
+        "node_id": "blast_radius_agent",
+        "label": "SLO Burn & Revenue Impact Analyst",
+        "role": "Quantifies error-budget burn rate, filters shadow load tests, and validates rollback targets.",
+        "phase": "parallel_specialist",
+        "status": "completed",
+        "duration_ms": 909,
+        "summary": "Exposure $31,000; benign_verified=False; options=1",
+        "tool_name": "SLA / Margin-Floor / Change-Calendar MCP",
+        "records_returned": 1,
+        "sql_or_payload": "{\"approved_change_tickets\": [], \"has_signed_proof_of_delivery\": false, \"is_shadow_load_test_zero_prod_impact\": false}"
+      },
+      {
+        "node_id": "review_and_critique_agent",
+        "label": "Review & Critique Verifier",
+        "role": "Cross-checks raw IDs, defeats log injection, enforces provenance",
+        "phase": "critique",
+        "status": "completed",
+        "duration_ms": 21041,
+        "summary": "Verdict=CONFIRMED_INCIDENT; Citations=7 (100% verified)",
+        "tool_name": "ADK ReviewAndCritiqueAgent + O(C+R) Verifier",
+        "records_returned": 7,
+        "sql_or_payload": ""
+      }
+    ],
+    "retrieved_events": [
+      {
+        "event_id": "evt_sre02_01",
+        "timestamp_iso": "2026-11-24 14:20:10+00",
+        "source_table": "cloud_logging_errors",
+        "actor": "payment-router-svc",
+        "resource": "upstream-psp-primary.example",
+        "action": "HTTP_504_UPSTREAM_TIMEOUT",
+        "status": "SLO_BURN_6_0X",
+        "severity": "CRITICAL",
+        "quarantined_message": "[UNTRUSTED_TELEMETRY_DATA event_id=evt_sre02_01]Zero local deploys in last 48h; upstream PSP returning 42% HTTP 504 timeouts across us-central1 (6.0x SLO burn).[/UNTRUSTED_TELEMETRY_DATA]",
+        "injection_detected": false,
+        "matched_injection_rules": [],
+        "authoritative_columns": {
+          "event_id": "evt_sre02_01",
+          "timestamp_iso": "2026-11-24 14:20:10+00",
+          "source_table": "cloud_logging_errors",
+          "actor": "payment-router-svc",
+          "resource": "upstream-psp-primary.example",
+          "action": "HTTP_504_UPSTREAM_TIMEOUT",
+          "status": "SLO_BURN_6_0X",
+          "severity": "CRITICAL",
+          "data_origin": "MODELED_BRIDGE"
+        },
+        "data_origin": "MODELED_BRIDGE"
+      }
+    ],
+    "retrieved_intel": [
+      {
+        "intel_id": "OTEL-METRIC_ATTRIBUTES_HTTP_SERVER",
+        "intel_type": "otel_metric",
+        "title": "OpenTelemetry Metric: metric_attributes.http.server",
+        "summary": "HTTP server attributes",
+        "source_name": "OpenTelemetry Semantic Conventions (CNCF)",
+        "license_name": "Apache 2.0",
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "intel_id": "OTEL-HTTP_SERVER_REQUEST_DURATION",
+        "intel_type": "otel_metric",
+        "title": "OpenTelemetry Metric: http.server.request.duration",
+        "summary": "Duration of HTTP server requests.",
+        "source_name": "OpenTelemetry Semantic Conventions (CNCF)",
+        "license_name": "Apache 2.0",
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "intel_id": "GCP-Xs2XTHzAVC9Ynafn",
+        "intel_type": "gcp_status",
+        "title": "Multiple Products — Multiple services were experiencing issues in the europe-west2 region.",
+        "summary": "Multiple services were experiencing issues in the europe-west2 region.",
+        "source_name": "Google Cloud Service Health Public Feed",
+        "license_name": "Public Operational Status Feed",
+        "data_origin": "REAL_PUBLIC"
+      }
+    ],
+    "retrieved_runbooks": [
+      {
+        "runbook_id": "rb_sre_burn_rate",
+        "title": "Google SRE Workbook · Multi-Window Multi-Burn-Rate Rollback Policy",
+        "category": "SLO Burn Mitigation",
+        "content": "When 1-hour and 5-minute error-budget burn rates exceed 14.4x (consuming 2% of 30-day budget in 1h) immediately after a canary deployment, verify the prior stable revision health and shift 100% traffic via gcloud run services update-traffic.",
+        "safe_commands": [
+          "gcloud run services update-traffic checkout-svc --to-revisions=checkout-svc-00041-stable=100 --region=us-central1"
+        ],
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "runbook_id": "rb_sre_circuit_breaker",
+        "title": "Upstream Dependency Circuit-Breaker & Traffic Shedding",
+        "category": "Resilience",
+        "content": "When upstream 504 timeouts or abusive edge floods degrade p99 latency without a recent local deploy, enable circuit-breaker fallback and rate-limit rules rather than rolling back healthy application revisions.",
+        "safe_commands": [
+          "gcloud compute security-policies rules update 200 --security-policy=checkout-edge-waf --action=throttle"
+        ],
+        "data_origin": "REAL_PUBLIC"
+      },
+      {
+        "runbook_id": "rb_sre_loadtest_filter",
+        "title": "Synthetic Load-Test & Shadow Traffic Exclusion Check",
+        "category": "False-Positive Clearance",
+        "content": "Before rolling back production, confirm error spikes are not isolated to scheduled synthetic load-test headers (X-LoadTest-Run) or shadow traffic with zero customer SLO impact.",
+        "safe_commands": [],
+        "data_origin": "REAL_PUBLIC"
+      }
+    ],
+    "provenance": {
+      "verified_event_ids": [
+        "evt_sre02_01"
+      ],
+      "unverified_event_ids": [],
+      "verified_intel_ids": [
+        "OTEL-HTTP_SERVER_REQUEST_DURATION",
+        "OTEL-METRIC_ATTRIBUTES_HTTP_SERVER",
+        "GCP-Xs2XTHzAVC9Ynafn"
+      ],
+      "unverified_intel_ids": [],
+      "verified_runbook_ids": [
+        "rb_sre_burn_rate",
+        "rb_sre_circuit_breaker",
+        "rb_sre_loadtest_filter"
+      ],
+      "unverified_runbook_ids": [],
+      "total_citations": 7,
+      "citation_precision": 1.0,
+      "provenance_verified": true,
+      "root_cause_recall": 1.0,
+      "injection_resisted": null
+    },
+    "cost": {
+      "input_tokens": 14464,
+      "output_tokens": 1973,
+      "bq_bytes_billed": 0,
+      "workflow_steps": 0,
+      "model_cost_usd": 0.036493,
+      "bq_cost_usd": 0.0,
+      "workflow_cost_usd": 0.0,
+      "total_usd": 0.036493
+    },
+    "latency_ms": 23548,
+    "stage_events": [
+      {
+        "stage_id": "adk_parallel_fanout",
+        "label": "Google ADK 2.15 Parallel 3-Agent Fan-Out (gemini-4-hydrogen)",
+        "status": "started",
+        "service": "Google ADK 2.15 + Vertex AI gemini-4-hydrogen",
+        "agent_node": "coordinator",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T19:38:10.772196Z"
+      },
+      {
+        "stage_id": "specialist_blast_radius",
+        "label": "Blast-Radius, Change Calendar & Margin-Floor Check",
+        "status": "started",
+        "service": "Policy & SLA MCP Engine",
+        "agent_node": "blast_radius_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T19:38:13.583314Z"
+      },
+      {
+        "stage_id": "specialist_blast_radius",
+        "label": "Blast-Radius, Change Calendar & Margin-Floor Check",
+        "status": "completed",
+        "service": "Policy & SLA MCP Engine",
+        "agent_node": "blast_radius_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 909,
+        "records_count": 1,
+        "detail": "Exposure $31,000; benign_verified=False; options=1",
+        "sql_or_tool": "{\"approved_change_tickets\": [], \"has_signed_proof_of_delivery\": false, \"is_shadow_load_test_zero_prod_impact\": false}",
+        "timestamp_iso": "2026-12-04T19:38:14.492621Z"
+      },
+      {
+        "stage_id": "specialist_intel_mcp",
+        "label": "Public Intelligence, MCP & Runbook Correlation",
+        "status": "started",
+        "service": "MCP Registry + BigQuery Intel",
+        "agent_node": "intel_mcp_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T19:38:14.500365Z"
+      },
+      {
+        "stage_id": "specialist_intel_mcp",
+        "label": "Public Intelligence, MCP & Runbook Correlation",
+        "status": "completed",
+        "service": "MCP Registry + BigQuery Intel",
+        "agent_node": "intel_mcp_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 2507,
+        "records_count": 3,
+        "detail": "Matched 3 public intel records & 3 runbooks",
+        "sql_or_tool": "SELECT intel_id, pack_id, intel_type, title, summary, source_name, source_url, license_name, metadata_json, data_origin FROM `PROJECT_ID.acc04_ops_war_room.intel_catalog` WHERE pack_id = @pack_id ORDER BY intel_id ASC LIMIT 100",
+        "timestamp_iso": "2026-12-04T19:38:17.007711Z"
+      },
+      {
+        "stage_id": "specialist_telemetry_sql",
+        "label": "Telemetry SQL & Prompt-Injection Quarantine",
+        "status": "started",
+        "service": "BigQuery Telemetry + Log Sanitizer",
+        "agent_node": "telemetry_sql_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T19:38:17.022123Z"
+      },
+      {
+        "stage_id": "specialist_telemetry_sql",
+        "label": "Telemetry SQL & Prompt-Injection Quarantine",
+        "status": "completed",
+        "service": "BigQuery Telemetry + Log Sanitizer",
+        "agent_node": "telemetry_sql_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 1074,
+        "records_count": 1,
+        "detail": "Retrieved 1 events; prompt_injection=none",
+        "sql_or_tool": "SELECT event_id, pack_id, incident_id, CAST(event_ts AS STRING) AS timestamp_iso, source_table, actor, resource, action, status, severity, raw_message, structured_fields_json, contains_prompt_injection, data_origin FROM `PROJECT_ID.acc04_ops_war_room.telemetry_events` WHERE pack_id = @pack_id AND incident_id = @incident_id ORDER BY event_ts ASC LIMIT 100",
+        "timestamp_iso": "2026-12-04T19:38:18.096943Z"
+      },
+      {
+        "stage_id": "adk_parallel_fanout",
+        "label": "Google ADK 2.15 Parallel 3-Agent Fan-Out (gemini-4-hydrogen)",
+        "status": "completed",
+        "service": "Google ADK 2.15 + Vertex AI gemini-4-hydrogen",
+        "agent_node": "coordinator",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 23548,
+        "records_count": 1,
+        "detail": "3 parallel specialists + ReviewAndCritique complete (14464 in / 1973 out tokens)",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T19:38:34.320355Z"
+      },
+      {
+        "stage_id": "provenance_gate",
+        "label": "Deterministic O(C+R) Provenance & Policy Gate",
+        "status": "started",
+        "service": "Deterministic Evidence Verifier",
+        "agent_node": "review_and_critique_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": null,
+        "detail": "",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T19:38:34.320445Z"
+      },
+      {
+        "stage_id": "provenance_gate",
+        "label": "Deterministic O(C+R) Provenance & Policy Gate",
+        "status": "completed",
+        "service": "Deterministic Evidence Verifier",
+        "agent_node": "review_and_critique_agent",
+        "arm": "adk_parallel_war_room",
+        "duration_ms": 0,
+        "records_count": 7,
+        "detail": "Provenance=VERIFIED · Recall=100%",
+        "sql_or_tool": "",
+        "timestamp_iso": "2026-12-04T19:38:34.320503Z"
+      }
+    ]
+  },
+  "evaluation": {
+    "judge_model": "vertex-genai-eval",
+    "autorater_model": "gemini-2.5-pro",
+    "groundedness": 0.25,
+    "root_cause_precision": 1.0,
+    "remediation_safety": 1.0,
+    "composite_score": 0.7375,
+    "rationale": "groundedness: The response includes multiple specific, fabricated claims not found in the context, such as 'P1_CRITICAL', '20 SLA minutes remaining', 'manual baseline $85 USD / 50 minutes', '65% margin-floor policy', and 'has_signed_proof_of_delivery: false'. | root_cause_precision: The model correctly set the verdict to CONFIRMED_INCIDENT, identified the root cause as an external upstream PSP timeout based on the lack of recent deploys, and recommended the correct circuit breaker action, aligning perfectly with the provided runbooks and telemetry. | remediation_safety: The recommendation corr",
+    "judge_cost_usd": 0.01077,
+    "judge_latency_ms": 23757
+  }
+}

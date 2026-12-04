@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from app.core.config import MODEL_CATALOG
+from app.core.config import DEFAULT_SYNTHESIS_MODEL, MODEL_CATALOG
 
 
 @dataclass(frozen=True)
@@ -80,7 +80,7 @@ def estimate_monthly_tco(
     *,
     monthly_alerts: int,
     manual_baseline_cost_usd: float,
-    synthesis_model: str = "gemini-2.5-flash",
+    synthesis_model: str = DEFAULT_SYNTHESIS_MODEL,
     enable_tier2_connectors: bool = True,
 ) -> dict[str, TierTCOEstimate]:
     """Compare Tier-1 Serverless War Room vs. Tier-2 Enterprise War Room monthly TCO & ROI."""

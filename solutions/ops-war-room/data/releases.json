@@ -1,8 +1,20 @@
 {
   "solution_id": "acc04",
   "solution_name": "Operations & Incident War Room",
-  "current_version": "0.6.0",
+  "current_version": "0.6.1",
   "releases": [
+    {
+      "version": "0.6.1",
+      "date": "2026-12-04",
+      "tag": "Gemini 4 & Opus 5.5",
+      "title": "Gemini 4 Family Default (Hydrogen · Neon · Argon · Carbon) & Claude Opus 5.5 ROI Modeler",
+      "summary": "Upgraded the default reasoning family across War Room, Comparison Lab, and ROI & Benchmarks to Gemini 4 (gemini-4-hydrogen default), added native Gemini 4 thinking_level support on Vertex AI global, exposed all Gemini 4 models plus Anthropic Claude Opus 5.5 in the interactive TCO & ROI Modeler, and recorded 30 live Gemini 4 Hydrogen Replay benchmarks (60 verified recordings total).",
+      "highlights": [
+        "All 4 Gemini 4 models (gemini-4-hydrogen, gemini-4-neon, gemini-4-argon, gemini-4-carbon) + Anthropic Claude Opus 5.5 + legacy Gemini 2.5 models selectable in the ROI & Benchmarks TCO Modeler with published token pricing",
+        "Native Gemini 4 Vertex AI global routing and thinking_level (LOW/MEDIUM) support across ADK ParallelAgent specialists, Serial Baseline, and Independent Judges",
+        "Expanded zero-credential Replay suite to 60 live-recorded, identifier-scrubbed fixtures (30 Gemini 4 Hydrogen + 30 Gemini 2.5 Flash)"
+      ]
+    },
     {
       "version": "0.6.0",
       "date": "2026-12-04",

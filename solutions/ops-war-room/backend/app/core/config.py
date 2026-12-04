@@ -32,28 +32,63 @@ class ModelSpec:
     notes: str = ""
 
 
+DEFAULT_SYNTHESIS_MODEL = "gemini-4-hydrogen"
+
 MODEL_CATALOG: dict[str, ModelSpec] = {
-    "gemini-2.5-flash": ModelSpec(
-        model_id="gemini-2.5-flash",
-        display_name="Gemini 2.5 Flash (GA Default)",
+    "gemini-4-hydrogen": ModelSpec(
+        model_id="gemini-4-hydrogen",
+        display_name="Gemini 4 Hydrogen (Default · Fast Agentic)",
         provider="vertex_gemini",
-        location="us-central1",
-        input_cost_per_1m_usd=0.30,
-        output_cost_per_1m_usd=2.50,
+        location="global",
+        input_cost_per_1m_usd=1.50,
+        output_cost_per_1m_usd=7.50,
         supports_synthesis=True,
         supports_judge=True,
-        notes="Low-latency parallel specialist & coordinator default",
+        notes="Default Gemini 4 fast agentic specialist & coordinator model (1M context)",
     ),
-    "gemini-2.5-pro": ModelSpec(
-        model_id="gemini-2.5-pro",
-        display_name="Gemini 2.5 Pro (Deep Reasoning / Judge)",
+    "gemini-4-neon": ModelSpec(
+        model_id="gemini-4-neon",
+        display_name="Gemini 4 Neon (Frontier Fast)",
         provider="vertex_gemini",
-        location="us-central1",
-        input_cost_per_1m_usd=1.25,
-        output_cost_per_1m_usd=10.00,
+        location="global",
+        input_cost_per_1m_usd=3.00,
+        output_cost_per_1m_usd=15.00,
         supports_synthesis=True,
         supports_judge=True,
-        notes="High-precision critique & independent judge",
+        notes="Frontier-level intelligence with fast end-to-end task completion",
+    ),
+    "gemini-4-argon": ModelSpec(
+        model_id="gemini-4-argon",
+        display_name="Gemini 4 Argon (Efficient Reasoning)",
+        provider="vertex_gemini",
+        location="global",
+        input_cost_per_1m_usd=4.00,
+        output_cost_per_1m_usd=20.00,
+        supports_synthesis=True,
+        supports_judge=True,
+        notes="Efficient Gemini 4 frontier reasoning with lower thinking token spend per turn",
+    ),
+    "gemini-4-carbon": ModelSpec(
+        model_id="gemini-4-carbon",
+        display_name="Gemini 4 Carbon (Strongest Reasoning)",
+        provider="vertex_gemini",
+        location="global",
+        input_cost_per_1m_usd=4.00,
+        output_cost_per_1m_usd=20.00,
+        supports_synthesis=True,
+        supports_judge=True,
+        notes="Strongest Gemini 4 reasoning model for complex security & root-cause defense",
+    ),
+    "claude-opus-5-5": ModelSpec(
+        model_id="claude-opus-5-5",
+        display_name="Anthropic Claude Opus 5.5 (Vertex Model Garden)",
+        provider="vertex_anthropic",
+        location="global",
+        input_cost_per_1m_usd=5.00,
+        output_cost_per_1m_usd=25.00,
+        supports_synthesis=False,
+        supports_judge=True,
+        notes="Cross-family Vertex Model Garden judge & TCO comparison model",
     ),
     "vertex-genai-eval": ModelSpec(
         model_id="vertex-genai-eval",
@@ -66,16 +101,27 @@ MODEL_CATALOG: dict[str, ModelSpec] = {
         supports_judge=True,
         notes="Managed :evaluateInstances PointwiseMetric autorater",
     ),
-    "claude-opus-5-5": ModelSpec(
-        model_id="claude-opus-5-5",
-        display_name="Anthropic Claude Opus 5.5 (Cross-Family Judge)",
-        provider="vertex_anthropic",
-        location="global",
-        input_cost_per_1m_usd=5.00,
-        output_cost_per_1m_usd=25.00,
-        supports_synthesis=False,
+    "gemini-2.5-flash": ModelSpec(
+        model_id="gemini-2.5-flash",
+        display_name="Gemini 2.5 Flash (Legacy Cost-Optimized)",
+        provider="vertex_gemini",
+        location="us-central1",
+        input_cost_per_1m_usd=0.30,
+        output_cost_per_1m_usd=2.50,
+        supports_synthesis=True,
         supports_judge=True,
-        notes="Independent cross-family Vertex Model Garden judge",
+        notes="Previous-generation regional low-cost baseline",
+    ),
+    "gemini-2.5-pro": ModelSpec(
+        model_id="gemini-2.5-pro",
+        display_name="Gemini 2.5 Pro (Legacy Reasoning / Judge)",
+        provider="vertex_gemini",
+        location="us-central1",
+        input_cost_per_1m_usd=1.25,
+        output_cost_per_1m_usd=10.00,
+        supports_synthesis=True,
+        supports_judge=True,
+        notes="Previous-generation regional reasoning & judge model",
     ),
 }
 
@@ -104,7 +150,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_version: str = "0.6.0"
+    app_version: str = "0.6.1"
     demo_mode: Literal["replay", "live"] = "replay"
     gcp_project_id: str = ""
     gcp_region: str = "us-central1"

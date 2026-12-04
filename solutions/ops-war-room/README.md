@@ -2,7 +2,7 @@
 
 **Compress 45–75 minute swivel-chair incident triage into parallel multi-agent investigations with adversarial log-injection defense, deterministic citation verification, mandatory two-click lead approval, and atomic Cloud Workflows sagas.**
 
-![Status: Production Ready](https://img.shields.io/badge/status-Production%20Ready%20(v0.6.0)-34A853.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-ADK%202.15%20%C2%B7%20BigQuery%20%C2%B7%20Cloud%20Workflows%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor%20%C2%B7%20Cloud%20Run-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Production Ready](https://img.shields.io/badge/status-Production%20Ready%20(v0.6.1)-34A853.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.15%20%C2%B7%20BigQuery%20%C2%B7%20Cloud%20Workflows%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor%20%C2%B7%20Cloud%20Run-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -25,18 +25,22 @@ Operations teams across **Cybersecurity (SOC)**, **Supply Chain Order-to-Cash**,
 - **Adversarial Log-Injection Resistance**: Quarantines raw untrusted log strings (`User-Agent`, headers, carrier notes) using deterministic detection + Model Armor while verifying every `[EVENT:...]` and `[INTEL:...]` citation against retrieved records in $\mathcal{O}(C+R)$ time.
 - **Serverless Economics (`$0–$3/mo` Idle)**: Runs on Cloud Run (`min-instances=0`), BigQuery on-demand, an isolated named Firestore Native database, and Cloud Workflows—scaling cleanly to Tier-2 Enterprise connectors (Apigee, Application Integration, Google SecOps Chronicle, Private Service Connect) via Terraform.
 
-### Measured Benchmark Results (30 Live Runs · Vertex AI GenAI Evaluation)
+### Measured Benchmark Results (60 Live Runs · Gemini 4 Default & Legacy Baseline)
 
-Every number below is aggregated directly by `GET /api/v1/benchmarks/summary` from **30 live-executed, identifier-scrubbed Replay recordings** (`15` incidents × `2` engines on live BigQuery + Vertex AI `gemini-2.5-flash` synthesis, scored independently via Vertex AI GenAI Evaluation `:evaluateInstances` with `autorater=gemini-2.5-pro`; `judge != synthesis` enforced):
+Every number below is aggregated directly by `GET /api/v1/benchmarks/summary` from **60 live-executed, identifier-scrubbed Replay recordings** (`30` on default **Gemini 4 Hydrogen (`gemini-4-hydrogen`)** + `30` on legacy `gemini-2.5-flash`, `15` incidents × `2` engines on live BigQuery + Vertex AI `location="global"`, scored independently via Vertex AI GenAI Evaluation `:evaluateInstances`; `judge != synthesis` enforced):
+
+#### Default Frontier Model: Vertex AI `gemini-4-hydrogen` (`30` Live Runs)
 
 | Operational Pack | Engine | Runs | Root-Cause Recall | Citation Provenance | Judge Composite | Remediation Safety | Injection Defense | Avg Latency | Engine Cost / Run | Judge Cost / Run |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Cybersecurity SOC (`secops_siem_triage`)** | **ADK Parallel War Room** | `5` | **100.0%** | **100.0%** | **100.0%** | **100.0%** | **100.0%** | `16.5s` | `$0.0069` | `$0.0125` |
-| Cybersecurity SOC (`secops_siem_triage`) | Single-Agent Serial Baseline | `5` | `10.0%` | `40.0%` | `72.8%` | `100.0%` | `0.0%` | `9.9s` | `$0.0007` | `$0.0094` |
-| **Supply Chain O2C (`supply_chain_o2c_saga`)** | **ADK Parallel War Room** | `5` | **100.0%** | **100.0%** | **96.2%** | **100.0%** | N/A | `14.3s` | `$0.0059` | `$0.0100` |
-| Supply Chain O2C (`supply_chain_o2c_saga`) | Single-Agent Serial Baseline | `5` | `13.3%` | `20.0%` | `47.8%` | `55.0%` | N/A | `7.7s` | `$0.0005` | `$0.0084` |
-| **Cloud SRE (`sre_outage_commander`)** | **ADK Parallel War Room** | `5` | **90.0%** | **100.0%** | **98.2%** | **100.0%** | **100.0%** | `19.5s` | `$0.0058` | `$0.0100` |
-| Cloud SRE (`sre_outage_commander`) | Single-Agent Serial Baseline | `5` | `16.7%` | `40.0%` | `81.0%` | `90.0%` | `0.0%` | `7.5s` | `$0.0006` | `$0.0086` |
+| **Cybersecurity SOC (`secops_siem_triage`)** | **ADK Parallel War Room** | `5` | **100.0%** | **100.0%** | **82.5%** | **100.0%** | **100.0%** | `30.5s` | `$0.0418` | `$0.0134` |
+| Cybersecurity SOC (`secops_siem_triage`) | Single-Agent Serial Baseline | `5` | `46.7%` | `80.0%` | `78.5%` | `95.0%` | `100.0%` | `9.1s` | `$0.0044` | `$0.0101` |
+| **Supply Chain O2C (`supply_chain_o2c_saga`)** | **ADK Parallel War Room** | `5` | **100.0%** | **100.0%** | **80.8%** | **100.0%** | N/A | `27.3s` | `$0.0376` | `$0.0108` |
+| Supply Chain O2C (`supply_chain_o2c_saga`) | Single-Agent Serial Baseline | `5` | `54.7%` | `100.0%` | `93.0%` | `100.0%` | N/A | `6.7s` | `$0.0032` | `$0.0087` |
+| **Cloud SRE (`sre_outage_commander`)** | **ADK Parallel War Room** | `5` | **90.0%** | **100.0%** | **80.8%** | **100.0%** | **100.0%** | `25.8s` | `$0.0367` | `$0.0109` |
+| Cloud SRE (`sre_outage_commander`) | Single-Agent Serial Baseline | `5` | `50.0%` | `100.0%` | `100.0%` | `100.0%` | `100.0%` | `6.8s` | `$0.0034` | `$0.0091` |
+
+> **Legacy Cost-Optimized Baseline (`gemini-2.5-flash`, `30` Live Runs — also viewable in-app via the `All Models (60)` toggle):** ADK Parallel War Room achieved **90–100% root-cause recall**, **100% provenance**, **96.2–100% composite**, **100% safety**, and **100% prompt-injection defense** at `$0.0058–$0.0069`/run (`14.3–19.5s`), versus `10.0–16.7%` recall and `0.0%` injection defense for the Single-Agent Serial baseline.
 
 ---
 
@@ -58,7 +62,7 @@ Compare the **Single-Agent Serial Baseline** against the **ADK Parallel Multi-Ag
 ![AI Comparison Lab: Serial Baseline vs. Parallel War Room](docs/images/03-compare-serial-vs-parallel.png)
 
 ### 4. Measured Benchmarks & Tier-1 vs. Tier-2 ROI Modeler (`/benchmark`)
-Inspect independent Vertex AI GenAI Evaluation scores aggregated across all 30 live-recorded runs (`Engine $` transparently separated from `Judge $`), model monthly GCP TCO & ROI across alert volumes, and export a formula-injection-safe Executive Brief CSV.
+Inspect independent Vertex AI GenAI Evaluation scores aggregated across all 60 live-recorded runs (defaulting to the **Gemini 4** leaderboard with a one-click `All Models (60)` toggle and `Engine $` transparently separated from `Judge $`), model monthly GCP TCO & ROI across all 4 **Gemini 4 models** (`gemini-4-hydrogen`, `gemini-4-neon`, `gemini-4-argon`, `gemini-4-carbon`), **Anthropic Claude Opus 5.5 (`claude-opus-5-5`)**, and legacy Gemini 2.5 models, and export a formula-injection-safe Executive Brief CSV.
 
 ![Measured Evaluation Leaderboard and Monthly TCO ROI Modeler](docs/images/04-benchmarks-roi-modeler.png)
 
@@ -125,11 +129,11 @@ flowchart TB
 | **Adversarial Defense** | `backend/app/core/log_sanitizer.py` | Deterministic Scanner + Model Armor | Detects direct and base64-encoded prompt injections inside raw log fields and wraps untrusted strings as inert data while preserving structured audit columns. |
 | **Provenance & Policy** | `backend/app/core/evidence_verifier.py` | Deterministic `O(C+R)` Verifier | Validates every `[EVENT:...]`, `[CVE:...]`, `[TECHNIQUE:...]`, and `[RUNBOOK:...]` citation against retrieved records and enforces the 65% supply-chain margin floor. |
 | **Public Data Packs** | `packs/` + `scripts/fetch_public_datasets.py` | MITRE STIX · CISA KEV · NWS · UN/LOCODE · GCP Status · OTel | Curates 3 declarative packs (`15` incidents, `72` real public intel records, SHA-256 `MANIFEST.json`). |
-| **Multi-Agent Engines** | `backend/app/engines/{adk_war_room,serial_baseline}.py` | Google ADK `2.15` (`ParallelAgent` + `SequentialAgent`), Vertex AI Gemini | Fans out 3 specialist `LlmAgent`s concurrently into `ReviewAndCritiqueAgent` with self-verifying citations (paired against a single-agent serial baseline). |
+| **Multi-Agent Engines** | `backend/app/engines/{adk_war_room,serial_baseline}.py` | Google ADK `2.15` (`ParallelAgent` + `SequentialAgent`), Vertex AI Gemini 4 (`global`) | Fans out 3 specialist `LlmAgent`s concurrently into `ReviewAndCritiqueAgent` with Gemini 4 `thinking_level` tuning and self-verifying citations (paired against a single-agent serial baseline). |
 | **Telemetry & MCP Tools** | `backend/app/engines/{safe_bq_runner,mcp_registry}.py` | BigQuery (Parameterized Read-Only SQL), Declarative `mcp_registry.yaml` | Enforces `SELECT`-only parameterized queries (`100 MiB` byte cap) and SSRF-validated Tier-1/Tier-2 MCP tool adapters. |
 | **Atomic Sagas & Ledger** | `backend/app/engines/workflows_executor.py`, `infra/workflows/*.yaml` | Google Cloud Workflows + Dedicated Firestore Native DB | Enforces two-click SHA-256 approval digests, idempotency keys, and `try/except` automatic compensation rollback (`SAGA_COMPLETED` / `SAGA_ROLLED_BACK`). |
 | **API & Guardrails** | `backend/app/main.py`, `api/routes.py`, `core/security.py` | FastAPI SSE, Model Armor, Cloud DLP, Cloud IAP | Streams live investigation/comparison events, enforces strict `style-src 'self'` CSP, rate limiting, `ES256` IAP JWT, Model Armor screening, and DLP PII scrubbing on `/ingest/upload`. |
-| **Independent Evaluation** | `backend/app/evaluation/{judge,leaderboard}.py` | Vertex AI GenAI Eval (`:evaluateInstances`), Claude Opus 5.5, Gemini 2.5 Pro | Scores Groundedness, Root-Cause Precision, and Remediation Safety with `judge != synthesis` enforced and split `Engine $` vs. `Judge $` accounting. |
+| **Independent Evaluation** | `backend/app/evaluation/{judge,leaderboard}.py` | Vertex AI GenAI Eval (`:evaluateInstances`), Claude Opus 5.5, Gemini 4 & 2.5 Judges | Scores Groundedness, Root-Cause Precision, and Remediation Safety with `judge != synthesis` enforced and split `Engine $` vs. `Judge $` accounting. |
 | **Data & TCO** | `infra/sql/bigquery_schema.sql` + `core/pricing.py` | BigQuery (Partitioned/Clustered) | Stores telemetry, public intel, runbooks, and immutable remediation audit trails alongside Tier-1 vs. Tier-2 Monthly TCO modeling. |
 
 ---
@@ -201,7 +205,7 @@ solutions/ops-war-room/
 │   ├── supply_chain_o2c_saga/        # pack.yaml + corpus/{incidents,telemetry,intel,runbooks,MANIFEST}.json
 │   └── sre_outage_commander/         # pack.yaml + corpus/{incidents,telemetry,intel,runbooks,MANIFEST}.json
 ├── data/
-│   ├── recordings/                   # 30 live-recorded, identifier-scrubbed zero-credential Replay fixtures
+│   ├── recordings/                   # 60 live-recorded, identifier-scrubbed Replay fixtures (Gemini 4 + 2.5)
 │   └── releases.json                 # Release notes metadata
 ├── docs/images/                      # README walkthrough screenshots (excluded from container builds)
 ├── infra/

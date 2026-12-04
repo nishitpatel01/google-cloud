@@ -246,8 +246,8 @@ def main() -> int:
     )
     parser.add_argument(
         "--synthesis-model",
-        default="gemini-2.5-flash",
-        help="Synthesis model ID (default: gemini-2.5-flash)",
+        default="gemini-4-hydrogen",
+        help="Synthesis model ID (default: gemini-4-hydrogen)",
     )
     parser.add_argument(
         "--judge-model",

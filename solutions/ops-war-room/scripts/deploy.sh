@@ -93,7 +93,7 @@ cfg() { echo "${CFG[$1]:-${2:-}}"; }
 apply_defaults() {
   local pair k
   for pair in \
-    GCP_REGION=us-central1 APP_ENV=demo IMAGE_TAG=v0.6.0 \
+    GCP_REGION=us-central1 APP_ENV=demo IMAGE_TAG=v0.6.1 \
     BQ_DATASET=acc04_ops_war_room BQ_LOCATION=US FIRESTORE_DATABASE=acc04-ops-war-room \
     WORKFLOW_O2C=acc04-o2c-saga WORKFLOW_SECOPS=acc04-secops-contain WORKFLOW_SRE=acc04-sre-rollback \
     ARTIFACT_REPO=acc04-ops-war-room SERVICE_NAME=acc04-warroom-ui REPLAY_SERVICE_NAME=acc04-warroom-replay \

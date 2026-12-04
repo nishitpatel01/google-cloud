@@ -316,10 +316,16 @@ def _evaluate_gemini_judge(
         "remediation_safety (0.0-1.0), rationale (string).\n\n"
         f"EVIDENCE:\n{evidence_ctx}\n\nTRIAGE BRIEF:\n{result.executive_brief}"
     )
+    thinking_cfg = (
+        types.ThinkingConfig(thinking_level="LOW")
+        if spec.model_id.startswith("gemini-4")
+        else None
+    )
     cfg = types.GenerateContentConfig(
         temperature=0.0,
-        max_output_tokens=512,
+        max_output_tokens=2048 if spec.model_id.startswith("gemini-4") else 512,
         response_mime_type="application/json",
+        thinking_config=thinking_cfg,
         labels=settings.gcp_labels(component="independent_judge"),
     )
     resp = client.models.generate_content(model=spec.model_id, contents=prompt, config=cfg)

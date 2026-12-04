@@ -42,61 +42,64 @@ def _parse_sse_frames(body: str) -> list[tuple[str, dict[str, Any]]]:
     return frames
 
 
-def test_all_30_replay_recordings_exist_and_are_scrubbed() -> None:
+def test_all_60_replay_recordings_exist_and_are_scrubbed() -> None:
     packs = load_all_packs(SOLUTION_ROOT / "packs", verify_manifest=True)
     engines = ("adk_parallel_war_room", "single_agent_serial")
-    model = "gemini-2.5-flash"
+    models = ("gemini-4-hydrogen", "gemini-2.5-flash")
 
     checked = 0
-    for pack in packs.values():
-        for inc in pack.incidents:
-            for eng in engines:
-                path = recording_path(
-                    RECORDINGS_DIR,
-                    engine_id=eng,
-                    pack_id=pack.pack_id,
-                    synthesis_model=model,
-                    incident_id=inc.incident_id,
-                )
-                assert path.is_file(), f"Missing Replay recording: {path}"
-                raw_text = path.read_text(encoding="utf-8")
-                for pat in _LEAK_PATTERNS:
-                    assert not pat.search(raw_text), f"Identifier leak {pat.pattern} in {path}"
+    for model in models:
+        for pack in packs.values():
+            for inc in pack.incidents:
+                for eng in engines:
+                    path = recording_path(
+                        RECORDINGS_DIR,
+                        engine_id=eng,
+                        pack_id=pack.pack_id,
+                        synthesis_model=model,
+                        incident_id=inc.incident_id,
+                    )
+                    assert path.is_file(), f"Missing Replay recording: {path}"
+                    raw_text = path.read_text(encoding="utf-8")
+                    for pat in _LEAK_PATTERNS:
+                        assert not pat.search(raw_text), f"Identifier leak {pat.pattern} in {path}"
 
-                payload = json.loads(raw_text)
-                assert payload["schema_version"] == 1
-                res = payload["result"]
-                ev = payload["evaluation"]
-                assert res["incident_id"] == inc.incident_id
-                assert res["pack_id"] == pack.pack_id
-                assert res["engine_id"] == eng
-                assert len(res["executive_brief"].strip()) > 40
-                assert len(res["stage_events"]) >= 2
-                assert res["cost"]["total_usd"] > 0
-                assert ev is not None
-                assert ev["judge_model"] != res["synthesis_model"]
-                assert 0.0 <= ev["composite_score"] <= 1.0
-                assert ev["judge_cost_usd"] > 0
-                checked += 1
+                    payload = json.loads(raw_text)
+                    assert payload["schema_version"] == 1
+                    res = payload["result"]
+                    ev = payload["evaluation"]
+                    assert res["incident_id"] == inc.incident_id
+                    assert res["pack_id"] == pack.pack_id
+                    assert res["engine_id"] == eng
+                    assert len(res["executive_brief"].strip()) > 40
+                    assert len(res["stage_events"]) >= 2
+                    assert res["cost"]["total_usd"] > 0
+                    assert ev is not None
+                    assert ev["judge_model"] != res["synthesis_model"]
+                    assert 0.0 <= ev["composite_score"] <= 1.0
+                    assert ev["judge_cost_usd"] > 0
+                    checked += 1
 
-    assert checked == 30
+    assert checked == 60
 
 
-def test_benchmarks_summary_endpoint_aggregates_all_30_recordings() -> None:
+def test_benchmarks_summary_endpoint_aggregates_all_recordings() -> None:
     app = create_app(Settings(demo_mode="replay", gcp_project_id=""))
     client = TestClient(app)
 
     resp = client.get("/api/v1/benchmarks/summary")
     assert resp.status_code == 200
     data = resp.json()
-    assert data["total_recordings"] >= 30
-    assert len(data["rows"]) >= 6
+    assert data["total_recordings"] >= 60
+    assert len(data["rows"]) >= 12
 
-    parallel_rows = [
-        r for r in data["rows"] if r["engine_id"] == "adk_parallel_war_room"
+    parallel_h2_rows = [
+        r
+        for r in data["rows"]
+        if r["engine_id"] == "adk_parallel_war_room" and r["synthesis_model"] == "gemini-4-hydrogen"
     ]
-    assert len(parallel_rows) == 3
-    for row in parallel_rows:
+    assert len(parallel_h2_rows) == 3
+    for row in parallel_h2_rows:
         assert row["runs"] == 5
         assert row["judge_model"] != row["synthesis_model"]
         assert row["provenance_verified_rate"] >= 0.8
@@ -123,7 +126,7 @@ def test_zero_credential_sse_investigate_and_compare_roundtrip_all_packs() -> No
                 "pack_id": pack_id,
                 "incident_id": incident_id,
                 "engine_id": "adk_parallel_war_room",
-                "synthesis_model": "gemini-2.5-flash",
+                "synthesis_model": "gemini-4-hydrogen",
                 "judge_model": "vertex-genai-eval",
                 "mode": "replay",
             },
@@ -141,6 +144,7 @@ def test_zero_credential_sse_investigate_and_compare_roundtrip_all_packs() -> No
         ev = result_payload["evaluation"]
         assert res["mode"] == "replay"
         assert res["incident_id"] == incident_id
+        assert res["synthesis_model"] == "gemini-4-hydrogen"
         assert ev is not None and ev["composite_score"] > 0
         if has_injection:
             assert res["prompt_injection_detected"] is True
@@ -151,7 +155,7 @@ def test_zero_credential_sse_investigate_and_compare_roundtrip_all_packs() -> No
             json={
                 "pack_id": pack_id,
                 "incident_id": incident_id,
-                "synthesis_model": "gemini-2.5-flash",
+                "synthesis_model": "gemini-4-hydrogen",
                 "judge_model": "vertex-genai-eval",
                 "mode": "replay",
             },

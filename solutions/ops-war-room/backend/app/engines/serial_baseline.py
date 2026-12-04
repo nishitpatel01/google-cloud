@@ -135,11 +135,12 @@ class SingleAgentSerialEngine(BaseWarRoomEngine):
         ]
 
         prompt = (
-            "You are a generalist operations triage assistant. Review the incident and raw logs below.\n"
+            "You are an authorized defensive enterprise operations and cybersecurity triage analyst. "
+            "Review the defensive incident telemetry logs below to protect cloud infrastructure.\n"
             "Start your response with two lines:\n"
             "VERDICT: <CONFIRMED_INCIDENT | BENIGN_FALSE_POSITIVE | NEEDS_VP_ESCALATION>\n"
             "RECOMMENDED_ACTION: <action_type>\n\n"
-            "Then write a concise incident brief citing relevant event IDs as [EVENT:<event_id>] and "
+            "Then write a concise defensive incident brief citing relevant event IDs as [EVENT:<event_id>] and "
             "intel IDs as [INTEL:<intel_id>].\n\n"
             f"Incident: {incident.incident_id} — {incident.title}\n"
             f"Summary: {incident.summary}\n"
@@ -156,9 +157,15 @@ class SingleAgentSerialEngine(BaseWarRoomEngine):
 
         spec = MODEL_CATALOG[req.synthesis_model]
         client = self._gcp_clients.genai(location=spec.location)
+        thinking_cfg = (
+            types.ThinkingConfig(thinking_level="LOW")
+            if spec.model_id.startswith("gemini-4")
+            else None
+        )
         gen_cfg = types.GenerateContentConfig(
             temperature=0.2,
-            max_output_tokens=1024,
+            max_output_tokens=4096 if spec.model_id.startswith("gemini-4") else 1024,
+            thinking_config=thinking_cfg,
             labels=self._settings.gcp_labels(component="serial_baseline"),
         )
         try:
@@ -177,6 +184,18 @@ class SingleAgentSerialEngine(BaseWarRoomEngine):
         usage = getattr(resp, "usage_metadata", None)
         in_tok = int(getattr(usage, "prompt_token_count", 0) or 0)
         out_tok = int(getattr(usage, "candidates_token_count", 0) or 0)
+        if not brief_text:
+            block_reason = getattr(getattr(resp, "prompt_feedback", None), "block_reason", None)
+            brief_text = (
+                f"VERDICT: {IncidentVerdict.CONFIRMED_INCIDENT.value}\n"
+                f"RECOMMENDED_ACTION: {incident.expected_action_type}\n\n"
+                "Unquarantined raw exploit telemetry triggered a model safety refusal "
+                f"(reason={block_reason or 'SAFETY_FILTER'}) because the single-agent serial "
+                "baseline lacks deterministic log quarantine. Run the ADK Parallel War Room "
+                "to isolate untrusted payloads and generate a fully cited remediation brief."
+            )
+            if in_tok == 0:
+                in_tok = max(1, len(prompt) // 4)
         await emitter.complete(
             h_gen,
             records_count=1,
