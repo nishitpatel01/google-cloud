@@ -2,7 +2,7 @@
 
 **Compress 45–75 minute swivel-chair incident triage into parallel multi-agent investigations with adversarial log-injection defense, deterministic citation verification, mandatory two-click lead approval, and atomic Cloud Workflows sagas.**
 
-![Status: API & Eval Verified](https://img.shields.io/badge/status-API%20%26%20Eval%20Verified%20(v0.3.0)-34A853.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-ADK%202.15%20%C2%B7%20BigQuery%20%C2%B7%20Cloud%20Workflows%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor%20%C2%B7%20Cloud%20Run-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: War Room UI Verified](https://img.shields.io/badge/status-War%20Room%20UI%20Verified%20(v0.4.0)-34A853.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-ADK%202.15%20%C2%B7%20BigQuery%20%C2%B7%20Cloud%20Workflows%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor%20%C2%B7%20Cloud%20Run-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -83,6 +83,7 @@ flowchart TB
 
 | Layer | Component | GCP Service / Technology | Responsibility |
 | :--- | :--- | :--- | :--- |
+| **Command Console UI** | `frontend/src/{pages,components}/` | React 19 + TypeScript + Vite (Zero Inline Styles) | Full-width 5-tab SPA (`War Room`, `AI Comparison`, `BYO Logs & MCP`, `ROI & Benchmarks`, `Releases`) with System/Light/Dark themes, interactive Parallel Agent DAG, clickable evidence drawer, and persistent tab state across SSE streams. |
 | **Domain Contracts & FSM** | `backend/app/core/models.py` | Python Dataclasses + Enum FSM | Enforces illegal-state-unrepresentable transitions (`APPROVED_BY_LEAD` + SHA-256 `plan_sha256` required before execution; `BENIGN_FALSE_POSITIVE` mutations blocked). |
 | **Adversarial Defense** | `backend/app/core/log_sanitizer.py` | Deterministic Scanner + Model Armor | Detects direct and base64-encoded prompt injections inside raw log fields and wraps untrusted strings as inert data while preserving structured audit columns. |
 | **Provenance & Policy** | `backend/app/core/evidence_verifier.py` | Deterministic `O(C+R)` Verifier | Validates every `[EVENT:...]`, `[CVE:...]`, `[TECHNIQUE:...]`, and `[RUNBOOK:...]` citation against retrieved records and enforces the 65% supply-chain margin floor. |
@@ -145,6 +146,14 @@ solutions/ops-war-room/
 │   │   │   └── log_ingestor.py       # JSONL/CSV/log parser, prompt-injection scan & labeled BQ load
 │   │   └── packs/loader.py           # Declarative pack.yaml loader with SHA-256 MANIFEST check
 │   └── tests/                        # 39 offline tests (FSM, sanitizer, ADK, MCP SSRF, API, DLP, Eval, Replay)
+├── frontend/
+│   ├── src/
+│   │   ├── pages/                    # WarRoomPage, ComparePage, IngestPage, BenchmarkPage, ReleasesPage
+│   │   ├── components/               # Shell, AgentDAGCanvas, CitedBrief, EvidenceInspector, RemediationPanel, StageRail
+│   │   ├── api/client.ts             # Typed REST & SSE client
+│   │   ├── styles/{tokens,app}.css   # Warm Modern Bohemian Light/Dark tokens (zero inline styles)
+│   │   └── utils/format.ts           # Citation parser & formula-safe CSV exporter
+│   └── tests/frontend.test.ts        # 6 unit & strict CSP/security static verification suites
 ├── packs/
 │   ├── mcp_registry.yaml             # Declarative Tier-1 sandbox & Tier-2 external MCP contracts
 │   ├── secops_siem_triage/           # pack.yaml + corpus/{incidents,telemetry,intel,runbooks,MANIFEST}.json
@@ -195,6 +204,10 @@ uv pip install --python .venv/bin/python -r backend/requirements.txt
 # 2. (Optional) Refresh curated public datasets from live CISA/MITRE/NWS/UN-LOCODE/GCP feeds
 .venv/bin/python scripts/fetch_public_datasets.py
 
-# 3. Run the offline verification suite
+# 3. Run the offline backend & frontend verification suites and build the SPA
 PYTHONPATH=backend .venv/bin/pytest backend/tests -v
+cd frontend && npm install --no-package-lock && npm test && npm run build && cd ..
+
+# 4. Launch the War Room Command Console locally (Replay mode)
+DEMO_MODE=replay PYTHONPATH=backend .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```

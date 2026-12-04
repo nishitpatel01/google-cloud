@@ -1,8 +1,20 @@
 {
   "solution_id": "acc04",
   "solution_name": "Operations & Incident War Room",
-  "current_version": "0.3.0",
+  "current_version": "0.4.0",
   "releases": [
+    {
+      "version": "0.4.0",
+      "date": "2026-11-30",
+      "tag": "War Room SPA",
+      "title": "Full-Width React 19 Command Console, Interactive Parallel Agent DAG & Two-Click Saga UI",
+      "summary": "Delivered the 5-tab full-width React 19 + TypeScript Operations & Incident War Room console with Warm Bohemian System/Light/Dark themes, interactive 3-way Parallel Agent DAG visualizer, clickable citation-to-evidence inspector, Two-Click Lead Approval + Cloud Workflows Saga rollback panel, side-by-side AI Comparison Lab, BYO Log Upload & SSRF Guard tester, and Interactive Tier-1/Tier-2 TCO Modeler.",
+      "highlights": [
+        "Interactive Google ADK 2.15 Parallel Agent DAG canvas with clickable BigQuery SQL / MCP payload inspection and live SSE execution trace",
+        "Zero inline styles (strict style-src 'self' CSP verified with 0 JS console errors), persistent tab state across live SSE streams, and formula-injection-safe Executive Brief CSV export",
+        "Automated frontend security & unit test suite (6 suites) paired with 39 offline backend pytest tests"
+      ]
+    },
     {
       "version": "0.3.0",
       "date": "2026-11-24",
