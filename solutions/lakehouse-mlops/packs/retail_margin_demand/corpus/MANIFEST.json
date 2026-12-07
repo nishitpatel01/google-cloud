@@ -1,0 +1,25 @@
+{
+  "pack_id": "retail_margin_demand",
+  "generated_at_utc": "2026-12-07T16:04:22Z",
+  "sources": [
+    {
+      "name": "Google BigQuery Public Data \u2014 theLook eCommerce",
+      "dataset": "bigquery-public-data.thelook_ecommerce",
+      "license": "Apache License 2.0",
+      "data_origin": "REAL_PUBLIC"
+    }
+  ],
+  "record_counts": {
+    "distribution_centers": 10,
+    "retail_products": 5092,
+    "retail_order_items": 6500,
+    "retail_weekly_kpis": 2247
+  },
+  "files": {
+    "distribution_centers.json": "415abd6dae5995ae786f47f9b95be895209041bc04e901accc929cbbb3dd5a32",
+    "retail_order_items.parquet": "9ca7b7b72657d5f6807b61ae1fede2abdbdb8a8317c622283c16f79638c45dc6",
+    "retail_order_items_sample.json": "f35d4012e0f3c49d5ba1e370e520fd62c8ce36466b101d453f0da959a100c24f",
+    "retail_products.json": "187d61004c0a372872780b72438fc949797fb66222db112b3fff45fc345ff0bd",
+    "retail_weekly_kpis.json": "f5ce25c7ead274907c499e06d47c814e3a55d9e03ce4a3e0df272d55bf9ffae3"
+  }
+}

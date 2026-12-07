@@ -1,0 +1,22 @@
+NOTICE — Third-Party Public Datasets & Attributions for ACC-02 (Self-Correcting Agentic Lakehouse, BI & MLOps CT)
+
+This accelerator curates real, permissively licensed public datasets into declarative industry packs.
+No proprietary customer data, personally identifiable information (PII), or private Google Cloud project identifiers are included.
+
+1. Google BigQuery Public Data — theLook eCommerce (`bigquery-public-data.thelook_ecommerce`)
+   - Pack: `retail_margin_demand`
+   - License: Apache License 2.0 / Google BigQuery Public Datasets Program
+   - Source: https://console.cloud.google.com/marketplace/product/bigquery-public-data/thelook-ecommerce
+   - Usage: Real e-commerce order items, retail prices, product costs, brands, categories, and US distribution centers curated into Apache Parquet (BigLake) and BigQuery weekly KPI tables.
+
+2. IBM Telco Customer Churn Sample Dataset (`IBM/telco-customer-churn-on-icp4d`)
+   - Pack: `saas_churn_shapley_ct`
+   - License: Apache License 2.0 (https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/LICENSE)
+   - Source: https://github.com/IBM/telco-customer-churn-on-icp4d/blob/master/data/Telco-Customer-Churn.csv
+   - Usage: 7,043 real subscription customer records used for BigQuery ML `BOOSTED_TREE_CLASSIFIER` training, `ML.EXPLAIN_PREDICT` Shapley attributions, PSI/JS drift monitoring, and post-hoc demographic parity fairness auditing (`gender` and `senior_citizen` strictly excluded from training features).
+
+3. U.S. Securities and Exchange Commission (SEC) EDGAR XBRL Company Facts API
+   - Pack: `cfo_variance_iceberg`
+   - License: U.S. Government Works — Public Domain (17 U.S.C. § 105)
+   - Source: https://data.sec.gov/api/xbrl/companyfacts/
+   - Usage: Real quarterly SEC 10-Q / 10-K revenue, cost of revenue, gross profit, and operating income filings curated into Apache Parquet (BigLake) and BigQuery FP&A tables. Deterministic plan targets (`plan_revenue_usd_m`, `plan_operating_income_usd_m`) are derived as explicit modeled bridges (`data_origin="REAL_PUBLIC_WITH_PLAN_BRIDGE"`).

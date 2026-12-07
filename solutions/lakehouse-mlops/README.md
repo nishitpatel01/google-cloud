@@ -1,0 +1,131 @@
+# Self-Correcting Agentic Lakehouse, BI & MLOps CT on Google Cloud
+
+**Replace multi-day analytics backlogs and silently decaying predictive models with a self-correcting Google ADK `LoopAgent`, open BigLake Parquet federation, native BigQuery ML (`AI.FORECAST`, `AI.KEY_DRIVERS`, `ML.EXPLAIN_PREDICT`), and fairness-gated Continuous Training (CT).**
+
+![Status: In Progress (v0.1.0)](https://img.shields.io/badge/status-Foundation%20(v0.1.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20BigLake%20%C2%B7%20BQML%20%C2%B7%20Cloud%20Workflows-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
+---
+
+## The Problem This Solves
+
+Enterprise analytics and ML teams face two compounding failures: business stakeholders wait **2–5 days** in SQL queues for multi-table root-cause analyses and forecasts while naive NL2SQL assistants silently double-count revenue via 1:N join fan-out or run unbounded table scans; meanwhile, production predictive models silently degrade under covariate drift without explainable per-account drivers or automated safety-gated retraining.
+
+| Operational Domain | Analytics / MLOps Bottleneck | Manual Baseline | How the Agentic Lakehouse Solves It |
+| :--- | :--- | :---: | :--- |
+| **Retail & CPG Margin & Demand** | Unifying open BigLake Parquet POS tables with product costs and distribution hubs to diagnose margin compression and forecast SKU demand. | **4–8 hrs** (`$420` / deep-dive) | Runs a bounded 3-iteration ADK `LoopAgent` with mandatory dry-run byte caps, anti-fan-out critique, **`AI.KEY_DRIVERS`**, and **`AI.FORECAST` (`TimesFM 2.0`)**. |
+| **Telecom & B2B SaaS Churn MLOps** | Black-box churn scores lack actionable explanations and silently decay under pricing/usage drift, risking `2–5%` annual ARR. | **6 hrs** (`$500` / audit) | Trains fairness-by-design BQML `BOOSTED_TREE_CLASSIFIER` models registered in Vertex AI, renders **`ML.EXPLAIN_PREDICT`** Shapley waterfalls, tracks PSI/JS drift, and gates Challenger retrains on ROC-AUC and demographic parity. |
+| **Corporate FP&A Variance Bridge** | Multi-quarter P&L variance bridges across open Parquet ERP/filing extracts require strict read-only auditability and zero hallucinated totals. | **6 hrs** (`$480` / bridge) | Queries BigLake Parquet SEC filings with read-only SQL guards and verifies every dollar/percentage figure in executive narratives against exact BigQuery result cells. |
+
+---
+
+## Target Business & Technical Impact
+
+- **Bounded Self-Correcting SQL (`Max 3 Iterations`)**: Every query passes AST/token read-only validation, mandatory `dry_run=True` byte-cap enforcement (`MAX_BYTES_BILLED`), anti-join-fan-out verification, and $\mathcal{O}(|C| + |R|)$ numeric grounding before results reach executives.
+- **Fairness-by-Design Continuous Training (CT)**: Protected attributes (`gender`, `senior_citizen`) are excluded from BQML model training features and retained exclusively for post-hoc demographic parity auditing (`max_fpr_gap <= 0.10`, `max_tpr_gap <= 0.12`) before two-click Vertex AI Model Registry promotion.
+- **Gemini 4 Frontier Catalog + Claude Opus 5.5 ROI Modeling**: Defaults to Vertex AI **`gemini-4-hydrogen`** (`location="global"`) with full Gemini 4 family (`hydrogen`, `neon`, `argon`, `carbon`), **Anthropic Claude Opus 5.5**, and legacy Gemini 2.5 support.
+- **Serverless Economics (`$0–$3/mo` Idle)**: Scales to zero on Cloud Run (`min-instances=0`), BigQuery on-demand, GCS BigLake Parquet, named Firestore Native DB, and Cloud Workflows—with an optional Tier-2 Enterprise Terraform upgrade path for Dataplex Universal Catalog and Vertex AI Pipelines.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TB
+  subgraph Client["1. Executive Lakehouse & MLOps Cockpit (React 19 + TypeScript)"]
+    AN["Lakehouse Analyst (NL Query · LoopAgent Rail · Charts · SQL Inspector · .ipynb Export)"]
+    MLUI["Risk, Shapley & Drift CT Cockpit (At-Risk Accounts · Shapley Waterfall · PSI Simulator · CT Gate)"]
+  end
+
+  subgraph Edge["2. Cloud Run Runtime & Guardrails"]
+    API["FastAPI HTTP & SSE Runtime · Strict CSP · Read-Only SQL Guard · Mandatory Dry-Run Byte Cap"]
+    CRIT["Deterministic StatisticalCritic (Anti-Join-Fan-Out · Empty-Slice · Numeric Grounding)"]
+  end
+
+  subgraph Agents["3. Google ADK 2.16 Self-Correcting LoopAgent (Max 3 Iterations)"]
+    CAT["SchemaCatalogAgent (BigQuery INFORMATION_SCHEMA + BigLake + metrics.yaml)"]
+    SQLA["SQLAuthorAgent (GoogleSQL · AI.FORECAST · AI.KEY_DRIVERS · ML.EXPLAIN_PREDICT)"]
+  end
+
+  subgraph Data["4. Open Lakehouse, BQML & Automated CT Plane"]
+    GCS["GCS Apache Parquet Open Lakehouse Files"]
+    BQ["BigQuery + BigLake Dataset (External Parquet + Native Tables + BQML Models)"]
+    FS["Dedicated Firestore Native DB (Drift State, CT Gate & Promotion Ledger)"]
+    WF["Cloud Workflows CT Pipeline (Champion vs Challenger ROC-AUC & Fairness Gate)"]
+    EVAL["Independent Judges: Vertex AI GenAI Eval · Claude Opus 5.5 · Gemini 4"]
+  end
+
+  Client -->|"HTTPS + SSE"| API
+  API --> CAT
+  CAT --> SQLA
+  SQLA -->|"Dry-Run <= MAX_BYTES_BILLED"| BQ
+  GCS -->|"BigLake Parquet"| BQ
+  BQ --> CRIT
+  CRIT -->|"Retry w/ Diagnostic"| SQLA
+  CRIT -->|"Verified Result + .ipynb"| API
+  MLUI -->|"PSI/JS Drift & CT Gate"| API
+  API --> FS
+  API --> WF
+  WF --> BQ
+  API --> EVAL
+```
+
+---
+
+## Included Industry Packs (Real Public Data)
+
+Full third-party licenses and attributions live in [NOTICE](NOTICE).
+
+| Pack ID | Industry & Persona | Real Public Data Sources Curated | Curated Records | BigLake Parquet |
+| :--- | :--- | :--- | :---: | :---: |
+| **`retail_margin_demand`** | Retail & CPG (*VP Merchandising / BI Director*) | **Google BigQuery Public Data — theLook eCommerce** (`Apache 2.0`) | `6,500` order items · `5,092` products · `2,247` weekly KPIs | Yes (`retail_pos_biglake`) |
+| **`saas_churn_shapley_ct`** | Telecom & B2B SaaS (*CRO / Head of MLOps*) | **IBM Telco Customer Churn** (`Apache 2.0`) | `7,043` accounts (`80/20` deterministic train/eval split) | Native + Parquet (`churn_customers`) |
+| **`cfo_variance_iceberg`** | Financial Services & FP&A (*CFO / VP FP&A*) | **SEC EDGAR XBRL Company Facts** (*US Gov Public Domain*, 8 public issuers) | `112` quarterly SEC 10-Q/10-K filings (`2022–2026`) | Yes (`cfo_edgar_filings_biglake`) |
+
+---
+
+## Project Structure
+
+```text
+solutions/lakehouse-mlops/
+├── NOTICE                              # Public dataset licenses & attributions
+├── .env.example                        # Local runtime configuration template
+├── deploy/cloudrun.env.example         # Cloud Run deployment configuration template
+├── backend/
+│   ├── requirements.txt                # Direct Python dependencies (ADK 2.16, PyArrow, BQ, FastAPI)
+│   ├── app/
+│   │   ├── core/
+│   │   │   ├── models.py               # Domain contracts & fail-closed MLOps CT / LoopAgent FSMs
+│   │   │   ├── sql_guard.py            # AST/token read-only GoogleSQL validator & dry-run byte cap
+│   │   │   ├── sql_critic.py           # Anti-join-fan-out detector & O(|C|+|R|) numeric verifier
+│   │   │   ├── drift_metrics.py        # O(B) PSI / JS drift detector, simulator & fairness gate
+│   │   │   ├── config.py               # Runtime settings, Gemini 4 + Claude Opus 5.5 catalog
+│   │   │   ├── pricing.py              # Per-query cost & Tier-1 vs. Tier-2 Monthly TCO/ROI modeler
+│   │   │   └── attribution.py          # Resource naming & FinOps attribution helpers
+│   │   └── packs/loader.py             # Declarative pack.yaml / metrics.yaml / SHA-256 MANIFEST loader
+│   └── tests/                          # Offline TDD unit tests (FSM, SQL guard, critic, drift, packs)
+├── packs/
+│   ├── retail_margin_demand/           # pack.yaml + metrics.yaml + corpus (Parquet + JSON + MANIFEST)
+│   ├── saas_churn_shapley_ct/          # pack.yaml + metrics.yaml + corpus (Parquet + JSON + MANIFEST)
+│   └── cfo_variance_iceberg/           # pack.yaml + metrics.yaml + corpus (Parquet + JSON + MANIFEST)
+├── infra/
+│   ├── sql/bigquery_schema.sql         # BigQuery native & BigLake external Parquet DDL
+│   ├── sql/bqml_churn_training.sql     # Fairness-by-design BQML BOOSTED_TREE_CLASSIFIER + Shapley SQL
+│   └── workflows/acc02-ct-retrain.yaml # Champion vs. Challenger CT & equity gate Cloud Workflow
+├── data/releases.json                  # Structured release notes metadata
+└── scripts/fetch_public_datasets.py    # Reproducible live public dataset curator
+```
+
+---
+
+## Quickstart (Local Verification)
+
+```bash
+cd solutions/lakehouse-mlops
+
+# 1. Create an isolated Python virtual environment and install dependencies
+uv venv .venv --python python3
+uv pip install --python .venv/bin/python -r backend/requirements.txt
+
+# 2. Run the offline unit test suite (verifies FSMs, SQL guards, fairness SQL & SHA-256 manifests)
+PYTHONPATH=backend .venv/bin/pytest backend/tests -v
+```

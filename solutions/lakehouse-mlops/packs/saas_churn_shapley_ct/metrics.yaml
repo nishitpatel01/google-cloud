@@ -1,0 +1,19 @@
+pack_id: saas_churn_shapley_ct
+semantic_version: "1.0"
+glossary:
+  annual_arr_usd:
+    formula: "SUM(monthly_charges_usd * 12)"
+    unit: "USD"
+  churn_rate_pct:
+    formula: "SAFE_DIVIDE(SUM(churned), COUNT(*)) * 100"
+    unit: "percent"
+  churned_arr_usd:
+    formula: "SUM(IF(churned = 1, annual_arr_usd, 0.0))"
+    unit: "USD"
+fairness_policy:
+  excluded_training_features: [gender, senior_citizen]
+  post_hoc_audit_attributes: [gender, senior_citizen]
+  max_fpr_gap: 0.10
+  max_tpr_gap: 0.12
+  min_roc_auc: 0.75
+  psi_breach_threshold: 0.20
