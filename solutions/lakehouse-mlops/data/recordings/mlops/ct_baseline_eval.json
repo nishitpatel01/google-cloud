@@ -1,0 +1,48 @@
+{
+  "champion_model": "churn_champion_xgb",
+  "champion_roc_auc": 0.8402,
+  "champion_log_loss": 0.5218,
+  "fairness_audit": {
+    "excluded_training_features": [
+      "gender",
+      "senior_citizen"
+    ],
+    "max_fpr_gap": 0.1405,
+    "max_tpr_gap": 0.1899,
+    "passed": false,
+    "groups": [
+      {
+        "attribute": "gender",
+        "group": "Male",
+        "sample_count": 691,
+        "positive_rate": 0.1954,
+        "false_positive_rate": 0.0848,
+        "true_positive_rate": 0.5
+      },
+      {
+        "attribute": "gender",
+        "group": "Female",
+        "sample_count": 667,
+        "positive_rate": 0.2009,
+        "false_positive_rate": 0.0959,
+        "true_positive_rate": 0.4495
+      },
+      {
+        "attribute": "senior_citizen",
+        "group": "Non-Senior",
+        "sample_count": 1142,
+        "positive_rate": 0.162,
+        "false_positive_rate": 0.0726,
+        "true_positive_rate": 0.4271
+      },
+      {
+        "attribute": "senior_citizen",
+        "group": "Senior (65+)",
+        "sample_count": 216,
+        "positive_rate": 0.3889,
+        "false_positive_rate": 0.2131,
+        "true_positive_rate": 0.617
+      }
+    ]
+  }
+}

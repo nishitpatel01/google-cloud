@@ -3,14 +3,24 @@
   "solution_name": "Self-Correcting Agentic Lakehouse, BI & MLOps CT",
   "releases": [
     {
+      "version": "0.2.0",
+      "date": "2026-12-07",
+      "stage": "Phase 1 · ADK LoopAgent, BigLake Parquet, BQML Shapley & Drift CT Engines",
+      "highlights": [
+        "Built Google ADK 2.16 Self-Correcting LoopAgent (SchemaCatalogAgent -> SQLAuthorAgent -> StatisticalCriticAgent, max 3 iterations) paired with Single-Shot NL2SQL Baseline and Colab Enterprise .ipynb exporter.",
+        "Added dynamic INFORMATION_SCHEMA + metrics.yaml introspector, dry-run byte-capped read-only BigQuery runner with honest cache_hit telemetry, and AST FinOps label verification across all BigQuery and Vertex AI calls.",
+        "Implemented BQML ML.EXPLAIN_PREDICT Shapley attribution engine, Gemini 4 CSM save-playbook drafter, live PSI/JS drift simulator, and two-click Champion/Challenger CT promotion ledger backed by named Firestore Native DB.",
+        "Verified live on Google Cloud: BigLake external Parquet federation (retail_pos_biglake, cfo_edgar_filings_biglake), AI.FORECAST (TimesFM 2.0) self-correction on Iteration 2, and live BQML churn model training (roc_auc=0.8402) + 25 recorded Shapley explanations."
+      ]
+    },
+    {
       "version": "0.1.0",
       "date": "2026-12-07",
       "stage": "Phase 0 · Foundation & Real Public Data Packs",
       "highlights": [
         "Defined illegal-states-unrepresentable LoopAgent and MLOps Continuous Training (CT) state machines with fail-closed Champion/Challenger promotion gates.",
         "Built strict AST/token read-only GoogleSQL guard, mandatory dry-run byte cap, anti-join-fan-out StatisticalCritic, O(|C|+|R|) narrative numeric verifier, and fairness-by-design PSI/JS drift metrics.",
-        "Curated 3 real public data packs with SHA-256 MANIFEST verification: BigQuery Public Data thelook_ecommerce (BigLake Parquet), IBM Telco Customer Churn (Apache 2.0), and SEC EDGAR XBRL Company Facts (US Gov Public Domain).",
-        "Configured Gemini 4 family default catalog (gemini-4-hydrogen, gemini-4-neon, gemini-4-argon, gemini-4-carbon) plus Anthropic Claude Opus 5.5 and legacy Gemini 2.5 models."
+        "Curated 3 real public data packs with SHA-256 MANIFEST verification: BigQuery Public Data thelook_ecommerce (BigLake Parquet), IBM Telco Customer Churn (Apache 2.0), and SEC EDGAR XBRL Company Facts (US Gov Public Domain)."
       ]
     }
   ]

@@ -1,0 +1,1152 @@
+[
+  {
+    "customer_id": "4424-TKOPW",
+    "contract_type": "Month-to-month",
+    "tenure_months": 2,
+    "monthly_charges_usd": 93.85,
+    "total_charges_usd": 196.75,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.7288,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 820.77,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "2",
+        "attribution": 0.3313,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "196.75",
+        "attribution": 0.153,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "3988-RQIXO",
+    "contract_type": "Month-to-month",
+    "tenure_months": 1,
+    "monthly_charges_usd": 91.3,
+    "total_charges_usd": 91.3,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.7162,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 784.67,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "1",
+        "attribution": 0.3421,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "91.3",
+        "attribution": 0.1606,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "2545-EBUPK",
+    "contract_type": "Month-to-month",
+    "tenure_months": 2,
+    "monthly_charges_usd": 84.05,
+    "total_charges_usd": 186.05,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.7117,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 717.82,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "2",
+        "attribution": 0.3313,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "186.05",
+        "attribution": 0.1537,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "0564-JJHGS",
+    "contract_type": "Month-to-month",
+    "tenure_months": 9,
+    "monthly_charges_usd": 95.5,
+    "total_charges_usd": 829.1,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.7053,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 808.27,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "9",
+        "attribution": 0.256,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "829.1",
+        "attribution": 0.1072,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "7943-RQCHR",
+    "contract_type": "Month-to-month",
+    "tenure_months": 9,
+    "monthly_charges_usd": 94.75,
+    "total_charges_usd": 889.9,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.7039,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 800.33,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "9",
+        "attribution": 0.256,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "889.9",
+        "attribution": 0.1028,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "8414-MYSHR",
+    "contract_type": "Month-to-month",
+    "tenure_months": 5,
+    "monthly_charges_usd": 91.4,
+    "total_charges_usd": 449.75,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.702,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 769.95,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "5",
+        "attribution": 0.2991,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "449.75",
+        "attribution": 0.1347,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "2660-EMUBI",
+    "contract_type": "Month-to-month",
+    "tenure_months": 10,
+    "monthly_charges_usd": 95.35,
+    "total_charges_usd": 898.35,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.702,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 803.23,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "10",
+        "attribution": 0.2452,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "898.35",
+        "attribution": 0.1022,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "6894-LFHLY",
+    "contract_type": "Month-to-month",
+    "tenure_months": 1,
+    "monthly_charges_usd": 75.75,
+    "total_charges_usd": 75.75,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.7018,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 637.94,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "1",
+        "attribution": 0.3421,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "75.75",
+        "attribution": 0.1617,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "1157-BQCUW",
+    "contract_type": "Month-to-month",
+    "tenure_months": 1,
+    "monthly_charges_usd": 74.95,
+    "total_charges_usd": 74.95,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.7013,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 630.75,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "1",
+        "attribution": 0.3421,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "74.95",
+        "attribution": 0.1618,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "7439-DKZTW",
+    "contract_type": "Month-to-month",
+    "tenure_months": 1,
+    "monthly_charges_usd": 80.55,
+    "total_charges_usd": 80.55,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.7009,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 677.49,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "1",
+        "attribution": 0.3421,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "80.55",
+        "attribution": 0.1614,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "5419-JPRRN",
+    "contract_type": "Month-to-month",
+    "tenure_months": 1,
+    "monthly_charges_usd": 101.45,
+    "total_charges_usd": 101.45,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.7007,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 853.03,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "1",
+        "attribution": 0.3421,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "101.45",
+        "attribution": 0.1598,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "device_protection",
+        "feature_value": "",
+        "attribution": -0.1525,
+        "direction": "reduces_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "9300-RENDD",
+    "contract_type": "Month-to-month",
+    "tenure_months": 1,
+    "monthly_charges_usd": 79.95,
+    "total_charges_usd": 79.95,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.7005,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 672.06,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "1",
+        "attribution": 0.3421,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "79.95",
+        "attribution": 0.1614,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "1761-AEZZR",
+    "contract_type": "Month-to-month",
+    "tenure_months": 1,
+    "monthly_charges_usd": 79.55,
+    "total_charges_usd": 79.55,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.7002,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 668.41,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "1",
+        "attribution": 0.3421,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "79.55",
+        "attribution": 0.1614,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "2514-GINMM",
+    "contract_type": "Month-to-month",
+    "tenure_months": 1,
+    "monthly_charges_usd": 79.5,
+    "total_charges_usd": 79.5,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.7002,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 667.99,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "1",
+        "attribution": 0.3421,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "79.5",
+        "attribution": 0.1614,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "8580-AECUZ",
+    "contract_type": "Month-to-month",
+    "tenure_months": 1,
+    "monthly_charges_usd": 79.1,
+    "total_charges_usd": 79.1,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.6999,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 664.35,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "1",
+        "attribution": 0.3421,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "79.1",
+        "attribution": 0.1615,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "5960-WPXQM",
+    "contract_type": "Month-to-month",
+    "tenure_months": 1,
+    "monthly_charges_usd": 79.05,
+    "total_charges_usd": 79.05,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.6999,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 663.93,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "1",
+        "attribution": 0.3421,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "79.05",
+        "attribution": 0.1615,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "4614-NUVZD",
+    "contract_type": "Month-to-month",
+    "tenure_months": 1,
+    "monthly_charges_usd": 81.1,
+    "total_charges_usd": 81.1,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.6984,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 679.68,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "1",
+        "attribution": 0.3421,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "81.1",
+        "attribution": 0.1613,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "7760-OYPDY",
+    "contract_type": "Month-to-month",
+    "tenure_months": 2,
+    "monthly_charges_usd": 80.65,
+    "total_charges_usd": 144.15,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.6978,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 675.33,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "2",
+        "attribution": 0.3313,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "144.15",
+        "attribution": 0.1568,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "9689-PTNPG",
+    "contract_type": "Month-to-month",
+    "tenure_months": 2,
+    "monthly_charges_usd": 80.25,
+    "total_charges_usd": 144.55,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.6975,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 671.69,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "2",
+        "attribution": 0.3313,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "144.55",
+        "attribution": 0.1567,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "4529-CKBCL",
+    "contract_type": "Month-to-month",
+    "tenure_months": 2,
+    "monthly_charges_usd": 80.2,
+    "total_charges_usd": 146.05,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.6974,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 671.18,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "2",
+        "attribution": 0.3313,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "146.05",
+        "attribution": 0.1566,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "9451-LPGOO",
+    "contract_type": "Month-to-month",
+    "tenure_months": 7,
+    "monthly_charges_usd": 86.8,
+    "total_charges_usd": 620.35,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.6959,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 724.85,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "7",
+        "attribution": 0.2775,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "620.35",
+        "attribution": 0.1223,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "7576-OYWBN",
+    "contract_type": "Month-to-month",
+    "tenure_months": 3,
+    "monthly_charges_usd": 76.05,
+    "total_charges_usd": 231.8,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.6951,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 634.35,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "3",
+        "attribution": 0.3206,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "231.8",
+        "attribution": 0.1504,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "4581-SSPWD",
+    "contract_type": "Month-to-month",
+    "tenure_months": 3,
+    "monthly_charges_usd": 75.8,
+    "total_charges_usd": 246.3,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.6947,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 631.9,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "3",
+        "attribution": 0.3206,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "246.3",
+        "attribution": 0.1494,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "7526-BEZQB",
+    "contract_type": "Month-to-month",
+    "tenure_months": 12,
+    "monthly_charges_usd": 96.05,
+    "total_charges_usd": 1148.1,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.6941,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 800.02,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "12",
+        "attribution": 0.2237,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "monthly_charges_usd",
+        "feature_value": "96.05",
+        "attribution": 0.1037,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  },
+  {
+    "customer_id": "1678-FYZOW",
+    "contract_type": "Month-to-month",
+    "tenure_months": 3,
+    "monthly_charges_usd": 79.4,
+    "total_charges_usd": 244.65,
+    "internet_service": "Fiber optic",
+    "tech_support": "No",
+    "churn_probability": 0.6931,
+    "risk_tier": "HIGH",
+    "annual_arr_at_risk_usd": 660.39,
+    "baseline_prediction": -0.0908,
+    "top_attributions": [
+      {
+        "feature": "tenure_months",
+        "feature_value": "3",
+        "attribution": 0.3206,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "payment_method",
+        "feature_value": "Electronic check",
+        "attribution": 0.1665,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "contract_type",
+        "feature_value": "Month-to-month",
+        "attribution": 0.1522,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "total_charges_usd",
+        "feature_value": "244.65",
+        "attribution": 0.1495,
+        "direction": "increases_risk"
+      },
+      {
+        "feature": "internet_service",
+        "feature_value": "Fiber optic",
+        "attribution": 0.1386,
+        "direction": "increases_risk"
+      }
+    ],
+    "recommended_action": "Offer 15% annual contract lock-in incentive + Bundle 90-day complimentary concierge Tech Support"
+  }
+]

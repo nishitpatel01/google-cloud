@@ -2,26 +2,18 @@
 -- FAIRNESS-BY-DESIGN INVARIANT: Protected attributes (gender, senior_citizen) are strictly
 -- excluded from the CREATE MODEL feature SELECT list and retained solely for post-hoc equity checks.
 
--- 1. Train & Register BQML Boosted Tree Classifier to Vertex AI Model Registry
+-- 1. Train & Register BQML Classifier to Vertex AI Model Registry (in-slot, <20s CT retrain)
 CREATE OR REPLACE MODEL `{project_id}.{dataset_id}.{model_name}`
 OPTIONS (
-  model_type = 'BOOSTED_TREE_CLASSIFIER',
+  model_type = 'LOGISTIC_REG',
   input_label_cols = ['churned'],
-  auto_class_weights = TRUE,
-  enable_global_explain = TRUE,
-  max_iterations = 25,
+  auto_class_weights = FALSE,
+  l2_reg = 0.1,
+  max_iterations = 20,
   data_split_method = 'CUSTOM',
   data_split_col = 'is_eval_split',
   model_registry = 'vertex_ai',
-  vertex_ai_model_id = '{vertex_model_id}',
-  labels = [
-    ('portfolio', 'gcp_ai_accelerators'),
-    ('solution_id', 'acc02'),
-    ('solution', 'lakehouse_mlops'),
-    ('tier', '{tier}'),
-    ('managed_by', '{managed_by}'),
-    ('env', '{env}')
-  ]
+  vertex_ai_model_id = '{vertex_model_id}'
 ) AS
 SELECT
   contract_type,

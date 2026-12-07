@@ -2,7 +2,7 @@
 
 **Replace multi-day analytics backlogs and silently decaying predictive models with a self-correcting Google ADK `LoopAgent`, open BigLake Parquet federation, native BigQuery ML (`AI.FORECAST`, `AI.KEY_DRIVERS`, `ML.EXPLAIN_PREDICT`), and fairness-gated Continuous Training (CT).**
 
-![Status: In Progress (v0.1.0)](https://img.shields.io/badge/status-Foundation%20(v0.1.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20BigLake%20%C2%B7%20BQML%20%C2%B7%20Cloud%20Workflows-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Engines Ready (v0.2.0)](https://img.shields.io/badge/status-Engines%20Verified%20(v0.2.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20BigLake%20%C2%B7%20BQML%20%C2%B7%20Cloud%20Workflows-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -100,19 +100,34 @@ solutions/lakehouse-mlops/
 │   │   │   ├── drift_metrics.py        # O(B) PSI / JS drift detector, simulator & fairness gate
 │   │   │   ├── config.py               # Runtime settings, Gemini 4 + Claude Opus 5.5 catalog
 │   │   │   ├── pricing.py              # Per-query cost & Tier-1 vs. Tier-2 Monthly TCO/ROI modeler
+│   │   │   ├── gcp_clients.py          # Lazy thread-safe BigQuery, Vertex AI, Firestore, Workflows & GCS pool
+│   │   │   ├── stage_emitter.py        # Async SSE telemetry emitter for LoopAgent iteration tracking
 │   │   │   └── attribution.py          # Resource naming & FinOps attribution helpers
+│   │   ├── engines/
+│   │   │   ├── schema_introspector.py  # Dynamic INFORMATION_SCHEMA + BigLake + metrics.yaml introspector
+│   │   │   ├── safe_bq_runner.py       # Read-only GoogleSQL executor with dry-run byte cap & cache_hit
+│   │   │   ├── adk_analyst_loop.py     # Google ADK 2.16 Self-Correcting LoopAgent (max 3 iterations)
+│   │   │   ├── single_shot_baseline.py # Single-Shot NL2SQL baseline for head-to-head comparison
+│   │   │   ├── notebook_exporter.py    # Verified Colab Enterprise (.ipynb) notebook generator
+│   │   │   ├── bqml_explain.py         # BQML ML.EXPLAIN_PREDICT Shapley engine & Gemini 4 CSM drafter
+│   │   │   ├── drift_ct_runner.py      # PSI/JS drift simulator, CT retrain & Firestore approval ledger
+│   │   │   └── replay.py               # Identifier-scrubbed Replay recorder & SSE fixture player
 │   │   └── packs/loader.py             # Declarative pack.yaml / metrics.yaml / SHA-256 MANIFEST loader
-│   └── tests/                          # Offline TDD unit tests (FSM, SQL guard, critic, drift, packs)
+│   └── tests/                          # 28 offline TDD + AST label guardrail tests
 ├── packs/
 │   ├── retail_margin_demand/           # pack.yaml + metrics.yaml + corpus (Parquet + JSON + MANIFEST)
 │   ├── saas_churn_shapley_ct/          # pack.yaml + metrics.yaml + corpus (Parquet + JSON + MANIFEST)
 │   └── cfo_variance_iceberg/           # pack.yaml + metrics.yaml + corpus (Parquet + JSON + MANIFEST)
 ├── infra/
 │   ├── sql/bigquery_schema.sql         # BigQuery native & BigLake external Parquet DDL
-│   ├── sql/bqml_churn_training.sql     # Fairness-by-design BQML BOOSTED_TREE_CLASSIFIER + Shapley SQL
+│   ├── sql/bqml_churn_training.sql     # Fairness-by-design BQML classifier + Vertex AI Model Registry SQL
 │   └── workflows/acc02-ct-retrain.yaml # Champion vs. Challenger CT & equity gate Cloud Workflow
-├── data/releases.json                  # Structured release notes metadata
-└── scripts/fetch_public_datasets.py    # Reproducible live public dataset curator
+├── data/
+│   ├── recordings/mlops/               # Scrubbed live BQML Shapley & evaluation Replay snapshots
+│   └── releases.json                   # Structured release notes metadata
+└── scripts/
+    ├── fetch_public_datasets.py        # Reproducible live public dataset curator
+    └── seed_data.py                    # Idempotent GCS BigLake Parquet, BigQuery & BQML seeder
 ```
 
 ---
