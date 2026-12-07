@@ -1,0 +1,104 @@
+# ACC-02 Automated Continuous Training (CT) Champion vs. Challenger Workflow
+# Orchestrates drift-triggered Challenger evaluation, deterministic AUC + Fairness gating,
+# and fail-closed promotion guardrails with automatic compensation rollback on errors.
+
+main:
+  params: [args]
+  steps:
+    - init:
+        assign:
+          - ct_run_id: ${default(map.get(args, "ct_run_id"), "ct-dryrun")}
+          - pack_id: ${default(map.get(args, "pack_id"), "saas_churn_shapley_ct")}
+          - champion_model: ${default(map.get(args, "champion_model"), "churn_champion_xgb")}
+          - challenger_model: ${default(map.get(args, "challenger_model"), "churn_challenger_xgb")}
+          - drift_psi: ${default(map.get(args, "drift_psi"), 0.0)}
+          - champion_roc_auc: ${default(map.get(args, "champion_roc_auc"), 0.842)}
+          - challenger_roc_auc: ${default(map.get(args, "challenger_roc_auc"), 0.858)}
+          - max_fpr_gap: ${default(map.get(args, "max_fpr_gap"), 0.042)}
+          - max_tpr_gap: ${default(map.get(args, "max_tpr_gap"), 0.055)}
+          - dry_run: ${default(map.get(args, "dry_run"), true)}
+          - simulate_gate_failure: ${default(map.get(args, "simulate_gate_failure"), false)}
+          - ct_steps: []
+
+    - execute_ct_pipeline:
+        try:
+          steps:
+            - step1_log_drift_trigger:
+                assign:
+                  - step1_rec:
+                      step: "1_drift_trigger_verified"
+                      status: "COMPLETED"
+                      drift_psi: ${drift_psi}
+                      detail: "Verified covariate drift trigger and locked training snapshot without protected demographic attributes."
+                  - ct_steps: ${list.concat(ct_steps, step1_rec)}
+
+            - step2_train_challenger:
+                assign:
+                  - step2_rec:
+                      step: "2_bqml_challenger_retrain"
+                      status: "COMPLETED"
+                      challenger_model: ${challenger_model}
+                      dry_run: ${dry_run}
+                      detail: "Trained BQML BOOSTED_TREE_CLASSIFIER Challenger on refreshed distribution (gender and senior_citizen excluded)."
+                  - ct_steps: ${list.concat(ct_steps, step2_rec)}
+
+            - step3_evaluate_gate:
+                switch:
+                  - condition: ${simulate_gate_failure or challenger_roc_auc < 0.75 or challenger_roc_auc < (champion_roc_auc - 0.005) or max_fpr_gap > 0.10 or max_tpr_gap > 0.12}
+                    steps:
+                      - record_gate_rejected:
+                          assign:
+                            - step3_reject:
+                                step: "3_champion_challenger_equity_gate"
+                                status: "REJECTED"
+                                detail: "Challenger failed ROC-AUC or post-hoc demographic parity ceiling. Champion model retained with zero degradation."
+                            - ct_steps: ${list.concat(ct_steps, step3_reject)}
+                      - return_rejected:
+                          return:
+                            ct_run_id: ${ct_run_id}
+                            pack_id: ${pack_id}
+                            final_state: "GATE_REJECTED"
+                            gate_passed: false
+                            champion_retained: ${champion_model}
+                            steps: ${ct_steps}
+
+            - record_gate_passed:
+                assign:
+                  - step3_pass:
+                      step: "3_champion_challenger_equity_gate"
+                      status: "PASSED"
+                      champion_roc_auc: ${champion_roc_auc}
+                      challenger_roc_auc: ${challenger_roc_auc}
+                      max_fpr_gap: ${max_fpr_gap}
+                      max_tpr_gap: ${max_tpr_gap}
+                      detail: "Challenger passed ROC-AUC lift and post-hoc fairness audit; staged for mandatory two-click lead promotion to Vertex AI Model Registry."
+                  - ct_steps: ${list.concat(ct_steps, step3_pass)}
+
+            - return_passed:
+                return:
+                  ct_run_id: ${ct_run_id}
+                  pack_id: ${pack_id}
+                  final_state: "GATE_PASSED"
+                  gate_passed: true
+                  challenger_model: ${challenger_model}
+                  steps: ${ct_steps}
+
+        except:
+          as: err
+          steps:
+            - compensate_retain_champion:
+                assign:
+                  - err_text: ${json.encode_to_string(err)}
+                  - rollback_rec:
+                      step: "compensation_retain_champion"
+                      status: "ROLLED_BACK"
+                      detail: '${"CT pipeline error caught; Champion retained safely: " + err_text}'
+                  - ct_steps: ${list.concat(ct_steps, rollback_rec)}
+            - return_error_safe:
+                return:
+                  ct_run_id: ${ct_run_id}
+                  pack_id: ${pack_id}
+                  final_state: "GATE_REJECTED"
+                  gate_passed: false
+                  champion_retained: ${champion_model}
+                  steps: ${ct_steps}

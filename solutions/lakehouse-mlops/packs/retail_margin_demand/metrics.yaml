@@ -1,0 +1,20 @@
+pack_id: retail_margin_demand
+semantic_version: "1.0"
+glossary:
+  gross_margin_usd:
+    formula: "SUM(sale_price_usd - unit_cost_usd)"
+    grain: "order_item_id"
+    notes: "Filter order_status = 'Complete' for realized margin; exclude Returned/Cancelled items unless calculating return leakage."
+  gross_margin_pct:
+    formula: "SAFE_DIVIDE(SUM(gross_margin_usd), SUM(sale_price_usd)) * 100"
+    unit: "percent"
+  promo_discount_usd:
+    formula: "SUM(GREATEST(0.0, retail_price_usd - sale_price_usd))"
+    unit: "USD"
+  return_rate_pct:
+    formula: "SAFE_DIVIDE(COUNTIF(order_status = 'Returned'), COUNT(*)) * 100"
+    unit: "percent"
+join_rules:
+  - "retail_order_items.product_id -> retail_products.product_id is N:1 (unique product_id in retail_products)."
+  - "retail_order_items.center_id -> retail_distribution_centers.center_id is N:1 (unique center_id)."
+  - "Never join retail_order_items to retail_weekly_kpis directly (causes N:M fan-out); aggregate inside CTEs first."

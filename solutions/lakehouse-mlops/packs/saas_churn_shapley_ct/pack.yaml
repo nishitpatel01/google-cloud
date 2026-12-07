@@ -1,0 +1,65 @@
+pack_id: saas_churn_shapley_ct
+title: Telecom & B2B SaaS Churn Shapley Explainability & Automated CT
+industry: Telecom & B2B SaaS
+persona: Chief Revenue Officer / Head of MLOps
+tagline: Predict account churn with BigQuery ML BOOSTED_TREE_CLASSIFIER + ML.EXPLAIN_PREDICT Shapley waterfalls, monitor live PSI covariate drift, and gate automated Challenger retrains on ROC-AUC and demographic fairness.
+manual_baseline_cost_usd: 500.0
+manual_baseline_hours: 6.0
+public_data_badge: "100% Real Public Data (IBM Telco Customer Churn — Apache 2.0 · 7,043 Accounts · Fairness-by-Design)"
+real_public_share_pct: 100.0
+uses_biglake_parquet: false
+supports_mlops_ct: true
+primary_tables:
+  - churn_customers
+  - ct_model_audit
+
+questions:
+  - question_id: chn_q01
+    title: ARR at Risk by Contract Type & Internet Tier
+    question: "Break down total Annual Recurring Revenue (ARR), churn rate %, and churned ARR across contract types and internet service tiers."
+    category: arr_risk
+    expected_sql_features: [SELECT, GROUP BY, SAFE_DIVIDE, ORDER BY]
+    expected_chart_type: bar
+    fanout_trap: false
+    manual_minutes_saved: 240
+    reference_notes: "Query churn_customers grouped by contract_type and internet_service computing account_count, total_arr_usd, churn_rate_pct, and churned_arr_usd."
+
+  - question_id: chn_q02
+    title: Tenure Cohort Survival & High-Charge Risk Curve
+    question: "Analyze churn rate % and average monthly charges across customer tenure cohorts (0-6m, 7-12m, 13-24m, 25-48m, 49m+) to pinpoint early-lifecycle cliff risk."
+    category: cohort_analysis
+    expected_sql_features: [CASE, GROUP BY, SAFE_DIVIDE, ORDER BY]
+    expected_chart_type: bar
+    fanout_trap: false
+    manual_minutes_saved: 300
+    reference_notes: "Bucket tenure_months using CASE WHEN and compute accounts, churn_rate_pct, avg_monthly_charges_usd, and churned_arr_usd."
+
+  - question_id: chn_q03
+    title: Key Drivers of Account Churn (AI.KEY_DRIVERS)
+    question: "Use BigQuery AI.KEY_DRIVERS to rank the commercial and support segments contributing the largest unexpected churned ARR."
+    category: key_drivers
+    expected_sql_features: [AI.KEY_DRIVERS, dimension_cols, interest_label_col]
+    expected_chart_type: bar
+    fanout_trap: false
+    manual_minutes_saved: 360
+    reference_notes: "Run AI.KEY_DRIVERS over churn_customers with metric_col => 'annual_arr_usd', dimension_cols => ['contract_type', 'internet_service', 'tech_support', 'payment_method'], interest_label_col => 'is_churned', top_k => 8."
+
+  - question_id: chn_q04
+    title: Support & Security Add-On Retention Lift (Anti-Fan-Out Cohort Join)
+    question: "Compare churn rates and average ARR for Fiber Optic customers with vs. without Tech Support and Online Security without distorting total ARR."
+    category: fanout_defense
+    expected_sql_features: [WITH, GROUP BY, SAFE_DIVIDE]
+    expected_chart_type: bar
+    fanout_trap: true
+    manual_minutes_saved: 270
+    reference_notes: "Filter internet_service = 'Fiber optic' and group by tech_support and online_security; keep totals faithful to base churn_customers rows."
+
+  - question_id: chn_q05
+    title: Payment Method & Paperless Billing Friction Audit
+    question: "Rank payment methods by churn rate % and churned ARR to identify high-friction billing channels for proactive autopay incentives."
+    category: billing_audit
+    expected_sql_features: [SELECT, GROUP BY, SAFE_DIVIDE, ORDER BY]
+    expected_chart_type: bar
+    fanout_trap: false
+    manual_minutes_saved: 240
+    reference_notes: "Group churn_customers by payment_method and paperless_billing, ordering by churned_arr_usd DESC."

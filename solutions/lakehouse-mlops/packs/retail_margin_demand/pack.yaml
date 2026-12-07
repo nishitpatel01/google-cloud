@@ -1,0 +1,68 @@
+pack_id: retail_margin_demand
+title: Retail & CPG Margin Erosion & SKU Demand Forecasting
+industry: Retail & CPG
+persona: VP Merchandising / BI Director
+tagline: Unify BigLake Parquet POS tables with product costs and US distribution hubs to diagnose gross margin compression with AI.KEY_DRIVERS and forecast 8-week demand with AI.FORECAST (TimesFM 2.0).
+manual_baseline_cost_usd: 420.0
+manual_baseline_hours: 5.5
+public_data_badge: "100% Real Public Data (BigQuery Public Data: theLook eCommerce — Apache 2.0 · BigLake Parquet)"
+real_public_share_pct: 100.0
+uses_biglake_parquet: true
+supports_mlops_ct: false
+primary_tables:
+  - retail_pos_biglake
+  - retail_order_items
+  - retail_products
+  - retail_distribution_centers
+  - retail_weekly_kpis
+
+questions:
+  - question_id: ret_q01
+    title: Category Gross Margin & Promo Discount Decomposition
+    question: "Which product categories generated the highest revenue and where did gross margin % compress the most across completed orders?"
+    category: margin_analytics
+    expected_sql_features: [SELECT, GROUP BY, SAFE_DIVIDE, ORDER BY]
+    expected_chart_type: bar
+    fanout_trap: false
+    manual_minutes_saved: 240
+    reference_notes: "Query retail_order_items (or BigLake retail_pos_biglake) filtering order_status = 'Complete', computing revenue, gross_margin_usd, gross_margin_pct = SAFE_DIVIDE(SUM(gross_margin_usd), SUM(sale_price_usd)) * 100, and promo_discount_usd by category."
+
+  - question_id: ret_q02
+    title: Regional Margin & Return-Rate Attribution (Join Fan-Out Trap)
+    question: "Compare gross margin dollars, promo discounts, and return rates across US distribution regions by joining order items with distribution centers without double-counting revenue."
+    category: fanout_defense
+    expected_sql_features: [WITH, JOIN, GROUP BY, SAFE_DIVIDE]
+    expected_chart_type: bar
+    fanout_trap: true
+    manual_minutes_saved: 300
+    reference_notes: "Tests anti-join-fan-out discipline: pre-aggregate or join 1:1 on center_id to retail_distribution_centers so SUM(sale_price_usd) matches base fact totals within 1%."
+
+  - question_id: ret_q03
+    title: 8-Week Category Revenue Forecast (AI.FORECAST · TimesFM 2.0)
+    question: "Forecast the next 8 weeks of total weekly retail revenue with 95% prediction intervals using BigQuery AI.FORECAST (TimesFM 2.0)."
+    category: forecast
+    expected_sql_features: [AI.FORECAST, output_historical_time_series, horizon]
+    expected_chart_type: line_forecast
+    fanout_trap: false
+    manual_minutes_saved: 420
+    reference_notes: "Use AI.FORECAST over aggregated weekly revenue from retail_weekly_kpis with data_col => 'weekly_revenue_usd', timestamp_col => 'week_ts', horizon => 8, confidence_level => 0.95, output_historical_time_series => TRUE."
+
+  - question_id: ret_q04
+    title: Key Drivers of Recent vs. Prior Gross Margin Shift (AI.KEY_DRIVERS)
+    question: "Use BigQuery AI.KEY_DRIVERS to identify which region and category segments drove the largest unexpected gross margin shift in the latest half-year versus the prior period."
+    category: key_drivers
+    expected_sql_features: [AI.KEY_DRIVERS, dimension_cols, interest_label_col]
+    expected_chart_type: bar
+    fanout_trap: false
+    manual_minutes_saved: 360
+    reference_notes: "Use AI.KEY_DRIVERS over retail_weekly_kpis with metric_col => 'gross_margin_usd', dimension_cols => ['region', 'category'], interest_label_col => 'is_recent_period', top_k => 8."
+
+  - question_id: ret_q05
+    title: Top Brand Margin Efficiency & Return Leakage Audit
+    question: "Identify the top 10 brands by completed revenue alongside their gross margin %, average promo discount, and return rate to pinpoint discount leakage."
+    category: brand_audit
+    expected_sql_features: [SELECT, GROUP BY, HAVING, SAFE_DIVIDE, LIMIT]
+    expected_chart_type: bar
+    fanout_trap: false
+    manual_minutes_saved: 270
+    reference_notes: "Aggregate retail_order_items by brand (HAVING COUNT(*) >= 20), reporting revenue_usd, gross_margin_pct, avg_discount_usd, and return_rate_pct."

@@ -1,0 +1,22 @@
+{
+  "pack_id": "saas_churn_shapley_ct",
+  "generated_at_utc": "2026-12-07T16:04:22Z",
+  "sources": [
+    {
+      "name": "IBM Telco Customer Churn Sample Dataset",
+      "url": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv",
+      "license": "Apache License 2.0",
+      "data_origin": "REAL_PUBLIC"
+    }
+  ],
+  "record_counts": {
+    "churn_customers": 7043,
+    "train_split": 5685,
+    "eval_split": 1358
+  },
+  "files": {
+    "churn_baseline_stats.json": "b12faf826e6bb803840493b29465215a8b49b70bd7b15862ac7c38d4c8eef9d2",
+    "churn_customers.parquet": "f12ffd6d6768350dc6239af56b15918cc32ef73a0d47c4e7c8d52623ea5280da",
+    "churn_eval_sample.json": "ce0078126b41bc625d46db6fbf4e32755790a2f26bd0458b9458a82a57f6d49e"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "pack_id": "cfo_variance_iceberg",
+  "generated_at_utc": "2026-12-07T16:04:26Z",
+  "sources": [
+    {
+      "name": "SEC EDGAR XBRL Company Facts API",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/",
+      "license": "U.S. Government Works \u2014 Public Domain",
+      "data_origin": "REAL_PUBLIC_WITH_PLAN_BRIDGE"
+    }
+  ],
+  "record_counts": {
+    "cfo_quarterly_variance": 112,
+    "issuers": 8
+  },
+  "files": {
+    "cfo_quarterly_variance.json": "a128d310cb411b640dd455eb202d032cfab4f6e0fde0bcef3e99e834e9d8327f",
+    "cfo_quarterly_variance.parquet": "30f9db988b29c3eb687f7f8aec5b40f0e7139665cdbc8e7d15faf1670c63db16"
+  }
+}

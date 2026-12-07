@@ -1,0 +1,65 @@
+pack_id: cfo_variance_iceberg
+title: Corporate FP&A P&L Variance & Open BigLake Parquet Audit
+industry: Financial Services & Corporate FP&A
+persona: CFO / VP FP&A
+tagline: Run dry-run verified quarterly P&L variance bridges across open SEC EDGAR BigLake Parquet filings with AI.KEY_DRIVERS and deterministic zero-hallucinated-total verification.
+manual_baseline_cost_usd: 480.0
+manual_baseline_hours: 6.0
+public_data_badge: "Real Public SEC EDGAR XBRL Filings (US Gov Public Domain · BigLake Parquet · Plan Targets Modeled)"
+real_public_share_pct: 90.0
+uses_biglake_parquet: true
+supports_mlops_ct: false
+primary_tables:
+  - cfo_edgar_filings_biglake
+  - cfo_quarterly_variance
+
+questions:
+  - question_id: cfo_q01
+    title: Latest Fiscal Year Revenue & Operating Income Variance Bridge
+    question: "Build a quarterly revenue and operating income actual-vs-plan variance bridge by company for the most recent complete fiscal year across the open BigLake SEC filings."
+    category: variance_bridge
+    expected_sql_features: [SELECT, GROUP BY, SUM, ORDER BY]
+    expected_chart_type: waterfall
+    fanout_trap: false
+    manual_minutes_saved: 360
+    reference_notes: "Query cfo_quarterly_variance (or cfo_edgar_filings_biglake) for the latest full fiscal year with 4 quarters, reporting actual_revenue_usd_m, plan_revenue_usd_m, revenue_variance_usd_m, and operating_margin_pct."
+
+  - question_id: cfo_q02
+    title: Sector Operating Margin Expansion vs. Compression (Anti-Fan-Out)
+    question: "Compare average gross margin %, operating margin %, and total operating income across Cloud & AI Tech, Omnichannel Retail, and Consumer Goods without double-counting quarterly filings."
+    category: fanout_defense
+    expected_sql_features: [WITH, GROUP BY, SAFE_DIVIDE]
+    expected_chart_type: bar
+    fanout_trap: true
+    manual_minutes_saved: 300
+    reference_notes: "Aggregate cfo_quarterly_variance by sector and fiscal_year using weighted margin SAFE_DIVIDE(SUM(operating_income_usd_m), SUM(revenue_usd_m)) * 100."
+
+  - question_id: cfo_q03
+    title: Key Drivers of YoY Operating Income Expansion (AI.KEY_DRIVERS)
+    question: "Use BigQuery AI.KEY_DRIVERS to identify which sectors and issuers drove the largest unexpected operating income growth in the latest year versus the prior year."
+    category: key_drivers
+    expected_sql_features: [AI.KEY_DRIVERS, dimension_cols, interest_label_col]
+    expected_chart_type: bar
+    fanout_trap: false
+    manual_minutes_saved: 360
+    reference_notes: "Run AI.KEY_DRIVERS on cfo_quarterly_variance with metric_col => 'operating_income_usd_m', dimension_cols => ['sector', 'ticker'], interest_label_col => 'is_latest_year', top_k => 8."
+
+  - question_id: cfo_q04
+    title: 4-Quarter Portfolio Revenue Forecast (AI.FORECAST · TimesFM 2.0)
+    question: "Forecast the next 4 quarters of combined portfolio revenue ($M) with 95% prediction intervals using BigQuery AI.FORECAST (TimesFM 2.0)."
+    category: forecast
+    expected_sql_features: [AI.FORECAST, output_historical_time_series, horizon]
+    expected_chart_type: line_forecast
+    fanout_trap: false
+    manual_minutes_saved: 420
+    reference_notes: "Aggregate quarterly revenue_usd_m by period_end across quarters with complete company coverage and call AI.FORECAST with horizon => 4, confidence_level => 0.95, output_historical_time_series => TRUE."
+
+  - question_id: cfo_q05
+    title: Gross Margin vs. OPEX Leverage Ranking by Issuer
+    question: "Rank all tracked public issuers by latest-4-quarter gross margin %, OPEX-to-revenue %, and operating income variance ($M)."
+    category: margin_audit
+    expected_sql_features: [WITH, ROW_NUMBER, GROUP BY, SAFE_DIVIDE]
+    expected_chart_type: bar
+    fanout_trap: false
+    manual_minutes_saved: 300
+    reference_notes: "Select the latest 4 quarters per ticker via ROW_NUMBER() OVER (PARTITION BY ticker ORDER BY period_end DESC) and compute weighted gross_margin_pct, opex_pct, and operating_income_variance_usd_m."

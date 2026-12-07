@@ -1,0 +1,82 @@
+[
+  {
+    "center_id": 1,
+    "center_name": "Memphis TN",
+    "region": "South",
+    "latitude": 35.1174,
+    "longitude": -89.9711,
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "center_id": 2,
+    "center_name": "Chicago IL",
+    "region": "Midwest",
+    "latitude": 41.8369,
+    "longitude": -87.6847,
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "center_id": 3,
+    "center_name": "Houston TX",
+    "region": "South",
+    "latitude": 29.7604,
+    "longitude": -95.3698,
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "center_id": 4,
+    "center_name": "Los Angeles CA",
+    "region": "West",
+    "latitude": 34.05,
+    "longitude": -118.25,
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "center_id": 5,
+    "center_name": "New Orleans LA",
+    "region": "South",
+    "latitude": 29.95,
+    "longitude": -90.0667,
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "center_id": 6,
+    "center_name": "Port Authority of New York/New Jersey NY/NJ",
+    "region": "Northeast",
+    "latitude": 40.634,
+    "longitude": -73.7834,
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "center_id": 7,
+    "center_name": "Philadelphia PA",
+    "region": "Northeast",
+    "latitude": 39.95,
+    "longitude": -75.1667,
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "center_id": 8,
+    "center_name": "Mobile AL",
+    "region": "South",
+    "latitude": 30.6944,
+    "longitude": -88.0431,
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "center_id": 9,
+    "center_name": "Charleston SC",
+    "region": "South",
+    "latitude": 32.7833,
+    "longitude": -79.9333,
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "center_id": 10,
+    "center_name": "Savannah GA",
+    "region": "South",
+    "latitude": 32.0167,
+    "longitude": -81.1167,
+    "data_origin": "REAL_PUBLIC"
+  }
+]

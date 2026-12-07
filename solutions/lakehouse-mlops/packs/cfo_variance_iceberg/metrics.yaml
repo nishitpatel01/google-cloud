@@ -1,0 +1,19 @@
+pack_id: cfo_variance_iceberg
+semantic_version: "1.0"
+glossary:
+  gross_margin_pct:
+    formula: "SAFE_DIVIDE(SUM(gross_profit_usd_m), SUM(revenue_usd_m)) * 100"
+    unit: "percent"
+    notes: "Always use revenue-weighted ratio (SUM/SUM), never unweighted AVG of quarterly percentages."
+  operating_margin_pct:
+    formula: "SAFE_DIVIDE(SUM(operating_income_usd_m), SUM(revenue_usd_m)) * 100"
+    unit: "percent"
+  revenue_variance_usd_m:
+    formula: "SUM(revenue_usd_m - plan_revenue_usd_m)"
+    unit: "USD Millions"
+  operating_income_variance_usd_m:
+    formula: "SUM(operating_income_usd_m - plan_operating_income_usd_m)"
+    unit: "USD Millions"
+audit_rules:
+  - "All actual revenue, COGS, gross profit, and operating income figures originate from SEC EDGAR XBRL Company Facts (US Gov Public Domain)."
+  - "Every monetary figure in CFO executive narratives must match returned SQL query cells within 2% rounding tolerance."
