@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars (git-ignored) and fill in your Google Cloud project values.
+
+project_id      = "your-gcp-project-id"
+region          = "us-central1"
+bq_location     = "US"
+app_env         = "demo"
+container_image = "us-central1-docker.pkg.dev/your-gcp-project-id/acc02-lakehouse-mlops/lakehouse-mlops:v0.6.0"
+
+# Recommended: keep access_mode = "iap" and allowlist your user or group
+access_mode = "iap"
+iap_members = ["user:admin@example.com"]
+
+# Optional zero-credential public Replay sandbox
+deploy_replay_service = true
+
+# Tier-2 Enterprise toggle (set true for warm Cloud Run min_instances=1 + Dataplex Universal Catalog API)
+enable_enterprise_scale = false

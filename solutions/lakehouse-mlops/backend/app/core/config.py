@@ -149,7 +149,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_version: str = "0.5.0"
+    app_version: str = "0.6.0"
     demo_mode: Literal["replay", "live"] = "replay"
     gcp_project_id: str = ""
     gcp_region: str = "us-central1"

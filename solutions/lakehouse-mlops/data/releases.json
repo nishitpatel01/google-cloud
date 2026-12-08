@@ -3,6 +3,17 @@
   "solution_name": "Self-Correcting Agentic Lakehouse, BI & MLOps CT",
   "releases": [
     {
+      "version": "0.6.0",
+      "date": "2026-12-08",
+      "stage": "Phase 5 · Production Cloud Run Deployment, Terraform IaC & Model Armor",
+      "highlights": [
+        "Added multi-stage non-root Dockerfile (Node 22 Vite build + Python 3.12-slim appuser), pinned backend/requirements.lock (70 packages), .dockerignore, and .gcloudignore.",
+        "Authored modular Tier-1 Serverless + Tier-2 Enterprise Terraform IaC under infra/terraform/ provisioning Artifact Registry, GCS BigLake Parquet bucket, BigQuery Cloud Resource connection, BigQuery dataset, named Firestore Native DB, fairness-gated CT Cloud Workflow, least-privilege IAM, and dual Cloud Run v2 services.",
+        "Added idempotent operational scripts: scripts/deploy.sh (--dry-run / --yes with automatic Cloud IAP fallback), scripts/provision_model_armor.py, scripts/inventory_resources.sh, and scripts/teardown.sh.",
+        "Deployed and verified both live Cloud Run services (acc02-lakehouse-ui in Live Cloud mode + acc02-lakehouse-replay in zero-credential Replay mode) with Model Armor, Cloud Workflows, BigLake Parquet, BQML Shapley, and 4 verified visual walkthrough screenshots."
+      ]
+    },
+    {
       "version": "0.5.0",
       "date": "2026-12-08",
       "stage": "Phase 4 · Live-Executed Gemini 4 Benchmarks & Zero-Credential Replay Fixtures",
