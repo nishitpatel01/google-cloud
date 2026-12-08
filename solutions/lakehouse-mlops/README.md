@@ -2,7 +2,7 @@
 
 **Replace multi-day analytics backlogs and silently decaying predictive models with a self-correcting Google ADK `LoopAgent`, open BigLake Parquet federation, native BigQuery ML (`AI.FORECAST`, `AI.KEY_DRIVERS`, `ML.EXPLAIN_PREDICT`), and fairness-gated Continuous Training (CT).**
 
-![Status: Benchmarked & Replay Verified (v0.5.0)](https://img.shields.io/badge/status-Benchmarked%20%26%20Replay%20Verified%20(v0.5.0)-34A853.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20BigLake%20%C2%B7%20BQML%20%C2%B7%20Cloud%20Workflows-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Production Ready (v0.6.0)](https://img.shields.io/badge/status-Production%20Ready%20(v0.6.0)-34A853.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20BigLake%20%C2%B7%20BQML%20%C2%B7%20Cloud%20Workflows%20%C2%B7%20Cloud%20Run-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -42,6 +42,30 @@ All 30 benchmark runs (`15` curated questions across `3` real public datasets ×
 
 - **Catching Silent Join Fan-Out (`ret_q02`)**: Single-Shot NL2SQL joined order items directly without `metrics.yaml` pre-aggregation rules, inflating South region gross margin to `$150,856` (`FAILED_SAFE`, `0.400` judge score); the ADK `LoopAgent` pre-aggregated per distribution center and returned the exact `$77,584` margin (`CRITIQUE_PASSED`, `1.000` judge score).
 - **Iteration-2 Self-Correction (`ret_q03` / `ret_q04`)**: When initial `AI.FORECAST` (`TimesFM 2.0`) or `AI.KEY_DRIVERS` syntax triggered a BigQuery validation diagnostic, the bounded `LoopAgent` corrected the GoogleSQL on Iteration 2 and achieved `1.000` composite accuracy.
+
+---
+
+## Application Walkthrough
+
+### 1. Self-Correcting ADK `LoopAgent` & `AI.FORECAST` (`TimesFM 2.0`) (`/`)
+Trace every iteration of the bounded 3-step Google ADK `LoopAgent` (`SchemaCatalogAgent -> SQLAuthorAgent -> Dry-Run Byte Cap -> StatisticalCriticAgent`) as it catches BigQuery diagnostics on Iteration 1, self-corrects on Iteration 2, verifies every figure against returned SQL rows, and exports reproducible Colab Enterprise (`.ipynb`) notebooks.
+
+![Self-Correcting ADK LoopAgent Rail and AI.FORECAST](docs/images/01_analyst_loop.png)
+
+### 2. Churn Risk, BQML Shapley Explainability & Fairness-Gated Drift CT (`/mlops`)
+Inspect per-account `ML.EXPLAIN_PREDICT` Shapley drivers from real IBM Telco Customer Churn data (trained with `gender` and `senior_citizen` strictly excluded), draft Gemini 4 CSM save playbooks, inject live PSI/JS covariate drift shocks, and enforce fail-closed two-click Lead Approve -> Vertex AI Model Registry promotion.
+
+![BQML Shapley Explainability, Live PSI Drift Simulator, and CT Promotion Gate](docs/images/02_mlops_shapley_drift_ct.png)
+
+### 3. Head-to-Head AI Comparison: Catching 1:N Join Fan-Out (`/compare`)
+Contrast a naive **Single-Shot NL2SQL Baseline** against the **ADK 2.16 Self-Correcting LoopAgent** on identical lakehouse queries—exposing how single-shot SQL inflates regional gross margin (`$150,856`, `FAILED_SAFE`, Judge `40%`) while the LoopAgent queries BigLake Parquet with pre-aggregated CTEs (`$77,584`, `CRITIQUE_PASSED`, Judge `100%`).
+
+![AI Comparison Lab: Single-Shot Join Fan-Out vs. ADK LoopAgent](docs/images/03_compare_fanout.png)
+
+### 4. Measured Gemini 4 Leaderboard & Tier-1 vs. Tier-2 Monthly TCO Modeler (`/benchmark`)
+Review independent Vertex AI GenAI Evaluation scores across all 30 live-recorded benchmarks (splitting `Engine $` from `Judge $`), model monthly GCP TCO & ROI across all 4 **Gemini 4** models (`gemini-4-hydrogen`, `neon`, `argon`, `carbon`), **Anthropic Claude Opus 5.5**, and legacy Gemini 2.5, and export formula-safe Executive Brief CSVs.
+
+![Measured Gemini 4 Evaluation Leaderboard and Tier-1 vs. Tier-2 TCO Modeler](docs/images/04_benchmarks_tco.png)
 
 ---
 
@@ -105,11 +129,13 @@ Full third-party licenses and attributions live in [NOTICE](NOTICE).
 
 ```text
 solutions/lakehouse-mlops/
+├── Dockerfile                          # Multi-stage non-root container (Node 22 SPA + Python 3.12 UID 10001)
 ├── NOTICE                              # Public dataset licenses & attributions
 ├── .env.example                        # Local runtime configuration template
 ├── deploy/cloudrun.env.example         # Cloud Run deployment configuration template
 ├── backend/
 │   ├── requirements.txt                # Direct Python dependencies (ADK 2.16, PyArrow, BQ, FastAPI)
+│   ├── requirements.lock               # Pinned production container dependencies (70 packages)
 │   ├── app/
 │   │   ├── main.py                     # FastAPI entrypoint, security middleware & safe SPA static mounting
 │   │   ├── api/routes.py               # 18 HTTP & SSE endpoints (/analyze, /compare, /mlops, /ingest, /tco)
@@ -140,7 +166,7 @@ solutions/lakehouse-mlops/
 │   │   │   ├── dlp_guard.py            # Cloud DLP PII redaction + offline deterministic scrubber
 │   │   │   └── dataset_ingestor.py     # CSV/Parquet upload validator, DLP preview & metrics.yaml checker
 │   │   └── packs/loader.py             # Declarative pack.yaml / metrics.yaml / SHA-256 MANIFEST loader
-│   └── tests/                          # 38 offline TDD, API security, AST label & 30-fixture Replay tests
+│   └── tests/                          # 42 offline TDD, API security, AST label, Replay & IaC guardrail tests
 ├── frontend/                           # React 19 + TypeScript Executive Lakehouse & MLOps Cockpit SPA
 │   ├── src/
 │   │   ├── pages/                      # Analyst, Risk & Drift CT, AI Comparison, BYO Data, ROI/TCO & Releases
@@ -155,11 +181,17 @@ solutions/lakehouse-mlops/
 ├── infra/
 │   ├── sql/bigquery_schema.sql         # BigQuery native & BigLake external Parquet DDL
 │   ├── sql/bqml_churn_training.sql     # Fairness-by-design BQML classifier + Vertex AI Model Registry SQL
-│   └── workflows/acc02-ct-retrain.yaml # Champion vs. Challenger CT & equity gate Cloud Workflow
+│   ├── workflows/acc02-ct-retrain.yaml # Champion vs. Challenger CT & equity gate Cloud Workflow
+│   └── terraform/                      # Modular Tier-1 Serverless & Tier-2 Enterprise Terraform IaC
+├── docs/images/                        # Verified README walkthrough screenshots (excluded from container builds)
 ├── data/
 │   ├── recordings/                     # 30 scrubbed live Gemini 4 Replay fixtures + 25 BQML Shapley snapshots
 │   └── releases.json                   # Structured release notes metadata
 └── scripts/
+    ├── deploy.sh                       # Turnkey Cloud Run, BigLake, Firestore, Workflows & Model Armor deployer
+    ├── teardown.sh                     # Safe cleanup (--purge-data optional)
+    ├── inventory_resources.sh          # One-command Cloud Asset Inventory + Model Armor discovery/audit
+    ├── provision_model_armor.py        # Dedicated $0/mo Model Armor guardrail provisioner
     ├── fetch_public_datasets.py        # Reproducible live public dataset curator
     ├── seed_data.py                    # Idempotent GCS BigLake Parquet, BigQuery & BQML seeder
     └── record_live_benchmarks.py       # Reproducible live Gemini 4 + Vertex AI GenAI Eval fixture recorder
@@ -203,4 +235,35 @@ cd frontend && npm install && npm test && npm run build && cd ..
 
 # 4. Launch the interactive Cockpit locally in zero-cost Replay mode
 DEMO_MODE=replay PYTHONPATH=backend .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+---
+
+## Deploying to Google Cloud (< 15 Minutes)
+
+### Option A: Turnkey Script Deployment (Tier-1 Serverless + Optional Replay Sandbox)
+
+```bash
+cd solutions/lakehouse-mlops
+cp deploy/cloudrun.env.example deploy/cloudrun.env   # Set GCP_PROJECT_ID & IAP_MEMBERS
+./scripts/deploy.sh --dry-run                        # Preview APIs, IAM, BigLake, Workflows & Cloud Run plan
+./scripts/deploy.sh --yes                            # Build, seed BigLake/BQ/BQML, provision Model Armor & deploy
+```
+
+### Option B: Modular Terraform IaC (`infra/terraform/`)
+
+```bash
+cd solutions/lakehouse-mlops/infra/terraform
+cp terraform.tfvars.example terraform.tfvars         # Set project_id, container_image & iap_members
+terraform init
+terraform plan                                       # Set enable_enterprise_scale=true for Tier-2 Dataplex & warm Cloud Run
+terraform apply
+```
+
+### Discovery & Clean Teardown
+
+```bash
+GCP_PROJECT_ID=your-gcp-project-id ./scripts/inventory_resources.sh
+./scripts/teardown.sh --dry-run                      # Preview resource deletion
+./scripts/teardown.sh --yes                          # Delete Cloud Run, Workflows, Artifact Repo & SAs (--purge-data for BQ/GCS/Firestore)
 ```
