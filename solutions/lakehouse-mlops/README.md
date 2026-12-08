@@ -2,7 +2,7 @@
 
 **Replace multi-day analytics backlogs and silently decaying predictive models with a self-correcting Google ADK `LoopAgent`, open BigLake Parquet federation, native BigQuery ML (`AI.FORECAST`, `AI.KEY_DRIVERS`, `ML.EXPLAIN_PREDICT`), and fairness-gated Continuous Training (CT).**
 
-![Status: API & Eval Ready (v0.3.0)](https://img.shields.io/badge/status-API%20%26%20Eval%20Ready%20(v0.3.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20BigLake%20%C2%B7%20BQML%20%C2%B7%20Cloud%20Workflows-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Frontend & API Ready (v0.4.0)](https://img.shields.io/badge/status-Frontend%20%26%20API%20Ready%20(v0.4.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20BigLake%20%C2%B7%20BQML%20%C2%B7%20Cloud%20Workflows-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -13,7 +13,7 @@ Enterprise analytics and ML teams face two compounding failures: business stakeh
 | Operational Domain | Analytics / MLOps Bottleneck | Manual Baseline | How the Agentic Lakehouse Solves It |
 | :--- | :--- | :---: | :--- |
 | **Retail & CPG Margin & Demand** | Unifying open BigLake Parquet POS tables with product costs and distribution hubs to diagnose margin compression and forecast SKU demand. | **4–8 hrs** (`$420` / deep-dive) | Runs a bounded 3-iteration ADK `LoopAgent` with mandatory dry-run byte caps, anti-fan-out critique, **`AI.KEY_DRIVERS`**, and **`AI.FORECAST` (`TimesFM 2.0`)**. |
-| **Telecom & B2B SaaS Churn MLOps** | Black-box churn scores lack actionable explanations and silently decay under pricing/usage drift, risking `2–5%` annual ARR. | **6 hrs** (`$500` / audit) | Trains fairness-by-design BQML `BOOSTED_TREE_CLASSIFIER` models registered in Vertex AI, renders **`ML.EXPLAIN_PREDICT`** Shapley waterfalls, tracks PSI/JS drift, and gates Challenger retrains on ROC-AUC and demographic parity. |
+| **Telecom & B2B SaaS Churn MLOps** | Black-box churn scores lack actionable explanations and silently decay under pricing/usage drift, risking `2–5%` annual ARR. | **6 hrs** (`$500` / audit) | Trains fairness-by-design calibrated BQML `LOGISTIC_REG` models registered in Vertex AI, renders **`ML.EXPLAIN_PREDICT`** Shapley waterfalls, tracks PSI/JS drift, and gates Challenger retrains on ROC-AUC and demographic parity. |
 | **Corporate FP&A Variance Bridge** | Multi-quarter P&L variance bridges across open Parquet ERP/filing extracts require strict read-only auditability and zero hallucinated totals. | **6 hrs** (`$480` / bridge) | Queries BigLake Parquet SEC filings with read-only SQL guards and verifies every dollar/percentage figure in executive narratives against exact BigQuery result cells. |
 
 ---
@@ -123,6 +123,13 @@ solutions/lakehouse-mlops/
 │   │   │   └── dataset_ingestor.py     # CSV/Parquet upload validator, DLP preview & metrics.yaml checker
 │   │   └── packs/loader.py             # Declarative pack.yaml / metrics.yaml / SHA-256 MANIFEST loader
 │   └── tests/                          # 36 offline TDD, API security & AST label guardrail tests
+├── frontend/                           # React 19 + TypeScript Executive Lakehouse & MLOps Cockpit SPA
+│   ├── src/
+│   │   ├── pages/                      # Analyst, Risk & Drift CT, AI Comparison, BYO Data, ROI/TCO & Releases
+│   │   ├── components/                 # Shell, LoopAgent Rail, pure SVG Charts/Shapley/Drift, SQL Inspector
+│   │   ├── api/client.ts               # Typed REST + SSE streaming & Colab .ipynb export client
+│   │   └── styles/                     # Strict-CSP Warm Modern Bohemian design tokens & layout CSS
+│   └── tests/frontend.test.ts          # 6 frontend unit, CSV formula-safety & strict-CSP guardrail suites
 ├── packs/
 │   ├── retail_margin_demand/           # pack.yaml + metrics.yaml + corpus (Parquet + JSON + MANIFEST)
 │   ├── saas_churn_shapley_ct/          # pack.yaml + metrics.yaml + corpus (Parquet + JSON + MANIFEST)
@@ -169,6 +176,12 @@ cd solutions/lakehouse-mlops
 uv venv .venv --python python3
 uv pip install --python .venv/bin/python -r backend/requirements.txt
 
-# 2. Run the offline unit test suite (verifies FSMs, SQL guards, fairness SQL & SHA-256 manifests)
+# 2. Run backend unit & security tests
 PYTHONPATH=backend .venv/bin/pytest backend/tests -v
+
+# 3. Install frontend dependencies, verify strict-CSP tests, and build the SPA
+cd frontend && npm install && npm test && npm run build && cd ..
+
+# 4. Launch the interactive Cockpit locally in zero-cost Replay mode
+DEMO_MODE=replay PYTHONPATH=backend .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
