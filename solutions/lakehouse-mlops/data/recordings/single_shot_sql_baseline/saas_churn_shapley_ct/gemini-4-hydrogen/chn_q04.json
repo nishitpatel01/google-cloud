@@ -1,0 +1,227 @@
+{
+  "result": {
+    "run_id": "base-3db5e0d1ee",
+    "pack_id": "saas_churn_shapley_ct",
+    "question_id": "chn_q04",
+    "question": "Compare churn rates and average ARR for Fiber Optic customers with vs. without Tech Support and Online Security without distorting total ARR.",
+    "engine_id": "single_shot_sql_baseline",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "final_status": "CRITIQUE_PASSED",
+    "iterations": [
+      {
+        "iteration": 1,
+        "status": "CRITIQUE_PASSED",
+        "sql": "SELECT CASE WHEN tech_support = 'Yes' AND online_security = 'Yes' THEN 'With Tech Support & Online Security' ELSE 'Without Tech Support & Online Security' END AS service_group, COUNT(*) AS customer_count, AVG(CAST(churned AS INT64)) AS churn_rate, AVG(annual_arr_usd) AS avg_arr_usd, SUM(annual_arr_usd) AS total_arr_usd FROM `your-gcp-project.acc02_lakehouse_mlops.churn_customers` WHERE LOWER(internet_service) = 'fiber optic' GROUP BY service_group ORDER BY service_group",
+        "dry_run_bytes": 283436,
+        "cache_hit": false,
+        "row_count": 2,
+        "critic_passed": true,
+        "diagnostic_feedback": "",
+        "latency_ms": 15185
+      }
+    ],
+    "final_sql": "SELECT CASE WHEN tech_support = 'Yes' AND online_security = 'Yes' THEN 'With Tech Support & Online Security' ELSE 'Without Tech Support & Online Security' END AS service_group, COUNT(*) AS customer_count, AVG(CAST(churned AS INT64)) AS churn_rate, AVG(annual_arr_usd) AS avg_arr_usd, SUM(annual_arr_usd) AS total_arr_usd FROM `your-gcp-project.acc02_lakehouse_mlops.churn_customers` WHERE LOWER(internet_service) = 'fiber optic' GROUP BY service_group ORDER BY service_group",
+    "sql_telemetry": {
+      "sql": "SELECT CASE WHEN tech_support = 'Yes' AND online_security = 'Yes' THEN 'With Tech Support & Online Security' ELSE 'Without Tech Support & Online Security' END AS service_group, COUNT(*) AS customer_count, AVG(CAST(churned AS INT64)) AS churn_rate, AVG(annual_arr_usd) AS avg_arr_usd, SUM(annual_arr_usd) AS total_arr_usd FROM `your-gcp-project.acc02_lakehouse_mlops.churn_customers` WHERE LOWER(internet_service) = 'fiber optic' GROUP BY service_group ORDER BY service_group",
+      "dry_run_bytes_processed": 283436,
+      "bytes_billed": 10485760,
+      "cache_hit": false,
+      "execution_ms": 657,
+      "row_count": 2,
+      "uses_biglake_parquet": false,
+      "bq_scan_cost_usd": 6e-05,
+      "job_id": "a5e93c7b-d429-430b-9eaa-b6b26bd8c906"
+    },
+    "rows": [
+      {
+        "service_group": "With Tech Support & Online Security",
+        "customer_count": 374,
+        "churn_rate": 0.14171122994652416,
+        "avg_arr_usd": 1268.7705882352939,
+        "total_arr_usd": 474520.1999999997
+      },
+      {
+        "service_group": "Without Tech Support & Online Security",
+        "customer_count": 2722,
+        "churn_rate": 0.4570168993387229,
+        "avg_arr_usd": 1074.5380602498167,
+        "total_arr_usd": 2924892.5999999894
+      }
+    ],
+    "chart_spec": {
+      "chart_type": "bar",
+      "title": "Support & Security Add-On Retention Lift (Anti-Fan-Out Cohort Join)",
+      "x_key": "service_group",
+      "y_keys": [
+        "customer_count",
+        "churn_rate",
+        "avg_arr_usd"
+      ],
+      "y_unit": "USD",
+      "lower_bound_key": null,
+      "upper_bound_key": null,
+      "series_type_key": null
+    },
+    "narrative": "Among Fiber Optic customers, those with both Tech Support and Online Security have a substantially lower churn rate (14.17% vs. 45.70%) and a higher average ARR ($1,268.77 vs. $1,074.54) compared to those without both services. However, the group without these services represents the vast majority of the customer base (2,722 vs. 374 customers) and accounts for $2,924,892.60 in total ARR compared to $474,520.20 for the bundled group.",
+    "key_findings": [
+      "Churn rate is over 3x higher for Fiber Optic customers without Tech Support and Online Security (45.70%) than for those with both services (14.17%).",
+      "Average ARR is $194.23 higher for customers with both services ($1,268.77) compared to those without ($1,074.54).",
+      "Customers without both services make up 87.9% of the Fiber Optic cohort (2,722 of 3,096 customers) and generate $2.92M in total ARR versus $474.5K for those with both services."
+    ],
+    "critique": {
+      "passed": true,
+      "empty_slice": false,
+      "join_fanout_detected": false,
+      "fanout_ratio": null,
+      "numeric_groundedness": 1.0,
+      "unverified_numbers": [],
+      "diagnostics": []
+    },
+    "total_latency_ms": 15185,
+    "input_tokens": 575,
+    "output_tokens": 455,
+    "engine_cost_usd": 0.004335,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "sql_correctness": 1.0,
+      "numeric_groundedness": 1.0,
+      "executive_clarity": 1.0,
+      "composite_score": 1.0,
+      "rationale": "sql_correctness: The SQL is a perfect, clean, and optimal solution. It correctly filters for 'Fiber optic' customers and uses a CASE statement to accurately group them into 'With Tech Support & Online Security' vs. 'Without' (meaning not | numeric_groundedness: All figures in the response, including percentages (14.17%, 45.70%), dollar amounts ($1,268.77, $1,074.54, $2,924,892.60, $474,520.20), and customer counts (2,722, 374), are perfectly grounded in and correctly rounded fr | executive_clari",
+      "judge_cost_usd": 0.006499,
+      "judge_latency_ms": 17726
+    },
+    "recorded_at": "2026-12-08T16:08:38Z"
+  },
+  "stages": [
+    {
+      "stage_id": "baseline_sql_gen",
+      "label": "Single-Shot SQL Generation (No Glossary / No Retries)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "baseline_sql",
+      "iteration": 1,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:08:24.562377Z"
+    },
+    {
+      "stage_id": "baseline_sql_gen",
+      "label": "Single-Shot SQL Generation (No Glossary / No Retries)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "baseline_sql",
+      "iteration": 1,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 6873,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Generated single-shot SQL (470 chars)",
+      "sql_preview": "SELECT CASE WHEN tech_support = 'Yes' AND online_security = 'Yes' THEN 'With Tech Support & Online Security' ELSE 'Without Tech Support & Online Security' END AS service_group, COUNT(*) AS customer_count, AVG(CAST(churned AS INT64)) AS churn_rate, AVG(annual_arr_usd) AS avg_arr_usd, SUM(annual_arr_usd) AS total_arr_usd FROM `your-gcp-project.acc02_lakehouse_mlops.churn_customers` WHERE LOWER(internet_service) = 'fiber optic' GROUP BY service_group ORDER BY service_group",
+      "timestamp_iso": "2026-12-08T16:08:31.436279Z"
+    },
+    {
+      "stage_id": "baseline_bq_exec",
+      "label": "Single-Shot BigQuery Execution (No Critic Self-Correction)",
+      "status": "started",
+      "service": "BigQuery",
+      "agent_node": "bq_execute",
+      "iteration": 1,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:08:31.436349Z"
+    },
+    {
+      "stage_id": "baseline_bq_exec",
+      "label": "Single-Shot BigQuery Execution (No Critic Self-Correction)",
+      "status": "completed",
+      "service": "BigQuery",
+      "agent_node": "bq_execute",
+      "iteration": 1,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 979,
+      "row_count": 2,
+      "bytes_processed": 283436,
+      "cache_hit": false,
+      "detail": "2 rows \u00b7 cache_hit=False",
+      "sql_preview": "SELECT CASE WHEN tech_support = 'Yes' AND online_security = 'Yes' THEN 'With Tech Support & Online Security' ELSE 'Without Tech Support & Online Security' END AS service_group, COUNT(*) AS customer_count, AVG(CAST(churned AS INT64)) AS churn_rate, AVG(annual_arr_usd) AS avg_arr_usd, SUM(annual_arr_usd) AS total_arr_usd FROM `your-gcp-project.acc02_lakehouse_mlops.churn_customers` WHERE LOWER(internet_service) = 'fiber optic' GROUP BY service_group ORDER BY service_group",
+      "timestamp_iso": "2026-12-08T16:08:32.415410Z"
+    },
+    {
+      "stage_id": "baseline_narrative",
+      "label": "Single-Shot Summary",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "narrative_synthesizer",
+      "iteration": null,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:08:32.415496Z"
+    },
+    {
+      "stage_id": "baseline_narrative",
+      "label": "Single-Shot Summary",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "narrative_synthesizer",
+      "iteration": null,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 6017,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Generated baseline summary",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:08:38.433146Z"
+    },
+    {
+      "stage_id": "independent_judge",
+      "label": "Independent Judge (vertex-genai-eval)",
+      "status": "started",
+      "service": "Vertex AI Eval (vertex-genai-eval)",
+      "agent_node": "independent_judge",
+      "iteration": null,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:08:38.433485Z"
+    },
+    {
+      "stage_id": "independent_judge",
+      "label": "Independent Judge (vertex-genai-eval)",
+      "status": "completed",
+      "service": "Vertex AI Eval (vertex-genai-eval)",
+      "agent_node": "independent_judge",
+      "iteration": null,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 17727,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Composite 1.00 (Judge $0.0065)",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:08:56.160556Z"
+    }
+  ]
+}

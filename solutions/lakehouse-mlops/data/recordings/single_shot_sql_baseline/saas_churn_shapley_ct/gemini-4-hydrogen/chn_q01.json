@@ -1,0 +1,277 @@
+{
+  "result": {
+    "run_id": "base-ee4911b7dd",
+    "pack_id": "saas_churn_shapley_ct",
+    "question_id": "chn_q01",
+    "question": "Break down total Annual Recurring Revenue (ARR), churn rate %, and churned ARR across contract types and internet service tiers.",
+    "engine_id": "single_shot_sql_baseline",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "final_status": "CRITIQUE_PASSED",
+    "iterations": [
+      {
+        "iteration": 1,
+        "status": "CRITIQUE_PASSED",
+        "sql": "SELECT contract_type, internet_service, ROUND(SUM(annual_arr_usd), 2) AS total_arr_usd, ROUND(100.0 * SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN 1 ELSE 0 END) / COUNT(*), 2) AS churn_rate_pct, ROUND(SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN annual_arr_usd ELSE 0 END), 2) AS churned_arr_usd FROM `your-gcp-project.acc02_lakehouse_mlops.churn_customers` GROUP BY contract_type, internet_service ORDER BY total_arr_usd DESC",
+        "dry_run_bytes": 264825,
+        "cache_hit": false,
+        "row_count": 9,
+        "critic_passed": true,
+        "diagnostic_feedback": "",
+        "latency_ms": 15778
+      }
+    ],
+    "final_sql": "SELECT contract_type, internet_service, ROUND(SUM(annual_arr_usd), 2) AS total_arr_usd, ROUND(100.0 * SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN 1 ELSE 0 END) / COUNT(*), 2) AS churn_rate_pct, ROUND(SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN annual_arr_usd ELSE 0 END), 2) AS churned_arr_usd FROM `your-gcp-project.acc02_lakehouse_mlops.churn_customers` GROUP BY contract_type, internet_service ORDER BY total_arr_usd DESC",
+    "sql_telemetry": {
+      "sql": "SELECT contract_type, internet_service, ROUND(SUM(annual_arr_usd), 2) AS total_arr_usd, ROUND(100.0 * SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN 1 ELSE 0 END) / COUNT(*), 2) AS churn_rate_pct, ROUND(SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN annual_arr_usd ELSE 0 END), 2) AS churned_arr_usd FROM `your-gcp-project.acc02_lakehouse_mlops.churn_customers` GROUP BY contract_type, internet_service ORDER BY total_arr_usd DESC",
+      "dry_run_bytes_processed": 264825,
+      "bytes_billed": 10485760,
+      "cache_hit": false,
+      "execution_ms": 644,
+      "row_count": 9,
+      "uses_biglake_parquet": false,
+      "bq_scan_cost_usd": 6e-05,
+      "job_id": "fa56508b-45b9-4c32-978b-7b77340c4ddd"
+    },
+    "rows": [
+      {
+        "contract_type": "Month-to-month",
+        "internet_service": "Fiber optic",
+        "total_arr_usd": 2222173.2,
+        "churn_rate_pct": 54.61,
+        "churned_arr_usd": 1205784.0
+      },
+      {
+        "contract_type": "Month-to-month",
+        "internet_service": "DSL",
+        "total_arr_usd": 737021.4,
+        "churn_rate_pct": 32.22,
+        "churned_arr_usd": 220407.0
+      },
+      {
+        "contract_type": "One year",
+        "internet_service": "Fiber optic",
+        "total_arr_usd": 638905.8,
+        "churn_rate_pct": 19.29,
+        "churned_arr_usd": 126863.4
+      },
+      {
+        "contract_type": "Two year",
+        "internet_service": "Fiber optic",
+        "total_arr_usd": 538333.8,
+        "churn_rate_pct": 7.23,
+        "churned_arr_usd": 38953.2
+      },
+      {
+        "contract_type": "Two year",
+        "internet_service": "DSL",
+        "total_arr_usd": 531009.0,
+        "churn_rate_pct": 1.91,
+        "churned_arr_usd": 9668.4
+      },
+      {
+        "contract_type": "One year",
+        "internet_service": "DSL",
+        "total_arr_usd": 419953.8,
+        "churn_rate_pct": 9.3,
+        "churned_arr_usd": 40275.0
+      },
+      {
+        "contract_type": "Two year",
+        "internet_service": "No",
+        "total_arr_usd": 166727.4,
+        "churn_rate_pct": 0.78,
+        "churned_arr_usd": 1362.0
+      },
+      {
+        "contract_type": "Month-to-month",
+        "internet_service": "No",
+        "total_arr_usd": 128335.2,
+        "churn_rate_pct": 18.89,
+        "churned_arr_usd": 23974.2
+      },
+      {
+        "contract_type": "One year",
+        "internet_service": "No",
+        "total_arr_usd": 90939.6,
+        "churn_rate_pct": 2.47,
+        "churned_arr_usd": 2283.0
+      }
+    ],
+    "chart_spec": {
+      "chart_type": "bar",
+      "title": "ARR at Risk by Contract Type & Internet Tier",
+      "x_key": "contract_type",
+      "y_keys": [
+        "total_arr_usd",
+        "churn_rate_pct",
+        "churned_arr_usd"
+      ],
+      "y_unit": "USD",
+      "lower_bound_key": null,
+      "upper_bound_key": null,
+      "series_type_key": null
+    },
+    "narrative": "Month-to-month contracts, particularly those with Fiber optic internet, drive the majority of both total Annual Recurring Revenue (ARR) and churned ARR. Longer contract durations (one-year and two-year) consistently exhibit substantially lower churn rates across all internet service tiers.",
+    "key_findings": [
+      "Month-to-month Fiber optic is the largest segment by total ARR ($2.22M) and accounts for the highest churn rate (54.61%) and churned ARR ($1.21M).",
+      "Month-to-month contracts have the highest churn rates across all tiers (18.89%\u201354.61%), compared to one-year (2.47%\u201319.29%) and two-year contracts (0.78%\u20137.23%).",
+      "Within every contract type, Fiber optic customers consistently show the highest churn rates, followed by DSL, while customers with no internet service have the lowest churn.",
+      "Two-year contracts with no internet service have the lowest churn rate (0.78%) and lowest churned ARR ($1,362.0)."
+    ],
+    "critique": {
+      "passed": true,
+      "empty_slice": false,
+      "join_fanout_detected": false,
+      "fanout_ratio": null,
+      "numeric_groundedness": 1.0,
+      "unverified_numbers": [],
+      "diagnostics": []
+    },
+    "total_latency_ms": 15778,
+    "input_tokens": 962,
+    "output_tokens": 431,
+    "engine_cost_usd": 0.004735,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "sql_correctness": 1.0,
+      "numeric_groundedness": 1.0,
+      "executive_clarity": 1.0,
+      "composite_score": 1.0,
+      "rationale": "sql_correctness: The query accurately calculates total ARR, churn rate, and churned ARR, correctly grouped by contract type and internet service. It uses a single table, has no joins (preventing fan-out), is read-only, and contains no sy | numeric_groundedness: The narrative makes qualitative statements that are fully supported by the provided data rows. It correctly identifies that month-to-month contracts have the highest total and churned ARR, and that longer contracts have  | executive_clari",
+      "judge_cost_usd": 0.007294,
+      "judge_latency_ms": 33702
+    },
+    "recorded_at": "2026-12-08T16:07:36Z"
+  },
+  "stages": [
+    {
+      "stage_id": "baseline_sql_gen",
+      "label": "Single-Shot SQL Generation (No Glossary / No Retries)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "baseline_sql",
+      "iteration": 1,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:07:22.132434Z"
+    },
+    {
+      "stage_id": "baseline_sql_gen",
+      "label": "Single-Shot SQL Generation (No Glossary / No Retries)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "baseline_sql",
+      "iteration": 1,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 6078,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Generated single-shot SQL (424 chars)",
+      "sql_preview": "SELECT contract_type, internet_service, ROUND(SUM(annual_arr_usd), 2) AS total_arr_usd, ROUND(100.0 * SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN 1 ELSE 0 END) / COUNT(*), 2) AS churn_rate_pct, ROUND(SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN annual_arr_usd ELSE 0 END), 2) AS churned_arr_usd FROM `your-gcp-project.acc02_lakehouse_mlops.churn_customers` GROUP BY contract_type, internet_service ORDER BY total_arr_usd DESC",
+      "timestamp_iso": "2026-12-08T16:07:28.211256Z"
+    },
+    {
+      "stage_id": "baseline_bq_exec",
+      "label": "Single-Shot BigQuery Execution (No Critic Self-Correction)",
+      "status": "started",
+      "service": "BigQuery",
+      "agent_node": "bq_execute",
+      "iteration": 1,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:07:28.211312Z"
+    },
+    {
+      "stage_id": "baseline_bq_exec",
+      "label": "Single-Shot BigQuery Execution (No Critic Self-Correction)",
+      "status": "completed",
+      "service": "BigQuery",
+      "agent_node": "bq_execute",
+      "iteration": 1,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 959,
+      "row_count": 9,
+      "bytes_processed": 264825,
+      "cache_hit": false,
+      "detail": "9 rows \u00b7 cache_hit=False",
+      "sql_preview": "SELECT contract_type, internet_service, ROUND(SUM(annual_arr_usd), 2) AS total_arr_usd, ROUND(100.0 * SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN 1 ELSE 0 END) / COUNT(*), 2) AS churn_rate_pct, ROUND(SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN annual_arr_usd ELSE 0 END), 2) AS churned_arr_usd FROM `your-gcp-project.acc02_lakehouse_mlops.churn_customers` GROUP BY contract_type, internet_service ORDER BY total_arr_usd DESC",
+      "timestamp_iso": "2026-12-08T16:07:29.170696Z"
+    },
+    {
+      "stage_id": "baseline_narrative",
+      "label": "Single-Shot Summary",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "narrative_synthesizer",
+      "iteration": null,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:07:29.170762Z"
+    },
+    {
+      "stage_id": "baseline_narrative",
+      "label": "Single-Shot Summary",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "narrative_synthesizer",
+      "iteration": null,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 7579,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Generated baseline summary",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:07:36.750463Z"
+    },
+    {
+      "stage_id": "independent_judge",
+      "label": "Independent Judge (vertex-genai-eval)",
+      "status": "started",
+      "service": "Vertex AI Eval (vertex-genai-eval)",
+      "agent_node": "independent_judge",
+      "iteration": null,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:07:36.750746Z"
+    },
+    {
+      "stage_id": "independent_judge",
+      "label": "Independent Judge (vertex-genai-eval)",
+      "status": "completed",
+      "service": "Vertex AI Eval (vertex-genai-eval)",
+      "agent_node": "independent_judge",
+      "iteration": null,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 33702,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Composite 1.00 (Judge $0.0073)",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:08:10.453691Z"
+    }
+  ]
+}

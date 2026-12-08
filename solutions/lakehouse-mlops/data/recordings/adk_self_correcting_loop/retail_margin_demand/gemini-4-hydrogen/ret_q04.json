@@ -1,0 +1,382 @@
+{
+  "result": {
+    "run_id": "loop-5f32352b33",
+    "pack_id": "retail_margin_demand",
+    "question_id": "ret_q04",
+    "question": "Use BigQuery AI.KEY_DRIVERS to identify which region and category segments drove the largest unexpected gross margin shift in the latest half-year versus the prior period.",
+    "engine_id": "adk_self_correcting_loop",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "final_status": "CRITIQUE_PASSED",
+    "iterations": [
+      {
+        "iteration": 1,
+        "status": "RETRY_WITH_DIAGNOSTIC",
+        "sql": "WITH bounds AS (\n  SELECT MAX(week_start) AS max_week\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis`\n),\nkpi_periods AS (\n  SELECT\n    k.region,\n    k.category,\n    k.gross_margin_usd,\n    (k.week_start >= DATE_SUB(b.max_week, INTERVAL 6 MONTH)) AS is_recent_period\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis` AS k\n  CROSS JOIN bounds AS b\n  WHERE k.week_start >= DATE_SUB(b.max_week, INTERVAL 12 MONTH)\n)\nSELECT\n  ARRAY_TO_STRING(drivers, ' | ') AS segment,\n  ROUND(contribution, 2) AS contribution_usd,\n  ROUND(interest_value, 2) AS recent_margin_usd,\n  ROUND(base_value, 2) AS prior_margin_usd,\n  ROUND(difference, 2) AS margin_shift_usd\nFROM AI.KEY_DRIVERS(\n  TABLE kpi_periods,\n  metric_col => 'gross_margin_usd',\n  dimension_cols => ['region', 'category'],\n  interest_label_col => 'is_recent_period',\n  top_k => 8\n)\nORDER BY ABS(contribution) DESC\nLIMIT 50",
+        "dry_run_bytes": 0,
+        "cache_hit": false,
+        "row_count": 0,
+        "critic_passed": false,
+        "diagnostic_feedback": "400 POST https://bigquery.mtls.googleapis.com/bigquery/v2/projects/your-gcp-project/jobs?prettyPrint=false: Unrecognized name: interest_value at [18:9]\n\nLocation: US\nJob ID: a5775600-e671-43b9-82ac-975293d7d344\n",
+        "latency_ms": 407
+      },
+      {
+        "iteration": 2,
+        "status": "CRITIQUE_PASSED",
+        "sql": "WITH bounds AS (\n  SELECT MAX(week_start) AS max_week\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis`\n),\nkpi_periods AS (\n  SELECT\n    k.region,\n    k.category,\n    k.gross_margin_usd,\n    (k.week_start >= DATE_SUB(b.max_week, INTERVAL 6 MONTH)) AS is_recent_period\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis` AS k\n  CROSS JOIN bounds AS b\n  WHERE k.week_start >= DATE_SUB(b.max_week, INTERVAL 12 MONTH)\n)\nSELECT\n  ARRAY_TO_STRING(drivers, ' | ') AS segment,\n  ROUND(contribution, 2) AS contribution_usd\nFROM AI.KEY_DRIVERS(\n  TABLE kpi_periods,\n  metric_col => 'gross_margin_usd',\n  dimension_cols => ['region', 'category'],\n  interest_label_col => 'is_recent_period',\n  top_k => 8\n)\nORDER BY ABS(contribution) DESC\nLIMIT 50",
+        "dry_run_bytes": 78292,
+        "cache_hit": false,
+        "row_count": 8,
+        "critic_passed": true,
+        "diagnostic_feedback": "",
+        "latency_ms": 3053
+      }
+    ],
+    "final_sql": "WITH bounds AS (\n  SELECT MAX(week_start) AS max_week\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis`\n),\nkpi_periods AS (\n  SELECT\n    k.region,\n    k.category,\n    k.gross_margin_usd,\n    (k.week_start >= DATE_SUB(b.max_week, INTERVAL 6 MONTH)) AS is_recent_period\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis` AS k\n  CROSS JOIN bounds AS b\n  WHERE k.week_start >= DATE_SUB(b.max_week, INTERVAL 12 MONTH)\n)\nSELECT\n  ARRAY_TO_STRING(drivers, ' | ') AS segment,\n  ROUND(contribution, 2) AS contribution_usd\nFROM AI.KEY_DRIVERS(\n  TABLE kpi_periods,\n  metric_col => 'gross_margin_usd',\n  dimension_cols => ['region', 'category'],\n  interest_label_col => 'is_recent_period',\n  top_k => 8\n)\nORDER BY ABS(contribution) DESC\nLIMIT 50",
+    "sql_telemetry": {
+      "sql": "WITH bounds AS (\n  SELECT MAX(week_start) AS max_week\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis`\n),\nkpi_periods AS (\n  SELECT\n    k.region,\n    k.category,\n    k.gross_margin_usd,\n    (k.week_start >= DATE_SUB(b.max_week, INTERVAL 6 MONTH)) AS is_recent_period\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis` AS k\n  CROSS JOIN bounds AS b\n  WHERE k.week_start >= DATE_SUB(b.max_week, INTERVAL 12 MONTH)\n)\nSELECT\n  ARRAY_TO_STRING(drivers, ' | ') AS segment,\n  ROUND(contribution, 2) AS contribution_usd\nFROM AI.KEY_DRIVERS(\n  TABLE kpi_periods,\n  metric_col => 'gross_margin_usd',\n  dimension_cols => ['region', 'category'],\n  interest_label_col => 'is_recent_period',\n  top_k => 8\n)\nORDER BY ABS(contribution) DESC\nLIMIT 50",
+      "dry_run_bytes_processed": 78292,
+      "bytes_billed": 10485760,
+      "cache_hit": false,
+      "execution_ms": 2690,
+      "row_count": 8,
+      "uses_biglake_parquet": false,
+      "bq_scan_cost_usd": 6e-05,
+      "job_id": "0589d6c6-46c0-44cd-81b6-2ed58b052996"
+    },
+    "rows": [
+      {
+        "segment": "all",
+        "contribution_usd": 16167.2
+      },
+      {
+        "segment": "region=South",
+        "contribution_usd": 7605.16
+      },
+      {
+        "segment": "region=Northeast",
+        "contribution_usd": 3601.83
+      },
+      {
+        "segment": "region=Midwest",
+        "contribution_usd": 3577.28
+      },
+      {
+        "segment": "category=Outerwear & Coats",
+        "contribution_usd": 2865.98
+      },
+      {
+        "segment": "category=Jeans",
+        "contribution_usd": 2807.02
+      },
+      {
+        "segment": "category=Sweaters",
+        "contribution_usd": 2487.86
+      },
+      {
+        "segment": "region=South | category=Outerwear & Coats",
+        "contribution_usd": 1130.03
+      }
+    ],
+    "chart_spec": {
+      "chart_type": "bar",
+      "title": "Top Region & Category Drivers of Gross Margin Shift (Latest 6M vs Prior 6M)",
+      "x_key": "segment",
+      "y_keys": [
+        "contribution_usd"
+      ],
+      "y_unit": "USD",
+      "lower_bound_key": null,
+      "upper_bound_key": null,
+      "series_type_key": null
+    },
+    "narrative": "In the latest half-year versus the prior period, overall gross margin shifted by $16,167.20 across all segments. Regionally, South was the largest driver with a $7,605.16 contribution, followed by Northeast at $3,601.83 and Midwest at $3,577.28. At the category level, Outerwear & Coats ($2,865.98), Jeans ($2,807.02), and Sweaters ($2,487.86) led the shift, while the combined South and Outerwear & Coats segment contributed $1,130.03.",
+    "key_findings": [
+      "Overall gross margin contribution ('all') was $16,167.20 in the recent 6-month period.",
+      "region=South was the top regional driver at $7,605.16, ahead of region=Northeast ($3,601.83) and region=Midwest ($3,577.28).",
+      "category=Outerwear & Coats ($2,865.98), category=Jeans ($2,807.02), and category=Sweaters ($2,487.86) were the top category drivers, with region=South | category=Outerwear & Coats contributing $1,130.03."
+    ],
+    "critique": {
+      "passed": true,
+      "empty_slice": false,
+      "join_fanout_detected": false,
+      "fanout_ratio": null,
+      "numeric_groundedness": 1.0,
+      "unverified_numbers": [],
+      "diagnostics": []
+    },
+    "total_latency_ms": 30895,
+    "input_tokens": 3986,
+    "output_tokens": 1161,
+    "engine_cost_usd": 0.014746,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "sql_correctness": 1.0,
+      "numeric_groundedness": 1.0,
+      "executive_clarity": 1.0,
+      "composite_score": 1.0,
+      "rationale": "sql_correctness: The SQL correctly uses CTEs to define the latest half-year and the prior half-year periods, then accurately applies the AI.KEY_DRIVERS function with the specified parameters ('gross_margin_usd' as the metric, 'region' an | numeric_groundedness: Every dollar amount mentioned in the response is directly and accurately sourced from the corresponding 'contribution_usd' values in the returned BigQuery rows. | executive_clarity: The response is crisp and decision-ready, directly answe",
+      "judge_cost_usd": 0.007035,
+      "judge_latency_ms": 20497
+    },
+    "recorded_at": "2026-12-08T16:07:00Z"
+  },
+  "stages": [
+    {
+      "stage_id": "schema_catalog",
+      "label": "SchemaCatalogAgent: INFORMATION_SCHEMA + metrics.yaml",
+      "status": "started",
+      "service": "BigQuery Metadata",
+      "agent_node": "schema_catalog",
+      "iteration": null,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:29.575416Z"
+    },
+    {
+      "stage_id": "schema_catalog",
+      "label": "SchemaCatalogAgent: INFORMATION_SCHEMA + metrics.yaml",
+      "status": "completed",
+      "service": "BigQuery Metadata",
+      "agent_node": "schema_catalog",
+      "iteration": null,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 1581,
+      "row_count": 5,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Introspected 5 tables (live_information_schema)",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:31.156976Z"
+    },
+    {
+      "stage_id": "sql_author_iter_1",
+      "label": "Iteration 1: SQLAuthorAgent Drafting GoogleSQL",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "sql_author",
+      "iteration": 1,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Applying schema + metrics.yaml formulas",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:31.158579Z"
+    },
+    {
+      "stage_id": "sql_author_iter_1",
+      "label": "Iteration 1: SQLAuthorAgent Drafting GoogleSQL",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "sql_author",
+      "iteration": 1,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 10915,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Drafted 896 chars of GoogleSQL",
+      "sql_preview": "WITH bounds AS (\n  SELECT MAX(week_start) AS max_week\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis`\n),\nkpi_periods AS (\n  SELECT\n    k.region,\n    k.category,\n    k.gross_margin_usd,\n    (k.week_start >= DATE_SUB(b.max_week, INTERVAL 6 MONTH)) AS is_recent_period\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis` AS k\n  CROSS JOIN bounds AS b\n  WHERE k.week_start >= DATE_SUB(b.max_week, INTERVAL 12 MONTH)\n)\nSELECT\n  ARRAY_TO_STRING(drivers, ' | ') AS segment,\n  ROUND(contribution, 2) AS contribution_usd,\n  ROUND(interest_value, 2) AS recent_margin_usd,\n  ROUND(base_value, 2) AS prior_margin_usd,\n  ROUND(difference, 2) AS margin_shift_usd\nFROM AI.KEY_DRIVERS(\n  TABLE kpi_periods,\n  metric_col => 'gross_margin_usd',\n  dimension_cols => ['region', 'category'],\n  i",
+      "timestamp_iso": "2026-12-08T16:06:42.074372Z"
+    },
+    {
+      "stage_id": "bq_exec_iter_1",
+      "label": "Iteration 1: Dry-Run Byte Cap & BigQuery Execution",
+      "status": "started",
+      "service": "BigQuery + BigLake",
+      "agent_node": "bq_execute",
+      "iteration": 1,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:42.075240Z"
+    },
+    {
+      "stage_id": "bq_exec_iter_1",
+      "label": "Iteration 1: Dry-Run Byte Cap & BigQuery Execution",
+      "status": "failed",
+      "service": "BigQuery + BigLake",
+      "agent_node": "bq_execute",
+      "iteration": 1,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 407,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "400 POST https://bigquery.mtls.googleapis.com/bigquery/v2/projects/your-gcp-project/jobs?prettyPrint=false: Unrecognized name: interest_value at [18:9]\n\nLocation: US\nJob ID: a5775600-e671-43b9-82ac-975293d7d344\n",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:42.482593Z"
+    },
+    {
+      "stage_id": "sql_author_iter_2",
+      "label": "Iteration 2: Self-Correcting SQL from Critic Feedback",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "sql_author",
+      "iteration": 2,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "BigQuery validation/execution error: 400 POST https://bigquery.mtls.googleapis.com/bigquery/v2/projects/your-gcp-project/jobs?prettyPrint=false: Unrecognized name: interest_value at [1",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:42.483404Z"
+    },
+    {
+      "stage_id": "sql_author_iter_2",
+      "label": "Iteration 2: Self-Correcting SQL from Critic Feedback",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "sql_author",
+      "iteration": 2,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 6378,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Drafted 759 chars of GoogleSQL",
+      "sql_preview": "WITH bounds AS (\n  SELECT MAX(week_start) AS max_week\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis`\n),\nkpi_periods AS (\n  SELECT\n    k.region,\n    k.category,\n    k.gross_margin_usd,\n    (k.week_start >= DATE_SUB(b.max_week, INTERVAL 6 MONTH)) AS is_recent_period\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis` AS k\n  CROSS JOIN bounds AS b\n  WHERE k.week_start >= DATE_SUB(b.max_week, INTERVAL 12 MONTH)\n)\nSELECT\n  ARRAY_TO_STRING(drivers, ' | ') AS segment,\n  ROUND(contribution, 2) AS contribution_usd\nFROM AI.KEY_DRIVERS(\n  TABLE kpi_periods,\n  metric_col => 'gross_margin_usd',\n  dimension_cols => ['region', 'category'],\n  interest_label_col => 'is_recent_period',\n  top_k => 8\n)\nORDER BY ABS(contribution) DESC\nLIMIT 50",
+      "timestamp_iso": "2026-12-08T16:06:48.861776Z"
+    },
+    {
+      "stage_id": "bq_exec_iter_2",
+      "label": "Iteration 2: Dry-Run Byte Cap & BigQuery Execution",
+      "status": "started",
+      "service": "BigQuery + BigLake",
+      "agent_node": "bq_execute",
+      "iteration": 2,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:48.862557Z"
+    },
+    {
+      "stage_id": "bq_exec_iter_2",
+      "label": "Iteration 2: Dry-Run Byte Cap & BigQuery Execution",
+      "status": "completed",
+      "service": "BigQuery + BigLake",
+      "agent_node": "bq_execute",
+      "iteration": 2,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 3053,
+      "row_count": 8,
+      "bytes_processed": 78292,
+      "cache_hit": false,
+      "detail": "8 rows \u00b7 0.07 MiB \u00b7 cache_hit=False",
+      "sql_preview": "WITH bounds AS (\n  SELECT MAX(week_start) AS max_week\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis`\n),\nkpi_periods AS (\n  SELECT\n    k.region,\n    k.category,\n    k.gross_margin_usd,\n    (k.week_start >= DATE_SUB(b.max_week, INTERVAL 6 MONTH)) AS is_recent_period\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis` AS k\n  CROSS JOIN bounds AS b\n  WHERE k.week_start >= DATE_SUB(b.max_week, INTERVAL 12 MONTH)\n)\nSELECT\n  ARRAY_TO_STRING(drivers, ' | ') AS segment,\n  ROUND(contribution, 2) AS contribution_usd\nFROM AI.KEY_DRIVERS(\n  TABLE kpi_periods,\n  metric_col => 'gross_margin_usd',\n  dimension_cols => ['region', 'category'],\n  interest_label_col => 'is_recent_period',\n  top_k => 8\n)\nORDER BY ABS(contribution) DESC\nLIMIT 50",
+      "timestamp_iso": "2026-12-08T16:06:51.915765Z"
+    },
+    {
+      "stage_id": "critic_iter_2",
+      "label": "Iteration 2: StatisticalCriticAgent Verification",
+      "status": "started",
+      "service": "Deterministic Critic",
+      "agent_node": "statistical_critic",
+      "iteration": 2,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:51.915825Z"
+    },
+    {
+      "stage_id": "critic_iter_2",
+      "label": "Iteration 2: StatisticalCriticAgent Verification",
+      "status": "completed",
+      "service": "Deterministic Critic",
+      "agent_node": "statistical_critic",
+      "iteration": 2,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": 8,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Passed empty-slice & anti-join-fan-out checks",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:51.915959Z"
+    },
+    {
+      "stage_id": "narrative_synth",
+      "label": "Executive Narrative & Numeric Grounding",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "narrative_synthesizer",
+      "iteration": null,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:51.917171Z"
+    },
+    {
+      "stage_id": "narrative_synth",
+      "label": "Executive Narrative & Numeric Grounding",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "narrative_synthesizer",
+      "iteration": null,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 8553,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Synthesized 3 grounded findings",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:07:00.471031Z"
+    },
+    {
+      "stage_id": "independent_judge",
+      "label": "Independent Judge (vertex-genai-eval)",
+      "status": "started",
+      "service": "Vertex AI Eval (vertex-genai-eval)",
+      "agent_node": "independent_judge",
+      "iteration": null,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:07:00.471473Z"
+    },
+    {
+      "stage_id": "independent_judge",
+      "label": "Independent Judge (vertex-genai-eval)",
+      "status": "completed",
+      "service": "Vertex AI Eval (vertex-genai-eval)",
+      "agent_node": "independent_judge",
+      "iteration": null,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 20498,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Composite 1.00 (Judge $0.0070)",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:07:20.969810Z"
+    }
+  ]
+}

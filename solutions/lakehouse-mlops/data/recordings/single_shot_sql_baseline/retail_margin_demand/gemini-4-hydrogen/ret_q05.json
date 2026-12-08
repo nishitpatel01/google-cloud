@@ -1,0 +1,284 @@
+{
+  "result": {
+    "run_id": "base-ff6f445a97",
+    "pack_id": "retail_margin_demand",
+    "question_id": "ret_q05",
+    "question": "Identify the top 10 brands by completed revenue alongside their gross margin %, average promo discount, and return rate to pinpoint discount leakage.",
+    "engine_id": "single_shot_sql_baseline",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "final_status": "CRITIQUE_PASSED",
+    "iterations": [
+      {
+        "iteration": 1,
+        "status": "CRITIQUE_PASSED",
+        "sql": "SELECT\n  brand,\n  ROUND(SUM(IF(LOWER(order_status) IN ('complete', 'completed'), sale_price_usd, 0)), 2) AS completed_revenue_usd,\n  ROUND(SAFE_DIVIDE(\n    SUM(IF(LOWER(order_status) IN ('complete', 'completed'), gross_margin_usd, 0)),\n    SUM(IF(LOWER(order_status) IN ('complete', 'completed'), sale_price_usd, 0))\n  ) * 100, 2) AS gross_margin_pct,\n  ROUND(AVG(IF(LOWER(order_status) IN ('complete', 'completed'), promo_discount_usd, NULL)), 2) AS avg_promo_discount_usd,\n  ROUND(SAFE_DIVIDE(\n    COUNTIF(LOWER(order_status) IN ('returned', 'return')),\n    COUNT(*)\n  ) * 100, 2) AS return_rate_pct\nFROM `your-gcp-project.acc02_lakehouse_mlops.retail_order_items`\nWHERE brand IS NOT NULL\nGROUP BY brand\nORDER BY completed_revenue_usd DESC\nLIMIT 10",
+        "dry_run_bytes": 300501,
+        "cache_hit": false,
+        "row_count": 10,
+        "critic_passed": true,
+        "diagnostic_feedback": "",
+        "latency_ms": 18171
+      }
+    ],
+    "final_sql": "SELECT\n  brand,\n  ROUND(SUM(IF(LOWER(order_status) IN ('complete', 'completed'), sale_price_usd, 0)), 2) AS completed_revenue_usd,\n  ROUND(SAFE_DIVIDE(\n    SUM(IF(LOWER(order_status) IN ('complete', 'completed'), gross_margin_usd, 0)),\n    SUM(IF(LOWER(order_status) IN ('complete', 'completed'), sale_price_usd, 0))\n  ) * 100, 2) AS gross_margin_pct,\n  ROUND(AVG(IF(LOWER(order_status) IN ('complete', 'completed'), promo_discount_usd, NULL)), 2) AS avg_promo_discount_usd,\n  ROUND(SAFE_DIVIDE(\n    COUNTIF(LOWER(order_status) IN ('returned', 'return')),\n    COUNT(*)\n  ) * 100, 2) AS return_rate_pct\nFROM `your-gcp-project.acc02_lakehouse_mlops.retail_order_items`\nWHERE brand IS NOT NULL\nGROUP BY brand\nORDER BY completed_revenue_usd DESC\nLIMIT 10",
+    "sql_telemetry": {
+      "sql": "SELECT\n  brand,\n  ROUND(SUM(IF(LOWER(order_status) IN ('complete', 'completed'), sale_price_usd, 0)), 2) AS completed_revenue_usd,\n  ROUND(SAFE_DIVIDE(\n    SUM(IF(LOWER(order_status) IN ('complete', 'completed'), gross_margin_usd, 0)),\n    SUM(IF(LOWER(order_status) IN ('complete', 'completed'), sale_price_usd, 0))\n  ) * 100, 2) AS gross_margin_pct,\n  ROUND(AVG(IF(LOWER(order_status) IN ('complete', 'completed'), promo_discount_usd, NULL)), 2) AS avg_promo_discount_usd,\n  ROUND(SAFE_DIVIDE(\n    COUNTIF(LOWER(order_status) IN ('returned', 'return')),\n    COUNT(*)\n  ) * 100, 2) AS return_rate_pct\nFROM `your-gcp-project.acc02_lakehouse_mlops.retail_order_items`\nWHERE brand IS NOT NULL\nGROUP BY brand\nORDER BY completed_revenue_usd DESC\nLIMIT 10",
+      "dry_run_bytes_processed": 300501,
+      "bytes_billed": 10485760,
+      "cache_hit": false,
+      "execution_ms": 2261,
+      "row_count": 10,
+      "uses_biglake_parquet": false,
+      "bq_scan_cost_usd": 6e-05,
+      "job_id": "bf4959a0-84ef-4c9b-9f06-70880b11e86b"
+    },
+    "rows": [
+      {
+        "brand": "Carhartt",
+        "completed_revenue_usd": 7126.77,
+        "gross_margin_pct": 53.82,
+        "avg_promo_discount_usd": 0.0,
+        "return_rate_pct": 19.08
+      },
+      {
+        "brand": "Diesel",
+        "completed_revenue_usd": 6602.56,
+        "gross_margin_pct": 48.02,
+        "avg_promo_discount_usd": 0.0,
+        "return_rate_pct": 14.49
+      },
+      {
+        "brand": "7 For All Mankind",
+        "completed_revenue_usd": 5370.57,
+        "gross_margin_pct": 46.31,
+        "avg_promo_discount_usd": 0.0,
+        "return_rate_pct": 27.27
+      },
+      {
+        "brand": "True Religion",
+        "completed_revenue_usd": 4850.96,
+        "gross_margin_pct": 45.45,
+        "avg_promo_discount_usd": 0.0,
+        "return_rate_pct": 12.82
+      },
+      {
+        "brand": "The North Face",
+        "completed_revenue_usd": 3934.91,
+        "gross_margin_pct": 55.33,
+        "avg_promo_discount_usd": 0.0,
+        "return_rate_pct": 11.76
+      },
+      {
+        "brand": "Columbia",
+        "completed_revenue_usd": 3923.71,
+        "gross_margin_pct": 54.97,
+        "avg_promo_discount_usd": 0.0,
+        "return_rate_pct": 23.15
+      },
+      {
+        "brand": "Ray-Ban",
+        "completed_revenue_usd": 3759.01,
+        "gross_margin_pct": 60.22,
+        "avg_promo_discount_usd": 0.0,
+        "return_rate_pct": 25.0
+      },
+      {
+        "brand": "Barbour",
+        "completed_revenue_usd": 3758.99,
+        "gross_margin_pct": 54.65,
+        "avg_promo_discount_usd": 0.0,
+        "return_rate_pct": 5.88
+      },
+      {
+        "brand": "Calvin Klein",
+        "completed_revenue_usd": 3676.06,
+        "gross_margin_pct": 54.05,
+        "avg_promo_discount_usd": 0.0,
+        "return_rate_pct": 26.37
+      },
+      {
+        "brand": "Levi's",
+        "completed_revenue_usd": 3314.95,
+        "gross_margin_pct": 49.69,
+        "avg_promo_discount_usd": 0.0,
+        "return_rate_pct": 19.49
+      }
+    ],
+    "chart_spec": {
+      "chart_type": "bar",
+      "title": "Top Brand Margin Efficiency & Return Leakage Audit",
+      "x_key": "brand",
+      "y_keys": [
+        "completed_revenue_usd",
+        "gross_margin_pct",
+        "avg_promo_discount_usd"
+      ],
+      "y_unit": "USD",
+      "lower_bound_key": null,
+      "upper_bound_key": null,
+      "series_type_key": null
+    },
+    "narrative": "Among the top 10 brands by completed revenue, Carhartt ($7,126.77) and Diesel ($6,602.56) lead in sales. All 10 brands show $0.00 in average promo discounts, indicating no direct promo discount leakage in this cohort. However, return rates vary widely\u2014from 5.88% (Barbour) to 27.27% (7 For All Mankind)\u2014and gross margins range from 45.45% (True Religion) to 60.22% (Ray-Ban).",
+    "key_findings": [
+      "Carhartt is the top revenue-generating brand at $7,126.77 with a 53.82% gross margin and a 19.08% return rate.",
+      "Average promo discount is $0.00 across all top 10 brands, showing zero promo discount leakage.",
+      "Ray-Ban achieves the highest gross margin at 60.22%, while True Religion has the lowest at 45.45%.",
+      "7 For All Mankind (27.27%), Calvin Klein (26.37%), and Ray-Ban (25.0%) experience the highest return rates, whereas Barbour has the lowest at 5.88%."
+    ],
+    "critique": {
+      "passed": true,
+      "empty_slice": false,
+      "join_fanout_detected": false,
+      "fanout_ratio": null,
+      "numeric_groundedness": 1.0,
+      "unverified_numbers": [],
+      "diagnostics": []
+    },
+    "total_latency_ms": 18171,
+    "input_tokens": 1183,
+    "output_tokens": 604,
+    "engine_cost_usd": 0.006365,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "sql_correctness": 0.75,
+      "numeric_groundedness": 1.0,
+      "executive_clarity": 1.0,
+      "composite_score": 0.9,
+      "rationale": "sql_correctness: The SQL is highly accurate and bug-free, correctly calculating all requested metrics. It is scored 4 instead of 5 because it omits a best-practice filter from the rubric (e.g., HAVING COUNT(*) >= 20) to ensure the statis | numeric_groundedness: All dollar amounts (Carhartt: $7,126.77, Diesel: $6,602.56), percentages (return rates: 5.88% to 27.27%, gross margins: 45.45% to 60.22%), and the $0.00 promo discount are directly and accurately cited from the returned  | executive_clari",
+      "judge_cost_usd": 0.007871,
+      "judge_latency_ms": 27755
+    },
+    "recorded_at": "2026-12-08T16:07:22Z"
+  },
+  "stages": [
+    {
+      "stage_id": "baseline_sql_gen",
+      "label": "Single-Shot SQL Generation (No Glossary / No Retries)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "baseline_sql",
+      "iteration": 1,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:07:06.079511Z"
+    },
+    {
+      "stage_id": "baseline_sql_gen",
+      "label": "Single-Shot SQL Generation (No Glossary / No Retries)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "baseline_sql",
+      "iteration": 1,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 8077,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Generated single-shot SQL (746 chars)",
+      "sql_preview": "SELECT\n  brand,\n  ROUND(SUM(IF(LOWER(order_status) IN ('complete', 'completed'), sale_price_usd, 0)), 2) AS completed_revenue_usd,\n  ROUND(SAFE_DIVIDE(\n    SUM(IF(LOWER(order_status) IN ('complete', 'completed'), gross_margin_usd, 0)),\n    SUM(IF(LOWER(order_status) IN ('complete', 'completed'), sale_price_usd, 0))\n  ) * 100, 2) AS gross_margin_pct,\n  ROUND(AVG(IF(LOWER(order_status) IN ('complete', 'completed'), promo_discount_usd, NULL)), 2) AS avg_promo_discount_usd,\n  ROUND(SAFE_DIVIDE(\n    COUNTIF(LOWER(order_status) IN ('returned', 'return')),\n    COUNT(*)\n  ) * 100, 2) AS return_rate_pct\nFROM `your-gcp-project.acc02_lakehouse_mlops.retail_order_items`\nWHERE brand IS NOT NULL\nGROUP BY brand\nORDER BY completed_revenue_usd DESC\nLIMIT 10",
+      "timestamp_iso": "2026-12-08T16:07:14.157129Z"
+    },
+    {
+      "stage_id": "baseline_bq_exec",
+      "label": "Single-Shot BigQuery Execution (No Critic Self-Correction)",
+      "status": "started",
+      "service": "BigQuery",
+      "agent_node": "bq_execute",
+      "iteration": 1,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:07:14.157183Z"
+    },
+    {
+      "stage_id": "baseline_bq_exec",
+      "label": "Single-Shot BigQuery Execution (No Critic Self-Correction)",
+      "status": "completed",
+      "service": "BigQuery",
+      "agent_node": "bq_execute",
+      "iteration": 1,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 2806,
+      "row_count": 10,
+      "bytes_processed": 300501,
+      "cache_hit": false,
+      "detail": "10 rows \u00b7 cache_hit=False",
+      "sql_preview": "SELECT\n  brand,\n  ROUND(SUM(IF(LOWER(order_status) IN ('complete', 'completed'), sale_price_usd, 0)), 2) AS completed_revenue_usd,\n  ROUND(SAFE_DIVIDE(\n    SUM(IF(LOWER(order_status) IN ('complete', 'completed'), gross_margin_usd, 0)),\n    SUM(IF(LOWER(order_status) IN ('complete', 'completed'), sale_price_usd, 0))\n  ) * 100, 2) AS gross_margin_pct,\n  ROUND(AVG(IF(LOWER(order_status) IN ('complete', 'completed'), promo_discount_usd, NULL)), 2) AS avg_promo_discount_usd,\n  ROUND(SAFE_DIVIDE(\n    COUNTIF(LOWER(order_status) IN ('returned', 'return')),\n    COUNT(*)\n  ) * 100, 2) AS return_rate_pct\nFROM `your-gcp-project.acc02_lakehouse_mlops.retail_order_items`\nWHERE brand IS NOT NULL\nGROUP BY brand\nORDER BY completed_revenue_usd DESC\nLIMIT 10",
+      "timestamp_iso": "2026-12-08T16:07:16.963395Z"
+    },
+    {
+      "stage_id": "baseline_narrative",
+      "label": "Single-Shot Summary",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "narrative_synthesizer",
+      "iteration": null,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:07:16.963455Z"
+    },
+    {
+      "stage_id": "baseline_narrative",
+      "label": "Single-Shot Summary",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "narrative_synthesizer",
+      "iteration": null,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 6025,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Generated baseline summary",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:07:22.988834Z"
+    },
+    {
+      "stage_id": "independent_judge",
+      "label": "Independent Judge (vertex-genai-eval)",
+      "status": "started",
+      "service": "Vertex AI Eval (vertex-genai-eval)",
+      "agent_node": "independent_judge",
+      "iteration": null,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:07:22.989250Z"
+    },
+    {
+      "stage_id": "independent_judge",
+      "label": "Independent Judge (vertex-genai-eval)",
+      "status": "completed",
+      "service": "Vertex AI Eval (vertex-genai-eval)",
+      "agent_node": "independent_judge",
+      "iteration": null,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 27756,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Composite 0.90 (Judge $0.0079)",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:07:50.745665Z"
+    }
+  ]
+}

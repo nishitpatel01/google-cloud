@@ -6,7 +6,7 @@ export function formatUsd(amount: number | null | undefined): string {
   if (amount === null || amount === undefined || Number.isNaN(amount)) return "$0.00";
   const abs = Math.abs(amount);
   const sign = amount < 0 ? "-" : "";
-  if (abs > 0 && abs < 0.01) {
+  if (abs > 0 && abs < 0.05) {
     return `${sign}$${abs.toFixed(4)}`;
   }
   return `${sign}$${abs.toLocaleString("en-US", {

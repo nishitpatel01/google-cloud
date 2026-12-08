@@ -1,0 +1,704 @@
+{
+  "result": {
+    "run_id": "loop-953374aa8b",
+    "pack_id": "retail_margin_demand",
+    "question_id": "ret_q03",
+    "question": "Forecast the next 8 weeks of total weekly retail revenue with 95% prediction intervals using BigQuery AI.FORECAST (TimesFM 2.0).",
+    "engine_id": "adk_self_correcting_loop",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "final_status": "CRITIQUE_PASSED",
+    "iterations": [
+      {
+        "iteration": 1,
+        "status": "RETRY_WITH_DIAGNOSTIC",
+        "sql": "WITH weekly_revenue AS (\n  SELECT\n    TIMESTAMP(week_start) AS week_ts,\n    SUM(revenue_usd) AS weekly_revenue_usd\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis`\n  GROUP BY week_start\n)\nSELECT\n  forecast_timestamp AS week_ts,\n  ROUND(forecast_value, 2) AS forecast_revenue_usd,\n  ROUND(prediction_interval_lower_bound, 2) AS lower_bound_usd,\n  ROUND(prediction_interval_upper_bound, 2) AS upper_bound_usd,\n  is_history\nFROM AI.FORECAST(\n  TABLE weekly_revenue,\n  data_col => 'weekly_revenue_usd',\n  timestamp_col => 'week_ts',\n  horizon => 8,\n  confidence_level => 0.95,\n  output_historical_time_series => TRUE\n)\nORDER BY forecast_timestamp DESC\nLIMIT 50",
+        "dry_run_bytes": 0,
+        "cache_hit": false,
+        "row_count": 0,
+        "critic_passed": false,
+        "diagnostic_feedback": "400 POST https://bigquery.mtls.googleapis.com/bigquery/v2/projects/your-gcp-project/jobs?prettyPrint=false: Unrecognized name: forecast_timestamp at [9:3]\n\nLocation: US\nJob ID: 9e74877b-bf04-41a6-9ffa-c2be579aa8f2\n",
+        "latency_ms": 299
+      },
+      {
+        "iteration": 2,
+        "status": "CRITIQUE_PASSED",
+        "sql": "WITH weekly_revenue AS (\n  SELECT\n    TIMESTAMP(week_start) AS week_ts,\n    SUM(revenue_usd) AS weekly_revenue_usd\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis`\n  GROUP BY week_start\n)\nSELECT\n  time_series_timestamp AS week_ts,\n  ROUND(time_series_data, 2) AS forecast_revenue_usd,\n  ROUND(prediction_interval_lower_bound, 2) AS lower_bound_usd,\n  ROUND(prediction_interval_upper_bound, 2) AS upper_bound_usd,\n  time_series_type\nFROM AI.FORECAST(\n  TABLE weekly_revenue,\n  data_col => 'weekly_revenue_usd',\n  timestamp_col => 'week_ts',\n  horizon => 8,\n  confidence_level => 0.95,\n  output_historical_time_series => TRUE\n)\nORDER BY time_series_timestamp DESC\nLIMIT 50",
+        "dry_run_bytes": 35952,
+        "cache_hit": false,
+        "row_count": 50,
+        "critic_passed": true,
+        "diagnostic_feedback": "",
+        "latency_ms": 4328
+      }
+    ],
+    "final_sql": "WITH weekly_revenue AS (\n  SELECT\n    TIMESTAMP(week_start) AS week_ts,\n    SUM(revenue_usd) AS weekly_revenue_usd\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis`\n  GROUP BY week_start\n)\nSELECT\n  time_series_timestamp AS week_ts,\n  ROUND(time_series_data, 2) AS forecast_revenue_usd,\n  ROUND(prediction_interval_lower_bound, 2) AS lower_bound_usd,\n  ROUND(prediction_interval_upper_bound, 2) AS upper_bound_usd,\n  time_series_type\nFROM AI.FORECAST(\n  TABLE weekly_revenue,\n  data_col => 'weekly_revenue_usd',\n  timestamp_col => 'week_ts',\n  horizon => 8,\n  confidence_level => 0.95,\n  output_historical_time_series => TRUE\n)\nORDER BY time_series_timestamp DESC\nLIMIT 50",
+    "sql_telemetry": {
+      "sql": "WITH weekly_revenue AS (\n  SELECT\n    TIMESTAMP(week_start) AS week_ts,\n    SUM(revenue_usd) AS weekly_revenue_usd\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis`\n  GROUP BY week_start\n)\nSELECT\n  time_series_timestamp AS week_ts,\n  ROUND(time_series_data, 2) AS forecast_revenue_usd,\n  ROUND(prediction_interval_lower_bound, 2) AS lower_bound_usd,\n  ROUND(prediction_interval_upper_bound, 2) AS upper_bound_usd,\n  time_series_type\nFROM AI.FORECAST(\n  TABLE weekly_revenue,\n  data_col => 'weekly_revenue_usd',\n  timestamp_col => 'week_ts',\n  horizon => 8,\n  confidence_level => 0.95,\n  output_historical_time_series => TRUE\n)\nORDER BY time_series_timestamp DESC\nLIMIT 50",
+      "dry_run_bytes_processed": 35952,
+      "bytes_billed": 10485760,
+      "cache_hit": false,
+      "execution_ms": 3902,
+      "row_count": 50,
+      "uses_biglake_parquet": false,
+      "bq_scan_cost_usd": 6e-05,
+      "job_id": "bd9b14f9-7d58-4584-aefe-f4d0b2b59b46"
+    },
+    "rows": [
+      {
+        "week_ts": "2027-01-04T00:00:00+00:00",
+        "forecast_revenue_usd": 3942.37,
+        "lower_bound_usd": 2480.21,
+        "upper_bound_usd": 5602.13,
+        "time_series_type": "forecast"
+      },
+      {
+        "week_ts": "2026-12-28T00:00:00+00:00",
+        "forecast_revenue_usd": 4011.44,
+        "lower_bound_usd": 2496.67,
+        "upper_bound_usd": 5529.29,
+        "time_series_type": "forecast"
+      },
+      {
+        "week_ts": "2026-12-21T00:00:00+00:00",
+        "forecast_revenue_usd": 3941.01,
+        "lower_bound_usd": 2486.19,
+        "upper_bound_usd": 5473.45,
+        "time_series_type": "forecast"
+      },
+      {
+        "week_ts": "2026-12-14T00:00:00+00:00",
+        "forecast_revenue_usd": 3973.81,
+        "lower_bound_usd": 2458.33,
+        "upper_bound_usd": 5460.53,
+        "time_series_type": "forecast"
+      },
+      {
+        "week_ts": "2026-12-07T00:00:00+00:00",
+        "forecast_revenue_usd": 3986.86,
+        "lower_bound_usd": 2531.59,
+        "upper_bound_usd": 5484.61,
+        "time_series_type": "forecast"
+      },
+      {
+        "week_ts": "2026-11-30T00:00:00+00:00",
+        "forecast_revenue_usd": 3974.4,
+        "lower_bound_usd": 2497.74,
+        "upper_bound_usd": 5464.05,
+        "time_series_type": "forecast"
+      },
+      {
+        "week_ts": "2026-11-23T00:00:00+00:00",
+        "forecast_revenue_usd": 3994.4,
+        "lower_bound_usd": 2520.82,
+        "upper_bound_usd": 5516.04,
+        "time_series_type": "forecast"
+      },
+      {
+        "week_ts": "2026-11-16T00:00:00+00:00",
+        "forecast_revenue_usd": 3996.0,
+        "lower_bound_usd": 2571.32,
+        "upper_bound_usd": 5635.28,
+        "time_series_type": "forecast"
+      },
+      {
+        "week_ts": "2026-11-09T00:00:00+00:00",
+        "forecast_revenue_usd": 3396.5,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-11-02T00:00:00+00:00",
+        "forecast_revenue_usd": 5670.02,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-10-26T00:00:00+00:00",
+        "forecast_revenue_usd": 3036.12,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-10-19T00:00:00+00:00",
+        "forecast_revenue_usd": 3737.5,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-10-12T00:00:00+00:00",
+        "forecast_revenue_usd": 3823.52,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-10-05T00:00:00+00:00",
+        "forecast_revenue_usd": 4545.03,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-09-28T00:00:00+00:00",
+        "forecast_revenue_usd": 4006.06,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-09-21T00:00:00+00:00",
+        "forecast_revenue_usd": 3139.63,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-09-14T00:00:00+00:00",
+        "forecast_revenue_usd": 4613.11,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-09-07T00:00:00+00:00",
+        "forecast_revenue_usd": 3845.87,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-08-31T00:00:00+00:00",
+        "forecast_revenue_usd": 3323.36,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-08-24T00:00:00+00:00",
+        "forecast_revenue_usd": 3503.02,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-08-17T00:00:00+00:00",
+        "forecast_revenue_usd": 4246.52,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-08-10T00:00:00+00:00",
+        "forecast_revenue_usd": 4493.16,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-08-03T00:00:00+00:00",
+        "forecast_revenue_usd": 2754.53,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-07-27T00:00:00+00:00",
+        "forecast_revenue_usd": 4002.04,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-07-20T00:00:00+00:00",
+        "forecast_revenue_usd": 2554.07,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-07-13T00:00:00+00:00",
+        "forecast_revenue_usd": 3408.09,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-07-06T00:00:00+00:00",
+        "forecast_revenue_usd": 3113.3,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-06-29T00:00:00+00:00",
+        "forecast_revenue_usd": 2939.89,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-06-22T00:00:00+00:00",
+        "forecast_revenue_usd": 3127.82,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-06-15T00:00:00+00:00",
+        "forecast_revenue_usd": 3803.69,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-06-08T00:00:00+00:00",
+        "forecast_revenue_usd": 3505.26,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-06-01T00:00:00+00:00",
+        "forecast_revenue_usd": 3001.12,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-05-25T00:00:00+00:00",
+        "forecast_revenue_usd": 3165.47,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-05-18T00:00:00+00:00",
+        "forecast_revenue_usd": 2721.67,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-05-11T00:00:00+00:00",
+        "forecast_revenue_usd": 1191.88,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-05-04T00:00:00+00:00",
+        "forecast_revenue_usd": 2846.7,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-04-27T00:00:00+00:00",
+        "forecast_revenue_usd": 2348.56,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-04-20T00:00:00+00:00",
+        "forecast_revenue_usd": 2101.29,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-04-13T00:00:00+00:00",
+        "forecast_revenue_usd": 2951.9,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-04-06T00:00:00+00:00",
+        "forecast_revenue_usd": 3057.72,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-03-30T00:00:00+00:00",
+        "forecast_revenue_usd": 2508.61,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-03-23T00:00:00+00:00",
+        "forecast_revenue_usd": 2023.94,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-03-16T00:00:00+00:00",
+        "forecast_revenue_usd": 3498.09,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-03-09T00:00:00+00:00",
+        "forecast_revenue_usd": 2143.06,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-03-02T00:00:00+00:00",
+        "forecast_revenue_usd": 3146.01,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-02-23T00:00:00+00:00",
+        "forecast_revenue_usd": 1604.88,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-02-16T00:00:00+00:00",
+        "forecast_revenue_usd": 2283.44,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-02-09T00:00:00+00:00",
+        "forecast_revenue_usd": 2295.3,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-02-02T00:00:00+00:00",
+        "forecast_revenue_usd": 3293.57,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      },
+      {
+        "week_ts": "2026-01-26T00:00:00+00:00",
+        "forecast_revenue_usd": 2139.68,
+        "lower_bound_usd": null,
+        "upper_bound_usd": null,
+        "time_series_type": "history"
+      }
+    ],
+    "chart_spec": {
+      "chart_type": "line_forecast",
+      "title": "8-Week Retail Revenue Forecast (95% Prediction Interval)",
+      "x_key": "week_ts",
+      "y_keys": [
+        "forecast_revenue_usd",
+        "lower_bound_usd",
+        "upper_bound_usd"
+      ],
+      "y_unit": "USD",
+      "lower_bound_key": null,
+      "upper_bound_key": null,
+      "series_type_key": null
+    },
+    "narrative": "BigQuery AI.FORECAST projects steady total weekly retail revenue over the next 8 weeks (2026-11-16 through 2027-01-04), ranging from $3,941.01 to $4,011.44 per week. Following a recent historical peak of $5,670.02 on 2026-11-02 and a dip to $3,396.50 on 2026-11-09, the forecast stabilizes near $3,996.00 in the first week. The 95% prediction intervals remain wide across the horizon, spanning from a low of $2,458.33 (2026-12-14) to a high of $5,635.28 (2026-11-16), reflecting historical week-to-week volatility.",
+    "key_findings": [
+      "Point forecasts for the 8-week horizon (2026-11-16 to 2027-01-04) stay within a tight band between $3,941.01 (2026-12-21) and $4,011.44 (2026-12-28).",
+      "95% prediction intervals range from $2,458.33 to $5,460.53 on 2026-12-14 and from $2,571.32 to $5,635.28 on 2026-11-16.",
+      "Recent historical revenue showed notable volatility, peaking at $5,670.02 on 2026-11-02 before declining to $3,396.50 on 2026-11-09, with a shown historical low of $2,554.07 on 2026-07-20."
+    ],
+    "critique": {
+      "passed": true,
+      "empty_slice": false,
+      "join_fanout_detected": false,
+      "fanout_ratio": null,
+      "numeric_groundedness": 0.875,
+      "unverified_numbers": [
+        "95%"
+      ],
+      "diagnostics": []
+    },
+    "total_latency_ms": 26887,
+    "input_tokens": 6050,
+    "output_tokens": 1193,
+    "engine_cost_usd": 0.018083,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "sql_correctness": 1.0,
+      "numeric_groundedness": 1.0,
+      "executive_clarity": 1.0,
+      "composite_score": 1.0,
+      "rationale": "sql_correctness: The query perfectly addresses the business question by first aggregating revenue into a weekly time series and then applying the AI.FORECAST function with the correct parameters for horizon (8) and confidence level (0.95 | numeric_groundedness: All numeric values, including date ranges, forecast amounts, historical data points, and prediction interval bounds, are perfectly and precisely matched to the data in the returned rows and the parameters in the SQL quer | executive_clari",
+      "judge_cost_usd": 0.009052,
+      "judge_latency_ms": 35507
+    },
+    "recorded_at": "2026-12-08T16:06:29Z"
+  },
+  "stages": [
+    {
+      "stage_id": "schema_catalog",
+      "label": "SchemaCatalogAgent: INFORMATION_SCHEMA + metrics.yaml",
+      "status": "started",
+      "service": "BigQuery Metadata",
+      "agent_node": "schema_catalog",
+      "iteration": null,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:02.418432Z"
+    },
+    {
+      "stage_id": "schema_catalog",
+      "label": "SchemaCatalogAgent: INFORMATION_SCHEMA + metrics.yaml",
+      "status": "completed",
+      "service": "BigQuery Metadata",
+      "agent_node": "schema_catalog",
+      "iteration": null,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 1471,
+      "row_count": 5,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Introspected 5 tables (live_information_schema)",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:03.889703Z"
+    },
+    {
+      "stage_id": "sql_author_iter_1",
+      "label": "Iteration 1: SQLAuthorAgent Drafting GoogleSQL",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "sql_author",
+      "iteration": 1,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Applying schema + metrics.yaml formulas",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:03.891234Z"
+    },
+    {
+      "stage_id": "sql_author_iter_1",
+      "label": "Iteration 1: SQLAuthorAgent Drafting GoogleSQL",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "sql_author",
+      "iteration": 1,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 7534,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Drafted 670 chars of GoogleSQL",
+      "sql_preview": "WITH weekly_revenue AS (\n  SELECT\n    TIMESTAMP(week_start) AS week_ts,\n    SUM(revenue_usd) AS weekly_revenue_usd\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis`\n  GROUP BY week_start\n)\nSELECT\n  forecast_timestamp AS week_ts,\n  ROUND(forecast_value, 2) AS forecast_revenue_usd,\n  ROUND(prediction_interval_lower_bound, 2) AS lower_bound_usd,\n  ROUND(prediction_interval_upper_bound, 2) AS upper_bound_usd,\n  is_history\nFROM AI.FORECAST(\n  TABLE weekly_revenue,\n  data_col => 'weekly_revenue_usd',\n  timestamp_col => 'week_ts',\n  horizon => 8,\n  confidence_level => 0.95,\n  output_historical_time_series => TRUE\n)\nORDER BY forecast_timestamp DESC\nLIMIT 50",
+      "timestamp_iso": "2026-12-08T16:06:11.425643Z"
+    },
+    {
+      "stage_id": "bq_exec_iter_1",
+      "label": "Iteration 1: Dry-Run Byte Cap & BigQuery Execution",
+      "status": "started",
+      "service": "BigQuery + BigLake",
+      "agent_node": "bq_execute",
+      "iteration": 1,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:11.426415Z"
+    },
+    {
+      "stage_id": "bq_exec_iter_1",
+      "label": "Iteration 1: Dry-Run Byte Cap & BigQuery Execution",
+      "status": "failed",
+      "service": "BigQuery + BigLake",
+      "agent_node": "bq_execute",
+      "iteration": 1,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 299,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "400 POST https://bigquery.mtls.googleapis.com/bigquery/v2/projects/your-gcp-project/jobs?prettyPrint=false: Unrecognized name: forecast_timestamp at [9:3]\n\nLocation: US\nJob ID: 9e74877b-bf04-41a6-9ffa-c2be579aa8f2\n",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:11.726078Z"
+    },
+    {
+      "stage_id": "sql_author_iter_2",
+      "label": "Iteration 2: Self-Correcting SQL from Critic Feedback",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "sql_author",
+      "iteration": 2,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "BigQuery validation/execution error: 400 POST https://bigquery.mtls.googleapis.com/bigquery/v2/projects/your-gcp-project/jobs?prettyPrint=false: Unrecognized name: forecast_timestamp a",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:11.726948Z"
+    },
+    {
+      "stage_id": "sql_author_iter_2",
+      "label": "Iteration 2: Self-Correcting SQL from Critic Feedback",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "sql_author",
+      "iteration": 2,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 5608,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Drafted 684 chars of GoogleSQL",
+      "sql_preview": "WITH weekly_revenue AS (\n  SELECT\n    TIMESTAMP(week_start) AS week_ts,\n    SUM(revenue_usd) AS weekly_revenue_usd\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis`\n  GROUP BY week_start\n)\nSELECT\n  time_series_timestamp AS week_ts,\n  ROUND(time_series_data, 2) AS forecast_revenue_usd,\n  ROUND(prediction_interval_lower_bound, 2) AS lower_bound_usd,\n  ROUND(prediction_interval_upper_bound, 2) AS upper_bound_usd,\n  time_series_type\nFROM AI.FORECAST(\n  TABLE weekly_revenue,\n  data_col => 'weekly_revenue_usd',\n  timestamp_col => 'week_ts',\n  horizon => 8,\n  confidence_level => 0.95,\n  output_historical_time_series => TRUE\n)\nORDER BY time_series_timestamp DESC\nLIMIT 50",
+      "timestamp_iso": "2026-12-08T16:06:17.335437Z"
+    },
+    {
+      "stage_id": "bq_exec_iter_2",
+      "label": "Iteration 2: Dry-Run Byte Cap & BigQuery Execution",
+      "status": "started",
+      "service": "BigQuery + BigLake",
+      "agent_node": "bq_execute",
+      "iteration": 2,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:17.336401Z"
+    },
+    {
+      "stage_id": "bq_exec_iter_2",
+      "label": "Iteration 2: Dry-Run Byte Cap & BigQuery Execution",
+      "status": "completed",
+      "service": "BigQuery + BigLake",
+      "agent_node": "bq_execute",
+      "iteration": 2,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 4328,
+      "row_count": 50,
+      "bytes_processed": 35952,
+      "cache_hit": false,
+      "detail": "50 rows \u00b7 0.03 MiB \u00b7 cache_hit=False",
+      "sql_preview": "WITH weekly_revenue AS (\n  SELECT\n    TIMESTAMP(week_start) AS week_ts,\n    SUM(revenue_usd) AS weekly_revenue_usd\n  FROM `your-gcp-project.acc02_lakehouse_mlops.retail_weekly_kpis`\n  GROUP BY week_start\n)\nSELECT\n  time_series_timestamp AS week_ts,\n  ROUND(time_series_data, 2) AS forecast_revenue_usd,\n  ROUND(prediction_interval_lower_bound, 2) AS lower_bound_usd,\n  ROUND(prediction_interval_upper_bound, 2) AS upper_bound_usd,\n  time_series_type\nFROM AI.FORECAST(\n  TABLE weekly_revenue,\n  data_col => 'weekly_revenue_usd',\n  timestamp_col => 'week_ts',\n  horizon => 8,\n  confidence_level => 0.95,\n  output_historical_time_series => TRUE\n)\nORDER BY time_series_timestamp DESC\nLIMIT 50",
+      "timestamp_iso": "2026-12-08T16:06:21.664470Z"
+    },
+    {
+      "stage_id": "critic_iter_2",
+      "label": "Iteration 2: StatisticalCriticAgent Verification",
+      "status": "started",
+      "service": "Deterministic Critic",
+      "agent_node": "statistical_critic",
+      "iteration": 2,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:21.664532Z"
+    },
+    {
+      "stage_id": "critic_iter_2",
+      "label": "Iteration 2: StatisticalCriticAgent Verification",
+      "status": "completed",
+      "service": "Deterministic Critic",
+      "agent_node": "statistical_critic",
+      "iteration": 2,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": 50,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Passed empty-slice & anti-join-fan-out checks",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:21.664645Z"
+    },
+    {
+      "stage_id": "narrative_synth",
+      "label": "Executive Narrative & Numeric Grounding",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "narrative_synthesizer",
+      "iteration": null,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:21.666219Z"
+    },
+    {
+      "stage_id": "narrative_synth",
+      "label": "Executive Narrative & Numeric Grounding",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "narrative_synthesizer",
+      "iteration": null,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 7639,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Synthesized 3 grounded findings",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:29.305713Z"
+    },
+    {
+      "stage_id": "independent_judge",
+      "label": "Independent Judge (vertex-genai-eval)",
+      "status": "started",
+      "service": "Vertex AI Eval (vertex-genai-eval)",
+      "agent_node": "independent_judge",
+      "iteration": null,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:06:29.306362Z"
+    },
+    {
+      "stage_id": "independent_judge",
+      "label": "Independent Judge (vertex-genai-eval)",
+      "status": "completed",
+      "service": "Vertex AI Eval (vertex-genai-eval)",
+      "agent_node": "independent_judge",
+      "iteration": null,
+      "arm": "adk_self_correcting_loop",
+      "duration_ms": 35508,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Composite 1.00 (Judge $0.0091)",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:07:04.814790Z"
+    }
+  ]
+}
