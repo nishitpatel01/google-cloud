@@ -96,7 +96,7 @@ class KBChunk(BaseModel):
     topic: str = "general"
     content: str
     keywords: list[str] = Field(default_factory=list)
-    data_origin: Literal["REAL_PUBLIC", "MODELED_BRIDGE"] = "REAL_PUBLIC"
+    data_origin: Literal["REAL_PUBLIC", "MODELED_BRIDGE", "BYO_UPLOAD"] = "REAL_PUBLIC"
 
 
 class RetrievedChunk(BaseModel):

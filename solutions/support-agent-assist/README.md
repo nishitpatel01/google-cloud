@@ -2,7 +2,7 @@
 
 **Unify multimodal customer self-service deflection, real-time split-screen live rep assist, and adaptive SOP mastery coaching on one grounded Google Cloud knowledge plane powered by Google ADK `2.16`, Vertex AI Gemini 4 Vision, BigQuery Hybrid Search (`gemini-embedding-2` + RRF), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: Foundation Ready (v0.1.0)](https://img.shields.io/badge/status-Foundation%20Ready%20(v0.1.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20Vision%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20Hybrid%20%C2%B7%20Firestore%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Engines Ready (v0.2.0)](https://img.shields.io/badge/status-Engines%20Ready%20(v0.2.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20Vision%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20Hybrid%20%C2%B7%20Firestore%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -104,9 +104,19 @@ solutions/support-agent-assist/
 │   │   │   ├── ssrf_guard.py           # Strict HTTPS SSRF-hardened CRM webhook URL validator
 │   │   │   ├── config.py               # Runtime settings, Gemini 4 + Claude Opus 5.5 catalog
 │   │   │   ├── pricing.py              # Per-session cost & Tier-1 vs. Tier-2 Monthly TCO/ROI modeler
+│   │   │   ├── gcp_clients.py          # Thread-safe lazy pool for Vertex AI, BigQuery, Firestore & GCS
+│   │   │   ├── stage_emitter.py        # Structured SSE telemetry emitter & Replay recorder
 │   │   │   └── attribution.py          # Resource naming & FinOps attribution helpers
+│   │   ├── engines/
+│   │   │   ├── kb_retriever.py         # BigQuery Hybrid Vector (gemini-embedding-2) + Lexical RRF k=60
+│   │   │   ├── vision_triage.py        # Gemini 4 Vision OCR for console screenshots & hardware LED/LCDs
+│   │   │   ├── adk_support_engine.py   # Google ADK 2.16 SequentialAgent support & live rep-assist engine
+│   │   │   ├── single_shot_bot.py      # Naive single-turn chatbot baseline for /compare benchmarking
+│   │   │   ├── handoff_broker.py       # Firestore two-click SHA-256 CRM wrap-up FSM & audit ledger
+│   │   │   ├── adaptive_coach_agent.py # ADK Socratic SOP Mastery Coach & Team Readiness Heatmap engine
+│   │   │   └── replay.py               # Identifier-scrubbed Replay recorder & SSE cadence player
 │   │   └── packs/loader.py             # Declarative pack.yaml + SHA-256 MANIFEST + safe asset loader
-│   └── tests/                          # Offline TDD tests for FSMs, guards, DLP, SSRF, TCO & packs
+│   └── tests/                          # Offline TDD tests (FSMs, guards, engines, AST FinOps guardrail)
 ├── packs/
 │   ├── saas_tech_support/              # pack.yaml + corpus + 3 console error Vision PNGs + MANIFEST
 │   ├── telecom_device_vision/          # pack.yaml + corpus + 3 router/meter Vision PNGs + MANIFEST
@@ -114,7 +124,8 @@ solutions/support-agent-assist/
 ├── infra/sql/bigquery_schema.sql       # BigQuery KB embeddings, deflection analytics & competency DDL
 ├── data/releases.json                  # Structured release notes metadata
 └── scripts/
-    └── fetch_public_datasets.py        # Reproducible live public docs curator & Vision PNG generator
+    ├── fetch_public_datasets.py        # Reproducible live public docs curator & Vision PNG generator
+    └── seed_data.py                    # Idempotent GCS, BigQuery (gemini-embedding-2) & Firestore seeder
 ```
 
 ---
@@ -128,6 +139,10 @@ cd solutions/support-agent-assist
 uv venv .venv --python python3
 uv pip install --python .venv/bin/python -r backend/requirements.txt
 
-# 2. Run the offline unit test suite (verifies FSMs, citation/policy guards, DLP, SSRF & SHA-256 manifests)
+# 2. Run the offline unit test suite (verifies FSMs, guards, engines, AST FinOps guardrail & packs)
 PYTHONPATH=backend .venv/bin/pytest backend/tests -v
+
+# 3. Seed GCS, BigQuery (gemini-embedding-2 vectors), and Firestore Native DB into your GCP project
+cp .env.example .env   # Set GCP_PROJECT_ID
+.venv/bin/python scripts/seed_data.py
 ```
