@@ -2,7 +2,7 @@
 
 **Replace multi-day analytics backlogs and silently decaying predictive models with a self-correcting Google ADK `LoopAgent`, open BigLake Parquet federation, native BigQuery ML (`AI.FORECAST`, `AI.KEY_DRIVERS`, `ML.EXPLAIN_PREDICT`), and fairness-gated Continuous Training (CT).**
 
-![Status: Engines Ready (v0.2.0)](https://img.shields.io/badge/status-Engines%20Verified%20(v0.2.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20BigLake%20%C2%B7%20BQML%20%C2%B7%20Cloud%20Workflows-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: API & Eval Ready (v0.3.0)](https://img.shields.io/badge/status-API%20%26%20Eval%20Ready%20(v0.3.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20BigLake%20%C2%B7%20BQML%20%C2%B7%20Cloud%20Workflows-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -93,11 +93,14 @@ solutions/lakehouse-mlops/
 ├── backend/
 │   ├── requirements.txt                # Direct Python dependencies (ADK 2.16, PyArrow, BQ, FastAPI)
 │   ├── app/
+│   │   ├── main.py                     # FastAPI entrypoint, security middleware & safe SPA static mounting
+│   │   ├── api/routes.py               # 18 HTTP & SSE endpoints (/analyze, /compare, /mlops, /ingest, /tco)
 │   │   ├── core/
 │   │   │   ├── models.py               # Domain contracts & fail-closed MLOps CT / LoopAgent FSMs
 │   │   │   ├── sql_guard.py            # AST/token read-only GoogleSQL validator & dry-run byte cap
 │   │   │   ├── sql_critic.py           # Anti-join-fan-out detector & O(|C|+|R|) numeric verifier
 │   │   │   ├── drift_metrics.py        # O(B) PSI / JS drift detector, simulator & fairness gate
+│   │   │   ├── security.py             # Strict CSP, rate limiter, ES256 Cloud IAP JWT & Model Armor REST
 │   │   │   ├── config.py               # Runtime settings, Gemini 4 + Claude Opus 5.5 catalog
 │   │   │   ├── pricing.py              # Per-query cost & Tier-1 vs. Tier-2 Monthly TCO/ROI modeler
 │   │   │   ├── gcp_clients.py          # Lazy thread-safe BigQuery, Vertex AI, Firestore, Workflows & GCS pool
@@ -112,8 +115,14 @@ solutions/lakehouse-mlops/
 │   │   │   ├── bqml_explain.py         # BQML ML.EXPLAIN_PREDICT Shapley engine & Gemini 4 CSM drafter
 │   │   │   ├── drift_ct_runner.py      # PSI/JS drift simulator, CT retrain & Firestore approval ledger
 │   │   │   └── replay.py               # Identifier-scrubbed Replay recorder & SSE fixture player
+│   │   ├── evaluation/
+│   │   │   ├── judge.py                # Vertex AI GenAI Eval (:evaluateInstances), Claude Opus 5.5 & Gemini judges
+│   │   │   └── leaderboard.py          # Deterministic recording aggregator (zero hardcoded benchmarks)
+│   │   ├── ingestion/
+│   │   │   ├── dlp_guard.py            # Cloud DLP PII redaction + offline deterministic scrubber
+│   │   │   └── dataset_ingestor.py     # CSV/Parquet upload validator, DLP preview & metrics.yaml checker
 │   │   └── packs/loader.py             # Declarative pack.yaml / metrics.yaml / SHA-256 MANIFEST loader
-│   └── tests/                          # 28 offline TDD + AST label guardrail tests
+│   └── tests/                          # 36 offline TDD, API security & AST label guardrail tests
 ├── packs/
 │   ├── retail_margin_demand/           # pack.yaml + metrics.yaml + corpus (Parquet + JSON + MANIFEST)
 │   ├── saas_churn_shapley_ct/          # pack.yaml + metrics.yaml + corpus (Parquet + JSON + MANIFEST)
@@ -129,6 +138,25 @@ solutions/lakehouse-mlops/
     ├── fetch_public_datasets.py        # Reproducible live public dataset curator
     └── seed_data.py                    # Idempotent GCS BigLake Parquet, BigQuery & BQML seeder
 ```
+
+---
+
+## API Reference
+
+| Method & Path | Purpose |
+| :--- | :--- |
+| `GET /health` | Container liveness, active mode (`replay` / `live`), and pack readiness. |
+| `GET /api/v1/meta` | Returns engines, Gemini 4 + Claude Opus 5.5 catalog, `MAX_BYTES_BILLED`, and guardrail status. |
+| `GET /api/v1/packs` & `GET /api/v1/packs/{pack_id}/schema` | Lists all 3 industry packs (`15` questions) and introspects live `INFORMATION_SCHEMA` / BigLake + `metrics.yaml`. |
+| `POST /api/v1/analyze/stream` | Streams SSE LoopAgent iterations, dry-run byte telemetry, chart spec, verified SQL & optional judge scores. |
+| `POST /api/v1/compare/stream` | Runs **Single-Shot NL2SQL Baseline** vs. **ADK Self-Correcting LoopAgent** concurrently over SSE. |
+| `POST /api/v1/notebook/export` | Generates a downloadable, project-scrubbed Colab Enterprise `.ipynb` notebook. |
+| `GET /api/v1/mlops/accounts` & `POST /api/v1/mlops/csm-draft` | Returns `ML.EXPLAIN_PREDICT` Shapley at-risk accounts and drafts tailored Gemini 4 CSM save emails. |
+| `GET /api/v1/mlops/drift` | Computes per-feature PSI & Jensen-Shannon divergence across baseline vs. simulated drift distributions. |
+| `POST /api/v1/mlops/ct/{retrain,approve,promote}` & `GET /api/v1/mlops/ct/runs` | Executes Champion/Challenger ROC-AUC + fairness gate and fail-closed two-click Vertex AI Model Registry promotion. |
+| `POST /api/v1/ingest/upload` & `POST /api/v1/ingest/validate-metrics` | Validates CSV/Parquet uploads with Cloud DLP PII scrubbing and checks customer `metrics.yaml` glossaries. |
+| `GET /api/v1/benchmarks/summary` & `POST /api/v1/tco/estimate` | Aggregates recorded evaluations and models Tier-1 vs. Tier-2 Monthly GCP TCO across Gemini 4 & Claude Opus 5.5. |
+| `GET /api/v1/releases` | Returns structured release notes for the in-app Releases tab. |
 
 ---
 
