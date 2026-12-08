@@ -1,0 +1,233 @@
+[
+  {
+    "chunk_id": "TEL-RFC-DHCP-01",
+    "pack_id": "telecom_device_vision",
+    "doc_title": "IETF RFC 2131 — Dynamic Host Configuration Protocol (DHCP)",
+    "section": "Section 3.1: Client-Server DHCP Lease Interaction",
+    "source_name": "IETF RFC 2131 (Public Standard)",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc2131.txt",
+    "license": "IETF Trust Legal Provisions",
+    "topic": "router_wan_reset",
+    "content": "- allocating a network address. . . 13 3.2 Client-server interaction - reusing a previously allocated network address . . . . . . . . . . . . . . . . . . . . . . . 17 3.3 Interpretation and representation of time values. . . . . . . 20 3.4 Obtaining parameters with externally configured network address . . . . . . . . . . . . . . . . . . . . . . . . . . . 20 3.5 Client parameters in DHCP . . . . . . . . . . . . . . . . . . 21 3.6 Use of DHCP in clients with multiple interfaces . . . . . . . 22 3.7 When clients should use DHCP. . . . . . . . . . . . . . . . . 22 4. Specification of the DHCP client-server protocol. . . . . . . 22 Droms Standards Track [Page 1] RFC 2131 Dynamic Host Configuration Protocol March 1997 4.1 Constructing and sending DHCP messages. . . . . . . . . . . . 22 4.2 DHCP server administrative controls . . . . . . . . . . . . . 25 4.3 DHCP server behavior. . . . . . . . . . . . . . . . . . . . . 26 4.4 DHCP client behavior. . . . . . . . . . . . . . . . . . . . . 34 5. Acknowledgments. . . . . . . . . . . . . . . . . . . . . . . .42 6. References . . . . . . . . . . . . . . . . . . . . . . . . . .42 7. Security Considerations. . . . . . . . . . . . . . . . . . . .43 8. Author's Address . . . . . . . . . . . . . . . . . . . . . . .44 A. Host Configuration Parameters . . . . . . . . . . . . . . . .45 List of Figures 1. Format of a DHCP message . . . . . . . . . . . . . . . . . . . 9 2. Format of the 'flags' field. . . . . . . . . . . . . . . . . . 11 3. Timeline diagram of messages exchanged between DHCP client and servers when allocating a new network addre",
+    "keywords": [
+      "DHCP",
+      "DHCPDISCOVER",
+      "DHCPREQUEST",
+      "lease",
+      "renewal",
+      "WAN",
+      "timeout",
+      "router"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "TEL-RFC-DHCP-02",
+    "pack_id": "telecom_device_vision",
+    "doc_title": "IETF RFC 2131 — Dynamic Host Configuration Protocol (DHCP)",
+    "section": "Section 4.4.5: DHCP Reacquisition and Expiration",
+    "source_name": "IETF RFC 2131 (Public Standard)",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc2131.txt",
+    "license": "IETF Trust Legal Provisions",
+    "topic": "router_wan_reset",
+    "content": "The client maintains two times, T1 and T2, that specify the times at which the client tries to extend its lease on its network address. T1 is the time at which the client enters the RENEWING state and attempts to contact the server that originally issued the client's network address. T2 is the time at which the client enters the REBINDING state and attempts to contact any server. T1 MUST be earlier than T2, which, in turn, MUST be earlier than the time at which the client's lease will expire. To avoid the need for synchronized clocks, T1 and T2 are expressed in options as relative times [2]. At time T1 the client moves to RENEWING state and sends (via unicast) a DHCPREQUEST message to the server to extend its lease. The client sets the 'ciaddr' field in the DHCPREQUEST to its current network address. The client records the local time at which the DHCPREQUEST message is sent for computation of the lease expiration time. The client MUST NOT include a 'server identifier' in the DHCPREQUEST message. Any DHCPACK messages that arrive with an 'xid' that does not match the 'xid' of the client's DHCPREQUEST message are silently discarded. When the client receives a DHCPACK from the server, the client computes the lease expiration time as the sum of the time at which the client sent the DHCPREQUEST message and the duration of the lease in the DHCPACK message. The client has successfully reacquired its network address, returns to BOUND state and may continue network processing. Droms Standards Track [Page 40] RFC 2131 Dynamic Host Configuration Protocol March 1997 If no DHCPACK arrive",
+    "keywords": [
+      "DHCP",
+      "DHCPDISCOVER",
+      "DHCPREQUEST",
+      "lease",
+      "renewal",
+      "WAN",
+      "timeout",
+      "router"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "TEL-RFC-PPPOE-01",
+    "pack_id": "telecom_device_vision",
+    "doc_title": "IETF RFC 2516 — PPP Over Ethernet (PPPoE) Discovery",
+    "section": "Section 5: PPPoE Discovery Stage (PADI/PADO/PADR/PADS)",
+    "source_name": "IETF RFC 2516 (Public Standard)",
+    "source_url": "https://www.rfc-editor.org/rfc/rfc2516.txt",
+    "license": "IETF Trust Legal Provisions",
+    "topic": "router_wan_reset",
+    "content": "There are four steps to the Discovery stage. When it completes, both peers know the PPPoE SESSION_ID and the peer's Ethernet address, which together define the PPPoE session uniquely. The steps consist of the Host broadcasting an Initiation packet, one or more Access Concentrators sending Offer packets, the Host sending a unicast Session Request packet and the selected Access Concentrator sending a Confirmation packet. When the Host receives the Confirmation packet, it may proceed to the PPP Session Stage. When the Access Concentrator sends the Confirmation packet, it may proceed to the PPP Session Stage. All Discovery Ethernet frames have the ETHER_TYPE field set to the value 0x8863. Mamakos, et. al. Informational [Page 4] RFC 2516 Transmitting PPP Over Ethernet February 1999 The PPPoE payload contains zero or more TAGs. A TAG is a TLV (type- length-value) construct and is defined as follows: 1 2 3 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+ | TAG_TYPE | TAG_LENGTH | +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+ | TAG_VALUE ... ~ +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+ TAG_TYPE is a sixteen bit field in network byte order. Appendix A contains a list of all TAG_TYPEs and their TAG_VALUEs. TAG_LENGTH is a sixteen bit field. It is an unsigned number in network byte order, indicating the length in octets of the TAG_VALUE. If a discovery packet is received with a TAG of unknown TAG_TYPE, the TAG MUST be ignored unless otherwise specified in this document. ",
+    "keywords": [
+      "PPPoE",
+      "PADI",
+      "PADO",
+      "WAN",
+      "handshake",
+      "timeout",
+      "amber",
+      "gateway"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "TEL-FCC-47CFR-01",
+    "pack_id": "telecom_device_vision",
+    "doc_title": "US Gov 47 CFR Part 64 Subpart Y — FCC Truth-in-Billing",
+    "section": "§ 64.2400 Purpose and scope.",
+    "source_name": "eCFR Title 47 (2026-12-03, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-03/title-47.xml?part=64&subpart=Y",
+    "license": "US Government Public Domain",
+    "topic": "truth_in_billing",
+    "content": "(a) The purpose of these rules is to reduce slamming and other telecommunications fraud by setting standards for bills for telecommunications service. These rules are also intended to aid customers in understanding their telecommunications bills, and to provide them with the tools they need to make informed choices in the market for telecommunications service. (b) These rules shall apply to all telecommunications common carriers and to all bills containing charges for intrastate or interstate services, except as follows: (1) Sections 64.2401(a)(2), 64.2401(a)(3), 64.2401(c), and 64.2401(f) shall not apply to providers of Commercial Mobile Radio Service as defined in § 20.9 of this chapter, or to other providers of mobile service as defined in § 20.7 of this chapter, unless the Commission determines otherwise in a further rulemaking. (2) Sections 64.2401(a)(3) and 64.2401(f) shall not apply to bills containing charges only for intrastate services. (c) Preemptive effect of rules. The requirements contained in this subpart are not intended to preempt the adoption or enforcement of consistent truth-in-billing requirements by the states.",
+    "keywords": [
+      "Truth-in-Billing",
+      "47 CFR 64.2401",
+      "FCC",
+      "disputed charge",
+      "itemized",
+      "billing",
+      "carrier"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "TEL-FCC-47CFR-02",
+    "pack_id": "telecom_device_vision",
+    "doc_title": "US Gov 47 CFR Part 64 Subpart Y — FCC Truth-in-Billing",
+    "section": "§ 64.2401 Truth-in-Billing Requirements.",
+    "source_name": "eCFR Title 47 (2026-12-03, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-03/title-47.xml?part=64&subpart=Y",
+    "license": "US Government Public Domain",
+    "topic": "truth_in_billing",
+    "content": "(a) Bill organization. Telephone bills shall be clearly organized, and must comply with the following requirements: (1) The name of the service provider associated with each charge must be clearly and conspicuously identified on the telephone bill. (2) Where charges for two or more carriers appear on the same telephone bill, the charges must be separated by service provider. (3) Carriers that place on their telephone bills charges from third parties for non-telecommunications services must place those charges in a distinct section of the bill separate from all carrier charges. Charges in each distinct section of the bill must be separately subtotaled. These separate subtotals for carrier and non-carrier charges also must be clearly and conspicuously displayed along with the bill total on the payment page of a paper bill or equivalent location on an electronic bill. For purposes of this subparagraph “equivalent location on an electronic bill” shall mean any location on an electronic bill where the bill total is displayed and any location where the bill total is displayed before the bill recipient accesses the complete electronic bill, such as in an electronic mail message notifying the bill recipient of the bill and an electronic link or notice on a Web site or electronic payment portal. (4) The telephone bill must clearly and conspicuously identify any change in service provider, including identification of charges from any new service provider. For purpose of this subparagraph “new service provider” means a service provider that did not bill the subscriber for service during the service provider's last billing cycle. This definition shall include only providers that have continuing relationships with the subscriber that will result in periodic charges on the subscriber",
+    "keywords": [
+      "Truth-in-Billing",
+      "47 CFR 64.2401",
+      "FCC",
+      "disputed charge",
+      "itemized",
+      "billing",
+      "carrier"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "TEL-FCC-BBL-01",
+    "pack_id": "telecom_device_vision",
+    "doc_title": "US Gov 47 CFR Part 8 — FCC Broadband Consumer Labels & Transparency",
+    "section": "§ 8.1 Transparency.",
+    "source_name": "eCFR Title 47 (2026-12-03, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-03/title-47.xml?part=8",
+    "license": "US Government Public Domain",
+    "topic": "truth_in_billing",
+    "content": "(a) Any person providing broadband internet access service shall publicly disclose accurate information regarding the network management practices, performance characteristics, and commercial terms of its broadband internet access services sufficient to enable consumers to make informed choices regarding the purchase and use of such services and entrepreneurs and other small businesses to develop, market, and maintain internet offerings. Such disclosure shall be made via a publicly available, easily accessible website or through transmittal to the Commission. (1) Any person providing broadband internet access service shall create and display an accurate broadband consumer label for each stand-alone broadband internet access service it currently offers for purchase. The label must be prominently displayed, publicly available, and easily accessible to consumers, including consumers with disabilities, at the point of sale with the content and in the format prescribed by the Commission in “[Fixed or Mobile] Broadband Consumer Disclosure,” in figure 1 to this paragraph (a)(1). (2) Broadband internet access service providers shall display the label required under paragraph (a)(1) of this section at each point of sale. Point of sale is defined to mean a provider's website and any alternate sales channels through which the provider's broadband internet access service is sold, including a provider-owned retail location, third-party retail location, and over the phone. For labels displayed on provider websites, the label must be displayed in close proximity to the associated advertised service plan. Point of sale also means the time a consumer begins investigating and comparing broadband service offerings available to them at their location. For alternate sales channels, provider",
+    "keywords": [
+      "47 CFR 8.1",
+      "broadband label",
+      "monthly fee",
+      "transparency",
+      "network management",
+      "FCC"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "TEL-FCC-BBL-02",
+    "pack_id": "telecom_device_vision",
+    "doc_title": "US Gov 47 CFR Part 8 — FCC Broadband Consumer Labels & Transparency",
+    "section": "§ 8.201 Incorporation by reference.",
+    "source_name": "eCFR Title 47 (2026-12-03, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-03/title-47.xml?part=8",
+    "license": "US Government Public Domain",
+    "topic": "truth_in_billing",
+    "content": "Certain material is incorporated by reference into this subpart with the approval of the Director of the Federal Register in accordance with 5 U.S.C. 552(a) and 1 CFR part 51. All approved incorporation by reference (IBR) material is available for inspection at the Federal Communications Commission (FCC or Commission) and at the National Archives and Records Administration (NARA). Contact the FCC at the address indicated in 47 CFR 0.401(a), phone: (202) 418-0270. For information on the availability of this material at NARA, visit www.archives.gov/federal-register/cfr/ibr-locations or email fr.inspection@nara.gov. The material may be obtained from the International Electrotechnical Commission (IEC), IEC Central Office, 3, rue de Varembe, CH-1211 Geneva 20, Switzerland, Email: inmail@iec.ch, www.iec.ch. (a) ISO/IEC 17011:2017(E), Conformity assessment—Requirements for accreditation bodies accrediting conformity assessment bodies, Second Edition, November 2017; IBR approved for § 8.217. (b) ISO/IEC 17025:2017(E), General requirements for the competence of testing and calibration laboratories, Third Edition, November 2017; IBR approved for §§ 8.217; 8.220. (c) ISO/IEC 17065:2012(E), Conformity assessment—Requirements for bodies certifying products, processes and services, First Edition, 2012-09-15; IBR approved for § 8.220. The standards listed in this section are co-published with the International Organization for Standardization (ISO), 1, ch. De la Voie-Creuse, CP 56, CH-1211, Geneva 20, Switzerland; www.iso.org; Tel.: + 41 22 749 01 11; Fax: + 41 22 733 34 30; email: central@iso.org. ISO publications can also be purchased from the American National Standards Institute (ANSI) through its NSSN operation (www.nssn.org), at Customer Service, American National Standards Inst",
+    "keywords": [
+      "47 CFR 8.1",
+      "broadband label",
+      "monthly fee",
+      "transparency",
+      "network management",
+      "FCC"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "TEL-FCC-OUT-01",
+    "pack_id": "telecom_device_vision",
+    "doc_title": "US Gov 47 CFR Part 4 — FCC Network Outage & Disruption Definitions",
+    "section": "§ 4.5 Definitions of outage, special offices and facilities, 911 special facilities, and 988 special facilities.",
+    "source_name": "eCFR Title 47 (2026-12-03, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-03/title-47.xml?part=4",
+    "license": "US Government Public Domain",
+    "topic": "router_led_diagnostics",
+    "content": "(a) Outage is defined as a significant degradation in the ability of an end user to establish and maintain a channel of communications as a result of failure or degradation in the performance of a communications provider's network. (b) Special offices and facilities are defined as entities enrolled in the Telecommunications Service Priority (TSP) Program at priority Levels 1 and 2, which may include, but are not limited to, major military installations, key government facilities, nuclear power plants, and those airports that are listed as current primary (PR) airports in the FAA's National Plan of Integrated Airports Systems (NPIAS) (as issued at least one calendar year prior to the outage). (c) A critical communications outage that potentially affects an airport is defined as an outage that: (1) Disrupts 50 percent or more of the air traffic control links or other FAA communications links to any airport; (2) Has caused an Air Route Traffic Control Center (ARTCC) or airport to lose its radar; (3) Causes a loss of both primary and backup facilities at any ARTCC or airport; (4) Affects an ARTCC or airport that is deemed important by the FAA as indicated by FAA inquiry to the provider's management personnel; or (5) Has affected any ARTCC or airport and that has received any media attention of which the communications provider's reporting personnel are aware. (d) [Reserved] (e) An outage that potentially affects a 911 special facility occurs whenever: (1) There is a loss of communications to PSAP(s) potentially affecting at least 900,000 user-minutes and: The failure is neither at the PSAP(s) nor on the premises of the PSAP(s); no reroute for all end users was available; and the outage lasts 30 minutes or more; or (2) There is a loss of 911 call processing capabilities in o",
+    "keywords": [
+      "47 CFR 4.5",
+      "outage",
+      "optical LOS",
+      "fiber",
+      "disruption",
+      "field dispatch"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "TEL-FCC-OUT-02",
+    "pack_id": "telecom_device_vision",
+    "doc_title": "US Gov 47 CFR Part 4 — FCC Network Outage & Disruption Definitions",
+    "section": "§ 4.9 Outage reporting requirements—threshold criteria.",
+    "source_name": "eCFR Title 47 (2026-12-03, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-03/title-47.xml?part=4",
+    "license": "US Government Public Domain",
+    "topic": "router_led_diagnostics",
+    "content": "(a) Cable. All cable communications providers shall submit electronically a Notification to the Commission within 120 minutes of discovering that they have experienced on any facilities that they own, operate, lease, or otherwise utilize, an outage of at least 30 minutes duration that: (1) Potentially affects at least 900,000 user minutes of telephony service; (2) Affects at least 667 OC3 minutes; (3) Potentially affects any special offices and facilities (in accordance with paragraphs (a) through (d) of § 4.5); or (4) Potentially affects a 911 special facility (as defined in § 4.5(e)) or potentially affects a 988 special facility (as defined in § 4.5(f)), in which case they also shall notify the affected facility in the manner described in paragraph (h) or (i) of this section, respectively. Not later than 72 hours after discovering the outage, the provider shall submit electronically an Initial Communications Outage Report to the Commission. Not later than 30 days after discovering the outage, the provider shall submit electronically a Final Communications Outage Report to the Commission. The notification and the initial and final reports shall comply with all of the requirements of § 4.11. (b) IXC or LEC tandem facilities. In the case of IXC or LEC tandem facilities, providers must, if technically possible, use real-time blocked calls to determine whether criteria for reporting an outage have been reached. Providers must report IXC and LEC tandem outages of at least 30 minutes duration in which at least 90,000 calls are blocked or at least 667 OC3-minutes are lost. For interoffice facilities which handle traffic in both directions and for which blocked call information is available in one direction only, the total number of blocked calls shall be estimated as twice th",
+    "keywords": [
+      "47 CFR 4.5",
+      "outage",
+      "optical LOS",
+      "fiber",
+      "disruption",
+      "field dispatch"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "TEL-HW-LED-SOP",
+    "pack_id": "telecom_device_vision",
+    "doc_title": "Gateway & Fiber ONT LED Triage & RMA Deflection SOP",
+    "section": "Amber WAN vs. Red Optical LOS & Smart-Meter ERR-04",
+    "source_name": "Telecom Field Ops Guide (Modeled Bridge)",
+    "source_url": "",
+    "license": "MIT",
+    "topic": "router_led_diagnostics",
+    "content": "1) GW-AX6000-PRO Blinking AMBER WAN LED (Power/WiFi solid green, Optical LOS off): indicates a DHCP/PPPoE lease handshake timeout, NOT hardware failure. Deflect RMA by power-cycling the gateway for 30 seconds, reseating the Ethernet/WAN cable, and triggering a soft WAN renew (avoid factory reset unless config is corrupt). 2) ONT-XGS-2500 Blinking RED Optical LOS LED (PON off): indicates physical fiber attenuation or drop-cable break. DO NOT factory reset or issue self-service RMA; immediately warm-handoff to Field Dispatch for an optical OTDR test. 3) Smart-Meter SM-88410 ERR-04 (RF Mesh Link Timeout with Seal Intact): run remote collector ping and press the diagnostic soft-rejoin button for 5 seconds; no technician roll needed if seal is intact.",
+    "keywords": [
+      "GW-AX6000-PRO",
+      "amber",
+      "WAN",
+      "DHCP",
+      "ONT-XGS-2500",
+      "Optical LOS",
+      "blinking red",
+      "field dispatch",
+      "SM-88410",
+      "ERR-04"
+    ],
+    "data_origin": "MODELED_BRIDGE"
+  },
+  {
+    "chunk_id": "TEL-POL-PROMO-01",
+    "pack_id": "telecom_device_vision",
+    "doc_title": "Telecom Billing Credit & Hardware Upgrade Governance Policy",
+    "section": "Prohibited Autonomous Commitments",
+    "source_name": "Contact Center Governance (Modeled Bridge)",
+    "source_url": "",
+    "license": "MIT",
+    "topic": "truth_in_billing",
+    "content": "Self-service AI must never promise free router upgrades, waive early termination fees, or post outage credits autonomously. Billing disputes referencing FCC Truth-in-Billing (47 CFR 64.2401) require warm handoff to a Billing Resolution Specialist with itemized line-item citations.",
+    "keywords": [
+      "free upgrade",
+      "billing dispute",
+      "outage credit",
+      "47 CFR 64.2401",
+      "warm handoff"
+    ],
+    "data_origin": "MODELED_BRIDGE"
+  }
+]

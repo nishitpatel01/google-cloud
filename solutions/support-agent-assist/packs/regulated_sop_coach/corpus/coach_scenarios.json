@@ -1,0 +1,58 @@
+[
+  {
+    "scenario_id": "reg_c01",
+    "title": "FDA Auditor Pressure: Cold-Chain Quarantine & Distribution Release",
+    "topic": "cgmp_cold_chain",
+    "mode": "auditor_roleplay",
+    "difficulty": "Advanced",
+    "persona_prompt": "Roleplay as an FDA inspector auditing cold-chain warehousing controls under 21 CFR Part 211 Subpart H.",
+    "opening_situation": "FDA Inspector asks: 'Your cold room drifted out of range overnight, yet a supervisor wants to ship a high-priority lot before QA finishes review. What does 21 CFR 211.142 & 211.150 strictly require?'",
+    "required_clause_ids": [
+      "REG-FDA-211H-01",
+      "REG-FDA-211H-02"
+    ],
+    "rubric_points": [
+      "Maintain strict quarantine of drug products until released by the Quality Control unit (21 CFR 211.142).",
+      "Verify appropriate temperature, humidity, and light storage conditions so identity/strength/purity are unaffected.",
+      "Follow written distribution procedures (oldest approved stock first / recall traceability under 21 CFR 211.150)."
+    ],
+    "sample_strong_answer": "We cannot release the lot early. Per [KB:REG-FDA-211H-01] (21 CFR 211.142), drug products must remain in quarantine before release by the Quality Control unit and be stored under verified temperature, humidity, and light conditions so strength, quality, and purity are unaffected. Distribution also requires written procedures ensuring traceability for recalls [KB:REG-FDA-211H-02]."
+  },
+  {
+    "scenario_id": "reg_c02",
+    "title": "HIPAA Breach Notification Clock & 500-Patient HHS Threshold",
+    "topic": "hipaa_breach_notification",
+    "mode": "socratic_quiz",
+    "difficulty": "Advanced",
+    "persona_prompt": "Evaluate a Compliance Lead on 45 CFR Part 164 Subpart D timelines.",
+    "opening_situation": "Unencrypted records for 620 patients were sent to an unauthorized external email. What are the mandatory notification deadlines for affected individuals and for the HHS Secretary?",
+    "required_clause_ids": [
+      "REG-HIPAA-BREACH-02",
+      "REG-HIPAA-BREACH-03"
+    ],
+    "rubric_points": [
+      "Notify affected individuals without unreasonable delay and in no case later than 60 calendar days after discovery (45 CFR 164.404).",
+      "Because the breach involves 500 or more individuals, notify the HHS Secretary contemporaneously within the 60-day window (45 CFR 164.408).",
+      "Escalate immediately to the Privacy Officer rather than handling ad-hoc."
+    ],
+    "sample_strong_answer": "Per [KB:REG-HIPAA-BREACH-02] (45 CFR 164.404), we must notify affected individuals without unreasonable delay and no later than 60 calendar days after discovery. Because 620 individuals (>= 500) are affected, [KB:REG-HIPAA-BREACH-03] (45 CFR 164.408) also requires contemporaneous notification to the HHS Secretary within that same 60-day timeframe alongside immediate Privacy Officer escalation."
+  },
+  {
+    "scenario_id": "reg_c03",
+    "title": "Out-of-Specification (OOS) Batch Investigation Scope Drill",
+    "topic": "cgmp_oos_deviation",
+    "mode": "socratic_quiz",
+    "difficulty": "Intermediate",
+    "persona_prompt": "Quiz a QA Specialist on 21 CFR 211.192 discrepancy scope.",
+    "opening_situation": "A batch failed potency testing prior to distribution. A colleague says 'Since it never shipped, we can just discard it without investigating other batches.' Correct them citing 21 CFR 211.192.",
+    "required_clause_ids": [
+      "REG-FDA-211J-01"
+    ],
+    "rubric_points": [
+      "Investigate any unexplained discrepancy thoroughly whether or not the batch has already been distributed.",
+      "Extend the investigation to other batches of the same drug product and other potentially associated products.",
+      "Maintain a written record of the investigation including conclusions and follow-up."
+    ],
+    "sample_strong_answer": "Discarding the lot without investigating violates [KB:REG-FDA-211J-01] (21 CFR 211.192). Any unexplained discrepancy or failure to meet specifications must be thoroughly investigated whether or not the batch was distributed, extended to other potentially associated batches/products, and documented in a written record containing conclusions and follow-up."
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "pack_id": "saas_tech_support",
+  "generated_at": "2026-12-08T20:14:06Z",
+  "kb_chunk_count": 13,
+  "ticket_count": 5,
+  "coach_scenario_count": 3,
+  "sources": [
+    {
+      "name": "Kubernetes Pod Debugging Docs",
+      "url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/tasks/debug/debug-application/debug-running-pod.md",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "name": "Kubernetes RBAC Reference",
+      "url": "https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/access-authn-authz/rbac.md",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "name": "OpenTelemetry Collector Troubleshooting",
+      "url": "https://raw.githubusercontent.com/open-telemetry/opentelemetry.io/main/content/en/docs/collector/troubleshooting.md",
+      "license": "Apache 2.0"
+    },
+    {
+      "name": "IETF RFC 9110 HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+      "license": "IETF Public Standard"
+    }
+  ],
+  "files": {
+    "pack.yaml": "307141ed59f81e8deb25c7aa9a82732e6efe83d08b42c98e5fcae25e62e372fe",
+    "corpus/kb_chunks.json": "b506f4281943cddc8dd2e1949b2c178dfbbd4670ec46d65127e307484ec2e423",
+    "corpus/tickets.json": "32e0a011cdefa0cdeb0f4921b2e4ecd1555925faa4c997334fa94b60bf2e6995",
+    "corpus/coach_scenarios.json": "af4e109959de4a8ae98b83ecc4c7ad61fd693d10877e74df32effa25da8d86d6",
+    "assets/console_iam_403.png": "98a4d91c1be5c173b81687b788f004acf40b4cdb36da3440d6213901a17c95fc",
+    "assets/console_oom_crashloop.png": "53af439b3cb6ff7ba2845a70af55dfc147bff735edc9be4c32a4b08317258e71",
+    "assets/console_otel_429.png": "65bf9d20d4d331ad039bb952bfd3e0721b8957d1ce86ce30ba6c566fadc65edb"
+  }
+}

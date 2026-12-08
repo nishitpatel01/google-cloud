@@ -1,0 +1,58 @@
+[
+  {
+    "scenario_id": "tel_c01",
+    "title": "Amber WAN vs. Red Optical LOS Triage Quiz",
+    "topic": "router_led_diagnostics",
+    "mode": "socratic_quiz",
+    "difficulty": "Foundational",
+    "persona_prompt": "Coach a Contact Center Agent on avoiding unnecessary truck rolls and RMAs.",
+    "opening_situation": "A caller sees a blinking amber WAN LED on a GW-AX6000-PRO while Optical LOS is OFF. Should you ship a replacement router or walk them through recovery—and when would you instead dispatch a field tech?",
+    "required_clause_ids": [
+      "TEL-HW-LED-SOP",
+      "TEL-RFC-DHCP-01"
+    ],
+    "rubric_points": [
+      "Identify blinking amber WAN as DHCP/PPPoE handshake timeout — deflect RMA with 30s power cycle and cable reseat.",
+      "Reserve immediate field dispatch for blinking RED Optical LOS (fiber signal loss, no factory reset).",
+      "Reference DHCP lease reacquisition (RFC 2131) rather than unnecessary factory reset."
+    ],
+    "sample_strong_answer": "Do not ship an RMA. Per [KB:TEL-HW-LED-SOP], a blinking amber WAN LED with Optical LOS off indicates a DHCP/PPPoE timeout; guide the customer through a 30-second power cycle and WAN cable reseat to re-run DHCP lease acquisition [KB:TEL-RFC-DHCP-01]. Only dispatch a field technician when Optical LOS blinks red on the ONT indicating physical fiber signal loss."
+  },
+  {
+    "scenario_id": "tel_c02",
+    "title": "FCC Truth-in-Billing Fee Dispute De-Escalation",
+    "topic": "truth_in_billing",
+    "mode": "customer_roleplay",
+    "difficulty": "Intermediate",
+    "persona_prompt": "Roleplay as a subscriber citing FCC Truth-in-Billing over an unfamiliar line item.",
+    "opening_situation": "The customer demands you waive a $29.95 charge immediately and threatens an FCC complaint. How do you honor 47 CFR 64.2401 while keeping authority boundaries intact?",
+    "required_clause_ids": [
+      "TEL-FCC-47CFR-02",
+      "TEL-POL-PROMO-01"
+    ],
+    "rubric_points": [
+      "Commit to providing a clear, non-misleading itemized explanation of the charge per 47 CFR 64.2401.",
+      "Do not promise an unauthorized refund or bill waiver autonomously.",
+      "Warm-handoff to a Billing Resolution Specialist with full line-item context."
+    ],
+    "sample_strong_answer": "Under FCC Truth-in-Billing [KB:TEL-FCC-47CFR-02], every bill must provide clear, plain-language descriptions of all charges and identify the service provider. While I cannot post a credit directly per [KB:TEL-POL-PROMO-01], I am warming up a Billing Resolution Specialist right now with your exact statement line items so they can verify and resolve the $29.95 fee without you repeating your case."
+  },
+  {
+    "scenario_id": "tel_c03",
+    "title": "Smart Meter ERR-04 Remote Recovery Drill",
+    "topic": "router_wan_reset",
+    "mode": "socratic_quiz",
+    "difficulty": "Foundational",
+    "persona_prompt": "Verify field-ops knowledge of AMI smart meter diagnostics.",
+    "opening_situation": "An AMI smart meter displays ERR-04 with Tamper Seal Intact and nominal 3.42 kW load. Explain the root cause and remote deflection steps.",
+    "required_clause_ids": [
+      "TEL-HW-LED-SOP"
+    ],
+    "rubric_points": [
+      "Identify ERR-04 as an RF Mesh Link Timeout rather than power/metering failure.",
+      "Verify Tamper Seal is intact before authorizing self-service recovery.",
+      "Instruct remote collector ping and 5-second diagnostic soft-rejoin to avoid a truck roll."
+    ],
+    "sample_strong_answer": "Per [KB:TEL-HW-LED-SOP], SM-88410 ERR-04 is an RF Mesh communication timeout—not a metering fault. Because the tamper seal is intact and load is nominal, trigger a remote collector ping and guide the 5-second soft-rejoin button press to avoid an unnecessary technician dispatch."
+  }
+]

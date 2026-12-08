@@ -1,0 +1,40 @@
+{
+  "pack_id": "regulated_sop_coach",
+  "generated_at": "2026-12-08T20:14:27Z",
+  "kb_chunk_count": 10,
+  "ticket_count": 5,
+  "coach_scenario_count": 3,
+  "sources": [
+    {
+      "name": "US Gov eCFR Title 21 Part 211 Subpart H (FDA cGMP Holding/Distribution)",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-04/title-21.xml?part=211&subpart=H",
+      "license": "US Government Public Domain"
+    },
+    {
+      "name": "US Gov eCFR Title 21 Part 211 Subpart J (FDA cGMP OOS/Complaints)",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-04/title-21.xml?part=211&subpart=J",
+      "license": "US Government Public Domain"
+    },
+    {
+      "name": "US Gov eCFR Title 45 Part 164 Subpart D (HIPAA Breach Notification)",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-45.xml?part=164&subpart=D",
+      "license": "US Government Public Domain"
+    },
+    {
+      "name": "US Gov eCFR Title 45 Part 164 Subpart E (HIPAA Privacy Rule)",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-45.xml?part=164&subpart=E",
+      "license": "US Government Public Domain"
+    },
+    {
+      "name": "NIST OSCAL Compliance Controls",
+      "url": "https://raw.githubusercontent.com/usnistgov/OSCAL/main/README.md",
+      "license": "US Government Public Domain"
+    }
+  ],
+  "files": {
+    "pack.yaml": "ffc5f8d971296d3198c0f0b86711fb63a6b270436fb3b7dd6aea1a5d4ae9b4bc",
+    "corpus/kb_chunks.json": "197d3ce7f139674864a39cd7812453925422bee2dc9165eeb7894be58a4b535e",
+    "corpus/tickets.json": "1a5dcc94b89e0c6b8e9b260b57ee9ad0b42ed3ee07838426abe19b909f24281e",
+    "corpus/coach_scenarios.json": "f49226bb7145b4a87d05446b3bbaf8db76a7f775b38777c7926ea620090708ee"
+  }
+}

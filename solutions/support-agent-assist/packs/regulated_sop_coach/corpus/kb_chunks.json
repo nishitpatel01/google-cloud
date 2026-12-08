@@ -1,0 +1,222 @@
+[
+  {
+    "chunk_id": "REG-FDA-211H-01",
+    "pack_id": "regulated_sop_coach",
+    "doc_title": "US Gov 21 CFR Part 211 Subpart H — FDA cGMP Warehousing & Cold-Chain",
+    "section": "§ 211.142 Warehousing procedures.",
+    "source_name": "eCFR Title 21 (2026-12-04, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-04/title-21.xml?part=211&subpart=H",
+    "license": "US Government Public Domain",
+    "topic": "cgmp_cold_chain",
+    "content": "Written procedures describing the warehousing of drug products shall be established and followed. They shall include: (a) Quarantine of drug products before release by the quality control unit. (b) Storage of drug products under appropriate conditions of temperature, humidity, and light so that the identity, strength, quality, and purity of the drug products are not affected.",
+    "keywords": [
+      "21 CFR 211.142",
+      "211.150",
+      "quarantine",
+      "temperature",
+      "humidity",
+      "cold-chain",
+      "warehousing",
+      "distribution",
+      "FDA",
+      "cGMP"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "REG-FDA-211H-02",
+    "pack_id": "regulated_sop_coach",
+    "doc_title": "US Gov 21 CFR Part 211 Subpart H — FDA cGMP Warehousing & Cold-Chain",
+    "section": "§ 211.150 Distribution procedures.",
+    "source_name": "eCFR Title 21 (2026-12-04, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-04/title-21.xml?part=211&subpart=H",
+    "license": "US Government Public Domain",
+    "topic": "cgmp_cold_chain",
+    "content": "Written procedures shall be established, and followed, describing the distribution of drug products. They shall include: (a) A procedure whereby the oldest approved stock of a drug product is distributed first. Deviation from this requirement is permitted if such deviation is temporary and appropriate. (b) A system by which the distribution of each lot of drug product can be readily determined to facilitate its recall if necessary.",
+    "keywords": [
+      "21 CFR 211.142",
+      "211.150",
+      "quarantine",
+      "temperature",
+      "humidity",
+      "cold-chain",
+      "warehousing",
+      "distribution",
+      "FDA",
+      "cGMP"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "REG-FDA-211J-01",
+    "pack_id": "regulated_sop_coach",
+    "doc_title": "US Gov 21 CFR Part 211 Subpart J — FDA cGMP OOS Investigation & Complaints",
+    "section": "§ 211.192 Production record review.",
+    "source_name": "eCFR Title 21 (2026-12-04, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-04/title-21.xml?part=211&subpart=J",
+    "license": "US Government Public Domain",
+    "topic": "cgmp_oos_deviation",
+    "content": "All drug product production and control records, including those for packaging and labeling, shall be reviewed and approved by the quality control unit to determine compliance with all established, approved written procedures before a batch is released or distributed. Any unexplained discrepancy (including a percentage of theoretical yield exceeding the maximum or minimum percentages established in master production and control records) or the failure of a batch or any of its components to meet any of its specifications shall be thoroughly investigated, whether or not the batch has already been distributed. The investigation shall extend to other batches of the same drug product and other drug products that may have been associated with the specific failure or discrepancy. A written record of the investigation shall be made and shall include the conclusions and followup.",
+    "keywords": [
+      "21 CFR 211.192",
+      "211.198",
+      "unexplained discrepancy",
+      "investigation",
+      "batch",
+      "OOS",
+      "quality control unit",
+      "written record"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "REG-FDA-211J-02",
+    "pack_id": "regulated_sop_coach",
+    "doc_title": "US Gov 21 CFR Part 211 Subpart J — FDA cGMP OOS Investigation & Complaints",
+    "section": "§ 211.198 Complaint files.",
+    "source_name": "eCFR Title 21 (2026-12-04, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-04/title-21.xml?part=211&subpart=J",
+    "license": "US Government Public Domain",
+    "topic": "cgmp_oos_deviation",
+    "content": "(a) Written procedures describing the handling of all written and oral complaints regarding a drug product shall be established and followed. Such procedures shall include provisions for review by the quality control unit, of any complaint involving the possible failure of a drug product to meet any of its specifications and, for such drug products, a determination as to the need for an investigation in accordance with § 211.192. Such procedures shall include provisions for review to determine whether the complaint represents a serious and unexpected adverse drug experience which is required to be reported to the Food and Drug Administration in accordance with §§ 310.305 and 514.80 of this chapter. (b) A written record of each complaint shall be maintained in a file designated for drug product complaints. The file regarding such drug product complaints shall be maintained at the establishment where the drug product involved was manufactured, processed, or packed, or such file may be maintained at another facility if the written records in such files are readily available for inspection at that other facility. Written records involving a drug product shall be maintained until at least 1 year after the expiration date of the drug product, or 1 year after the date that the complaint was received, whichever is longer. In the case of certain OTC drug products lacking expiration dating because they meet the criteria for exemption under § 211.137, such written records shall be maintained for 3 years after distribution of the drug product. (1) The written record shall include the following information, where known: the name and strength of the drug product, lot number, name of complainant, nature of complaint, and reply to complainant. (2) Where an investigation under § 211.192",
+    "keywords": [
+      "21 CFR 211.192",
+      "211.198",
+      "unexplained discrepancy",
+      "investigation",
+      "batch",
+      "OOS",
+      "quality control unit",
+      "written record"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "REG-HIPAA-BREACH-01",
+    "pack_id": "regulated_sop_coach",
+    "doc_title": "US Gov 45 CFR Part 164 Subpart D — HIPAA Breach Notification Rule",
+    "section": "§ 164.402 Definitions.",
+    "source_name": "eCFR Title 45 (2026-11-30, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-45.xml?part=164&subpart=D",
+    "license": "US Government Public Domain",
+    "topic": "hipaa_breach_notification",
+    "content": "As used in this subpart, the following terms have the following meanings: Breach means the acquisition, access, use, or disclosure of protected health information in a manner not permitted under subpart E of this part which compromises the security or privacy of the protected health information. (1) Breach excludes: (i) Any unintentional acquisition, access, or use of protected health information by a workforce member or person acting under the authority of a covered entity or a business associate, if such acquisition, access, or use was made in good faith and within the scope of authority and does not result in further use or disclosure in a manner not permitted under subpart E of this part. (ii) Any inadvertent disclosure by a person who is authorized to access protected health information at a covered entity or business associate to another person authorized to access protected health information at the same covered entity or business associate, or organized health care arrangement in which the covered entity participates, and the information received as a result of such disclosure is not further used or disclosed in a manner not permitted under subpart E of this part. (iii) A disclosure of protected health information where a covered entity or business associate has a good faith belief that an unauthorized person to whom the disclosure was made would not reasonably have been able to retain such information. (2) Except as provided in paragraph (1) of this definition, an acquisition, access, use, or disclosure of protected health information in a manner not permitted under subpart E is presumed to be a breach unless the covered entity or business associate, as applicable, demonstrates that there is a low probability that the protected health information has been compr",
+    "keywords": [
+      "45 CFR 164.404",
+      "164.408",
+      "60 calendar days",
+      "breach",
+      "unsecured PHI",
+      "Secretary",
+      "notification",
+      "HIPAA"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "REG-HIPAA-BREACH-02",
+    "pack_id": "regulated_sop_coach",
+    "doc_title": "US Gov 45 CFR Part 164 Subpart D — HIPAA Breach Notification Rule",
+    "section": "§ 164.404 Notification to individuals.",
+    "source_name": "eCFR Title 45 (2026-11-30, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-45.xml?part=164&subpart=D",
+    "license": "US Government Public Domain",
+    "topic": "hipaa_breach_notification",
+    "content": "(a) Standard—(1) General rule. A covered entity shall, following the discovery of a breach of unsecured protected health information, notify each individual whose unsecured protected health information has been, or is reasonably believed by the covered entity to have been, accessed, acquired, used, or disclosed as a result of such breach. (2) Breaches treated as discovered. For purposes of paragraph (a)(1) of this section, §§ 164.406(a), and 164.408(a), a breach shall be treated as discovered by a covered entity as of the first day on which such breach is known to the covered entity, or, by exercising reasonable diligence would have been known to the covered entity. A covered entity shall be deemed to have knowledge of a breach if such breach is known, or by exercising reasonable diligence would have been known, to any person, other than the person committing the breach, who is a workforce member or agent of the covered entity (determined in accordance with the federal common law of agency). (b) Implementation specification: Timeliness of notification. Except as provided in § 164.412, a covered entity shall provide the notification required by paragraph (a) of this section without unreasonable delay and in no case later than 60 calendar days after discovery of a breach. (c) Implementation specifications: Content of notification—(1) Elements. The notification required by paragraph (a) of this section shall include, to the extent possible: (A) A brief description of what happened, including the date of the breach and the date of the discovery of the breach, if known; (B) A description of the types of unsecured protected health information that were involved in the breach (such as whether full name, social security number, date of birth, home address, account number, diagn",
+    "keywords": [
+      "45 CFR 164.404",
+      "164.408",
+      "60 calendar days",
+      "breach",
+      "unsecured PHI",
+      "Secretary",
+      "notification",
+      "HIPAA"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "REG-HIPAA-BREACH-03",
+    "pack_id": "regulated_sop_coach",
+    "doc_title": "US Gov 45 CFR Part 164 Subpart D — HIPAA Breach Notification Rule",
+    "section": "§ 164.408 Notification to the Secretary.",
+    "source_name": "eCFR Title 45 (2026-11-30, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-45.xml?part=164&subpart=D",
+    "license": "US Government Public Domain",
+    "topic": "hipaa_breach_notification",
+    "content": "(a) Standard. A covered entity shall, following the discovery of a breach of unsecured protected health information as provided in § 164.404(a)(2), notify the Secretary. (b) Implementation specifications: Breaches involving 500 or more individuals. For breaches of unsecured protected health information involving 500 or more individuals, a covered entity shall, except as provided in § 164.412, provide the notification required by paragraph (a) of this section contemporaneously with the notice required by § 164.404(a) and in the manner specified on the HHS Web site. (c) Implementation specifications: Breaches involving less than 500 individuals. For breaches of unsecured protected health information involving less than 500 individuals, a covered entity shall maintain a log or other documentation of such breaches and, not later than 60 days after the end of each calendar year, provide the notification required by paragraph (a) of this section for breaches discovered during the preceding calendar year, in the manner specified on the HHS web site.",
+    "keywords": [
+      "45 CFR 164.404",
+      "164.408",
+      "60 calendar days",
+      "breach",
+      "unsecured PHI",
+      "Secretary",
+      "notification",
+      "HIPAA"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "REG-HIPAA-PRIV-01",
+    "pack_id": "regulated_sop_coach",
+    "doc_title": "US Gov 45 CFR Part 164 Subpart E — HIPAA Privacy & Minimum Necessary PHI",
+    "section": "§ 164.502 Uses and disclosures of protected health information: General rules.",
+    "source_name": "eCFR Title 45 (2026-11-30, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-45.xml?part=164&subpart=E",
+    "license": "US Government Public Domain",
+    "topic": "hipaa_privacy_minimum_necessary",
+    "content": "(a) Standard. A covered entity or business associate may not use or disclose protected health information, except as permitted or required by this subpart or by subpart C of part 160 of this subchapter. (1) Covered entities: Permitted uses and disclosures. A covered entity is permitted to use or disclose protected health information as follows: (i) To the individual; (ii) For treatment, payment, or health care operations, as permitted by and in compliance with § 164.506; (iii) Incident to a use or disclosure otherwise permitted or required by this subpart, provided that the covered entity has complied with the applicable requirements of §§ 164.502(b), 164.514(d), and 164.530(c) with respect to such otherwise permitted or required use or disclosure; (iv) Except for uses and disclosures prohibited under § 164.502(a)(5)(i), pursuant to and in compliance with a valid authorization under § 164.508; (v) Pursuant to an agreement under, or as otherwise permitted by, § 164.510; and (vi) As permitted by and in compliance with any of the following: (A) This section. (B) Section 164.512 and, where applicable, § 164.509. (C) Section 164.514(e), (f), or (g). (2) Covered entities: Required disclosures. A covered entity is required to disclose protected health information: (i) To an individual, when requested under, and required by § 164.524 or § 164.528; and (ii) When required by the Secretary under subpart C of part 160 of this subchapter to investigate or determine the covered entity's compliance with this subchapter. (3) Business associates: Permitted uses and disclosures. A business associate may use or disclose protected health information only as permitted or required by its business associate contract or other arrangement pursuant to § 164.504(e) or as required by law. The busi",
+    "keywords": [
+      "45 CFR 164.502",
+      "minimum necessary",
+      "PHI",
+      "authorization",
+      "disclosure",
+      "HIPAA",
+      "de-identification"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "REG-HIPAA-PRIV-02",
+    "pack_id": "regulated_sop_coach",
+    "doc_title": "US Gov 45 CFR Part 164 Subpart E — HIPAA Privacy & Minimum Necessary PHI",
+    "section": "§ 164.514 Other requirements relating to uses and disclosures of protected health information.",
+    "source_name": "eCFR Title 45 (2026-11-30, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-30/title-45.xml?part=164&subpart=E",
+    "license": "US Government Public Domain",
+    "topic": "hipaa_privacy_minimum_necessary",
+    "content": "(a) Standard: De-identification of protected health information. Health information that does not identify an individual and with respect to which there is no reasonable basis to believe that the information can be used to identify an individual is not individually identifiable health information. (b) Implementation specifications: Requirements for de-identification of protected health information. A covered entity may determine that health information is not individually identifiable health information only if: (1) A person with appropriate knowledge of and experience with generally accepted statistical and scientific principles and methods for rendering information not individually identifiable: (i) Applying such principles and methods, determines that the risk is very small that the information could be used, alone or in combination with other reasonably available information, by an anticipated recipient to identify an individual who is a subject of the information; and (ii) Documents the methods and results of the analysis that justify such determination; or (2)(i) The following identifiers of the individual or of relatives, employers, or household members of the individual, are removed: (A) Names; (B) All geographic subdivisions smaller than a State, including street address, city, county, precinct, zip code, and their equivalent geocodes, except for the initial three digits of a zip code if, according to the current publicly available data from the Bureau of the Census: (1) The geographic unit formed by combining all zip codes with the same three initial digits contains more than 20,000 people; and (2) The initial three digits of a zip code for all such geographic units containing 20,000 or fewer people is changed to 000. (C) All elements of dates (except year) fo",
+    "keywords": [
+      "45 CFR 164.502",
+      "minimum necessary",
+      "PHI",
+      "authorization",
+      "disclosure",
+      "HIPAA",
+      "de-identification"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "REG-NIST-OSCAL-01",
+    "pack_id": "regulated_sop_coach",
+    "doc_title": "NIST OSCAL — Machine-Readable Compliance Control Evidence",
+    "section": "OSCAL Overview & Auditability",
+    "source_name": "NIST (US Gov Public Domain)",
+    "source_url": "https://raw.githubusercontent.com/usnistgov/OSCAL/main/README.md",
+    "license": "US Government Public Domain",
+    "topic": "cgmp_oos_deviation",
+    "content": "![Gitter](https://gitter.im/usnistgov-OSCAL/Lobby) ![CI/CD](https://github.com/usnistgov/OSCAL/actions/workflows/status.yml) ![GitHub release (latest by date)](https://github.com/usnistgov/OSCAL/releases) # Open Security Controls Assessment Language (OSCAL) NIST is developing the Open Security Controls Assessment Language (OSCAL), a set of hierarchical, XML-, JSON-, and YAML-based formats that provide a standardized representations of information pertaining to the publication, implementation, and assessment of security controls. OSCAL is being developed through a collaborative approach with the public. Public contributions to this project are welcome. With this effort, we are stressing the agile development of a set of *minimal* formats that are both generic enough to capture the breadth of data in scope (controls specifications), while also capable of ad-hoc tuning and extension to support peculiarities of both (industry or sector) standard and new control types. The OSCAL website provides an overview of the OSCAL project, including an XML and JSON schema reference, examples, and other resources. If you are interested in contributing to the development of OSCAL, refer to the contributor guidance for more information. ## Project Repositories | Repository | Description | | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------- | | OSCAL | The main OSCAL project that contains the source code for the OSCAL models. | | OSCAL-Pages | The project that contains the public OSCAL website content.",
+    "keywords": [
+      "NIST",
+      "OSCAL",
+      "compliance",
+      "audit",
+      "controls",
+      "evidence"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  }
+]

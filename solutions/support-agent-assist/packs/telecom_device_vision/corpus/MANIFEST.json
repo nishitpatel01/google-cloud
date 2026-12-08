@@ -1,0 +1,43 @@
+{
+  "pack_id": "telecom_device_vision",
+  "generated_at": "2026-12-08T20:14:17Z",
+  "kb_chunk_count": 11,
+  "ticket_count": 5,
+  "coach_scenario_count": 3,
+  "sources": [
+    {
+      "name": "IETF RFC 2131 DHCP Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc2131.txt",
+      "license": "IETF Public Standard"
+    },
+    {
+      "name": "IETF RFC 2516 PPPoE Discovery",
+      "url": "https://www.rfc-editor.org/rfc/rfc2516.txt",
+      "license": "IETF Public Standard"
+    },
+    {
+      "name": "US Gov eCFR Title 47 Part 64 Subpart Y (FCC Truth-in-Billing)",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-03/title-47.xml?part=64&subpart=Y",
+      "license": "US Government Public Domain"
+    },
+    {
+      "name": "US Gov eCFR Title 47 Part 8 (FCC Broadband Consumer Labels)",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-03/title-47.xml?part=8",
+      "license": "US Government Public Domain"
+    },
+    {
+      "name": "US Gov eCFR Title 47 Part 4 (FCC Network Outage Rules)",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-03/title-47.xml?part=4",
+      "license": "US Government Public Domain"
+    }
+  ],
+  "files": {
+    "pack.yaml": "905e52ca11593eadc7ba49d097221663564a525b9fc1089f01cce49a10648e66",
+    "corpus/kb_chunks.json": "854c7fc68c682d1626b85e3c70ffdbd126d753b1166f296e844138f7c4ad2df5",
+    "corpus/tickets.json": "f02760cb256a3341568b2183118269cccb2ed484add6e6ca7db9c8163d7314e2",
+    "corpus/coach_scenarios.json": "c5dbe816a57c2eeff1e38fefa0097f93e8fc85af173cd734f80a4bc6d83287ac",
+    "assets/router_amber_wan.png": "cdf8b068a4b866a9758a0acaf28e24d2ab59522cb93366cb65fb88b08015a0da",
+    "assets/router_optical_los_red.png": "bbf247443892d5fdd6a0a293e5fb0c566b0da319937dd6bee8419646abb6461d",
+    "assets/smart_meter_err04.png": "5c309031758cb58363a0812956bb4c65550ed3f6593dd43ecdec0af66d46ee15"
+  }
+}

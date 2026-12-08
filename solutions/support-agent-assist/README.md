@@ -1,0 +1,133 @@
+# Omnichannel Support Deflection, Live Agent Assist & SOP Mastery Coach on Google Cloud
+
+**Unify multimodal customer self-service deflection, real-time split-screen live rep assist, and adaptive SOP mastery coaching on one grounded Google Cloud knowledge plane powered by Google ADK `2.16`, Vertex AI Gemini 4 Vision, BigQuery Hybrid Search (`gemini-embedding-2` + RRF), Firestore, Cloud DLP, and Model Armor.**
+
+![Status: Foundation Ready (v0.1.0)](https://img.shields.io/badge/status-Foundation%20Ready%20(v0.1.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20Vision%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20Hybrid%20%C2%B7%20Firestore%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
+---
+
+## The Problem This Solves
+
+Enterprise support organizations and compliance L&D teams operate on the *exact same* ground-truth knowledge corpus (product manuals, error codes, billing rules, regulatory SOPs), yet purchase three disconnected tools—resulting in **`$12–$25` per L1 ticket**, customers repeating context during escalations, unnecessary hardware RMAs, legal risk from hallucinated refund/waiver promises, and static slide-deck compliance training.
+
+| Operational Domain | Support & Training Bottleneck | Manual Baseline | How Omnichannel Support & Coach Solves It |
+| :--- | :--- | :---: | :--- |
+| **B2B SaaS & Cloud Software** | Tier-1 reps repeatedly triage `HTTP 403` RBAC, `OOMKilled` Exit 137, and `HTTP 429` OTLP errors while billing disputes require slow manual CRM handoffs. | **`$18` / ticket** | Decodes console screenshots with **Gemini 4 Vision**, cites official Kubernetes/OTel/RFC docs, and triggers instant SSE warm handoffs with DLP scrubbing for billing disputes. |
+| **Telecom & Utility Hardware** | Subscribers cannot describe router LED blink codes or smart-meter error displays, triggering avoidable hardware RMAs and truck rolls. | **`$16` / ticket** | Identifies amber WAN DHCP timeouts vs. red Optical LOS alarms from device photos, deflecting RMAs while pre-filling field dispatch tickets and citing FCC Truth-in-Billing rules. |
+| **Pharma & Healthcare Compliance** | Static PDF courses fail to verify whether staff apply FDA cGMP cold-chain or HIPAA 60-day breach rules under live auditor pressure. | **`$24` / inquiry** | Grounds live compliance guidance and adaptive Socratic auditor roleplays strictly in live US Gov eCFR Title 21 & Title 45 clauses with zero unauthorized compliance waivers. |
+
+---
+
+## Target Business & Technical Impact
+
+- **Three Workloads, One Grounded Corpus**: Deflects L1 tickets (`~45%` target deflection), cuts AHT (`~35%`) on escalated warm handoffs via instant Rep Assist briefs, and turns the exact same KB/SOP docs into an adaptive mastery coach with zero duplicate ingestion.
+- **Deterministic Zero-Hallucination Policy Gates**: Enforces $\mathcal{O}(|C| + |R|)$ `[KB:...]` citation verification, blocks direct and base64 prompt injections, masks PII/PCI/SSN via Cloud DLP, prohibits autonomous refunds/cancellations/compliance waivers, and requires two-click SHA-256 Rep approval before CRM wrap-up.
+- **Gemini 4 Frontier Multimodal Catalog + Claude Opus 5.5 TCO Modeling**: Defaults to **Vertex AI `gemini-4-hydrogen`** (`location="global"`) with full Gemini 4 family (`hydrogen`, `neon`, `argon`, `carbon`), **Anthropic Claude Opus 5.5**, and legacy Gemini 2.5 support.
+- **Serverless Economics (`$0–$3/mo` Idle)**: Runs on Cloud Run (`min-instances=0`), BigQuery Hybrid RRF (`gemini-embedding-2`), dedicated named Firestore Native DB, Cloud DLP, and `$0/mo` Model Armor—with an optional Tier-2 Enterprise Terraform upgrade path for Vertex AI Search and Contact Center AI.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TB
+  subgraph Client["1. Executive Support & Mastery Cockpit (React 19 + TypeScript)"]
+    SPLIT["Split-Screen Support Showcase (Customer Portal + Vision Upload | Live Rep Assist Cockpit)"]
+    COACHUI["Adaptive SOP Mastery Coach (Socratic Quiz · Auditor Roleplay · Team Readiness Heatmap)"]
+  end
+
+  subgraph Edge["2. Cloud Run Runtime & Defense-in-Depth Guardrails"]
+    API["FastAPI HTTP & SSE Live Bus · Strict CSP · Rate Limiter · Optional Cloud IAP"]
+    SEC["Cloud DLP PII/PCI Scrubber + Model Armor Prompt-Injection & Policy-Promise Blocker"]
+  end
+
+  subgraph Agents["3. Google ADK 2.16 Multi-Agent Engines (Gemini 4 Vision · Global)"]
+    VIS["MultimodalVisionTriageAgent (Error Codes · Router LEDs · Smart-Meter LCDs)"]
+    RET["HybridKBRetrieverAgent (BigQuery gemini-embedding-2 Vector + Lexical RRF k=60)"]
+    ROUTE["ResolutionAndEscalationRouterAgent (Confidence >= 0.72 + Frustration + Policy Gate)"]
+    CRIT["Deterministic CitationAndPolicyCritic (O(|C|+|R|) [KB:...] Verifier)"]
+    TUTOR["ADK AdaptiveCoachAgent (Stateful Socratic Tutor & Roleplay Grader)"]
+  end
+
+  subgraph Data["4. Google Cloud Data & Evaluation Plane"]
+    GCS["GCS Knowledge Base, SOP & Diagnostic Image Bucket"]
+    BQ["BigQuery Dataset (kb_chunks + embeddings, support_analytics, competency_scores)"]
+    FS["Dedicated Named Firestore Native DB (Threads, Warm Handoffs, Learner Mastery)"]
+    EVAL["Independent Judges: Vertex AI GenAI Eval (:evaluateInstances) · Claude Opus 5.5 · Gemini 4"]
+  end
+
+  Client -->|"HTTPS + SSE"| API
+  API --> SEC
+  SEC --> VIS
+  VIS --> RET
+  RET --> BQ
+  RET --> ROUTE
+  ROUTE --> CRIT
+  CRIT -->|"Deflect OR Warm Handoff SSE"| API
+  API --> FS
+  API --> GCS
+  COACHUI --> TUTOR
+  TUTOR --> RET
+  TUTOR --> FS
+  TUTOR --> BQ
+  API --> EVAL
+```
+
+---
+
+## Included Industry Packs (Real Public Data)
+
+Full third-party licenses and attributions live in [NOTICE](NOTICE).
+
+| Pack ID | Industry & Persona | Real Public Sources Curated | Curated Assets | Multimodal Vision |
+| :--- | :--- | :--- | :---: | :---: |
+| **`saas_tech_support`** | B2B SaaS & Cloud (*VP Customer Support*) | **Kubernetes Official Docs** (`CC-BY 4.0`), **OpenTelemetry Collector Docs** (`Apache 2.0`), **IETF RFC 9110 & 6585** | `13` KB chunks · `5` tickets · `3` coach drills · `3` console PNGs | Yes (403, OOM, 429) |
+| **`telecom_device_vision`** | Telecom & Utilities (*Contact Center Ops Lead*) | **IETF RFC 2131 (DHCP) & 2516 (PPPoE)**, **US Gov eCFR 47 CFR Parts 4, 8 & 64** (*FCC Truth-in-Billing & Labels*) | `11` KB chunks · `5` tickets · `3` coach drills · `3` hardware PNGs | Yes (WAN, LOS, ERR-04) |
+| **`regulated_sop_coach`** | Pharma & Healthcare (*L&D / Compliance Officer*) | **US Gov eCFR 21 CFR 211** (*FDA cGMP*), **45 CFR 164** (*HHS HIPAA Breach & Privacy*), **NIST OSCAL** | `10` SOP clauses · `5` tickets · `3` auditor roleplays | Text SOP Grounding |
+
+---
+
+## Project Structure
+
+```text
+solutions/support-agent-assist/
+├── NOTICE                              # Public documentation & federal regulation attributions
+├── .env.example                        # Local runtime configuration template
+├── deploy/cloudrun.env.example         # Cloud Run deployment configuration template
+├── backend/
+│   ├── requirements.txt                # Direct Python dependencies (ADK 2.16, GenAI, BQ, Firestore, DLP, Pillow)
+│   ├── app/
+│   │   ├── core/
+│   │   │   ├── models.py               # Domain contracts & fail-closed Routing, Handoff/CRM & Coach FSMs
+│   │   │   ├── citation_policy_critic.py # O(|C|+|R|) [KB:...] verifier, injection & policy-promise blocker
+│   │   │   ├── dlp_guard.py            # Cloud DLP PII/PCI/API-key scrubber + offline deterministic fallback
+│   │   │   ├── ssrf_guard.py           # Strict HTTPS SSRF-hardened CRM webhook URL validator
+│   │   │   ├── config.py               # Runtime settings, Gemini 4 + Claude Opus 5.5 catalog
+│   │   │   ├── pricing.py              # Per-session cost & Tier-1 vs. Tier-2 Monthly TCO/ROI modeler
+│   │   │   └── attribution.py          # Resource naming & FinOps attribution helpers
+│   │   └── packs/loader.py             # Declarative pack.yaml + SHA-256 MANIFEST + safe asset loader
+│   └── tests/                          # Offline TDD tests for FSMs, guards, DLP, SSRF, TCO & packs
+├── packs/
+│   ├── saas_tech_support/              # pack.yaml + corpus + 3 console error Vision PNGs + MANIFEST
+│   ├── telecom_device_vision/          # pack.yaml + corpus + 3 router/meter Vision PNGs + MANIFEST
+│   └── regulated_sop_coach/            # pack.yaml + corpus (eCFR 21 CFR 211 + 45 CFR 164) + MANIFEST
+├── infra/sql/bigquery_schema.sql       # BigQuery KB embeddings, deflection analytics & competency DDL
+├── data/releases.json                  # Structured release notes metadata
+└── scripts/
+    └── fetch_public_datasets.py        # Reproducible live public docs curator & Vision PNG generator
+```
+
+---
+
+## Quickstart (Local Verification)
+
+```bash
+cd solutions/support-agent-assist
+
+# 1. Create an isolated Python virtual environment and install dependencies
+uv venv .venv --python python3
+uv pip install --python .venv/bin/python -r backend/requirements.txt
+
+# 2. Run the offline unit test suite (verifies FSMs, citation/policy guards, DLP, SSRF & SHA-256 manifests)
+PYTHONPATH=backend .venv/bin/pytest backend/tests -v
+```
