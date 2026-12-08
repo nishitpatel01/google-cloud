@@ -2,7 +2,7 @@
 
 **Replace multi-day analytics backlogs and silently decaying predictive models with a self-correcting Google ADK `LoopAgent`, open BigLake Parquet federation, native BigQuery ML (`AI.FORECAST`, `AI.KEY_DRIVERS`, `ML.EXPLAIN_PREDICT`), and fairness-gated Continuous Training (CT).**
 
-![Status: Frontend & API Ready (v0.4.0)](https://img.shields.io/badge/status-Frontend%20%26%20API%20Ready%20(v0.4.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20BigLake%20%C2%B7%20BQML%20%C2%B7%20Cloud%20Workflows-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Benchmarked & Replay Verified (v0.5.0)](https://img.shields.io/badge/status-Benchmarked%20%26%20Replay%20Verified%20(v0.5.0)-34A853.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20BigLake%20%C2%B7%20BQML%20%C2%B7%20Cloud%20Workflows-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -24,6 +24,24 @@ Enterprise analytics and ML teams face two compounding failures: business stakeh
 - **Fairness-by-Design Continuous Training (CT)**: Protected attributes (`gender`, `senior_citizen`) are excluded from BQML model training features and retained exclusively for post-hoc demographic parity auditing (`max_fpr_gap <= 0.10`, `max_tpr_gap <= 0.12`) before two-click Vertex AI Model Registry promotion.
 - **Gemini 4 Frontier Catalog + Claude Opus 5.5 ROI Modeling**: Defaults to Vertex AI **`gemini-4-hydrogen`** (`location="global"`) with full Gemini 4 family (`hydrogen`, `neon`, `argon`, `carbon`), **Anthropic Claude Opus 5.5**, and legacy Gemini 2.5 support.
 - **Serverless Economics (`$0–$3/mo` Idle)**: Scales to zero on Cloud Run (`min-instances=0`), BigQuery on-demand, GCS BigLake Parquet, named Firestore Native DB, and Cloud Workflows—with an optional Tier-2 Enterprise Terraform upgrade path for Dataplex Universal Catalog and Vertex AI Pipelines.
+
+---
+
+## Measured Live Benchmarks (`Gemini 4 Hydrogen` · `Vertex AI GenAI Evaluation`)
+
+All 30 benchmark runs (`15` curated questions across `3` real public datasets × `2` engines) were executed live against BigQuery, BigLake Parquet, and Vertex AI **`gemini-4-hydrogen`**, scored independently by **Vertex AI GenAI Evaluation (`:evaluateInstances`, `judge != synthesis`)**, and scrubbed into zero-credential Replay fixtures under `data/recordings/`:
+
+| Industry Pack | Engine | Runs | SQL Valid | Anti-Fan-Out | Composite Score | Avg Iters | Avg Engine `$` | Avg Judge `$` |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`retail_margin_demand`** | **ADK Self-Correcting LoopAgent** | `5` | **`100%`** | **`100%`** | **`1.000`** | `1.4` | `$0.0116` | `$0.0076` |
+| **`retail_margin_demand`** | Single-Shot NL2SQL Baseline | `5` | `80%` | `60%` | `0.740` | `1.0` | `$0.0052` | `$0.0075` |
+| **`saas_churn_shapley_ct`** | **ADK Self-Correcting LoopAgent** | `5` | **`100%`** | **`100%`** | **`1.000`** | `1.0` | `$0.0087` | `$0.0080` |
+| **`saas_churn_shapley_ct`** | Single-Shot NL2SQL Baseline | `5` | `80%` | `80%` | `0.880` | `1.0` | `$0.0040` | `$0.0069` |
+| **`cfo_variance_iceberg`** | **ADK Self-Correcting LoopAgent** | `5` | **`100%`** | **`100%`** | **`0.780`** | `1.2` | `$0.0129` | `$0.0098` |
+| **`cfo_variance_iceberg`** | Single-Shot NL2SQL Baseline | `5` | `80%` | `60%` | `0.730` | `1.0` | `$0.0062` | `$0.0083` |
+
+- **Catching Silent Join Fan-Out (`ret_q02`)**: Single-Shot NL2SQL joined order items directly without `metrics.yaml` pre-aggregation rules, inflating South region gross margin to `$150,856` (`FAILED_SAFE`, `0.400` judge score); the ADK `LoopAgent` pre-aggregated per distribution center and returned the exact `$77,584` margin (`CRITIQUE_PASSED`, `1.000` judge score).
+- **Iteration-2 Self-Correction (`ret_q03` / `ret_q04`)**: When initial `AI.FORECAST` (`TimesFM 2.0`) or `AI.KEY_DRIVERS` syntax triggered a BigQuery validation diagnostic, the bounded `LoopAgent` corrected the GoogleSQL on Iteration 2 and achieved `1.000` composite accuracy.
 
 ---
 
@@ -122,7 +140,7 @@ solutions/lakehouse-mlops/
 │   │   │   ├── dlp_guard.py            # Cloud DLP PII redaction + offline deterministic scrubber
 │   │   │   └── dataset_ingestor.py     # CSV/Parquet upload validator, DLP preview & metrics.yaml checker
 │   │   └── packs/loader.py             # Declarative pack.yaml / metrics.yaml / SHA-256 MANIFEST loader
-│   └── tests/                          # 36 offline TDD, API security & AST label guardrail tests
+│   └── tests/                          # 38 offline TDD, API security, AST label & 30-fixture Replay tests
 ├── frontend/                           # React 19 + TypeScript Executive Lakehouse & MLOps Cockpit SPA
 │   ├── src/
 │   │   ├── pages/                      # Analyst, Risk & Drift CT, AI Comparison, BYO Data, ROI/TCO & Releases
@@ -139,11 +157,12 @@ solutions/lakehouse-mlops/
 │   ├── sql/bqml_churn_training.sql     # Fairness-by-design BQML classifier + Vertex AI Model Registry SQL
 │   └── workflows/acc02-ct-retrain.yaml # Champion vs. Challenger CT & equity gate Cloud Workflow
 ├── data/
-│   ├── recordings/mlops/               # Scrubbed live BQML Shapley & evaluation Replay snapshots
+│   ├── recordings/                     # 30 scrubbed live Gemini 4 Replay fixtures + 25 BQML Shapley snapshots
 │   └── releases.json                   # Structured release notes metadata
 └── scripts/
     ├── fetch_public_datasets.py        # Reproducible live public dataset curator
-    └── seed_data.py                    # Idempotent GCS BigLake Parquet, BigQuery & BQML seeder
+    ├── seed_data.py                    # Idempotent GCS BigLake Parquet, BigQuery & BQML seeder
+    └── record_live_benchmarks.py       # Reproducible live Gemini 4 + Vertex AI GenAI Eval fixture recorder
 ```
 
 ---

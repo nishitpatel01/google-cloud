@@ -522,6 +522,8 @@
 .stage-sub {
   font-size: 11px;
   color: var(--ink-muted);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .chart-frame {

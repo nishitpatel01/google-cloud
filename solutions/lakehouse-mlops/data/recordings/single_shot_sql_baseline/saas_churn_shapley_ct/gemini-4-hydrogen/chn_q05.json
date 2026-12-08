@@ -1,0 +1,250 @@
+{
+  "result": {
+    "run_id": "base-309e341843",
+    "pack_id": "saas_churn_shapley_ct",
+    "question_id": "chn_q05",
+    "question": "Rank payment methods by churn rate % and churned ARR to identify high-friction billing channels for proactive autopay incentives.",
+    "engine_id": "single_shot_sql_baseline",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "final_status": "CRITIQUE_PASSED",
+    "iterations": [
+      {
+        "iteration": 1,
+        "status": "CRITIQUE_PASSED",
+        "sql": "SELECT payment_method, COUNT(*) AS total_customers, SUM(CAST(churned AS INT64)) AS churned_customers, ROUND(100.0 * SAFE_DIVIDE(SUM(CAST(churned AS INT64)), COUNT(*)), 2) AS churn_rate_pct, ROUND(SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN annual_arr_usd ELSE 0 END), 2) AS churned_arr_usd, RANK() OVER (ORDER BY SAFE_DIVIDE(SUM(CAST(churned AS INT64)), COUNT(*)) DESC) AS churn_rate_rank, RANK() OVER (ORDER BY SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN annual_arr_usd ELSE 0 END) DESC) AS churned_arr_rank FROM `your-gcp-project.acc02_lakehouse_mlops.churn_customers` GROUP BY payment_method ORDER BY churn_rate_pct DESC, churned_arr_usd DESC",
+        "dry_run_bytes": 257564,
+        "cache_hit": false,
+        "row_count": 4,
+        "critic_passed": true,
+        "diagnostic_feedback": "",
+        "latency_ms": 65083
+      }
+    ],
+    "final_sql": "SELECT payment_method, COUNT(*) AS total_customers, SUM(CAST(churned AS INT64)) AS churned_customers, ROUND(100.0 * SAFE_DIVIDE(SUM(CAST(churned AS INT64)), COUNT(*)), 2) AS churn_rate_pct, ROUND(SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN annual_arr_usd ELSE 0 END), 2) AS churned_arr_usd, RANK() OVER (ORDER BY SAFE_DIVIDE(SUM(CAST(churned AS INT64)), COUNT(*)) DESC) AS churn_rate_rank, RANK() OVER (ORDER BY SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN annual_arr_usd ELSE 0 END) DESC) AS churned_arr_rank FROM `your-gcp-project.acc02_lakehouse_mlops.churn_customers` GROUP BY payment_method ORDER BY churn_rate_pct DESC, churned_arr_usd DESC",
+    "sql_telemetry": {
+      "sql": "SELECT payment_method, COUNT(*) AS total_customers, SUM(CAST(churned AS INT64)) AS churned_customers, ROUND(100.0 * SAFE_DIVIDE(SUM(CAST(churned AS INT64)), COUNT(*)), 2) AS churn_rate_pct, ROUND(SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN annual_arr_usd ELSE 0 END), 2) AS churned_arr_usd, RANK() OVER (ORDER BY SAFE_DIVIDE(SUM(CAST(churned AS INT64)), COUNT(*)) DESC) AS churn_rate_rank, RANK() OVER (ORDER BY SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN annual_arr_usd ELSE 0 END) DESC) AS churned_arr_rank FROM `your-gcp-project.acc02_lakehouse_mlops.churn_customers` GROUP BY payment_method ORDER BY churn_rate_pct DESC, churned_arr_usd DESC",
+      "dry_run_bytes_processed": 257564,
+      "bytes_billed": 10485760,
+      "cache_hit": false,
+      "execution_ms": 693,
+      "row_count": 4,
+      "uses_biglake_parquet": false,
+      "bq_scan_cost_usd": 6e-05,
+      "job_id": "8eebf292-1721-49af-b2c2-12bf1f2dce80"
+    },
+    "rows": [
+      {
+        "payment_method": "Electronic check",
+        "total_customers": 2365,
+        "churned_customers": 1071,
+        "churn_rate_pct": 45.29,
+        "churned_arr_usd": 1011465.0,
+        "churn_rate_rank": 1,
+        "churned_arr_rank": 1
+      },
+      {
+        "payment_method": "Mailed check",
+        "total_customers": 1612,
+        "churned_customers": 308,
+        "churn_rate_pct": 19.11,
+        "churned_arr_usd": 201643.2,
+        "churn_rate_rank": 2,
+        "churned_arr_rank": 4
+      },
+      {
+        "payment_method": "Bank transfer (automatic)",
+        "total_customers": 1544,
+        "churned_customers": 258,
+        "churn_rate_pct": 16.71,
+        "churned_arr_usd": 241102.8,
+        "churn_rate_rank": 3,
+        "churned_arr_rank": 2
+      },
+      {
+        "payment_method": "Credit card (automatic)",
+        "total_customers": 1522,
+        "churned_customers": 232,
+        "churn_rate_pct": 15.24,
+        "churned_arr_usd": 215359.2,
+        "churn_rate_rank": 4,
+        "churned_arr_rank": 3
+      }
+    ],
+    "chart_spec": {
+      "chart_type": "bar",
+      "title": "Payment Method & Paperless Billing Friction Audit",
+      "x_key": "payment_method",
+      "y_keys": [
+        "total_customers",
+        "churned_customers",
+        "churn_rate_pct"
+      ],
+      "y_unit": "USD",
+      "lower_bound_key": null,
+      "upper_bound_key": null,
+      "series_type_key": null
+    },
+    "narrative": "Electronic check is the highest-friction billing channel, ranking #1 in both churn rate (45.29%) and churned ARR ($1.01M). Automatic payment methods exhibit significantly lower churn rates, highlighting a clear opportunity to reduce churn by incentivizing manual-pay customers\u2014especially electronic check users\u2014to switch to autopay.",
+    "key_findings": [
+      "Electronic check ranks #1 in both churn rate (45.29%) and churned ARR ($1,011,465.00), accounting for more than double the churn rate of any other method.",
+      "Mailed check ranks #2 in churn rate (19.11%) but #4 in churned ARR ($201,643.20).",
+      "Automatic payment methods have the lowest churn rates: Bank transfer (automatic) at 16.71% (#3) and Credit card (automatic) at 15.24% (#4).",
+      "Prioritizing proactive autopay incentives for Electronic check customers offers the largest potential impact on ARR retention."
+    ],
+    "critique": {
+      "passed": true,
+      "empty_slice": false,
+      "join_fanout_detected": false,
+      "fanout_ratio": null,
+      "numeric_groundedness": 1.0,
+      "unverified_numbers": [],
+      "diagnostics": []
+    },
+    "total_latency_ms": 65083,
+    "input_tokens": 713,
+    "output_tokens": 488,
+    "engine_cost_usd": 0.00479,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "sql_correctness": 1.0,
+      "numeric_groundedness": 1.0,
+      "executive_clarity": 1.0,
+      "composite_score": 1.0,
+      "rationale": "sql_correctness: The SQL is a perfect, clean, and bug-free implementation that directly answers the business question by accurately calculating churn rate and churned ARR, and then ranking payment methods by both metrics using window fun | numeric_groundedness: All cited metrics (45.29%, $1.01M, rank #1) are directly and accurately derived from the first row of the returned data, with the dollar amount being a reasonable summarization of the raw value ($1,011,465.0). | executive_clarity: The res",
+      "judge_cost_usd": 0.006949,
+      "judge_latency_ms": 16411
+    },
+    "recorded_at": "2026-12-08T16:09:40Z"
+  },
+  "stages": [
+    {
+      "stage_id": "baseline_sql_gen",
+      "label": "Single-Shot SQL Generation (No Glossary / No Retries)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "baseline_sql",
+      "iteration": 1,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:08:36.173308Z"
+    },
+    {
+      "stage_id": "baseline_sql_gen",
+      "label": "Single-Shot SQL Generation (No Glossary / No Retries)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "baseline_sql",
+      "iteration": 1,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 57502,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Generated single-shot SQL (645 chars)",
+      "sql_preview": "SELECT payment_method, COUNT(*) AS total_customers, SUM(CAST(churned AS INT64)) AS churned_customers, ROUND(100.0 * SAFE_DIVIDE(SUM(CAST(churned AS INT64)), COUNT(*)), 2) AS churn_rate_pct, ROUND(SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN annual_arr_usd ELSE 0 END), 2) AS churned_arr_usd, RANK() OVER (ORDER BY SAFE_DIVIDE(SUM(CAST(churned AS INT64)), COUNT(*)) DESC) AS churn_rate_rank, RANK() OVER (ORDER BY SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN annual_arr_usd ELSE 0 END) DESC) AS churned_arr_rank FROM `your-gcp-project.acc02_lakehouse_mlops.churn_customers` GROUP BY payment_method ORDER BY churn_rate_pct DESC, churned_arr_usd DESC",
+      "timestamp_iso": "2026-12-08T16:09:33.676302Z"
+    },
+    {
+      "stage_id": "baseline_bq_exec",
+      "label": "Single-Shot BigQuery Execution (No Critic Self-Correction)",
+      "status": "started",
+      "service": "BigQuery",
+      "agent_node": "bq_execute",
+      "iteration": 1,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:09:33.676355Z"
+    },
+    {
+      "stage_id": "baseline_bq_exec",
+      "label": "Single-Shot BigQuery Execution (No Critic Self-Correction)",
+      "status": "completed",
+      "service": "BigQuery",
+      "agent_node": "bq_execute",
+      "iteration": 1,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 1004,
+      "row_count": 4,
+      "bytes_processed": 257564,
+      "cache_hit": false,
+      "detail": "4 rows \u00b7 cache_hit=False",
+      "sql_preview": "SELECT payment_method, COUNT(*) AS total_customers, SUM(CAST(churned AS INT64)) AS churned_customers, ROUND(100.0 * SAFE_DIVIDE(SUM(CAST(churned AS INT64)), COUNT(*)), 2) AS churn_rate_pct, ROUND(SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN annual_arr_usd ELSE 0 END), 2) AS churned_arr_usd, RANK() OVER (ORDER BY SAFE_DIVIDE(SUM(CAST(churned AS INT64)), COUNT(*)) DESC) AS churn_rate_rank, RANK() OVER (ORDER BY SUM(CASE WHEN CAST(churned AS INT64) = 1 THEN annual_arr_usd ELSE 0 END) DESC) AS churned_arr_rank FROM `your-gcp-project.acc02_lakehouse_mlops.churn_customers` GROUP BY payment_method ORDER BY churn_rate_pct DESC, churned_arr_usd DESC",
+      "timestamp_iso": "2026-12-08T16:09:34.680684Z"
+    },
+    {
+      "stage_id": "baseline_narrative",
+      "label": "Single-Shot Summary",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "narrative_synthesizer",
+      "iteration": null,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:09:34.680744Z"
+    },
+    {
+      "stage_id": "baseline_narrative",
+      "label": "Single-Shot Summary",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "narrative_synthesizer",
+      "iteration": null,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 5417,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Generated baseline summary",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:09:40.098281Z"
+    },
+    {
+      "stage_id": "independent_judge",
+      "label": "Independent Judge (vertex-genai-eval)",
+      "status": "started",
+      "service": "Vertex AI Eval (vertex-genai-eval)",
+      "agent_node": "independent_judge",
+      "iteration": null,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 0,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:09:40.098629Z"
+    },
+    {
+      "stage_id": "independent_judge",
+      "label": "Independent Judge (vertex-genai-eval)",
+      "status": "completed",
+      "service": "Vertex AI Eval (vertex-genai-eval)",
+      "agent_node": "independent_judge",
+      "iteration": null,
+      "arm": "single_shot_sql_baseline",
+      "duration_ms": 16412,
+      "row_count": null,
+      "bytes_processed": null,
+      "cache_hit": null,
+      "detail": "Composite 1.00 (Judge $0.0069)",
+      "sql_preview": "",
+      "timestamp_iso": "2026-12-08T16:09:56.510701Z"
+    }
+  ]
+}

@@ -3,6 +3,17 @@
   "solution_name": "Self-Correcting Agentic Lakehouse, BI & MLOps CT",
   "releases": [
     {
+      "version": "0.5.0",
+      "date": "2026-12-08",
+      "stage": "Phase 4 · Live-Executed Gemini 4 Benchmarks & Zero-Credential Replay Fixtures",
+      "highlights": [
+        "Added scripts/record_live_benchmarks.py and recorded 30 genuine live-executed, identifier-scrubbed Replay fixtures across all 3 public industry packs (15 analytics questions x 2 engines) on Vertex AI Gemini 4 Hydrogen, independently judged by Vertex AI GenAI Evaluation (:evaluateInstances).",
+        "Measured 100% SQL validity (15/15) and 100% anti-join-fan-out pass rate (15/15) for the ADK 2.16 Self-Correcting LoopAgent (1.000 composite on Retail Margin & SaaS Churn, 0.780 on CFO FP&A; $0.0087-$0.0129/query), compared to 80% SQL validity and 66.7% anti-fan-out pass rate (0.783 avg composite) for Single-Shot NL2SQL.",
+        "Captured real live self-correction traces including Iteration 2 recovery on AI.FORECAST (TimesFM 2.0) and AI.KEY_DRIVERS, plus Single-Shot 1:N join fan-out inflation caught on ret_q02 ($150.9K inflated vs. $77.6K verified).",
+        "Added automated offline Replay roundtrip and zero-leak regression tests (38/38 backend tests passing with zero GCP credentials)."
+      ]
+    },
+    {
       "version": "0.4.0",
       "date": "2026-12-08",
       "stage": "Phase 3 · Executive Lakehouse & MLOps Cockpit SPA (React 19 + TypeScript)",

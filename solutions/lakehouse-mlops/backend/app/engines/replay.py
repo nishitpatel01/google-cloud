@@ -13,6 +13,8 @@ from app.core.models import AnalysisResult
 _BQ_JOB_ID_RE = re.compile(r"\bbqjob_[A-Za-z0-9_]+\b")
 _EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
 _RUN_APP_RE = re.compile(r"https?://[A-Za-z0-9.-]+\.run\.app\b")
+_PROJECT_NUM_RE = re.compile(r"(projects/)\d{6,15}\b")
+_LOCAL_HOME_RE = re.compile(r"(?:/usr/local/[^/]+/home|/home|/Users)/[A-Za-z0-9._-]+")
 
 
 def scrub_identifiers(obj: Any, *, project_id: str | None = None) -> Any:
@@ -24,6 +26,8 @@ def scrub_identifiers(obj: Any, *, project_id: str | None = None) -> Any:
         s = _BQ_JOB_ID_RE.sub("bqjob_redacted", s)
         s = _EMAIL_RE.sub("user@example.com", s)
         s = _RUN_APP_RE.sub("https://example.invalid", s)
+        s = _PROJECT_NUM_RE.sub(r"\g<1>000000000000", s)
+        s = _LOCAL_HOME_RE.sub("/home/user", s)
         return s
     if isinstance(obj, list):
         return [scrub_identifiers(v, project_id=project_id) for v in obj]
