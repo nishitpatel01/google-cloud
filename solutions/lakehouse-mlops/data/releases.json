@@ -3,6 +3,17 @@
   "solution_name": "Self-Correcting Agentic Lakehouse, BI & MLOps CT",
   "releases": [
     {
+      "version": "0.3.0",
+      "date": "2026-12-08",
+      "stage": "Phase 2 · FastAPI HTTP/SSE Runtime, Guardrails, DLP Ingestion & Independent Eval",
+      "highlights": [
+        "Implemented 18 FastAPI HTTP & SSE endpoints (/analyze/stream, /compare/stream, /notebook/export, /mlops/*, /ingest/*, /benchmarks/summary, /tco/estimate, /releases).",
+        "Added strict style-src 'self' CSP & security headers, sliding-window per-client rate limiter, fail-closed ES256 Cloud IAP JWT middleware, and Google Cloud Model Armor REST v1 screening.",
+        "Built BYO CSV & Apache Parquet ingestion with Cloud DLP PII redaction (deterministic offline fallback) and semantic metrics.yaml glossary validation.",
+        "Built independent evaluation judges (Vertex AI GenAI Evaluation :evaluateInstances, Anthropic Claude Opus 5.5, and non-matching Gemini 4/2.5 models) enforcing judge != synthesis and transparent Engine $ vs. Judge $ split."
+      ]
+    },
+    {
       "version": "0.2.0",
       "date": "2026-12-07",
       "stage": "Phase 1 · ADK LoopAgent, BigLake Parquet, BQML Shapley & Drift CT Engines",
