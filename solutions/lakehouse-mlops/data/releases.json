@@ -3,6 +3,17 @@
   "solution_name": "Self-Correcting Agentic Lakehouse, BI & MLOps CT",
   "releases": [
     {
+      "version": "0.4.0",
+      "date": "2026-12-08",
+      "stage": "Phase 3 · Executive Lakehouse & MLOps Cockpit SPA (React 19 + TypeScript)",
+      "highlights": [
+        "Built Warm Modern Bohemian full-width React 19 + TypeScript SPA across 6 persistent tabs (Lakehouse Analyst, Risk & Drift CT, AI Comparison, BYO Data & Metrics, ROI & Benchmarks, Releases) with System/Light/Dark themes and zero inline styles.",
+        "Added real-time ADK LoopAgent iteration rail, pure SVG interactive charts (Bar, AI.FORECAST 95% CI line, Waterfall, BQML Shapley Waterfall, and PSI/JS Drift Comparison histograms), and 1-click Colab Enterprise (.ipynb) notebook export.",
+        "Wired interactive Drift Severity Simulator -> Automated CT Retrain -> Lead Approve -> Vertex AI Model Registry Promote two-click workflow, plus live Gemini 4 family + Anthropic Claude Opus 5.5 Monthly TCO/ROI modeler and formula-safe CSV export.",
+        "Verified 6 frontend unit/CSP guardrail test suites, strict TypeScript/Vite production build, and zero-error headless Chrome interactive walkthrough across all 6 views."
+      ]
+    },
+    {
       "version": "0.3.0",
       "date": "2026-12-08",
       "stage": "Phase 2 · FastAPI HTTP/SSE Runtime, Guardrails, DLP Ingestion & Independent Eval",
