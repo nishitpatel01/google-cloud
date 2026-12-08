@@ -1,0 +1,40 @@
+# Third-Party Public Data & Documentation Attributions
+
+This solution (`solutions/support-agent-assist`) curates real, permissively licensed public technical documentation and US federal regulations via `scripts/fetch_public_datasets.py`, with SHA-256 integrity verification recorded in each pack's `corpus/MANIFEST.json`.
+
+## Curated Public Sources
+
+1. **Kubernetes Official Documentation (`saas_tech_support`)**
+   - Source: `https://github.com/kubernetes/website` (`debug-running-pod.md`, `rbac.md`)
+   - License: Creative Commons Attribution 4.0 International (`CC-BY 4.0`)
+
+2. **OpenTelemetry Collector Documentation (`saas_tech_support`)**
+   - Source: `https://github.com/open-telemetry/opentelemetry.io` (`collector/troubleshooting.md`)
+   - License: Apache License 2.0 (`Apache-2.0`)
+
+3. **IETF RFC 9110 & RFC 6585 — HTTP Semantics & Rate Limiting (`saas_tech_support`)**
+   - Source: `https://www.rfc-editor.org/rfc/rfc9110.txt`, `https://www.rfc-editor.org/rfc/rfc6585.txt` (401/403/429/503)
+   - License: IETF Trust Legal Provisions (Public Internet Standard)
+
+4. **IETF RFC 2131 (DHCP) & RFC 2516 (PPPoE) (`telecom_device_vision`)**
+   - Source: `https://www.rfc-editor.org/rfc/rfc2131.txt`, `https://www.rfc-editor.org/rfc/rfc2516.txt`
+   - License: IETF Trust Legal Provisions (Public Internet Standard)
+
+5. **US Electronic Code of Federal Regulations — Title 47 Parts 4, 8 & 64 Subpart Y (`telecom_device_vision`)**
+   - Source: `https://www.ecfr.gov/api/versioner/v1/` (FCC Network Outages, Broadband Consumer Labels & Truth-in-Billing)
+   - License: US Government Public Domain
+
+6. **US Electronic Code of Federal Regulations — Title 21 Part 211 Subparts H & J (`regulated_sop_coach`)**
+   - Source: `https://www.ecfr.gov/api/versioner/v1/` (FDA Current Good Manufacturing Practice — Holding, Distribution & OOS Investigations)
+   - License: US Government Public Domain
+
+7. **US Electronic Code of Federal Regulations — Title 45 Part 164 Subparts D & E (`regulated_sop_coach`)**
+   - Source: `https://www.ecfr.gov/api/versioner/v1/` (HHS HIPAA Breach Notification & Privacy Rule)
+   - License: US Government Public Domain
+
+8. **NIST OSCAL (`regulated_sop_coach`)**
+   - Source: `https://github.com/usnistgov/OSCAL`
+   - License: US Government Public Domain
+
+## Modeled Bridge & Synthetic Diagnostic Assets
+- Internal support governance boundaries (`data_origin="MODELED_BRIDGE"`) and deterministic Pillow-rendered diagnostic PNG images (`assets/*.png`) are original MIT-licensed assets authored specifically for reproducible multimodal vision and escalation testing.

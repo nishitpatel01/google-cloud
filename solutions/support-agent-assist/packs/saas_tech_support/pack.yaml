@@ -1,0 +1,19 @@
+pack_id: saas_tech_support
+title: B2B SaaS & Cloud Software Support + Rep Assist
+industry: B2B SaaS & Cloud Software
+persona: VP Customer Support / Tier-1 & Tier-2 Support Lead
+tagline: Decode console 403/429/OOM screenshots with Gemini 4 Vision, deflect L1 tickets
+  with cited Kubernetes/OTel/RFC docs, and trigger instant warm handoffs for billing
+  disputes.
+manual_ticket_cost_usd: 18.0
+target_deflection_rate: 0.48
+target_aht_reduction_rate: 0.35
+public_data_badge: "Real Public Docs (Kubernetes CC-BY 4.0 \xB7 OpenTelemetry Apache\
+  \ 2.0 \xB7 IETF RFC 9110)"
+real_public_share_pct: 85.7
+supports_vision: true
+topics:
+- iam_rbac_403
+- pod_crashloop_oom
+- telemetry_rate_limits
+- billing_refund_policy

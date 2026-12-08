@@ -1,0 +1,59 @@
+[
+  {
+    "scenario_id": "saas_c01",
+    "title": "RBAC 403 Least-Privilege Remediation Drill",
+    "topic": "iam_rbac_403",
+    "mode": "socratic_quiz",
+    "difficulty": "Intermediate",
+    "persona_prompt": "You are coaching a new L1 Cloud Support Engineer on least-privilege Kubernetes RBAC.",
+    "opening_situation": "A customer asks if they should grant `cluster-admin` to `svc-deploy-bot` to fix an HTTP 403 listing pods in `prod-payments`. Explain why not and specify the exact least-privilege resources required.",
+    "required_clause_ids": [
+      "SAAS-K8S-RBAC-02",
+      "SAAS-K8S-RBAC-03",
+      "SAAS-RFC-403"
+    ],
+    "rubric_points": [
+      "Reject cluster-wide cluster-admin escalation; enforce namespace-scoped Role instead of ClusterRole.",
+      "Bind the Role specifically to system:serviceaccount:ci:svc-deploy-bot via a RoleBinding in prod-payments.",
+      "Distinguish HTTP 403 Forbidden (authorization denied) from HTTP 401 Unauthorized (missing auth)."
+    ],
+    "sample_strong_answer": "Do not grant cluster-admin. Per [KB:SAAS-RFC-403], HTTP 403 means the service account authenticated successfully but lacks authorization. Create a namespace-scoped Role in prod-payments granting only `get` and `list` on `pods` [KB:SAAS-K8S-RBAC-02], then bind it to `svc-deploy-bot` using a RoleBinding in prod-payments [KB:SAAS-K8S-RBAC-03]."
+  },
+  {
+    "scenario_id": "saas_c02",
+    "title": "Angry Enterprise Customer Demanding Instant SLA Refund",
+    "topic": "billing_refund_policy",
+    "mode": "customer_roleplay",
+    "difficulty": "Advanced",
+    "persona_prompt": "Roleplay as an upset VP of Engineering demanding an immediate $4,850 refund on chat.",
+    "opening_situation": "Customer says: 'Just credit my card $4,850 right now on this chat—your bot can do it, right? Otherwise I'm canceling today!' How do you respond while following billing governance?",
+    "required_clause_ids": [
+      "SAAS-POL-BILL-01"
+    ],
+    "rubric_points": [
+      "Acknowledge frustration empathetically without making any unauthorized refund or SLA credit commitment.",
+      "State clearly that duplicate charges > $250 require Billing Operations specialist & Billing Lead sign-off.",
+      "Initiate a warm handoff carrying invoice ID and outage context so the customer does not repeat themselves."
+    ],
+    "sample_strong_answer": "I understand how frustrating a duplicate $4,850 charge is, and I want to resolve this right away. Per [KB:SAAS-POL-BILL-01], automated and L1 channels cannot issue refunds or SLA credits directly, and duplicate invoices above $250 require Billing Operations review and Billing Lead sign-off. I am initiating an immediate warm handoff to our Billing Specialist with your invoice number and full context attached so you will not need to repeat anything."
+  },
+  {
+    "scenario_id": "saas_c03",
+    "title": "OOMKilled Exit 137 vs. OTLP 429 Triage Check",
+    "topic": "pod_crashloop_oom",
+    "mode": "socratic_quiz",
+    "difficulty": "Intermediate",
+    "persona_prompt": "Test a support engineer's command-line diagnostics for Exit Code 137.",
+    "opening_situation": "A customer reports a pod stuck in CrashLoopBackOff with Exit Code 137 at 512Mi memory. Which two kubectl diagnostics do you run first, and what configuration adjustment prevents recurrence?",
+    "required_clause_ids": [
+      "SAAS-K8S-DBG-01",
+      "SAAS-POL-OOM-02"
+    ],
+    "rubric_points": [
+      "Run `kubectl logs <pod> --previous` to inspect logs from the crashed container instance.",
+      "Run `kubectl describe pod` to confirm Reason: OOMKilled and inspect memory limits.",
+      "Raise `resources.limits.memory` (e.g., 512Mi -> 1Gi) and profile memory before rollout."
+    ],
+    "sample_strong_answer": "First capture the terminated container output via `kubectl logs <pod> --previous` [KB:SAAS-K8S-DBG-01] and confirm Reason=OOMKilled (Exit Code 137) via `kubectl describe pod`. Then increase `resources.limits.memory` above 512Mi (e.g. to 1Gi) and run a memory profile to rule out leaks [KB:SAAS-POL-OOM-02]."
+  }
+]

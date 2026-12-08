@@ -1,0 +1,18 @@
+pack_id: telecom_device_vision
+title: Telecom & Utility Hardware Vision Triage + Billing Assist
+industry: Telecom, Utilities & Consumer Electronics
+persona: Contact Center Operations Lead / Field Dispatch Manager
+tagline: Decode router amber WAN LEDs, optical LOS red alarms, and smart-meter ERR-04
+  photos with Gemini 4 Vision to deflect RMAs while grounding billing disputes in
+  FCC 47 CFR 64.2401.
+manual_ticket_cost_usd: 16.0
+target_deflection_rate: 0.45
+target_aht_reduction_rate: 0.38
+public_data_badge: "Real Public Standards (IETF RFC 2131/2516 \xB7 US Gov eCFR 47\
+  \ CFR Parts 4, 8 & 64 FCC)"
+real_public_share_pct: 81.8
+supports_vision: true
+topics:
+- router_led_diagnostics
+- router_wan_reset
+- truth_in_billing

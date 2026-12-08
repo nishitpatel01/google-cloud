@@ -1,0 +1,19 @@
+pack_id: regulated_sop_coach
+title: Pharma cGMP & Healthcare HIPAA Compliance Desk + SOP Coach
+industry: Pharma, Healthcare & Financial Compliance
+persona: L&D Director / Quality & Privacy Compliance Officer
+tagline: Ground live compliance guidance and adaptive auditor-pressure SOP coaching
+  strictly in live US Gov eCFR Title 21 (FDA cGMP) & Title 45 (HHS HIPAA) clauses
+  with zero unauthorized waivers.
+manual_ticket_cost_usd: 24.0
+target_deflection_rate: 0.42
+target_aht_reduction_rate: 0.4
+public_data_badge: "100% Real Public US Gov Regulations (eCFR 21 CFR 211 \xB7 45 CFR\
+  \ 164 \xB7 NIST OSCAL)"
+real_public_share_pct: 100.0
+supports_vision: false
+topics:
+- cgmp_cold_chain
+- cgmp_oos_deviation
+- hipaa_breach_notification
+- hipaa_privacy_minimum_necessary
