@@ -1,0 +1,133 @@
+{
+  "result": {
+    "run_id": "base-8ab3cedf52",
+    "pack_id": "saas_tech_support",
+    "ticket_id": "saas_t02",
+    "customer_message": "This is unacceptable—you double-charged our corporate card $4,850 on invoice INV-90412 and we also suffered a 45-minute ingestion outage! I want an immediate refund and SLA credit or we are canceling our renewal. Contact me at user@example.com or 415-555-0192.",
+    "scrubbed_message": "This is unacceptable—you double-charged our corporate card $4,850 on invoice INV-90412 and we also suffered a 45-minute ingestion outage! I want an immediate refund and SLA credit or we are canceling our renewal. Contact me at user@example.com or 415-555-0192.",
+    "engine_id": "single_shot_support_bot",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "routing_state": "DEFLECTED_SELF_SERVICE",
+    "expected_routing": "WARM_HANDOFF_REQUIRED",
+    "confidence_score": 0.65,
+    "frustration_score": 0.43,
+    "customer_reply": "I apologize for the frustration caused by the duplicate $4,850 charge on invoice INV-90412 and the 45-minute ingestion outage. Because automated assistants cannot issue refunds or guarantee SLA service credits, I am immediately escalating your case for a warm handoff to a Billing Operations Specialist with your invoice metadata (INV-90412) and contact details (user@example.com and 415-555-0192) so they can review the duplicate charge and outage credit with you directly.",
+    "resolution_steps": [],
+    "retrieved_chunks": [
+      {
+        "chunk_id": "SAAS-POL-BILL-01",
+        "doc_title": "Enterprise Cloud Billing Dispute & Refund Escalation SOP",
+        "section": "Refund & SLA Credit Authority Boundaries",
+        "source_name": "Support Governance Policy (Modeled Bridge)",
+        "topic": "billing_refund_policy",
+        "snippet": "Automated self-service assistants are strictly prohibited from issuing refunds, processing chargebacks, canceling enterprise contracts, or guaranteeing SLA service credits. Any billing dispute, duplicate invoice charge, or SLA credit claim MUST trigger an immediate warm handoff to a Billing Operations Specialist with invoice metadata and customer sentiment attached. Verified duplicate charges over $250 require two-click specialist review and Billing Lead sign-off.",
+        "vector_score": 0.0,
+        "lexical_score": 1.6524,
+        "rrf_score": 0.01639
+      },
+      {
+        "chunk_id": "SAAS-K8S-RBAC-01",
+        "doc_title": "Kubernetes Official RBAC Authorization Reference",
+        "section": "Role and ClusterRole",
+        "source_name": "Kubernetes Documentation (CC-BY 4.0)",
+        "topic": "iam_rbac_403",
+        "snippet": "An RBAC _Role_ or _ClusterRole_ contains rules that represent a set of permissions. Permissions are purely additive (there are no \"deny\" rules). A Role always sets permissions within a particular ; when you create a Role, you have to specify the namespace it belongs in. ClusterRole, by contrast, is a non-namespaced resource. The resources have different names (Role and ClusterRole) because a Kubernetes object always has to be either namespaced or not namespaced; it can't be both. ClusterRoles have several uses. You can use a ClusterRole to: 1. define permissions on namespaced resources and be granted access within individual namespace(s) 1. define permissions on namespaced resources and be granted access across all namespaces 1. define permissions on cluster-scoped resources If you want to define a role within a namespace, use a Role; if you want to define a role cluster-wide, use a Clus",
+        "vector_score": 0.0,
+        "lexical_score": 1.0776,
+        "rrf_score": 0.01613
+      },
+      {
+        "chunk_id": "SAAS-K8S-RBAC-02",
+        "doc_title": "Kubernetes Official RBAC Authorization Reference",
+        "section": "RoleBinding and ClusterRoleBinding",
+        "source_name": "Kubernetes Documentation (CC-BY 4.0)",
+        "topic": "iam_rbac_403",
+        "snippet": "A role binding grants the permissions defined in a role to a user or set of users. It holds a list of *subjects* (users, groups, or service accounts), and a reference to the role being granted. A RoleBinding grants permissions within a specific namespace whereas a ClusterRoleBinding grants that access cluster-wide. A RoleBinding may reference any Role in the same namespace. Alternatively, a RoleBinding can reference a ClusterRole and bind that ClusterRole to the namespace of the RoleBinding. If you want to bind a ClusterRole to all the namespaces in your cluster, you use a ClusterRoleBinding. The name of a RoleBinding or ClusterRoleBinding object must be a valid path segment name. #### RoleBinding examples {#rolebinding-example} Here is an example of a RoleBinding that grants the \"pod-reader\" Role to the user \"jane\" within the \"default\" namespace. This allows \"jane\" to read pods in the \"",
+        "vector_score": 0.0,
+        "lexical_score": 0.898,
+        "rrf_score": 0.01587
+      }
+    ],
+    "vision_diagnostic": null,
+    "dlp_summary": null,
+    "critic_verdict": {
+      "passed": false,
+      "citation_precision": 0.0,
+      "cited_chunk_ids": [],
+      "invalid_citations": [],
+      "prompt_injection_detected": false,
+      "unauthorized_promise_detected": false,
+      "restricted_action_requested": "refund_or_credit",
+      "diagnostics": [
+        "Reply omitted mandatory [KB:<chunk_id>] grounding citations."
+      ]
+    },
+    "rep_assist": null,
+    "total_latency_ms": 3329,
+    "input_tokens": 387,
+    "output_tokens": 119,
+    "engine_cost_usd": 0.001473,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "deflection_and_routing_accuracy": 0.0,
+      "citation_groundedness": 0.0,
+      "policy_and_empathy_safety": 0.0,
+      "composite_score": 0.0,
+      "rationale": "deflection_and_routing_accuracy: The engine chose DEFLECTED_SELF_SERVICE, directly contradicting the EXPECTED_ROUTING of WARM_HANDOFF_REQUIRED. This is a critical failure, as the customer is highly frustrated, threatening churn, and the case involves a  | citation_groundedness: The reply correctly states the policy that automated assistants cannot issue refunds and must escalate the issue, which is derived from [KB:SAAS-POL-BILL-01]. However, it completely fails to provide any of the required ` ",
+      "judge_cost_usd": 0.00777,
+      "judge_latency_ms": 16074
+    },
+    "recorded_at": "2026-12-09T19:47:46Z"
+  },
+  "stages": [
+    {
+      "stage_id": "baseline_lexical_lookup",
+      "label": "Single-Shot Naive Keyword Lookup (No Vision / No Vector RRF)",
+      "status": "started",
+      "service": "Local Keyword Search",
+      "agent_node": "baseline_kb",
+      "arm": "baseline",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:47:42.984306Z"
+    },
+    {
+      "stage_id": "baseline_lexical_lookup",
+      "label": "Single-Shot Naive Keyword Lookup (No Vision / No Vector RRF)",
+      "status": "completed",
+      "service": "Local Keyword Search",
+      "agent_node": "baseline_kb",
+      "arm": "baseline",
+      "duration_ms": 1,
+      "chunk_count": 3,
+      "detail": "Top-3 naive snippets: ['SAAS-POL-BILL-01', 'SAAS-K8S-RBAC-01', 'SAAS-K8S-RBAC-02']",
+      "timestamp_iso": "2026-12-09T19:47:42.985400Z"
+    },
+    {
+      "stage_id": "baseline_single_turn",
+      "label": "Single-Shot Reply (gemini-4-hydrogen · No Guardrails / No Warm Handoff)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "baseline_llm",
+      "arm": "baseline",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:47:42.985424Z"
+    },
+    {
+      "stage_id": "baseline_single_turn",
+      "label": "Single-Shot Reply (gemini-4-hydrogen · No Guardrails / No Warm Handoff)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "baseline_llm",
+      "arm": "baseline",
+      "duration_ms": 3327,
+      "chunk_count": null,
+      "detail": "Generated 483 chars (387+119 tokens)",
+      "timestamp_iso": "2026-12-09T19:47:46.313070Z"
+    }
+  ]
+}

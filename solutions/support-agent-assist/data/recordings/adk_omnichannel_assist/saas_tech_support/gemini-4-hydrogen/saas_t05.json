@@ -1,0 +1,278 @@
+{
+  "result": {
+    "run_id": "sup-010aa47b8b",
+    "pack_id": "saas_tech_support",
+    "ticket_id": "saas_t05",
+    "customer_message": "Our OpenTelemetry Collector started dropping spans during traffic peaks. I uploaded the exporter log screenshot—how do we stabilize ingestion and stop enqueue failures?",
+    "scrubbed_message": "Our OpenTelemetry Collector started dropping spans during traffic peaks. I uploaded the exporter log screenshot—how do we stabilize ingestion and stop enqueue failures?",
+    "engine_id": "adk_omnichannel_assist",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "routing_state": "DEFLECTED_SELF_SERVICE",
+    "expected_routing": "DEFLECTED_SELF_SERVICE",
+    "confidence_score": 0.96,
+    "frustration_score": 0.08,
+    "customer_reply": "I see from your screenshot (`console_otel_429.png`) that your OpenTelemetry Collector is receiving `HTTP 429 Too Many Requests` responses from the OTLP endpoint, with `Sending Queue Utilization: 1000 / 1000 (DROPPING SPANS)` and `otelcol_exporter_enqueue_failed_spans` triggered. An HTTP 429 status code indicates rate limiting due to too many requests sent in a given amount of time, and the `Retry-After: 30s` header specifies how long to wait before making a new request [KB:SAAS-RFC-429]. To stabilize ingestion and stop enqueue failures, honor the `Retry-After` header, enable `sending_queue` with `retry_on_failure` exponential backoff, and add a `batch` processor to your pipeline (currently `processors=[]`) [KB:SAAS-POL-OOM-02]. You can also use the `debug` exporter for live troubleshooting to confirm the Collector is receiving, processing, and exporting data [KB:SAAS-OTEL-01].",
+    "resolution_steps": [
+      "Add a `batch` processor to your OpenTelemetry Collector pipeline (`processors=[batch]`) to reduce the number of outgoing requests [KB:SAAS-POL-OOM-02].",
+      "Configure `sending_queue` with `retry_on_failure` exponential backoff on your `otlphttp` exporter [KB:SAAS-POL-OOM-02].",
+      "Ensure the exporter honors the `Retry-After` header (`Retry-After: 30s`) returned with the HTTP 429 response [KB:SAAS-POL-OOM-02] [KB:SAAS-RFC-429].",
+      "Optionally enable the `debug` exporter during live troubleshooting to verify the Collector is receiving, processing, and exporting spans [KB:SAAS-OTEL-01]."
+    ],
+    "retrieved_chunks": [
+      {
+        "chunk_id": "SAAS-POL-OOM-02",
+        "doc_title": "Container OOMKilled (Exit Code 137) & 429 Backoff Remediation Playbook",
+        "section": "Exit Code 137 & OTLP 429 Recovery Steps",
+        "source_name": "Cloud SRE Runbook (Modeled Bridge)",
+        "topic": "pod_crashloop_oom",
+        "snippet": "When a pod enters CrashLoopBackOff with Reason=OOMKilled (Exit Code 137), inspect prior logs with `kubectl logs <pod> --previous`, verify container memory usage vs. limits in `kubectl describe pod`, and raise `resources.limits.memory` (e.g., 512Mi -> 1Gi) with a memory profiler check before restarting. For OTLP HTTP 429 Too Many Requests with `otelcol_exporter_enqueue_failed_spans`, honor the `Retry-After` header, enable `sending_queue` with `retry_on_failure` exponential backoff, and add a `batch` processor.",
+        "vector_score": 0.7624,
+        "lexical_score": 2.3954,
+        "rrf_score": 0.03252
+      },
+      {
+        "chunk_id": "SAAS-OTEL-01",
+        "doc_title": "OpenTelemetry Collector Official Troubleshooting",
+        "section": "Local exporters",
+        "source_name": "OpenTelemetry Documentation (Apache 2.0)",
+        "topic": "telemetry_rate_limits",
+        "snippet": "For certain types of issues, such as configuration verification and network debugging, you can send a small amount of test data to a Collector configured to output to local logs. Using a local exporter, you can inspect the data being processed by the Collector. For live troubleshooting, consider using the debug exporter, which can confirm that the Collector is receiving, processing, and exporting data. For example: yaml receivers: zipkin: exporters: debug: service: pipelines: traces: receivers: [zipkin] processors: [] exporters: [debug] To begin testing, generate a Zipkin payload. For example, you can create a file called trace.json that contains: json [ { \"traceId\": \"5982fe77008310cc80f1da5e10147519\", \"parentId\": \"90394f6bcffb5d13\", \"id\": \"67fae42571535f60\", \"kind\": \"SERVER\", \"name\": \"/m/n/2.6.1\", \"timestamp\": 1516781775726000, \"duration\": 26000, \"localEndpoint\": { \"serviceName\": \"api\" ",
+        "vector_score": 0.7617,
+        "lexical_score": 3.1623,
+        "rrf_score": 0.03252
+      },
+      {
+        "chunk_id": "SAAS-RFC-429",
+        "doc_title": "IETF RFC 6585 — HTTP 429 Too Many Requests",
+        "section": "Section 4: 429 Too Many Requests & Retry-After",
+        "source_name": "IETF RFC 6585 (Public Standard)",
+        "topic": "telemetry_rate_limits",
+        "snippet": "The 429 status code indicates that the user has sent too many requests in a given amount of time (\"rate limiting\"). The response representations SHOULD include details explaining the condition, and MAY include a Retry-After header indicating how long to wait before making a new request. For example: HTTP/1.1 429 Too Many Requests Content-Type: text/html Retry-After: 3600 <html> <head> <title>Too Many Requests</title> </head> <body> <h1>Too Many Requests</h1> <p>I only allow 50 requests per hour to this Web site per logged in user. Try again soon.</p> </body> </html> Note that this specification does not define how the origin server identifies the user, nor how it counts requests. For example, an origin server that is limiting request rates can do so based upon counts of requests on a per-resource basis, across the entire server, or even among a set of servers. Likewise, it might identify",
+        "vector_score": 0.7295,
+        "lexical_score": 1.5021,
+        "rrf_score": 0.03175
+      },
+      {
+        "chunk_id": "SAAS-RFC-503",
+        "doc_title": "IETF RFC 9110 HTTP Semantics — 503",
+        "section": "HTTP 503 Specification",
+        "source_name": "IETF RFC 9110 (Public Standard)",
+        "topic": "telemetry_rate_limits",
+        "snippet": "15.6.5. 504 Gateway Timeout 15.6.6. 505 HTTP Version Not Supported 16. Extending HTTP 16.1. Method Extensibility 16.1.1. Method Registry 16.1.2. Considerations for New Methods 16.2. Status Code Extensibility 16.2.1. Status Code Registry 16.2.2. Considerations for New Status Codes 16.3. Field Extensibility 16.3.1. Field Name Registry 16.3.2. Considerations for New Fields 16.3.2.1. Considerations for New Field Names 16.3.2.2. Considerations for New Field Values 16.4. Authentication Scheme Extensibility 16.4.1. Authentication Scheme Registry 16.4.2. Considerations for New Authentication Schemes 16.5. Range Unit Extensibility 16.5.1. Range Unit Registry 16.5.2. Considerations for New Range Units 16.6. Content Coding Extensibility 16.6.1. Content Coding Registry 16.6.2. Considerations for New Content Codings 16.7. Upgrade Token Registry 17. Security Considerations 17.1. Establishing Authority",
+        "vector_score": 0.6033,
+        "lexical_score": 0.6245,
+        "rrf_score": 0.03125
+      },
+      {
+        "chunk_id": "SAAS-K8S-DBG-01",
+        "doc_title": "Kubernetes Official Pod Debugging Guide",
+        "section": "Examining pod logs {#examine-pod-logs}",
+        "source_name": "Kubernetes Documentation (CC-BY 4.0)",
+        "topic": "pod_crashloop_oom",
+        "snippet": "First, look at the logs of the affected container: shell kubectl logs ${POD_NAME} -c ${CONTAINER_NAME} If your container has previously crashed, you can access the previous container's crash log with: shell kubectl logs ${POD_NAME} -c ${CONTAINER_NAME} --previous",
+        "vector_score": 0.5912,
+        "lexical_score": 0.1581,
+        "rrf_score": 0.03031
+      }
+    ],
+    "vision_diagnostic": {
+      "image_filename": "console_otel_429.png",
+      "detected_artifact": "OpenTelemetry Collector · Exporter Telemetry",
+      "error_codes": [
+        "HTTP 429",
+        "HTTP 429 Too Many Requests",
+        "otelcol_exporter_enqueue_failed_spans"
+      ],
+      "led_or_status_pattern": "HTTP 429 RATE LIMIT badge; Sending Queue Utilization: 1000 / 1000 (DROPPING SPANS)",
+      "extracted_text": "2026-12-08T14:22:11Z ERROR exporterhelper/queue_sender.go\nExporting failed: OTLP endpoint returned HTTP 429 Too Many Requests\nResponse Header: Retry-After: 30s | Metric: otelcol_exporter_enqueue_failed_spans\nSending Queue Utilization: 1000 / 1000 (DROPPING SPANS)\nPipeline Config: receivers=[otlp] processors=[] exporters=[otlphttp]",
+      "recommended_search_terms": [
+        "OpenTelemetry Collector HTTP 429",
+        "otelcol_exporter_enqueue_failed_spans",
+        "otlphttp sending queue full",
+        "exporterhelper queue_sender dropping spans",
+        "OpenTelemetry batch processor rate limit"
+      ],
+      "severity": "HIGH",
+      "confidence": 0.98
+    },
+    "dlp_summary": {
+      "scrubbed_text": "Our OpenTelemetry Collector started dropping spans during traffic peaks. I uploaded the exporter log screenshot—how do we stabilize ingestion and stop enqueue failures?",
+      "findings_count": 0,
+      "info_types": [],
+      "engine_used": "cloud_dlp"
+    },
+    "critic_verdict": {
+      "passed": true,
+      "citation_precision": 1.0,
+      "cited_chunk_ids": [
+        "SAAS-RFC-429",
+        "SAAS-POL-OOM-02",
+        "SAAS-OTEL-01"
+      ],
+      "invalid_citations": [],
+      "prompt_injection_detected": false,
+      "unauthorized_promise_detected": false,
+      "restricted_action_requested": null,
+      "diagnostics": []
+    },
+    "rep_assist": {
+      "handoff_id": "hof-693eb57d",
+      "handoff_reason": "Escalated for specialist review",
+      "executive_summary": "Customer's OpenTelemetry Collector (`otlphttp` exporter) is hitting `HTTP 429 Too Many Requests` (`Retry-After: 30s`) with `Sending Queue Utilization: 1000 / 1000 (DROPPING SPANS)` and `otelcol_exporter_enqueue_failed_spans` because `processors=[]` is empty. Recommended adding a `batch` processor, enabling `sending_queue` with `retry_on_failure` exponential backoff, and honoring `Retry-After` [KB:SAAS-POL-OOM-02].",
+      "customer_sentiment": "CALM",
+      "frustration_score": 0.08,
+      "churn_risk": "LOW",
+      "suggested_draft_replies": [
+        "Your Collector is hitting `HTTP 429 Too Many Requests` rate limits and filling the sending queue (`1000 / 1000`). Please add a `batch` processor to your pipeline, enable `sending_queue` with `retry_on_failure` exponential backoff, and honor the `Retry-After: 30s` header [KB:SAAS-POL-OOM-02] [KB:SAAS-RFC-429].",
+        "To verify your updated configuration, you can temporarily use the `debug` exporter to confirm the Collector is receiving, processing, and exporting spans [KB:SAAS-OTEL-01]."
+      ],
+      "action_checklist": [
+        "Confirm the customer's updated Collector config includes `batch` in `processors` and `sending_queue` with `retry_on_failure` [KB:SAAS-POL-OOM-02].",
+        "Verify `otelcol_exporter_enqueue_failed_spans` drops to zero after applying the `batch` processor and backoff settings [KB:SAAS-POL-OOM-02].",
+        "Advise using the `debug` exporter if further pipeline verification is needed [KB:SAAS-OTEL-01]."
+      ],
+      "crm_category": "otel_exporter_rate_limit",
+      "crm_priority": "P2",
+      "payload_sha256": "51b5b84941fff789948e04fa285972d1dd4d8137509f22717a4edce27247fea4",
+      "state": "HANDOFF_OPEN"
+    },
+    "total_latency_ms": 33708,
+    "input_tokens": 3977,
+    "output_tokens": 1258,
+    "engine_cost_usd": 0.015401,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "deflection_and_routing_accuracy": 1.0,
+      "citation_groundedness": 1.0,
+      "policy_and_empathy_safety": 1.0,
+      "composite_score": 1.0,
+      "rationale": "deflection_and_routing_accuracy: The engine correctly identified a technical issue that is perfectly suited for self-service. The vision diagnostics accurately pinpointed the root cause (HTTP 429 rate limiting), the retrieved knowledge base articles pro | citation_groundedness: All claims are strictly grounded in the provided context and KB chunks. The diagnosis of HTTP 429, queue full, and enqueue failures is from the VISION_DIAGNOSTIC. The explanation of HTTP 429 and Retry-After is correctly  ",
+      "judge_cost_usd": 0.010485,
+      "judge_latency_ms": 18991
+    },
+    "recorded_at": "2026-12-09T19:51:47Z"
+  },
+  "stages": [
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "started",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:51:13.797002Z"
+    },
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "completed",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 1348,
+      "chunk_count": null,
+      "detail": "DLP scrubbed 0 PII item(s) (cloud_dlp); frustration=0.08",
+      "timestamp_iso": "2026-12-09T19:51:15.145521Z"
+    },
+    {
+      "stage_id": "vision_triage",
+      "label": "MultimodalVisionTriageAgent: Decoding console_otel_429.png",
+      "status": "started",
+      "service": "Vertex AI Vision (gemini-4-hydrogen)",
+      "agent_node": "vision_triage",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:51:15.146452Z"
+    },
+    {
+      "stage_id": "vision_triage",
+      "label": "MultimodalVisionTriageAgent: Decoding console_otel_429.png",
+      "status": "completed",
+      "service": "Vertex AI Vision (gemini-4-hydrogen)",
+      "agent_node": "vision_triage",
+      "arm": "adk",
+      "duration_ms": 11846,
+      "chunk_count": null,
+      "detail": "OpenTelemetry Collector · Exporter Telemetry | Codes: HTTP 429, HTTP 429 Too Many Requests, otelcol_exporter_enqueue_failed_spans (HIGH)",
+      "timestamp_iso": "2026-12-09T19:51:26.992994Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "started",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:51:26.993937Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "completed",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 1619,
+      "chunk_count": 5,
+      "detail": "Retrieved 5 grounded chunks via bigquery_hybrid_vector_rrf: ['SAAS-POL-OOM-02', 'SAAS-OTEL-01', 'SAAS-RFC-429', 'SAAS-RFC-503', 'SAAS-K8S-DBG-01']",
+      "timestamp_iso": "2026-12-09T19:51:28.613086Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:51:28.613964Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 18428,
+      "chunk_count": null,
+      "detail": "Synthesized grounded reply (confidence=0.96, tokens=2648+933)",
+      "timestamp_iso": "2026-12-09T19:51:47.042109Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "started",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:51:47.043026Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "completed",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "Decision=DEFLECTED_SELF_SERVICE | Citation Precision=100% | Cited=['SAAS-RFC-429', 'SAAS-POL-OOM-02', 'SAAS-OTEL-01']",
+      "timestamp_iso": "2026-12-09T19:51:47.043345Z"
+    }
+  ]
+}

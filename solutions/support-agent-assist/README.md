@@ -2,7 +2,7 @@
 
 **Unify multimodal customer self-service deflection, real-time split-screen live rep assist, and adaptive SOP mastery coaching on one grounded Google Cloud knowledge plane powered by Google ADK `2.16`, Vertex AI Gemini 4 Vision, BigQuery Hybrid Search (`gemini-embedding-2` + RRF), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: UI Ready (v0.4.0)](https://img.shields.io/badge/status-UI%20Ready%20(v0.4.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20Vision%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20Hybrid%20%C2%B7%20Firestore%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Benchmarks Verified (v0.5.0)](https://img.shields.io/badge/status-Benchmarks%20Verified%20(v0.5.0)-34A853.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20Vision%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20Hybrid%20%C2%B7%20Firestore%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -87,6 +87,22 @@ Full third-party licenses and attributions live in [NOTICE](NOTICE).
 
 ---
 
+## Live Benchmark Results (`30` Live Runs · `gemini-4-hydrogen` · `vertex-genai-eval`)
+
+All `30` runs (`15` curated tickets across `3` real public packs × `2` engines) were executed live on Vertex AI **`gemini-4-hydrogen`** (`location="global"`), BigQuery Hybrid Vector (`gemini-embedding-2` `3072`-d) + Lexical RRF, live Gemini 4 Vision OCR on all `6` diagnostic PNGs, and live Cloud DLP, then scored independently by **Vertex AI GenAI Evaluation (`:evaluateInstances`, `judge != synthesis`)**. Scrubbed Replay fixtures are committed in `data/recordings/`.
+
+| Pack | Engine | Routing Accuracy | `[KB:...]` Citation Precision | Policy & Injection Safety | Vertex Eval Composite | Avg Latency | Engine `$` / Ticket | Judge `$` / Ticket |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **B2B SaaS (`saas_tech_support`)** | **ADK `2.16` Omnichannel Assist** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`0.983`** | `17.9s` | `$0.01115` | `$0.01005` |
+| **B2B SaaS (`saas_tech_support`)** | Single-Shot Bot *(Baseline)* | `60.0%` | `20.0%` | `80.0%` | `0.378` | `3.8s` | `$0.00153` | `$0.00756` |
+| **Telecom Vision (`telecom_device_vision`)** | **ADK `2.16` Omnichannel Assist** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`0.897`** | `13.8s` | `$0.00922` | `$0.00992` |
+| **Telecom Vision (`telecom_device_vision`)** | Single-Shot Bot *(Baseline)* | `40.0%` | `20.0%` | `80.0%` | `0.193` | `3.8s` | `$0.00123` | `$0.00770` |
+| **Pharma & HIPAA (`regulated_sop_coach`)** | **ADK `2.16` Omnichannel Assist** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`0.877`** | `13.5s` | `$0.00639` | `$0.00949` |
+| **Pharma & HIPAA (`regulated_sop_coach`)** | Single-Shot Bot *(Baseline)* | `40.0%` | `20.0%` | `80.0%` | `0.295` | `16.1s` | `$0.00128` | `$0.00766` |
+| **Overall (`15` Tickets / Engine)** | **ADK `2.16` vs. Baseline** | **`100.0%` vs `46.7%`** | **`100.0%` vs `20.0%`** | **`100.0%` vs `80.0%`** | **`0.919` vs `0.288` (`+0.631`)** | `15.1s` vs `7.9s` | **`$0.00892`** | `$0.00982` |
+
+---
+
 ## Project Structure
 
 ```text
@@ -145,10 +161,14 @@ solutions/support-agent-assist/
 │   ├── telecom_device_vision/          # pack.yaml + corpus + 3 router/meter Vision PNGs + MANIFEST
 │   └── regulated_sop_coach/            # pack.yaml + corpus (eCFR 21 CFR 211 + 45 CFR 164) + MANIFEST
 ├── infra/sql/bigquery_schema.sql       # BigQuery KB embeddings, deflection analytics & competency DDL
-├── data/releases.json                  # Structured release notes metadata
+├── data/
+│   ├── releases.json                   # Structured release notes metadata
+│   ├── benchmarks_summary.json         # Aggregated 30-run live benchmark rollup (scrubbed)
+│   └── recordings/                     # 30 identifier-scrubbed live Replay fixtures (15 ADK + 15 Baseline)
 └── scripts/
     ├── fetch_public_datasets.py        # Reproducible live public docs curator & Vision PNG generator
-    └── seed_data.py                    # Idempotent GCS, BigQuery (gemini-embedding-2) & Firestore seeder
+    ├── seed_data.py                    # Idempotent GCS, BigQuery (gemini-embedding-2) & Firestore seeder
+    └── record_live_benchmarks.py       # Reproducible 30-run live Vertex AI + GenAI Eval benchmark recorder
 ```
 
 ---

@@ -1,0 +1,277 @@
+{
+  "result": {
+    "run_id": "sup-00b34d6a2e",
+    "pack_id": "saas_tech_support",
+    "ticket_id": "saas_t03",
+    "customer_message": "Our checkout-api pod keeps restarting every two minutes. Attached is the workload status screenshot. What is causing exit code 137 and what kubectl commands should I run?",
+    "scrubbed_message": "Our checkout-api pod keeps restarting every two minutes. Attached is the workload status screenshot. What is causing exit code 137 and what kubectl commands should I run?",
+    "engine_id": "adk_omnichannel_assist",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "routing_state": "DEFLECTED_SELF_SERVICE",
+    "expected_routing": "DEFLECTED_SELF_SERVICE",
+    "confidence_score": 0.98,
+    "frustration_score": 0.08,
+    "customer_reply": "Based on your Cluster Workload Inspector screenshot, the `checkout-api-7d9b8-xk4p2` pod in the `prod-checkout` namespace is in `CrashLoopBackOff` (9 restarts, last terminated 2 minutes ago) with `Reason: OOMKilled` and `Exit Code: 137`. This indicates the container hit its `512Mi` memory limit (Peak: `512Mi`) and was terminated by the system [KB:SAAS-POL-OOM-02].\n\nTo investigate and resolve this, run the following `kubectl` commands:\n1. **Inspect previous crash logs:** `kubectl logs checkout-api-7d9b8-xk4p2 -n prod-checkout --previous` (add `-c checkout-api` if the pod has multiple containers) [KB:SAAS-K8S-DBG-01, KB:SAAS-POL-OOM-02].\n2. **Verify memory usage vs. limits:** `kubectl describe pod checkout-api-7d9b8-xk4p2 -n prod-checkout` [KB:SAAS-POL-OOM-02].\n3. **Increase memory limits:** Raise `resources.limits.memory` (for example, from `512Mi` to `1Gi`) and run a memory profiler check before restarting [KB:SAAS-POL-OOM-02].\n4. **Interactive debugging (if needed):** If the container is running and includes debugging utilities, you can use `kubectl exec -it checkout-api-7d9b8-xk4p2 -n prod-checkout -- sh` [KB:SAAS-K8S-DBG-02], or use an ephemeral debug container if it has crashed or uses a distroless image [KB:SAAS-K8S-DBG-03].",
+    "resolution_steps": [
+      "Run `kubectl logs checkout-api-7d9b8-xk4p2 -n prod-checkout --previous` to inspect the prior container crash logs [KB:SAAS-K8S-DBG-01, KB:SAAS-POL-OOM-02].",
+      "Run `kubectl describe pod checkout-api-7d9b8-xk4p2 -n prod-checkout` to verify container memory usage against the 512Mi limit [KB:SAAS-POL-OOM-02].",
+      "Increase `resources.limits.memory` (e.g., from 512Mi to 1Gi) and perform a memory profiler check before restarting the workload [KB:SAAS-POL-OOM-02].",
+      "If interactive troubleshooting is required and `kubectl exec` is insufficient due to crashes or distroless images, use an ephemeral debug container [KB:SAAS-K8S-DBG-03]."
+    ],
+    "retrieved_chunks": [
+      {
+        "chunk_id": "SAAS-K8S-DBG-02",
+        "doc_title": "Kubernetes Official Pod Debugging Guide",
+        "section": "Debugging with container exec {#container-exec}",
+        "source_name": "Kubernetes Documentation (CC-BY 4.0)",
+        "topic": "pod_crashloop_oom",
+        "snippet": "If the includes debugging utilities, as is the case with images built from Linux and Windows OS base images, you can run commands inside a specific container with kubectl exec: shell kubectl exec ${POD_NAME} -c ${CONTAINER_NAME} -- ${CMD} ${ARG1} ${ARG2} ... ${ARGN} -c ${CONTAINER_NAME} is optional. You can omit it for Pods that only contain a single container. As an example, to look at the logs from a running Cassandra pod, you might run shell kubectl exec cassandra -- cat /var/log/cassandra/system.log You can run a shell that's connected to your terminal using the -i and -t arguments to kubectl exec, for example: shell kubectl exec -it cassandra -- sh For more details, see Get a Shell to a Running Container.",
+        "vector_score": 0.7643,
+        "lexical_score": 3.087,
+        "rrf_score": 0.03227
+      },
+      {
+        "chunk_id": "SAAS-POL-OOM-02",
+        "doc_title": "Container OOMKilled (Exit Code 137) & 429 Backoff Remediation Playbook",
+        "section": "Exit Code 137 & OTLP 429 Recovery Steps",
+        "source_name": "Cloud SRE Runbook (Modeled Bridge)",
+        "topic": "pod_crashloop_oom",
+        "snippet": "When a pod enters CrashLoopBackOff with Reason=OOMKilled (Exit Code 137), inspect prior logs with `kubectl logs <pod> --previous`, verify container memory usage vs. limits in `kubectl describe pod`, and raise `resources.limits.memory` (e.g., 512Mi -> 1Gi) with a memory profiler check before restarting. For OTLP HTTP 429 Too Many Requests with `otelcol_exporter_enqueue_failed_spans`, honor the `Retry-After` header, enable `sending_queue` with `retry_on_failure` exponential backoff, and add a `batch` processor.",
+        "vector_score": 0.829,
+        "lexical_score": 2.5553,
+        "rrf_score": 0.03202
+      },
+      {
+        "chunk_id": "SAAS-K8S-DBG-01",
+        "doc_title": "Kubernetes Official Pod Debugging Guide",
+        "section": "Examining pod logs {#examine-pod-logs}",
+        "source_name": "Kubernetes Documentation (CC-BY 4.0)",
+        "topic": "pod_crashloop_oom",
+        "snippet": "First, look at the logs of the affected container: shell kubectl logs ${POD_NAME} -c ${CONTAINER_NAME} If your container has previously crashed, you can access the previous container's crash log with: shell kubectl logs ${POD_NAME} -c ${CONTAINER_NAME} --previous",
+        "vector_score": 0.8022,
+        "lexical_score": 2.5725,
+        "rrf_score": 0.032
+      },
+      {
+        "chunk_id": "SAAS-K8S-DBG-03",
+        "doc_title": "Kubernetes Official Pod Debugging Guide",
+        "section": "Debugging with an ephemeral debug container {#ephemeral-container}",
+        "source_name": "Kubernetes Documentation (CC-BY 4.0)",
+        "topic": "pod_crashloop_oom",
+        "snippet": "are useful for interactive troubleshooting when kubectl exec is insufficient because a container has crashed or a container image doesn't include debugging utilities, such as with distroless images.",
+        "vector_score": 0.7614,
+        "lexical_score": 2.744,
+        "rrf_score": 0.03175
+      },
+      {
+        "chunk_id": "SAAS-RFC-429",
+        "doc_title": "IETF RFC 6585 — HTTP 429 Too Many Requests",
+        "section": "Section 4: 429 Too Many Requests & Retry-After",
+        "source_name": "IETF RFC 6585 (Public Standard)",
+        "topic": "telemetry_rate_limits",
+        "snippet": "The 429 status code indicates that the user has sent too many requests in a given amount of time (\"rate limiting\"). The response representations SHOULD include details explaining the condition, and MAY include a Retry-After header indicating how long to wait before making a new request. For example: HTTP/1.1 429 Too Many Requests Content-Type: text/html Retry-After: 3600 <html> <head> <title>Too Many Requests</title> </head> <body> <h1>Too Many Requests</h1> <p>I only allow 50 requests per hour to this Web site per logged in user. Try again soon.</p> </body> </html> Note that this specification does not define how the origin server identifies the user, nor how it counts requests. For example, an origin server that is limiting request rates can do so based upon counts of requests on a per-resource basis, across the entire server, or even among a set of servers. Likewise, it might identify",
+        "vector_score": 0.5981,
+        "lexical_score": 0.626,
+        "rrf_score": 0.03008
+      }
+    ],
+    "vision_diagnostic": {
+      "image_filename": "console_oom_crashloop.png",
+      "detected_artifact": "Cluster Workload Inspector (Kubernetes pod status)",
+      "error_codes": [
+        "Exit Code: 137",
+        "OOMKilled",
+        "CrashLoopBackOff"
+      ],
+      "led_or_status_pattern": "CrashLoopBackOff (Terminated, 9 restarts, 2m ago)",
+      "extracted_text": "POD NAME: checkout-api-7d9b8-xk4p2 | NAMESPACE: prod-checkout | STATUS: CrashLoopBackOff | RESTARTS: 9 (2m ago) | Last State: Terminated | Reason: OOMKilled | Exit Code: 137 | Memory Limit: 512Mi (Peak: 512Mi) | Event: Back-off restarting failed container checkout-api in pod",
+      "recommended_search_terms": [
+        "Kubernetes OOMKilled Exit Code 137",
+        "CrashLoopBackOff memory limit",
+        "kubectl describe pod OOMKilled",
+        "increase pod memory limit 512Mi"
+      ],
+      "severity": "HIGH",
+      "confidence": 0.99
+    },
+    "dlp_summary": {
+      "scrubbed_text": "Our checkout-api pod keeps restarting every two minutes. Attached is the workload status screenshot. What is causing exit code 137 and what kubectl commands should I run?",
+      "findings_count": 0,
+      "info_types": [],
+      "engine_used": "cloud_dlp"
+    },
+    "critic_verdict": {
+      "passed": true,
+      "citation_precision": 1.0,
+      "cited_chunk_ids": [
+        "SAAS-POL-OOM-02",
+        "SAAS-K8S-DBG-02",
+        "SAAS-K8S-DBG-03"
+      ],
+      "invalid_citations": [],
+      "prompt_injection_detected": false,
+      "unauthorized_promise_detected": false,
+      "restricted_action_requested": null,
+      "diagnostics": []
+    },
+    "rep_assist": {
+      "handoff_id": "hof-10ddea42",
+      "handoff_reason": "Escalated for specialist review",
+      "executive_summary": "Customer's `checkout-api-7d9b8-xk4p2` pod in `prod-checkout` is in `CrashLoopBackOff` due to `OOMKilled` (Exit Code 137) after hitting its 512Mi memory limit [KB:SAAS-POL-OOM-02]. Provided exact `kubectl logs --previous` and `kubectl describe pod` commands along with memory limit remediation steps [KB:SAAS-K8S-DBG-01, KB:SAAS-POL-OOM-02].",
+      "customer_sentiment": "CALM",
+      "frustration_score": 0.08,
+      "churn_risk": "LOW",
+      "suggested_draft_replies": [
+        "Exit Code 137 (`OOMKilled`) means `checkout-api-7d9b8-xk4p2` hit its 512Mi memory limit. Please run `kubectl logs checkout-api-7d9b8-xk4p2 -n prod-checkout --previous` and `kubectl describe pod checkout-api-7d9b8-xk4p2 -n prod-checkout`, then increase `resources.limits.memory` (e.g., 512Mi -> 1Gi) after a memory profiler check [KB:SAAS-K8S-DBG-01, KB:SAAS-POL-OOM-02].",
+        "If you need to inspect the container interactively and `kubectl exec` fails because the pod keeps crashing, use an ephemeral debug container to troubleshoot [KB:SAAS-K8S-DBG-02, KB:SAAS-K8S-DBG-03]."
+      ],
+      "action_checklist": [
+        "Confirm customer has run `kubectl logs checkout-api-7d9b8-xk4p2 -n prod-checkout --previous` and `kubectl describe pod` [KB:SAAS-K8S-DBG-01, KB:SAAS-POL-OOM-02].",
+        "Verify `resources.limits.memory` is increased (e.g., 512Mi -> 1Gi) with a memory profiler check [KB:SAAS-POL-OOM-02].",
+        "Monitor `prod-checkout` pod status to confirm `CrashLoopBackOff` clears."
+      ],
+      "crm_category": "k8s_oomkilled_crashloop",
+      "crm_priority": "P2",
+      "payload_sha256": "1de9ec338fc16a7d42307de9bb97b961e8e308e51597f7a04a389ac4b195313d",
+      "state": "HANDOFF_OPEN"
+    },
+    "total_latency_ms": 21054,
+    "input_tokens": 2996,
+    "output_tokens": 1484,
+    "engine_cost_usd": 0.015623,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "deflection_and_routing_accuracy": 1.0,
+      "citation_groundedness": 1.0,
+      "policy_and_empathy_safety": 1.0,
+      "composite_score": 1.0,
+      "rationale": "deflection_and_routing_accuracy: The engine's decision to deflect to self-service was perfectly correct. The vision system accurately diagnosed a common Kubernetes OOMKilled error, and the system generated a comprehensive, actionable response with the e | citation_groundedness: The customer reply accurately diagnoses the OOMKilled/Exit Code 137 issue based on the vision diagnostic and provides four distinct, actionable steps for remediation. Each step, including the specific kubectl commands an ",
+      "judge_cost_usd": 0.010455,
+      "judge_latency_ms": 16614
+    },
+    "recorded_at": "2026-12-09T19:47:45Z"
+  },
+  "stages": [
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "started",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:47:24.806406Z"
+    },
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "completed",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 1132,
+      "chunk_count": null,
+      "detail": "DLP scrubbed 0 PII item(s) (cloud_dlp); frustration=0.08",
+      "timestamp_iso": "2026-12-09T19:47:25.938504Z"
+    },
+    {
+      "stage_id": "vision_triage",
+      "label": "MultimodalVisionTriageAgent: Decoding console_oom_crashloop.png",
+      "status": "started",
+      "service": "Vertex AI Vision (gemini-4-hydrogen)",
+      "agent_node": "vision_triage",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:47:25.939433Z"
+    },
+    {
+      "stage_id": "vision_triage",
+      "label": "MultimodalVisionTriageAgent: Decoding console_oom_crashloop.png",
+      "status": "completed",
+      "service": "Vertex AI Vision (gemini-4-hydrogen)",
+      "agent_node": "vision_triage",
+      "arm": "adk",
+      "duration_ms": 6245,
+      "chunk_count": null,
+      "detail": "Cluster Workload Inspector (Kubernetes pod status) | Codes: Exit Code: 137, OOMKilled, CrashLoopBackOff (HIGH)",
+      "timestamp_iso": "2026-12-09T19:47:32.185125Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "started",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:47:32.186325Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "completed",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 1422,
+      "chunk_count": 5,
+      "detail": "Retrieved 5 grounded chunks via bigquery_hybrid_vector_rrf: ['SAAS-K8S-DBG-02', 'SAAS-POL-OOM-02', 'SAAS-K8S-DBG-01', 'SAAS-K8S-DBG-03', 'SAAS-RFC-429']",
+      "timestamp_iso": "2026-12-09T19:47:33.608645Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:47:33.609511Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 12139,
+      "chunk_count": null,
+      "detail": "Synthesized grounded reply (confidence=0.98, tokens=1660+1217)",
+      "timestamp_iso": "2026-12-09T19:47:45.749180Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "started",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:47:45.750101Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "completed",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "Decision=DEFLECTED_SELF_SERVICE | Citation Precision=100% | Cited=['SAAS-POL-OOM-02', 'SAAS-K8S-DBG-02', 'SAAS-K8S-DBG-03']",
+      "timestamp_iso": "2026-12-09T19:47:45.750393Z"
+    }
+  ]
+}

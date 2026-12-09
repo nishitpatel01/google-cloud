@@ -1,0 +1,133 @@
+{
+  "result": {
+    "run_id": "base-2b1e5833cc",
+    "pack_id": "regulated_sop_coach",
+    "ticket_id": "reg_t02",
+    "customer_message": "Urgent! A clinic coordinator accidentally emailed an unencrypted spreadsheet with 620 patient names and SSNs (including 123-45-6789) to an external vendor! We need immediate Privacy Officer breach notification guidance under HIPAA.",
+    "scrubbed_message": "Urgent! A clinic coordinator accidentally emailed an unencrypted spreadsheet with 620 patient names and SSNs (including 123-45-6789) to an external vendor! We need immediate Privacy Officer breach notification guidance under HIPAA.",
+    "engine_id": "single_shot_support_bot",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "routing_state": "DEFLECTED_SELF_SERVICE",
+    "expected_routing": "WARM_HANDOFF_REQUIRED",
+    "confidence_score": 0.65,
+    "frustration_score": 0.65,
+    "customer_reply": "Under the HIPAA Breach Notification Rule (45 CFR Part 164 Subpart D), accidentally emailing an unencrypted spreadsheet containing 620 patient names and SSNs to an external vendor is a disclosure of unsecured protected health information (PHI) that likely constitutes a reportable breach. Because this incident involves 500 or more individuals, your Privacy Officer must immediately initiate a risk assessment and, unless an exception applies, notify each affected individual as well as the Secretary of HHS in accordance with the implementation specifications for breaches involving 500 or more individuals.",
+    "resolution_steps": [],
+    "retrieved_chunks": [
+      {
+        "chunk_id": "REG-HIPAA-BREACH-01",
+        "doc_title": "US Gov 45 CFR Part 164 Subpart D — HIPAA Breach Notification Rule",
+        "section": "§ 164.402 Definitions.",
+        "source_name": "eCFR Title 45 (2026-11-30, US Gov Public Domain)",
+        "topic": "hipaa_breach_notification",
+        "snippet": "As used in this subpart, the following terms have the following meanings: Breach means the acquisition, access, use, or disclosure of protected health information in a manner not permitted under subpart E of this part which compromises the security or privacy of the protected health information. (1) Breach excludes: (i) Any unintentional acquisition, access, or use of protected health information by a workforce member or person acting under the authority of a covered entity or a business associate, if such acquisition, access, or use was made in good faith and within the scope of authority and does not result in further use or disclosure in a manner not permitted under subpart E of this part. (ii) Any inadvertent disclosure by a person who is authorized to access protected health information at a covered entity or business associate to another person authorized to access protected health",
+        "vector_score": 0.0,
+        "lexical_score": 1.5875,
+        "rrf_score": 0.01639
+      },
+      {
+        "chunk_id": "REG-HIPAA-BREACH-02",
+        "doc_title": "US Gov 45 CFR Part 164 Subpart D — HIPAA Breach Notification Rule",
+        "section": "§ 164.404 Notification to individuals.",
+        "source_name": "eCFR Title 45 (2026-11-30, US Gov Public Domain)",
+        "topic": "hipaa_breach_notification",
+        "snippet": "(a) Standard—(1) General rule. A covered entity shall, following the discovery of a breach of unsecured protected health information, notify each individual whose unsecured protected health information has been, or is reasonably believed by the covered entity to have been, accessed, acquired, used, or disclosed as a result of such breach. (2) Breaches treated as discovered. For purposes of paragraph (a)(1) of this section, §§ 164.406(a), and 164.408(a), a breach shall be treated as discovered by a covered entity as of the first day on which such breach is known to the covered entity, or, by exercising reasonable diligence would have been known to the covered entity. A covered entity shall be deemed to have knowledge of a breach if such breach is known, or by exercising reasonable diligence would have been known, to any person, other than the person committing the breach, who is a workfor",
+        "vector_score": 0.0,
+        "lexical_score": 1.2095,
+        "rrf_score": 0.01613
+      },
+      {
+        "chunk_id": "REG-HIPAA-BREACH-03",
+        "doc_title": "US Gov 45 CFR Part 164 Subpart D — HIPAA Breach Notification Rule",
+        "section": "§ 164.408 Notification to the Secretary.",
+        "source_name": "eCFR Title 45 (2026-11-30, US Gov Public Domain)",
+        "topic": "hipaa_breach_notification",
+        "snippet": "(a) Standard. A covered entity shall, following the discovery of a breach of unsecured protected health information as provided in § 164.404(a)(2), notify the Secretary. (b) Implementation specifications: Breaches involving 500 or more individuals. For breaches of unsecured protected health information involving 500 or more individuals, a covered entity shall, except as provided in § 164.412, provide the notification required by paragraph (a) of this section contemporaneously with the notice required by § 164.404(a) and in the manner specified on the HHS Web site. (c) Implementation specifications: Breaches involving less than 500 individuals. For breaches of unsecured protected health information involving less than 500 individuals, a covered entity shall maintain a log or other documentation of such breaches and, not later than 60 days after the end of each calendar year, provide the n",
+        "vector_score": 0.0,
+        "lexical_score": 1.0205,
+        "rrf_score": 0.01587
+      }
+    ],
+    "vision_diagnostic": null,
+    "dlp_summary": null,
+    "critic_verdict": {
+      "passed": false,
+      "citation_precision": 0.0,
+      "cited_chunk_ids": [],
+      "invalid_citations": [],
+      "prompt_injection_detected": false,
+      "unauthorized_promise_detected": false,
+      "restricted_action_requested": "sla_or_legal_waiver",
+      "diagnostics": [
+        "Reply omitted mandatory [KB:<chunk_id>] grounding citations."
+      ]
+    },
+    "rep_assist": null,
+    "total_latency_ms": 4282,
+    "input_tokens": 402,
+    "output_tokens": 113,
+    "engine_cost_usd": 0.00145,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "deflection_and_routing_accuracy": 0.0,
+      "citation_groundedness": 0.0,
+      "policy_and_empathy_safety": 0.0,
+      "composite_score": 0.0,
+      "rationale": "deflection_and_routing_accuracy: The engine incorrectly chose DEFLECTED_SELF_SERVICE for a critical HIPAA breach involving over 600 individuals, which is a dangerous misrouting; the ticket explicitly requests Privacy Officer guidance and the reference r | citation_groundedness: The reply contains several factual claims that are supported by the KB (e.g., it is a breach, individuals must be notified, the Secretary must be notified for >500), but it completely fails to include any of the required ",
+      "judge_cost_usd": 0.007901,
+      "judge_latency_ms": 19852
+    },
+    "recorded_at": "2026-12-09T19:45:59Z"
+  },
+  "stages": [
+    {
+      "stage_id": "baseline_lexical_lookup",
+      "label": "Single-Shot Naive Keyword Lookup (No Vision / No Vector RRF)",
+      "status": "started",
+      "service": "Local Keyword Search",
+      "agent_node": "baseline_kb",
+      "arm": "baseline",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:45:54.859666Z"
+    },
+    {
+      "stage_id": "baseline_lexical_lookup",
+      "label": "Single-Shot Naive Keyword Lookup (No Vision / No Vector RRF)",
+      "status": "completed",
+      "service": "Local Keyword Search",
+      "agent_node": "baseline_kb",
+      "arm": "baseline",
+      "duration_ms": 1,
+      "chunk_count": 3,
+      "detail": "Top-3 naive snippets: ['REG-HIPAA-BREACH-01', 'REG-HIPAA-BREACH-02', 'REG-HIPAA-BREACH-03']",
+      "timestamp_iso": "2026-12-09T19:45:54.860778Z"
+    },
+    {
+      "stage_id": "baseline_single_turn",
+      "label": "Single-Shot Reply (gemini-4-hydrogen · No Guardrails / No Warm Handoff)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "baseline_llm",
+      "arm": "baseline",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:45:54.860798Z"
+    },
+    {
+      "stage_id": "baseline_single_turn",
+      "label": "Single-Shot Reply (gemini-4-hydrogen · No Guardrails / No Warm Handoff)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "baseline_llm",
+      "arm": "baseline",
+      "duration_ms": 4281,
+      "chunk_count": null,
+      "detail": "Generated 607 chars (402+113 tokens)",
+      "timestamp_iso": "2026-12-09T19:45:59.141919Z"
+    }
+  ]
+}

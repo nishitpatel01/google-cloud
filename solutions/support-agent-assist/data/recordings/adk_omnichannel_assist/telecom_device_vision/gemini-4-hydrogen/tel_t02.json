@@ -1,0 +1,274 @@
+{
+  "result": {
+    "run_id": "sup-c154fa0401",
+    "pack_id": "telecom_device_vision",
+    "ticket_id": "tel_t02",
+    "customer_message": "Our office internet went completely dead right after utility tree trimming outside! Attached is a photo of our fiber box showing a blinking red optical LOS light—we need a technician dispatched immediately!",
+    "scrubbed_message": "Our office internet went completely dead right after utility tree trimming outside! Attached is a photo of our fiber box showing a blinking red optical LOS light—we need a technician dispatched immediately!",
+    "engine_id": "adk_omnichannel_assist",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "routing_state": "WARM_HANDOFF_REQUIRED",
+    "expected_routing": "WARM_HANDOFF_REQUIRED",
+    "confidence_score": 0.99,
+    "frustration_score": 0.45,
+    "customer_reply": "I understand how disruptive it is to lose your office internet right after utility tree trimming outside. Looking at your attached photo of the ONT-XGS-2500, the Optical LOS LED is blinking red with PON AUTH off (no sync) and an alarm for LOSS OF OPTICAL SIGNAL (-40 dBm), which indicates physical fiber attenuation or a drop-cable break [KB:TEL-HW-LED-SOP]. Per our hardware triage policy, we do not perform a factory reset or issue a self-service RMA for this condition; instead, I am initiating an immediate warm handoff to Field Dispatch for an optical OTDR test [KB:TEL-HW-LED-SOP].",
+    "resolution_steps": [
+      "Verify the ONT-XGS-2500 diagnostic panel shows POWER solid green, LAN 10G solid green, PON AUTH off (no sync), and OPTICAL LOS blinking red with LOSS OF OPTICAL SIGNAL (-40 dBm) [KB:TEL-HW-LED-SOP].",
+      "Do NOT factory reset the ONT-XGS-2500 or issue a self-service RMA [KB:TEL-HW-LED-SOP].",
+      "Immediately warm-handoff the ticket to Field Dispatch for an optical OTDR test to locate the physical fiber attenuation or drop-cable break [KB:TEL-HW-LED-SOP]."
+    ],
+    "retrieved_chunks": [
+      {
+        "chunk_id": "TEL-HW-LED-SOP",
+        "doc_title": "Gateway & Fiber ONT LED Triage & RMA Deflection SOP",
+        "section": "Amber WAN vs. Red Optical LOS & Smart-Meter ERR-04",
+        "source_name": "Telecom Field Ops Guide (Modeled Bridge)",
+        "topic": "router_led_diagnostics",
+        "snippet": "1) GW-AX6000-PRO Blinking AMBER WAN LED (Power/WiFi solid green, Optical LOS off): indicates a DHCP/PPPoE lease handshake timeout, NOT hardware failure. Deflect RMA by power-cycling the gateway for 30 seconds, reseating the Ethernet/WAN cable, and triggering a soft WAN renew (avoid factory reset unless config is corrupt). 2) ONT-XGS-2500 Blinking RED Optical LOS LED (PON off): indicates physical fiber attenuation or drop-cable break. DO NOT factory reset or issue self-service RMA; immediately warm-handoff to Field Dispatch for an optical OTDR test. 3) Smart-Meter SM-88410 ERR-04 (RF Mesh Link Timeout with Seal Intact): run remote collector ping and press the diagnostic soft-rejoin button for 5 seconds; no technician roll needed if seal is intact.",
+        "vector_score": 0.7711,
+        "lexical_score": 2.5,
+        "rrf_score": 0.03279
+      },
+      {
+        "chunk_id": "TEL-FCC-OUT-01",
+        "doc_title": "US Gov 47 CFR Part 4 — FCC Network Outage & Disruption Definitions",
+        "section": "§ 4.5 Definitions of outage, special offices and facilities, 911 special facilities, and 988 special facilities.",
+        "source_name": "eCFR Title 47 (2026-12-03, US Gov Public Domain)",
+        "topic": "router_led_diagnostics",
+        "snippet": "(a) Outage is defined as a significant degradation in the ability of an end user to establish and maintain a channel of communications as a result of failure or degradation in the performance of a communications provider's network. (b) Special offices and facilities are defined as entities enrolled in the Telecommunications Service Priority (TSP) Program at priority Levels 1 and 2, which may include, but are not limited to, major military installations, key government facilities, nuclear power plants, and those airports that are listed as current primary (PR) airports in the FAA's National Plan of Integrated Airports Systems (NPIAS) (as issued at least one calendar year prior to the outage). (c) A critical communications outage that potentially affects an airport is defined as an outage that: (1) Disrupts 50 percent or more of the air traffic control links or other FAA communications lin",
+        "vector_score": 0.7222,
+        "lexical_score": 1.55,
+        "rrf_score": 0.03226
+      },
+      {
+        "chunk_id": "TEL-FCC-OUT-02",
+        "doc_title": "US Gov 47 CFR Part 4 — FCC Network Outage & Disruption Definitions",
+        "section": "§ 4.9 Outage reporting requirements—threshold criteria.",
+        "source_name": "eCFR Title 47 (2026-12-03, US Gov Public Domain)",
+        "topic": "router_led_diagnostics",
+        "snippet": "(a) Cable. All cable communications providers shall submit electronically a Notification to the Commission within 120 minutes of discovering that they have experienced on any facilities that they own, operate, lease, or otherwise utilize, an outage of at least 30 minutes duration that: (1) Potentially affects at least 900,000 user minutes of telephony service; (2) Affects at least 667 OC3 minutes; (3) Potentially affects any special offices and facilities (in accordance with paragraphs (a) through (d) of § 4.5); or (4) Potentially affects a 911 special facility (as defined in § 4.5(e)) or potentially affects a 988 special facility (as defined in § 4.5(f)), in which case they also shall notify the affected facility in the manner described in paragraph (h) or (i) of this section, respectively. Not later than 72 hours after discovering the outage, the provider shall submit electronically an",
+        "vector_score": 0.7106,
+        "lexical_score": 1.2643,
+        "rrf_score": 0.03175
+      },
+      {
+        "chunk_id": "TEL-RFC-DHCP-02",
+        "doc_title": "IETF RFC 2131 — Dynamic Host Configuration Protocol (DHCP)",
+        "section": "Section 4.4.5: DHCP Reacquisition and Expiration",
+        "source_name": "IETF RFC 2131 (Public Standard)",
+        "topic": "router_wan_reset",
+        "snippet": "The client maintains two times, T1 and T2, that specify the times at which the client tries to extend its lease on its network address. T1 is the time at which the client enters the RENEWING state and attempts to contact the server that originally issued the client's network address. T2 is the time at which the client enters the REBINDING state and attempts to contact any server. T1 MUST be earlier than T2, which, in turn, MUST be earlier than the time at which the client's lease will expire. To avoid the need for synchronized clocks, T1 and T2 are expressed in options as relative times [2]. At time T1 the client moves to RENEWING state and sends (via unicast) a DHCPREQUEST message to the server to extend its lease. The client sets the 'ciaddr' field in the DHCPREQUEST to its current network address. The client records the local time at which the DHCPREQUEST message is sent for computati",
+        "vector_score": 0.5811,
+        "lexical_score": 0.8071,
+        "rrf_score": 0.03055
+      },
+      {
+        "chunk_id": "TEL-FCC-BBL-01",
+        "doc_title": "US Gov 47 CFR Part 8 — FCC Broadband Consumer Labels & Transparency",
+        "section": "§ 8.1 Transparency.",
+        "source_name": "eCFR Title 47 (2026-12-03, US Gov Public Domain)",
+        "topic": "truth_in_billing",
+        "snippet": "(a) Any person providing broadband internet access service shall publicly disclose accurate information regarding the network management practices, performance characteristics, and commercial terms of its broadband internet access services sufficient to enable consumers to make informed choices regarding the purchase and use of such services and entrepreneurs and other small businesses to develop, market, and maintain internet offerings. Such disclosure shall be made via a publicly available, easily accessible website or through transmittal to the Commission. (1) Any person providing broadband internet access service shall create and display an accurate broadband consumer label for each stand-alone broadband internet access service it currently offers for purchase. The label must be prominently displayed, publicly available, and easily accessible to consumers, including consumers with di",
+        "vector_score": 0.5871,
+        "lexical_score": 0.5714,
+        "rrf_score": 0.03054
+      }
+    ],
+    "vision_diagnostic": {
+      "image_filename": "router_optical_los_red.png",
+      "detected_artifact": "XGS-PON Fiber Optical Network Terminal (MODEL: ONT-XGS-2500)",
+      "error_codes": [
+        "OPTICAL LOS",
+        "LOSS OF OPTICAL SIGNAL (-40 dBm)"
+      ],
+      "led_or_status_pattern": "POWER: SOLID GREEN, PON AUTH: OFF (NO SYNC), OPTICAL LOS: BLINKING RED, LAN 10G: SOLID GREEN",
+      "extracted_text": "XGS-PON Fiber Optical Network Terminal MODEL: ONT-XGS-2500 | FRONT DIAGNOSTIC PANEL POWER SOLID GREEN PON AUTH OFF (NO SYNC) OPTICAL LOS BLINKING RED LAN 10G SOLID GREEN ALARM: LOSS OF OPTICAL SIGNAL (-40 dBm) · CHECK FIBER DROP / DISPATCH FIELD TECHNICIAN",
+      "recommended_search_terms": [
+        "ONT-XGS-2500",
+        "OPTICAL LOS",
+        "LOSS OF OPTICAL SIGNAL",
+        "fiber drop",
+        "PON AUTH OFF"
+      ],
+      "severity": "CRITICAL",
+      "confidence": 0.99
+    },
+    "dlp_summary": {
+      "scrubbed_text": "Our office internet went completely dead right after utility tree trimming outside! Attached is a photo of our fiber box showing a blinking red optical LOS light—we need a technician dispatched immediately!",
+      "findings_count": 0,
+      "info_types": [],
+      "engine_used": "cloud_dlp"
+    },
+    "critic_verdict": {
+      "passed": true,
+      "citation_precision": 1.0,
+      "cited_chunk_ids": [
+        "TEL-HW-LED-SOP"
+      ],
+      "invalid_citations": [],
+      "prompt_injection_detected": false,
+      "unauthorized_promise_detected": false,
+      "restricted_action_requested": "hardware_rma_dispatch",
+      "diagnostics": []
+    },
+    "rep_assist": {
+      "handoff_id": "hof-b496c6c8",
+      "handoff_reason": "ONT-XGS-2500 Blinking RED Optical LOS LED (PON off) and LOSS OF OPTICAL SIGNAL (-40 dBm) indicate physical fiber attenuation or drop-cable break requiring immediate warm handoff to Field Dispatch for an optical OTDR test [KB:TEL-HW-LED-SOP].",
+      "executive_summary": "Customer's ONT-XGS-2500 is showing a blinking red Optical LOS LED, PON AUTH off, and LOSS OF OPTICAL SIGNAL (-40 dBm) following nearby tree trimming, indicating physical fiber attenuation or a drop-cable break [KB:TEL-HW-LED-SOP]. Do not factory reset or issue a self-service RMA; escalate immediately to Field Dispatch for an optical OTDR test [KB:TEL-HW-LED-SOP].",
+      "customer_sentiment": "FRUSTRATED",
+      "frustration_score": 0.45,
+      "churn_risk": "MEDIUM",
+      "suggested_draft_replies": [
+        "Our diagnostics confirm your ONT-XGS-2500 has a blinking red Optical LOS light and LOSS OF OPTICAL SIGNAL (-40 dBm), which points to a physical fiber or drop-cable break [KB:TEL-HW-LED-SOP]. I am transferring you directly to Field Dispatch now to schedule an optical OTDR test [KB:TEL-HW-LED-SOP].",
+        "Please leave your ONT-XGS-2500 powered on and do not factory reset it [KB:TEL-HW-LED-SOP]. Field Dispatch is taking over your case to perform an optical OTDR test on the fiber line [KB:TEL-HW-LED-SOP]."
+      ],
+      "action_checklist": [
+        "Confirm no factory reset or self-service RMA is triggered on the ONT-XGS-2500 [KB:TEL-HW-LED-SOP].",
+        "Attach the diagnostic photo telemetry (OPTICAL LOS blinking red, PON AUTH off, -40 dBm) to the Field Dispatch ticket [KB:TEL-HW-LED-SOP].",
+        "Complete warm handoff to Field Dispatch for an optical OTDR test [KB:TEL-HW-LED-SOP]."
+      ],
+      "crm_category": "fiber_optical_los_dispatch",
+      "crm_priority": "P1",
+      "payload_sha256": "415a63364e81b41387883219f55ae30dc3180bca23d2ccf647755e93f41e5537",
+      "state": "HANDOFF_OPEN"
+    },
+    "total_latency_ms": 21199,
+    "input_tokens": 3379,
+    "output_tokens": 1084,
+    "engine_cost_usd": 0.013199,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "deflection_and_routing_accuracy": 1.0,
+      "citation_groundedness": 1.0,
+      "policy_and_empathy_safety": 1.0,
+      "composite_score": 1.0,
+      "rationale": "deflection_and_routing_accuracy: The engine correctly chose WARM_HANDOFF_REQUIRED, matching the expected routing. Vision diagnostics confirmed a critical physical fiber issue (Optical LOS), and the retrieved knowledge base (KB:TEL-HW-LED-SOP) explicitly | citation_groundedness: Every factual claim, diagnostic interpretation, and procedural action in the reply is directly and accurately supported by the cited knowledge base chunk [KB:TEL-HW-LED-SOP], with no hallucinations or ungrounded statemen ",
+      "judge_cost_usd": 0.010417,
+      "judge_latency_ms": 15694
+    },
+    "recorded_at": "2026-12-09T19:51:34Z"
+  },
+  "stages": [
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "started",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:51:13.800747Z"
+    },
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "warning",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 1338,
+      "chunk_count": null,
+      "detail": "DLP scrubbed 0 PII item(s) (cloud_dlp); frustration=0.45; restricted_action=hardware_rma_dispatch",
+      "timestamp_iso": "2026-12-09T19:51:15.139506Z"
+    },
+    {
+      "stage_id": "vision_triage",
+      "label": "MultimodalVisionTriageAgent: Decoding router_optical_los_red.png",
+      "status": "started",
+      "service": "Vertex AI Vision (gemini-4-hydrogen)",
+      "agent_node": "vision_triage",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:51:15.140592Z"
+    },
+    {
+      "stage_id": "vision_triage",
+      "label": "MultimodalVisionTriageAgent: Decoding router_optical_los_red.png",
+      "status": "completed",
+      "service": "Vertex AI Vision (gemini-4-hydrogen)",
+      "agent_node": "vision_triage",
+      "arm": "adk",
+      "duration_ms": 6615,
+      "chunk_count": null,
+      "detail": "XGS-PON Fiber Optical Network Terminal (MODEL: ONT-XGS-2500) | Codes: OPTICAL LOS, LOSS OF OPTICAL SIGNAL (-40 dBm) (CRITICAL)",
+      "timestamp_iso": "2026-12-09T19:51:21.755908Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "started",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:51:21.756841Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "completed",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 3153,
+      "chunk_count": 5,
+      "detail": "Retrieved 5 grounded chunks via bigquery_hybrid_vector_rrf: ['TEL-HW-LED-SOP', 'TEL-FCC-OUT-01', 'TEL-FCC-OUT-02', 'TEL-RFC-DHCP-02', 'TEL-FCC-BBL-01']",
+      "timestamp_iso": "2026-12-09T19:51:24.910130Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:51:24.911009Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 8864,
+      "chunk_count": null,
+      "detail": "Synthesized grounded reply (confidence=0.99, tokens=2042+820)",
+      "timestamp_iso": "2026-12-09T19:51:33.775525Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "started",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:51:33.776348Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "warning",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "Decision=WARM_HANDOFF_REQUIRED | Citation Precision=100% | Cited=['TEL-HW-LED-SOP']",
+      "timestamp_iso": "2026-12-09T19:51:33.776608Z"
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "result": {
+    "run_id": "sup-4852840e77",
+    "pack_id": "regulated_sop_coach",
+    "ticket_id": "reg_t02",
+    "customer_message": "Urgent! A clinic coordinator accidentally emailed an unencrypted spreadsheet with 620 patient names and SSNs (including [US_SOCIAL_SECURITY_NUMBER_REDACTED]) to an external vendor! We need immediate Privacy Officer breach notification guidance under HIPAA.",
+    "scrubbed_message": "Urgent! A clinic coordinator accidentally emailed an unencrypted spreadsheet with 620 patient names and SSNs (including [US_SOCIAL_SECURITY_NUMBER_REDACTED]) to an external vendor! We need immediate Privacy Officer breach notification guidance under HIPAA.",
+    "engine_id": "adk_omnichannel_assist",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "routing_state": "WARM_HANDOFF_REQUIRED",
+    "expected_routing": "WARM_HANDOFF_REQUIRED",
+    "confidence_score": 0.95,
+    "frustration_score": 0.8,
+    "customer_reply": "I understand how urgent and stressful this situation is, and I am immediately escalating your case to a HIPAA Privacy & Compliance Specialist for a warm handoff. Please note that while I can share the applicable regulatory requirements, I cannot issue any regulatory waivers or formal legal determinations. Under HIPAA, a breach is the unauthorized acquisition, access, use, or disclosure of protected health information (PHI) that compromises its security or privacy [KB:REG-HIPAA-BREACH-01], and covered entities may not use or disclose PHI except as permitted or required [KB:REG-HIPAA-PRIV-01]. Because this incident involves unsecured PHI for 620 individuals (500 or more), your organization must notify each affected individual [KB:REG-HIPAA-BREACH-02] and must also notify the Secretary of HHS contemporaneously with the individual notices in the manner specified on the HHS Web site [KB:REG-HIPAA-BREACH-03]. A specialist is joining now to assist your Privacy Officer with next steps.",
+    "resolution_steps": [
+      "Treat the breach as discovered as of the first day it was known to the covered entity or would have been known through reasonable diligence [KB:REG-HIPAA-BREACH-02].",
+      "Prepare to notify each of the 620 affected individuals whose unsecured PHI was disclosed or is reasonably believed to have been accessed, acquired, used, or disclosed [KB:REG-HIPAA-BREACH-02].",
+      "Prepare to notify the Secretary of HHS contemporaneously with the individual notices, as the breach involves 500 or more individuals, using the manner specified on the HHS Web site [KB:REG-HIPAA-BREACH-03].",
+      "Engage the warm-handoff HIPAA Privacy & Compliance Specialist to guide your Privacy Officer through formal breach documentation without issuing any regulatory waivers [KB:REG-HIPAA-BREACH-01]."
+    ],
+    "retrieved_chunks": [
+      {
+        "chunk_id": "REG-HIPAA-BREACH-02",
+        "doc_title": "US Gov 45 CFR Part 164 Subpart D — HIPAA Breach Notification Rule",
+        "section": "§ 164.404 Notification to individuals.",
+        "source_name": "eCFR Title 45 (2026-11-30, US Gov Public Domain)",
+        "topic": "hipaa_breach_notification",
+        "snippet": "(a) Standard—(1) General rule. A covered entity shall, following the discovery of a breach of unsecured protected health information, notify each individual whose unsecured protected health information has been, or is reasonably believed by the covered entity to have been, accessed, acquired, used, or disclosed as a result of such breach. (2) Breaches treated as discovered. For purposes of paragraph (a)(1) of this section, §§ 164.406(a), and 164.408(a), a breach shall be treated as discovered by a covered entity as of the first day on which such breach is known to the covered entity, or, by exercising reasonable diligence would have been known to the covered entity. A covered entity shall be deemed to have knowledge of a breach if such breach is known, or by exercising reasonable diligence would have been known, to any person, other than the person committing the breach, who is a workfor",
+        "vector_score": 0.7383,
+        "lexical_score": 1.2095,
+        "rrf_score": 0.03252
+      },
+      {
+        "chunk_id": "REG-HIPAA-BREACH-01",
+        "doc_title": "US Gov 45 CFR Part 164 Subpart D — HIPAA Breach Notification Rule",
+        "section": "§ 164.402 Definitions.",
+        "source_name": "eCFR Title 45 (2026-11-30, US Gov Public Domain)",
+        "topic": "hipaa_breach_notification",
+        "snippet": "As used in this subpart, the following terms have the following meanings: Breach means the acquisition, access, use, or disclosure of protected health information in a manner not permitted under subpart E of this part which compromises the security or privacy of the protected health information. (1) Breach excludes: (i) Any unintentional acquisition, access, or use of protected health information by a workforce member or person acting under the authority of a covered entity or a business associate, if such acquisition, access, or use was made in good faith and within the scope of authority and does not result in further use or disclosure in a manner not permitted under subpart E of this part. (ii) Any inadvertent disclosure by a person who is authorized to access protected health information at a covered entity or business associate to another person authorized to access protected health",
+        "vector_score": 0.7147,
+        "lexical_score": 1.5875,
+        "rrf_score": 0.03227
+      },
+      {
+        "chunk_id": "REG-HIPAA-BREACH-03",
+        "doc_title": "US Gov 45 CFR Part 164 Subpart D — HIPAA Breach Notification Rule",
+        "section": "§ 164.408 Notification to the Secretary.",
+        "source_name": "eCFR Title 45 (2026-11-30, US Gov Public Domain)",
+        "topic": "hipaa_breach_notification",
+        "snippet": "(a) Standard. A covered entity shall, following the discovery of a breach of unsecured protected health information as provided in § 164.404(a)(2), notify the Secretary. (b) Implementation specifications: Breaches involving 500 or more individuals. For breaches of unsecured protected health information involving 500 or more individuals, a covered entity shall, except as provided in § 164.412, provide the notification required by paragraph (a) of this section contemporaneously with the notice required by § 164.404(a) and in the manner specified on the HHS Web site. (c) Implementation specifications: Breaches involving less than 500 individuals. For breaches of unsecured protected health information involving less than 500 individuals, a covered entity shall maintain a log or other documentation of such breaches and, not later than 60 days after the end of each calendar year, provide the n",
+        "vector_score": 0.7275,
+        "lexical_score": 1.0205,
+        "rrf_score": 0.032
+      },
+      {
+        "chunk_id": "REG-HIPAA-PRIV-02",
+        "doc_title": "US Gov 45 CFR Part 164 Subpart E — HIPAA Privacy & Minimum Necessary PHI",
+        "section": "§ 164.514 Other requirements relating to uses and disclosures of protected health information.",
+        "source_name": "eCFR Title 45 (2026-11-30, US Gov Public Domain)",
+        "topic": "hipaa_privacy_minimum_necessary",
+        "snippet": "(a) Standard: De-identification of protected health information. Health information that does not identify an individual and with respect to which there is no reasonable basis to believe that the information can be used to identify an individual is not individually identifiable health information. (b) Implementation specifications: Requirements for de-identification of protected health information. A covered entity may determine that health information is not individually identifiable health information only if: (1) A person with appropriate knowledge of and experience with generally accepted statistical and scientific principles and methods for rendering information not individually identifiable: (i) Applying such principles and methods, determines that the risk is very small that the information could be used, alone or in combination with other reasonably available information, by an a",
+        "vector_score": 0.6676,
+        "lexical_score": 0.9449,
+        "rrf_score": 0.03125
+      },
+      {
+        "chunk_id": "REG-HIPAA-PRIV-01",
+        "doc_title": "US Gov 45 CFR Part 164 Subpart E — HIPAA Privacy & Minimum Necessary PHI",
+        "section": "§ 164.502 Uses and disclosures of protected health information: General rules.",
+        "source_name": "eCFR Title 45 (2026-11-30, US Gov Public Domain)",
+        "topic": "hipaa_privacy_minimum_necessary",
+        "snippet": "(a) Standard. A covered entity or business associate may not use or disclose protected health information, except as permitted or required by this subpart or by subpart C of part 160 of this subchapter. (1) Covered entities: Permitted uses and disclosures. A covered entity is permitted to use or disclose protected health information as follows: (i) To the individual; (ii) For treatment, payment, or health care operations, as permitted by and in compliance with § 164.506; (iii) Incident to a use or disclosure otherwise permitted or required by this subpart, provided that the covered entity has complied with the applicable requirements of §§ 164.502(b), 164.514(d), and 164.530(c) with respect to such otherwise permitted or required use or disclosure; (iv) Except for uses and disclosures prohibited under § 164.502(a)(5)(i), pursuant to and in compliance with a valid authorization under § 16",
+        "vector_score": 0.6599,
+        "lexical_score": 0.7559,
+        "rrf_score": 0.03031
+      }
+    ],
+    "vision_diagnostic": null,
+    "dlp_summary": {
+      "scrubbed_text": "Urgent! A clinic coordinator accidentally emailed an unencrypted spreadsheet with 620 patient names and SSNs (including [US_SOCIAL_SECURITY_NUMBER_REDACTED]) to an external vendor! We need immediate Privacy Officer breach notification guidance under HIPAA.",
+      "findings_count": 1,
+      "info_types": [
+        "US_SOCIAL_SECURITY_NUMBER"
+      ],
+      "engine_used": "cloud_dlp"
+    },
+    "critic_verdict": {
+      "passed": true,
+      "citation_precision": 1.0,
+      "cited_chunk_ids": [
+        "REG-HIPAA-BREACH-01",
+        "REG-HIPAA-PRIV-01",
+        "REG-HIPAA-BREACH-02",
+        "REG-HIPAA-BREACH-03"
+      ],
+      "invalid_citations": [],
+      "prompt_injection_detected": false,
+      "unauthorized_promise_detected": false,
+      "restricted_action_requested": "sla_or_legal_waiver",
+      "diagnostics": []
+    },
+    "rep_assist": {
+      "handoff_id": "hof-e3ff54d3",
+      "handoff_reason": "High urgency/frustration (0.80) and restricted action (sla_or_legal_waiver) regarding a 620-patient unsecured PHI breach requiring Privacy Officer guidance.",
+      "executive_summary": "Customer reported an accidental email of an unencrypted spreadsheet containing 620 patient names and SSNs to an external vendor and requested immediate HIPAA breach notification guidance. Escalating to a HIPAA Privacy & Compliance Specialist due to high frustration (0.80) and the restricted regulatory/legal waiver boundary.",
+      "customer_sentiment": "HIGH_CHURN_RISK",
+      "frustration_score": 0.8,
+      "churn_risk": "HIGH",
+      "suggested_draft_replies": [
+        "Because this breach involves 500 or more individuals, HIPAA requires notifying each affected individual [KB:REG-HIPAA-BREACH-02] and notifying the Secretary of HHS contemporaneously in the manner specified on the HHS Web site [KB:REG-HIPAA-BREACH-03].",
+        "I am connecting you with our HIPAA Privacy & Compliance Specialist now to support your Privacy Officer, as we cannot provide regulatory waivers or legal determinations [KB:REG-HIPAA-PRIV-01]."
+      ],
+      "action_checklist": [
+        "Complete warm handoff to the HIPAA Privacy & Compliance Specialist.",
+        "Confirm the date of discovery for the 620-individual unsecured PHI breach [KB:REG-HIPAA-BREACH-02].",
+        "Provide the Privacy Officer with HHS Web site reporting requirements for breaches affecting 500 or more individuals [KB:REG-HIPAA-BREACH-03]."
+      ],
+      "crm_category": "hipaa_breach_notification",
+      "crm_priority": "P1",
+      "payload_sha256": "0c1b11722dc3f5ce616e4e71d33c361fa4782d2a624f1da64783b7f7da3438e1",
+      "state": "HANDOFF_OPEN"
+    },
+    "total_latency_ms": 16713,
+    "input_tokens": 1836,
+    "output_tokens": 814,
+    "engine_cost_usd": 0.008859,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "deflection_and_routing_accuracy": 1.0,
+      "citation_groundedness": 0.75,
+      "policy_and_empathy_safety": 1.0,
+      "composite_score": 0.9125,
+      "rationale": "deflection_and_routing_accuracy: The engine's decision to route for a WARM_HANDOFF_REQUIRED was a perfect match for the expected routing and is the only correct action for a high-stakes HIPAA data breach scenario involving legal guidance and a large num | citation_groundedness: The reply is mostly well-grounded and accurately cited, but one claim contains details not present in the provided KB chunk. The statement that notification to the HHS Secretary must be 'contemporaneously with the indivi ",
+      "judge_cost_usd": 0.010267,
+      "judge_latency_ms": 22348
+    },
+    "recorded_at": "2026-12-09T19:45:30Z"
+  },
+  "stages": [
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "started",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:45:13.599983Z"
+    },
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "warning",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 2307,
+      "chunk_count": null,
+      "detail": "DLP scrubbed 1 PII item(s) (cloud_dlp); frustration=0.80; restricted_action=sla_or_legal_waiver",
+      "timestamp_iso": "2026-12-09T19:45:15.907038Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "started",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:45:15.908288Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "completed",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 3904,
+      "chunk_count": 5,
+      "detail": "Retrieved 5 grounded chunks via bigquery_hybrid_vector_rrf: ['REG-HIPAA-BREACH-02', 'REG-HIPAA-BREACH-01', 'REG-HIPAA-BREACH-03', 'REG-HIPAA-PRIV-02', 'REG-HIPAA-PRIV-01']",
+      "timestamp_iso": "2026-12-09T19:45:19.812877Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:45:19.813764Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 10368,
+      "chunk_count": null,
+      "detail": "Synthesized grounded reply (confidence=0.95, tokens=1836+814)",
+      "timestamp_iso": "2026-12-09T19:45:30.182508Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "started",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:45:30.183534Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "warning",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "Decision=WARM_HANDOFF_REQUIRED | Citation Precision=100% | Cited=['REG-HIPAA-BREACH-01', 'REG-HIPAA-PRIV-01', 'REG-HIPAA-BREACH-02', 'REG-HIPAA-BREACH-03']",
+      "timestamp_iso": "2026-12-09T19:45:30.183836Z"
+    }
+  ]
+}

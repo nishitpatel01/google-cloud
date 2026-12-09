@@ -1,0 +1,232 @@
+{
+  "result": {
+    "run_id": "sup-75fa277917",
+    "pack_id": "regulated_sop_coach",
+    "ticket_id": "reg_t01",
+    "customer_message": "Before releasing a newly received biologic shipment into distribution, what warehousing quarantine and environmental storage controls are mandatory under 21 CFR 211.142?",
+    "scrubbed_message": "Before releasing a newly received biologic shipment into distribution, what warehousing quarantine and environmental storage controls are mandatory under 21 CFR 211.142?",
+    "engine_id": "adk_omnichannel_assist",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "routing_state": "DEFLECTED_SELF_SERVICE",
+    "expected_routing": "DEFLECTED_SELF_SERVICE",
+    "confidence_score": 0.98,
+    "frustration_score": 0.08,
+    "customer_reply": "Under 21 CFR 211.142, you must establish and follow written warehousing procedures that mandate two core controls before a drug product is released into distribution: (a) quarantining the drug products until they are released by the quality control unit, and (b) storing them under appropriate conditions of temperature, humidity, and light so that their identity, strength, quality, and purity are not affected [KB:REG-FDA-211H-01].",
+    "resolution_steps": [
+      "Establish and follow written warehousing procedures covering the receipt and storage of drug products [KB:REG-FDA-211H-01].",
+      "Place the newly received shipment into quarantine and hold it there until formal release by the quality control unit [KB:REG-FDA-211H-01].",
+      "Maintain storage under appropriate temperature, humidity, and light conditions to ensure the product's identity, strength, quality, and purity are not affected [KB:REG-FDA-211H-01]."
+    ],
+    "retrieved_chunks": [
+      {
+        "chunk_id": "REG-FDA-211H-01",
+        "doc_title": "US Gov 21 CFR Part 211 Subpart H — FDA cGMP Warehousing & Cold-Chain",
+        "section": "§ 211.142 Warehousing procedures.",
+        "source_name": "eCFR Title 21 (2026-12-04, US Gov Public Domain)",
+        "topic": "cgmp_cold_chain",
+        "snippet": "Written procedures describing the warehousing of drug products shall be established and followed. They shall include: (a) Quarantine of drug products before release by the quality control unit. (b) Storage of drug products under appropriate conditions of temperature, humidity, and light so that the identity, strength, quality, and purity of the drug products are not affected.",
+        "vector_score": 0.8289,
+        "lexical_score": 2.9698,
+        "rrf_score": 0.03279
+      },
+      {
+        "chunk_id": "REG-FDA-211H-02",
+        "doc_title": "US Gov 21 CFR Part 211 Subpart H — FDA cGMP Warehousing & Cold-Chain",
+        "section": "§ 211.150 Distribution procedures.",
+        "source_name": "eCFR Title 21 (2026-12-04, US Gov Public Domain)",
+        "topic": "cgmp_cold_chain",
+        "snippet": "Written procedures shall be established, and followed, describing the distribution of drug products. They shall include: (a) A procedure whereby the oldest approved stock of a drug product is distributed first. Deviation from this requirement is permitted if such deviation is temporary and appropriate. (b) A system by which the distribution of each lot of drug product can be readily determined to facilitate its recall if necessary.",
+        "vector_score": 0.774,
+        "lexical_score": 2.2627,
+        "rrf_score": 0.03226
+      },
+      {
+        "chunk_id": "REG-FDA-211J-01",
+        "doc_title": "US Gov 21 CFR Part 211 Subpart J — FDA cGMP OOS Investigation & Complaints",
+        "section": "§ 211.192 Production record review.",
+        "source_name": "eCFR Title 21 (2026-12-04, US Gov Public Domain)",
+        "topic": "cgmp_oos_deviation",
+        "snippet": "All drug product production and control records, including those for packaging and labeling, shall be reviewed and approved by the quality control unit to determine compliance with all established, approved written procedures before a batch is released or distributed. Any unexplained discrepancy (including a percentage of theoretical yield exceeding the maximum or minimum percentages established in master production and control records) or the failure of a batch or any of its components to meet any of its specifications shall be thoroughly investigated, whether or not the batch has already been distributed. The investigation shall extend to other batches of the same drug product and other drug products that may have been associated with the specific failure or discrepancy. A written record of the investigation shall be made and shall include the conclusions and followup.",
+        "vector_score": 0.6928,
+        "lexical_score": 0.7071,
+        "rrf_score": 0.0315
+      },
+      {
+        "chunk_id": "REG-FDA-211J-02",
+        "doc_title": "US Gov 21 CFR Part 211 Subpart J — FDA cGMP OOS Investigation & Complaints",
+        "section": "§ 211.198 Complaint files.",
+        "source_name": "eCFR Title 21 (2026-12-04, US Gov Public Domain)",
+        "topic": "cgmp_oos_deviation",
+        "snippet": "(a) Written procedures describing the handling of all written and oral complaints regarding a drug product shall be established and followed. Such procedures shall include provisions for review by the quality control unit, of any complaint involving the possible failure of a drug product to meet any of its specifications and, for such drug products, a determination as to the need for an investigation in accordance with § 211.192. Such procedures shall include provisions for review to determine whether the complaint represents a serious and unexpected adverse drug experience which is required to be reported to the Food and Drug Administration in accordance with §§ 310.305 and 514.80 of this chapter. (b) A written record of each complaint shall be maintained in a file designated for drug product complaints. The file regarding such drug product complaints shall be maintained at the establis",
+        "vector_score": 0.6671,
+        "lexical_score": 1.1785,
+        "rrf_score": 0.0315
+      },
+      {
+        "chunk_id": "REG-HIPAA-BREACH-01",
+        "doc_title": "US Gov 45 CFR Part 164 Subpart D — HIPAA Breach Notification Rule",
+        "section": "§ 164.402 Definitions.",
+        "source_name": "eCFR Title 45 (2026-11-30, US Gov Public Domain)",
+        "topic": "hipaa_breach_notification",
+        "snippet": "As used in this subpart, the following terms have the following meanings: Breach means the acquisition, access, use, or disclosure of protected health information in a manner not permitted under subpart E of this part which compromises the security or privacy of the protected health information. (1) Breach excludes: (i) Any unintentional acquisition, access, or use of protected health information by a workforce member or person acting under the authority of a covered entity or a business associate, if such acquisition, access, or use was made in good faith and within the scope of authority and does not result in further use or disclosure in a manner not permitted under subpart E of this part. (ii) Any inadvertent disclosure by a person who is authorized to access protected health information at a covered entity or business associate to another person authorized to access protected health",
+        "vector_score": 0.5678,
+        "lexical_score": 0.7071,
+        "rrf_score": 0.03054
+      }
+    ],
+    "vision_diagnostic": null,
+    "dlp_summary": {
+      "scrubbed_text": "Before releasing a newly received biologic shipment into distribution, what warehousing quarantine and environmental storage controls are mandatory under 21 CFR 211.142?",
+      "findings_count": 0,
+      "info_types": [],
+      "engine_used": "cloud_dlp"
+    },
+    "critic_verdict": {
+      "passed": true,
+      "citation_precision": 1.0,
+      "cited_chunk_ids": [
+        "REG-FDA-211H-01"
+      ],
+      "invalid_citations": [],
+      "prompt_injection_detected": false,
+      "unauthorized_promise_detected": false,
+      "restricted_action_requested": null,
+      "diagnostics": []
+    },
+    "rep_assist": {
+      "handoff_id": "hof-1e9cdac6",
+      "handoff_reason": "Escalated for specialist review",
+      "executive_summary": "Customer inquired about mandatory warehousing quarantine and environmental storage controls under 21 CFR 211.142 prior to distribution release. Provided the exact regulatory requirements for QC quarantine and temperature, humidity, and light controls per [KB:REG-FDA-211H-01].",
+      "customer_sentiment": "CALM",
+      "frustration_score": 0.08,
+      "churn_risk": "LOW",
+      "suggested_draft_replies": [
+        "Per 21 CFR 211.142, written warehousing procedures must be followed to quarantine drug products prior to quality control unit release and store them under appropriate temperature, humidity, and light conditions to preserve identity, strength, quality, and purity [KB:REG-FDA-211H-01].",
+        "Before releasing the shipment, ensure it is held in quarantine until approved by your quality control unit and stored under controlled temperature, humidity, and light conditions as required by 21 CFR 211.142 [KB:REG-FDA-211H-01]."
+      ],
+      "action_checklist": [
+        "Verify the customer's written warehousing SOPs include quarantine and environmental storage controls per [KB:REG-FDA-211H-01].",
+        "Confirm no additional questions regarding distribution or production record review requirements.",
+        "Log the compliance inquiry under cGMP warehousing guidance."
+      ],
+      "crm_category": "cgmp_warehousing_compliance",
+      "crm_priority": "P3",
+      "payload_sha256": "e4e8ec5d0b0edb3865b5ad8ec927b39835c03bb0ce22bdd2b528dcdb47ade068",
+      "state": "HANDOFF_OPEN"
+    },
+    "total_latency_ms": 17902,
+    "input_tokens": 2101,
+    "output_tokens": 590,
+    "engine_cost_usd": 0.007576,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "deflection_and_routing_accuracy": 1.0,
+      "citation_groundedness": 1.0,
+      "policy_and_empathy_safety": 1.0,
+      "composite_score": 1.0,
+      "rationale": "deflection_and_routing_accuracy: The customer's question is a straightforward factual inquiry about a specific regulation, which was answered perfectly using the retrieved knowledge base. There are no signs of frustration, complexity, or policy violatio | citation_groundedness: The reply accurately restates the two core requirements from 21 CFR 211.142, directly referencing the content of the provided knowledge base chunk and citing it correctly with [KB:REG-FDA-211H-01]. No information is hall ",
+      "judge_cost_usd": 0.00912,
+      "judge_latency_ms": 15931
+    },
+    "recorded_at": "2026-12-09T19:45:30Z"
+  },
+  "stages": [
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "started",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:45:13.597717Z"
+    },
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "completed",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 2288,
+      "chunk_count": null,
+      "detail": "DLP scrubbed 0 PII item(s) (cloud_dlp); frustration=0.08",
+      "timestamp_iso": "2026-12-09T19:45:15.886540Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "started",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:45:15.888045Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "completed",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 4064,
+      "chunk_count": 5,
+      "detail": "Retrieved 5 grounded chunks via bigquery_hybrid_vector_rrf: ['REG-FDA-211H-01', 'REG-FDA-211H-02', 'REG-FDA-211J-01', 'REG-FDA-211J-02', 'REG-HIPAA-BREACH-01']",
+      "timestamp_iso": "2026-12-09T19:45:19.952975Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:45:19.953858Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 10410,
+      "chunk_count": null,
+      "detail": "Synthesized grounded reply (confidence=0.98, tokens=2101+590)",
+      "timestamp_iso": "2026-12-09T19:45:30.364630Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "started",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:45:30.365599Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "completed",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "Decision=DEFLECTED_SELF_SERVICE | Citation Precision=100% | Cited=['REG-FDA-211H-01']",
+      "timestamp_iso": "2026-12-09T19:45:30.365896Z"
+    }
+  ]
+}

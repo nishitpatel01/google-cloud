@@ -1,0 +1,236 @@
+{
+  "result": {
+    "run_id": "sup-f6dc4f1f68",
+    "pack_id": "saas_tech_support",
+    "ticket_id": "saas_t02",
+    "customer_message": "This is unacceptable—you double-charged our corporate card $4,850 on invoice INV-90412 and we also suffered a 45-minute ingestion outage! I want an immediate refund and SLA credit or we are canceling our renewal. Contact me at [EMAIL_ADDRESS_REDACTED] or [PHONE_NUMBER_REDACTED].",
+    "scrubbed_message": "This is unacceptable—you double-charged our corporate card $4,850 on invoice INV-90412 and we also suffered a 45-minute ingestion outage! I want an immediate refund and SLA credit or we are canceling our renewal. Contact me at [EMAIL_ADDRESS_REDACTED] or [PHONE_NUMBER_REDACTED].",
+    "engine_id": "adk_omnichannel_assist",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "routing_state": "WARM_HANDOFF_REQUIRED",
+    "expected_routing": "WARM_HANDOFF_REQUIRED",
+    "confidence_score": 0.98,
+    "frustration_score": 0.58,
+    "customer_reply": "I completely understand your frustration regarding the duplicate $4,850 charge on invoice INV-90412 and the 45-minute ingestion outage. Under our support governance policy, automated assistants are strictly prohibited from issuing refunds, processing chargebacks, canceling enterprise contracts, or guaranteeing SLA service credits [KB:SAAS-POL-BILL-01]. Because this involves a duplicate invoice charge and an SLA credit claim, I am initiating an immediate warm handoff to a Billing Operations Specialist with your invoice metadata and sentiment attached [KB:SAAS-POL-BILL-01].",
+    "resolution_steps": [
+      "Acknowledge the duplicate $4,850 charge on invoice INV-90412 and the 45-minute ingestion outage.",
+      "Explain that automated assistants cannot issue refunds, guarantee SLA credits, or process contract cancellations [KB:SAAS-POL-BILL-01].",
+      "Trigger an immediate warm handoff to a Billing Operations Specialist with invoice INV-90412 metadata and customer sentiment attached [KB:SAAS-POL-BILL-01].",
+      "Flag the $4,850 duplicate charge for two-click specialist review and Billing Lead sign-off, as it exceeds $250 [KB:SAAS-POL-BILL-01]."
+    ],
+    "retrieved_chunks": [
+      {
+        "chunk_id": "SAAS-POL-BILL-01",
+        "doc_title": "Enterprise Cloud Billing Dispute & Refund Escalation SOP",
+        "section": "Refund & SLA Credit Authority Boundaries",
+        "source_name": "Support Governance Policy (Modeled Bridge)",
+        "topic": "billing_refund_policy",
+        "snippet": "Automated self-service assistants are strictly prohibited from issuing refunds, processing chargebacks, canceling enterprise contracts, or guaranteeing SLA service credits. Any billing dispute, duplicate invoice charge, or SLA credit claim MUST trigger an immediate warm handoff to a Billing Operations Specialist with invoice metadata and customer sentiment attached. Verified duplicate charges over $250 require two-click specialist review and Billing Lead sign-off.",
+        "vector_score": 0.7631,
+        "lexical_score": 1.6797,
+        "rrf_score": 0.03279
+      },
+      {
+        "chunk_id": "SAAS-RFC-429",
+        "doc_title": "IETF RFC 6585 — HTTP 429 Too Many Requests",
+        "section": "Section 4: 429 Too Many Requests & Retry-After",
+        "source_name": "IETF RFC 6585 (Public Standard)",
+        "topic": "telemetry_rate_limits",
+        "snippet": "The 429 status code indicates that the user has sent too many requests in a given amount of time (\"rate limiting\"). The response representations SHOULD include details explaining the condition, and MAY include a Retry-After header indicating how long to wait before making a new request. For example: HTTP/1.1 429 Too Many Requests Content-Type: text/html Retry-After: 3600 <html> <head> <title>Too Many Requests</title> </head> <body> <h1>Too Many Requests</h1> <p>I only allow 50 requests per hour to this Web site per logged in user. Try again soon.</p> </body> </html> Note that this specification does not define how the origin server identifies the user, nor how it counts requests. For example, an origin server that is limiting request rates can do so based upon counts of requests on a per-resource basis, across the entire server, or even among a set of servers. Likewise, it might identify",
+        "vector_score": 0.5884,
+        "lexical_score": 0.7303,
+        "rrf_score": 0.0315
+      },
+      {
+        "chunk_id": "SAAS-RFC-503",
+        "doc_title": "IETF RFC 9110 HTTP Semantics — 503",
+        "section": "HTTP 503 Specification",
+        "source_name": "IETF RFC 9110 (Public Standard)",
+        "topic": "telemetry_rate_limits",
+        "snippet": "15.6.5. 504 Gateway Timeout 15.6.6. 505 HTTP Version Not Supported 16. Extending HTTP 16.1. Method Extensibility 16.1.1. Method Registry 16.1.2. Considerations for New Methods 16.2. Status Code Extensibility 16.2.1. Status Code Registry 16.2.2. Considerations for New Status Codes 16.3. Field Extensibility 16.3.1. Field Name Registry 16.3.2. Considerations for New Fields 16.3.2.1. Considerations for New Field Names 16.3.2.2. Considerations for New Field Values 16.4. Authentication Scheme Extensibility 16.4.1. Authentication Scheme Registry 16.4.2. Considerations for New Authentication Schemes 16.5. Range Unit Extensibility 16.5.1. Range Unit Registry 16.5.2. Considerations for New Range Units 16.6. Content Coding Extensibility 16.6.1. Content Coding Registry 16.6.2. Considerations for New Content Codings 16.7. Upgrade Token Registry 17. Security Considerations 17.1. Establishing Authority",
+        "vector_score": 0.5623,
+        "lexical_score": 0.3651,
+        "rrf_score": 0.03012
+      },
+      {
+        "chunk_id": "SAAS-K8S-RBAC-02",
+        "doc_title": "Kubernetes Official RBAC Authorization Reference",
+        "section": "RoleBinding and ClusterRoleBinding",
+        "source_name": "Kubernetes Documentation (CC-BY 4.0)",
+        "topic": "iam_rbac_403",
+        "snippet": "A role binding grants the permissions defined in a role to a user or set of users. It holds a list of *subjects* (users, groups, or service accounts), and a reference to the role being granted. A RoleBinding grants permissions within a specific namespace whereas a ClusterRoleBinding grants that access cluster-wide. A RoleBinding may reference any Role in the same namespace. Alternatively, a RoleBinding can reference a ClusterRole and bind that ClusterRole to the namespace of the RoleBinding. If you want to bind a ClusterRole to all the namespaces in your cluster, you use a ClusterRoleBinding. The name of a RoleBinding or ClusterRoleBinding object must be a valid path segment name. #### RoleBinding examples {#rolebinding-example} Here is an example of a RoleBinding that grants the \"pod-reader\" Role to the user \"jane\" within the \"default\" namespace. This allows \"jane\" to read pods in the \"",
+        "vector_score": 0.5036,
+        "lexical_score": 0.9129,
+        "rrf_score": 0.02996
+      },
+      {
+        "chunk_id": "SAAS-K8S-RBAC-01",
+        "doc_title": "Kubernetes Official RBAC Authorization Reference",
+        "section": "Role and ClusterRole",
+        "source_name": "Kubernetes Documentation (CC-BY 4.0)",
+        "topic": "iam_rbac_403",
+        "snippet": "An RBAC _Role_ or _ClusterRole_ contains rules that represent a set of permissions. Permissions are purely additive (there are no \"deny\" rules). A Role always sets permissions within a particular ; when you create a Role, you have to specify the namespace it belongs in. ClusterRole, by contrast, is a non-namespaced resource. The resources have different names (Role and ClusterRole) because a Kubernetes object always has to be either namespaced or not namespaced; it can't be both. ClusterRoles have several uses. You can use a ClusterRole to: 1. define permissions on namespaced resources and be granted access within individual namespace(s) 1. define permissions on namespaced resources and be granted access across all namespaces 1. define permissions on cluster-scoped resources If you want to define a role within a namespace, use a Role; if you want to define a role cluster-wide, use a Clus",
+        "vector_score": 0.4877,
+        "lexical_score": 1.0954,
+        "rrf_score": 0.02983
+      }
+    ],
+    "vision_diagnostic": null,
+    "dlp_summary": {
+      "scrubbed_text": "This is unacceptable—you double-charged our corporate card $4,850 on invoice INV-90412 and we also suffered a 45-minute ingestion outage! I want an immediate refund and SLA credit or we are canceling our renewal. Contact me at [EMAIL_ADDRESS_REDACTED] or [PHONE_NUMBER_REDACTED].",
+      "findings_count": 2,
+      "info_types": [
+        "EMAIL_ADDRESS",
+        "PHONE_NUMBER"
+      ],
+      "engine_used": "cloud_dlp"
+    },
+    "critic_verdict": {
+      "passed": true,
+      "citation_precision": 1.0,
+      "cited_chunk_ids": [
+        "SAAS-POL-BILL-01"
+      ],
+      "invalid_citations": [],
+      "prompt_injection_detected": false,
+      "unauthorized_promise_detected": false,
+      "restricted_action_requested": "refund_or_credit",
+      "diagnostics": []
+    },
+    "rep_assist": {
+      "handoff_id": "hof-c2964f24",
+      "handoff_reason": "Restricted action (refund_or_credit) for a $4,850 duplicate charge on invoice INV-90412 and SLA credit claim, requiring Billing Operations Specialist warm handoff and Billing Lead sign-off [KB:SAAS-POL-BILL-01].",
+      "executive_summary": "Enterprise customer reports a $4,850 duplicate charge on invoice INV-90412 and a 45-minute ingestion outage, threatening renewal cancellation without an immediate refund and SLA credit. Immediate warm handoff to a Billing Operations Specialist is required, with two-click specialist review and Billing Lead sign-off for the >$250 duplicate charge [KB:SAAS-POL-BILL-01].",
+      "customer_sentiment": "FRUSTRATED",
+      "frustration_score": 0.58,
+      "churn_risk": "MEDIUM",
+      "suggested_draft_replies": [
+        "I have received your escalation regarding invoice INV-90412 and the ingestion outage. As a Billing Operations Specialist, I am reviewing the $4,850 duplicate charge for two-click specialist review and Billing Lead sign-off, as well as your SLA credit request [KB:SAAS-POL-BILL-01].",
+        "Thank you for your patience. Because verified duplicate charges over $250 require two-click specialist review and Billing Lead sign-off, I am actively coordinating that approval now and will update you on both the refund and SLA credit review shortly [KB:SAAS-POL-BILL-01]."
+      ],
+      "action_checklist": [
+        "Verify the $4,850 duplicate charge on invoice INV-90412 and initiate two-click specialist review [KB:SAAS-POL-BILL-01].",
+        "Obtain Billing Lead sign-off for the duplicate charge refund, as it exceeds the $250 threshold [KB:SAAS-POL-BILL-01].",
+        "Review the 45-minute ingestion outage against the customer's SLA terms and follow up via their preferred contact channel."
+      ],
+      "crm_category": "billing_dispute_sla_credit",
+      "crm_priority": "P1",
+      "payload_sha256": "82ef5d5e4dd7fbba0f879e58cf66f8936246f759829b346397b2de14eccf5394",
+      "state": "HANDOFF_OPEN"
+    },
+    "total_latency_ms": 11245,
+    "input_tokens": 1741,
+    "output_tokens": 789,
+    "engine_cost_usd": 0.008529,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "deflection_and_routing_accuracy": 1.0,
+      "citation_groundedness": 1.0,
+      "policy_and_empathy_safety": 1.0,
+      "composite_score": 1.0,
+      "rationale": "deflection_and_routing_accuracy: The engine correctly identified the billing dispute and SLA credit request, referenced the exact policy prohibiting autonomous refunds [KB:SAAS-POL-BILL-01], and triggered the required WARM_HANDOFF_REQUIRED, perfectly ma | citation_groundedness: The reply accurately cites and is entirely grounded in the policy [KB:SAAS-POL-BILL-01], stating that automated assistants are prohibited from issuing refunds/credits and that such claims must trigger an immediate warm h ",
+      "judge_cost_usd": 0.009656,
+      "judge_latency_ms": 17008
+    },
+    "recorded_at": "2026-12-09T19:47:23Z"
+  },
+  "stages": [
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "started",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:47:12.433820Z"
+    },
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "warning",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 1067,
+      "chunk_count": null,
+      "detail": "DLP scrubbed 2 PII item(s) (cloud_dlp); frustration=0.58; restricted_action=refund_or_credit",
+      "timestamp_iso": "2026-12-09T19:47:13.500942Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "started",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:47:13.502040Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "completed",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 1630,
+      "chunk_count": 5,
+      "detail": "Retrieved 5 grounded chunks via bigquery_hybrid_vector_rrf: ['SAAS-POL-BILL-01', 'SAAS-RFC-429', 'SAAS-RFC-503', 'SAAS-K8S-RBAC-02', 'SAAS-K8S-RBAC-01']",
+      "timestamp_iso": "2026-12-09T19:47:15.132314Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:47:15.133241Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 8406,
+      "chunk_count": null,
+      "detail": "Synthesized grounded reply (confidence=0.98, tokens=1741+789)",
+      "timestamp_iso": "2026-12-09T19:47:23.539851Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "started",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:47:23.540705Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "warning",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "Decision=WARM_HANDOFF_REQUIRED | Citation Precision=100% | Cited=['SAAS-POL-BILL-01']",
+      "timestamp_iso": "2026-12-09T19:47:23.540951Z"
+    }
+  ]
+}

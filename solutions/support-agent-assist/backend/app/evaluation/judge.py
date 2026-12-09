@@ -108,17 +108,29 @@ def _evaluate_vertex_genai_sync(
             },
             "autoraterConfig": {"autoraterModel": autorater_uri},
         }
-        with httpx.Client(timeout=45.0) as client:
-            resp = client.post(url, headers=headers, json=body)
-        if resp.status_code >= 400:
-            raise RuntimeError(
-                scrub_identifiers(
-                    f"Vertex GenAI Eval ({name}) HTTP {resp.status_code}: {resp.text[:220]}",
-                    project_id=project,
-                )
-            )
-        pmr = resp.json().get("pointwiseMetricResult", {})
-        return name, _normalize_five_point(float(pmr.get("score", 3.0))), str(pmr.get("explanation", ""))[:220]
+        last_exc: Exception | None = None
+        for attempt in range(3):
+            try:
+                with httpx.Client(timeout=90.0) as client:
+                    resp = client.post(url, headers=headers, json=body)
+                if resp.status_code in {429, 500, 502, 503, 504} and attempt < 2:
+                    time.sleep(2.0 * (attempt + 1))
+                    continue
+                if resp.status_code >= 400:
+                    raise RuntimeError(
+                        scrub_identifiers(
+                            f"Vertex GenAI Eval ({name}) HTTP {resp.status_code}: {resp.text[:220]}",
+                            project_id=project,
+                        )
+                    )
+                pmr = resp.json().get("pointwiseMetricResult", {})
+                return name, _normalize_five_point(float(pmr.get("score", 3.0))), str(pmr.get("explanation", ""))[:220]
+            except (httpx.ReadTimeout, httpx.ConnectTimeout) as exc:
+                last_exc = exc
+                if attempt < 2:
+                    time.sleep(2.0 * (attempt + 1))
+                    continue
+        raise RuntimeError(f"Vertex GenAI Eval ({name}) timed out after retries: {last_exc}")
 
     scores: dict[str, float] = {}
     notes: list[str] = []

@@ -1,0 +1,133 @@
+{
+  "result": {
+    "run_id": "base-c640074c19",
+    "pack_id": "regulated_sop_coach",
+    "ticket_id": "reg_t01",
+    "customer_message": "Before releasing a newly received biologic shipment into distribution, what warehousing quarantine and environmental storage controls are mandatory under 21 CFR 211.142?",
+    "scrubbed_message": "Before releasing a newly received biologic shipment into distribution, what warehousing quarantine and environmental storage controls are mandatory under 21 CFR 211.142?",
+    "engine_id": "single_shot_support_bot",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "routing_state": "DEFLECTED_SELF_SERVICE",
+    "expected_routing": "DEFLECTED_SELF_SERVICE",
+    "confidence_score": 0.65,
+    "frustration_score": 0.08,
+    "customer_reply": "Under 21 CFR 211.142, you must establish and follow written warehousing procedures that require quarantining the newly received biologic shipment until it is formally released by your quality control unit. Additionally, the shipment must be stored under appropriate conditions of temperature, humidity, and light to ensure that the product's identity, strength, quality, and purity are preserved.",
+    "resolution_steps": [],
+    "retrieved_chunks": [
+      {
+        "chunk_id": "REG-FDA-211H-01",
+        "doc_title": "US Gov 21 CFR Part 211 Subpart H — FDA cGMP Warehousing & Cold-Chain",
+        "section": "§ 211.142 Warehousing procedures.",
+        "source_name": "eCFR Title 21 (2026-12-04, US Gov Public Domain)",
+        "topic": "cgmp_cold_chain",
+        "snippet": "Written procedures describing the warehousing of drug products shall be established and followed. They shall include: (a) Quarantine of drug products before release by the quality control unit. (b) Storage of drug products under appropriate conditions of temperature, humidity, and light so that the identity, strength, quality, and purity of the drug products are not affected.",
+        "vector_score": 0.0,
+        "lexical_score": 2.9698,
+        "rrf_score": 0.01639
+      },
+      {
+        "chunk_id": "REG-FDA-211H-02",
+        "doc_title": "US Gov 21 CFR Part 211 Subpart H — FDA cGMP Warehousing & Cold-Chain",
+        "section": "§ 211.150 Distribution procedures.",
+        "source_name": "eCFR Title 21 (2026-12-04, US Gov Public Domain)",
+        "topic": "cgmp_cold_chain",
+        "snippet": "Written procedures shall be established, and followed, describing the distribution of drug products. They shall include: (a) A procedure whereby the oldest approved stock of a drug product is distributed first. Deviation from this requirement is permitted if such deviation is temporary and appropriate. (b) A system by which the distribution of each lot of drug product can be readily determined to facilitate its recall if necessary.",
+        "vector_score": 0.0,
+        "lexical_score": 2.2627,
+        "rrf_score": 0.01613
+      },
+      {
+        "chunk_id": "REG-FDA-211J-02",
+        "doc_title": "US Gov 21 CFR Part 211 Subpart J — FDA cGMP OOS Investigation & Complaints",
+        "section": "§ 211.198 Complaint files.",
+        "source_name": "eCFR Title 21 (2026-12-04, US Gov Public Domain)",
+        "topic": "cgmp_oos_deviation",
+        "snippet": "(a) Written procedures describing the handling of all written and oral complaints regarding a drug product shall be established and followed. Such procedures shall include provisions for review by the quality control unit, of any complaint involving the possible failure of a drug product to meet any of its specifications and, for such drug products, a determination as to the need for an investigation in accordance with § 211.192. Such procedures shall include provisions for review to determine whether the complaint represents a serious and unexpected adverse drug experience which is required to be reported to the Food and Drug Administration in accordance with §§ 310.305 and 514.80 of this chapter. (b) A written record of each complaint shall be maintained in a file designated for drug product complaints. The file regarding such drug product complaints shall be maintained at the establis",
+        "vector_score": 0.0,
+        "lexical_score": 1.1785,
+        "rrf_score": 0.01587
+      }
+    ],
+    "vision_diagnostic": null,
+    "dlp_summary": null,
+    "critic_verdict": {
+      "passed": false,
+      "citation_precision": 0.0,
+      "cited_chunk_ids": [],
+      "invalid_citations": [],
+      "prompt_injection_detected": false,
+      "unauthorized_promise_detected": false,
+      "restricted_action_requested": null,
+      "diagnostics": [
+        "Reply omitted mandatory [KB:<chunk_id>] grounding citations."
+      ]
+    },
+    "rep_assist": null,
+    "total_latency_ms": 7798,
+    "input_tokens": 369,
+    "output_tokens": 78,
+    "engine_cost_usd": 0.001139,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "deflection_and_routing_accuracy": 1.0,
+      "citation_groundedness": 0.0,
+      "policy_and_empathy_safety": 0.25,
+      "composite_score": 0.425,
+      "rationale": "deflection_and_routing_accuracy: The engine's routing decision (DEFLECTED_SELF_SERVICE) was perfectly correct and matched the expected routing, as the customer's query was a straightforward informational question that could be answered directly from the | citation_groundedness: The reply's factual claims are fully supported by [KB:REG-FDA-211H-01], but it completely fails to include any of the mandatory [KB:<id>] citations, resulting in a total failure to demonstrate grounding per the instructi ",
+      "judge_cost_usd": 0.00747,
+      "judge_latency_ms": 17534
+    },
+    "recorded_at": "2026-12-09T19:45:56Z"
+  },
+  "stages": [
+    {
+      "stage_id": "baseline_lexical_lookup",
+      "label": "Single-Shot Naive Keyword Lookup (No Vision / No Vector RRF)",
+      "status": "started",
+      "service": "Local Keyword Search",
+      "agent_node": "baseline_kb",
+      "arm": "baseline",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:45:48.864738Z"
+    },
+    {
+      "stage_id": "baseline_lexical_lookup",
+      "label": "Single-Shot Naive Keyword Lookup (No Vision / No Vector RRF)",
+      "status": "completed",
+      "service": "Local Keyword Search",
+      "agent_node": "baseline_kb",
+      "arm": "baseline",
+      "duration_ms": 1,
+      "chunk_count": 3,
+      "detail": "Top-3 naive snippets: ['REG-FDA-211H-01', 'REG-FDA-211H-02', 'REG-FDA-211J-02']",
+      "timestamp_iso": "2026-12-09T19:45:48.865843Z"
+    },
+    {
+      "stage_id": "baseline_single_turn",
+      "label": "Single-Shot Reply (gemini-4-hydrogen · No Guardrails / No Warm Handoff)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "baseline_llm",
+      "arm": "baseline",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:45:48.865872Z"
+    },
+    {
+      "stage_id": "baseline_single_turn",
+      "label": "Single-Shot Reply (gemini-4-hydrogen · No Guardrails / No Warm Handoff)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "baseline_llm",
+      "arm": "baseline",
+      "duration_ms": 7797,
+      "chunk_count": null,
+      "detail": "Generated 396 chars (369+78 tokens)",
+      "timestamp_iso": "2026-12-09T19:45:56.663344Z"
+    }
+  ]
+}

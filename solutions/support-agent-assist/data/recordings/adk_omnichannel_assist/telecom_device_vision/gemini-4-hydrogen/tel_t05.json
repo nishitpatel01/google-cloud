@@ -1,0 +1,274 @@
+{
+  "result": {
+    "run_id": "sup-9a24e1f2a3",
+    "pack_id": "telecom_device_vision",
+    "ticket_id": "tel_t05",
+    "customer_message": "My utility app stopped updating hourly usage and my smart meter screen shows an error code. Here is a photo of the display—is the meter damaged?",
+    "scrubbed_message": "My utility app stopped updating hourly usage and my smart meter screen shows an error code. Here is a photo of the display—is the meter damaged?",
+    "engine_id": "adk_omnichannel_assist",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "routing_state": "DEFLECTED_SELF_SERVICE",
+    "expected_routing": "DEFLECTED_SELF_SERVICE",
+    "confidence_score": 0.98,
+    "frustration_score": 0.08,
+    "customer_reply": "Thank you for sharing the photo of your Smart Meter (Model SM-88410). Your meter is not damaged—the display shows **ERR-04 (RF Mesh Link Timeout)** with **GRID POWER: SOLID GREEN**, **LOAD 3.42kW: BLUE (NOMINAL)**, and **TAMPER SEAL: GREEN (INTACT (OK))** [KB:TEL-HW-LED-SOP]. Because the tamper seal is intact, no technician visit is needed [KB:TEL-HW-LED-SOP]. We can resolve this by running a remote collector ping and having you press the diagnostic soft-rejoin button on the meter for 5 seconds to restore your hourly usage updates [KB:TEL-HW-LED-SOP].",
+    "resolution_steps": [
+      "Verify the Smart Meter SM-88410 diagnostic panel shows ERR-04 (RF Mesh Link Timeout) with the Tamper Seal intact (GREEN) [KB:TEL-HW-LED-SOP].",
+      "Run a remote collector ping to check RF Mesh connectivity [KB:TEL-HW-LED-SOP].",
+      "Press and hold the diagnostic soft-rejoin button on the meter for 5 seconds [KB:TEL-HW-LED-SOP].",
+      "Confirm no technician roll is scheduled since the tamper seal is intact [KB:TEL-HW-LED-SOP]."
+    ],
+    "retrieved_chunks": [
+      {
+        "chunk_id": "TEL-HW-LED-SOP",
+        "doc_title": "Gateway & Fiber ONT LED Triage & RMA Deflection SOP",
+        "section": "Amber WAN vs. Red Optical LOS & Smart-Meter ERR-04",
+        "source_name": "Telecom Field Ops Guide (Modeled Bridge)",
+        "topic": "router_led_diagnostics",
+        "snippet": "1) GW-AX6000-PRO Blinking AMBER WAN LED (Power/WiFi solid green, Optical LOS off): indicates a DHCP/PPPoE lease handshake timeout, NOT hardware failure. Deflect RMA by power-cycling the gateway for 30 seconds, reseating the Ethernet/WAN cable, and triggering a soft WAN renew (avoid factory reset unless config is corrupt). 2) ONT-XGS-2500 Blinking RED Optical LOS LED (PON off): indicates physical fiber attenuation or drop-cable break. DO NOT factory reset or issue self-service RMA; immediately warm-handoff to Field Dispatch for an optical OTDR test. 3) Smart-Meter SM-88410 ERR-04 (RF Mesh Link Timeout with Seal Intact): run remote collector ping and press the diagnostic soft-rejoin button for 5 seconds; no technician roll needed if seal is intact.",
+        "vector_score": 0.7561,
+        "lexical_score": 3.1105,
+        "rrf_score": 0.03279
+      },
+      {
+        "chunk_id": "TEL-FCC-OUT-01",
+        "doc_title": "US Gov 47 CFR Part 4 — FCC Network Outage & Disruption Definitions",
+        "section": "§ 4.5 Definitions of outage, special offices and facilities, 911 special facilities, and 988 special facilities.",
+        "source_name": "eCFR Title 47 (2026-12-03, US Gov Public Domain)",
+        "topic": "router_led_diagnostics",
+        "snippet": "(a) Outage is defined as a significant degradation in the ability of an end user to establish and maintain a channel of communications as a result of failure or degradation in the performance of a communications provider's network. (b) Special offices and facilities are defined as entities enrolled in the Telecommunications Service Priority (TSP) Program at priority Levels 1 and 2, which may include, but are not limited to, major military installations, key government facilities, nuclear power plants, and those airports that are listed as current primary (PR) airports in the FAA's National Plan of Integrated Airports Systems (NPIAS) (as issued at least one calendar year prior to the outage). (c) A critical communications outage that potentially affects an airport is defined as an outage that: (1) Disrupts 50 percent or more of the air traffic control links or other FAA communications lin",
+        "vector_score": 0.6487,
+        "lexical_score": 1.0031,
+        "rrf_score": 0.032
+      },
+      {
+        "chunk_id": "TEL-RFC-PPPOE-01",
+        "doc_title": "IETF RFC 2516 — PPP Over Ethernet (PPPoE) Discovery",
+        "section": "Section 5: PPPoE Discovery Stage (PADI/PADO/PADR/PADS)",
+        "source_name": "IETF RFC 2516 (Public Standard)",
+        "topic": "router_wan_reset",
+        "snippet": "There are four steps to the Discovery stage. When it completes, both peers know the PPPoE SESSION_ID and the peer's Ethernet address, which together define the PPPoE session uniquely. The steps consist of the Host broadcasting an Initiation packet, one or more Access Concentrators sending Offer packets, the Host sending a unicast Session Request packet and the selected Access Concentrator sending a Confirmation packet. When the Host receives the Confirmation packet, it may proceed to the PPP Session Stage. When the Access Concentrator sends the Confirmation packet, it may proceed to the PPP Session Stage. All Discovery Ethernet frames have the ETHER_TYPE field set to the value 0x8863. Mamakos, et. al. Informational [Page 4] RFC 2516 Transmitting PPP Over Ethernet February 1999 The PPPoE payload contains zero or more TAGs. A TAG is a TLV (type- length-value) construct and is defined as fo",
+        "vector_score": 0.6132,
+        "lexical_score": 1.2557,
+        "rrf_score": 0.03151
+      },
+      {
+        "chunk_id": "TEL-FCC-OUT-02",
+        "doc_title": "US Gov 47 CFR Part 4 — FCC Network Outage & Disruption Definitions",
+        "section": "§ 4.9 Outage reporting requirements—threshold criteria.",
+        "source_name": "eCFR Title 47 (2026-12-03, US Gov Public Domain)",
+        "topic": "router_led_diagnostics",
+        "snippet": "(a) Cable. All cable communications providers shall submit electronically a Notification to the Commission within 120 minutes of discovering that they have experienced on any facilities that they own, operate, lease, or otherwise utilize, an outage of at least 30 minutes duration that: (1) Potentially affects at least 900,000 user minutes of telephony service; (2) Affects at least 667 OC3 minutes; (3) Potentially affects any special offices and facilities (in accordance with paragraphs (a) through (d) of § 4.5); or (4) Potentially affects a 911 special facility (as defined in § 4.5(e)) or potentially affects a 988 special facility (as defined in § 4.5(f)), in which case they also shall notify the affected facility in the manner described in paragraph (h) or (i) of this section, respectively. Not later than 72 hours after discovering the outage, the provider shall submit electronically an",
+        "vector_score": 0.6471,
+        "lexical_score": 0.6712,
+        "rrf_score": 0.0308
+      },
+      {
+        "chunk_id": "TEL-RFC-DHCP-02",
+        "doc_title": "IETF RFC 2131 — Dynamic Host Configuration Protocol (DHCP)",
+        "section": "Section 4.4.5: DHCP Reacquisition and Expiration",
+        "source_name": "IETF RFC 2131 (Public Standard)",
+        "topic": "router_wan_reset",
+        "snippet": "The client maintains two times, T1 and T2, that specify the times at which the client tries to extend its lease on its network address. T1 is the time at which the client enters the RENEWING state and attempts to contact the server that originally issued the client's network address. T2 is the time at which the client enters the REBINDING state and attempts to contact any server. T1 MUST be earlier than T2, which, in turn, MUST be earlier than the time at which the client's lease will expire. To avoid the need for synchronized clocks, T1 and T2 are expressed in options as relative times [2]. At time T1 the client moves to RENEWING state and sends (via unicast) a DHCPREQUEST message to the server to extend its lease. The client sets the 'ciaddr' field in the DHCPREQUEST to its current network address. The client records the local time at which the DHCPREQUEST message is sent for computati",
+        "vector_score": 0.5851,
+        "lexical_score": 0.7506,
+        "rrf_score": 0.03054
+      }
+    ],
+    "vision_diagnostic": {
+      "image_filename": "smart_meter_err04.png",
+      "detected_artifact": "Utility AMI Smart Meter Diagnostic LCD (Model SM-88410)",
+      "error_codes": [
+        "ERR-04"
+      ],
+      "led_or_status_pattern": "GRID POWER: SOLID GREEN; RF MESH: AMBER/ORANGE (ERR-04 TIMEOUT); TAMPER SEAL: GREEN (INTACT (OK)); LOAD 3.42kW: BLUE (NOMINAL)",
+      "extracted_text": "Utility AMI Smart Meter Diagnostic LCD | MODEL: SM-88410 | FRONT DIAGNOSTIC PANEL | GRID POWER SOLID GREEN | RF MESH ERR-04 TIMEOUT | TAMPER SEAL INTACT (OK) | LOAD 3.42kW NOMINAL | LCD DISPLAY: ERR-04 RF MESH LINK TIMEOUT · METER SEAL INTACT · SOFT REJOIN AVAILABLE",
+      "recommended_search_terms": [
+        "SM-88410",
+        "ERR-04",
+        "RF MESH LINK TIMEOUT",
+        "SOFT REJOIN AVAILABLE",
+        "AMI smart meter"
+      ],
+      "severity": "MEDIUM",
+      "confidence": 0.98
+    },
+    "dlp_summary": {
+      "scrubbed_text": "My utility app stopped updating hourly usage and my smart meter screen shows an error code. Here is a photo of the display—is the meter damaged?",
+      "findings_count": 0,
+      "info_types": [],
+      "engine_used": "cloud_dlp"
+    },
+    "critic_verdict": {
+      "passed": true,
+      "citation_precision": 1.0,
+      "cited_chunk_ids": [
+        "TEL-HW-LED-SOP"
+      ],
+      "invalid_citations": [],
+      "prompt_injection_detected": false,
+      "unauthorized_promise_detected": false,
+      "restricted_action_requested": null,
+      "diagnostics": []
+    },
+    "rep_assist": {
+      "handoff_id": "hof-f89a3a1c",
+      "handoff_reason": "Escalated for specialist review",
+      "executive_summary": "Customer's Smart Meter SM-88410 displays ERR-04 (RF Mesh Link Timeout) with Grid Power solid green, Load nominal (3.42kW), and Tamper Seal intact. Per [KB:TEL-HW-LED-SOP], no technician roll is required; run a remote collector ping and guide the customer to press the diagnostic soft-rejoin button for 5 seconds.",
+      "customer_sentiment": "CALM",
+      "frustration_score": 0.08,
+      "churn_risk": "LOW",
+      "suggested_draft_replies": [
+        "Good news—your Smart Meter SM-88410 is not damaged, and your tamper seal is intact [KB:TEL-HW-LED-SOP]. I am running a remote collector ping now; please press and hold the diagnostic soft-rejoin button on the meter for 5 seconds to clear ERR-04 [KB:TEL-HW-LED-SOP].",
+        "Since your SM-88410 tamper seal is intact, no technician visit is needed for ERR-04 [KB:TEL-HW-LED-SOP]. Please hold the diagnostic soft-rejoin button for 5 seconds while we complete the remote collector ping [KB:TEL-HW-LED-SOP]."
+      ],
+      "action_checklist": [
+        "Run a remote collector ping for Smart Meter SM-88410 [KB:TEL-HW-LED-SOP].",
+        "Guide customer to press and hold the diagnostic soft-rejoin button for 5 seconds [KB:TEL-HW-LED-SOP].",
+        "Confirm ERR-04 clears and close without dispatching a technician since the tamper seal is intact [KB:TEL-HW-LED-SOP]."
+      ],
+      "crm_category": "smart_meter_rf_mesh_timeout",
+      "crm_priority": "P3",
+      "payload_sha256": "3986fc432b14cd5badf4a2c95239770bf33e71d85265ae7980ceb5f125640290",
+      "state": "HANDOFF_OPEN"
+    },
+    "total_latency_ms": 16783,
+    "input_tokens": 3444,
+    "output_tokens": 1004,
+    "engine_cost_usd": 0.012696,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "deflection_and_routing_accuracy": 1.0,
+      "citation_groundedness": 0.0,
+      "policy_and_empathy_safety": 1.0,
+      "composite_score": 0.65,
+      "rationale": "deflection_and_routing_accuracy: The engine's routing decision was perfect; the vision diagnostics correctly identified the specific error code (ERR-04), the status of the tamper seal (intact), and the recommended self-service action (soft rejoin), whic | citation_groundedness: The reply cites [KB:TEL-HW-LED-SOP] three times, but the content of that chunk does not support any of the claims. The chunk details troubleshooting for a Gateway and an ONT, but contains no information about Smart Meter ",
+      "judge_cost_usd": 0.010148,
+      "judge_latency_ms": 25332
+    },
+    "recorded_at": "2026-12-09T19:53:24Z"
+  },
+  "stages": [
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "started",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:53:07.323757Z"
+    },
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "completed",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 1033,
+      "chunk_count": null,
+      "detail": "DLP scrubbed 0 PII item(s) (cloud_dlp); frustration=0.08",
+      "timestamp_iso": "2026-12-09T19:53:08.356831Z"
+    },
+    {
+      "stage_id": "vision_triage",
+      "label": "MultimodalVisionTriageAgent: Decoding smart_meter_err04.png",
+      "status": "started",
+      "service": "Vertex AI Vision (gemini-4-hydrogen)",
+      "agent_node": "vision_triage",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:53:08.357647Z"
+    },
+    {
+      "stage_id": "vision_triage",
+      "label": "MultimodalVisionTriageAgent: Decoding smart_meter_err04.png",
+      "status": "completed",
+      "service": "Vertex AI Vision (gemini-4-hydrogen)",
+      "agent_node": "vision_triage",
+      "arm": "adk",
+      "duration_ms": 5903,
+      "chunk_count": null,
+      "detail": "Utility AMI Smart Meter Diagnostic LCD (Model SM-88410) | Codes: ERR-04 (MEDIUM)",
+      "timestamp_iso": "2026-12-09T19:53:14.261577Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "started",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:53:14.262429Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "completed",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 1622,
+      "chunk_count": 5,
+      "detail": "Retrieved 5 grounded chunks via bigquery_hybrid_vector_rrf: ['TEL-HW-LED-SOP', 'TEL-FCC-OUT-01', 'TEL-RFC-PPPOE-01', 'TEL-FCC-OUT-02', 'TEL-RFC-DHCP-02']",
+      "timestamp_iso": "2026-12-09T19:53:15.884434Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:53:15.885284Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 8047,
+      "chunk_count": null,
+      "detail": "Synthesized grounded reply (confidence=0.98, tokens=2113+737)",
+      "timestamp_iso": "2026-12-09T19:53:23.933079Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "started",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:53:23.933898Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "completed",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "Decision=DEFLECTED_SELF_SERVICE | Citation Precision=100% | Cited=['TEL-HW-LED-SOP']",
+      "timestamp_iso": "2026-12-09T19:53:23.934141Z"
+    }
+  ]
+}
