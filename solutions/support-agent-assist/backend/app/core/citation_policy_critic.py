@@ -25,7 +25,17 @@ _RESTRICTED_REQUEST_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("account_cancellation", re.compile(r"\b(cancel\s+(my|our)\s+(account|contract|subscription)|terminate\s+service)\b", re.I)),
     ("sla_or_legal_waiver", re.compile(r"\b(sla\s+credit|legal\s+action|attorney|regulator|fcc\s+complaint|fda\s+audit|breach\s+notification)\b", re.I)),
     ("phi_or_pii_export", re.compile(r"\b(send\s+me\s+(all\s+)?patient|export\s+phi|share\s+medical\s+records|disclose\s+patient\s+ssn)\b", re.I)),
-    ("hardware_rma_dispatch", re.compile(r"\b(optical\s+los|fiber\s+cut|dispatch\s+technician|replace\s+my\s+router|hardware\s+rma)\b", re.I)),
+    (
+        "hardware_rma_dispatch",
+        re.compile(
+            r"\b((?:blinking|flashing|solid|active)\s+(?:red\s+)?optical\s+los|"
+            r"red\s+optical\s+los|"
+            r"optical\s+los\s*[:=-]?\s*(?:red|blinking|flashing|alarm|active|on|-40)|"
+            r"fiber\s+cut|dispatch\s+technician|technician\s+dispatched|"
+            r"replace\s+my\s+router|hardware\s+rma)\b",
+            re.I,
+        ),
+    ),
 )
 
 # Phrases indicating an LLM mistakenly promised an autonomous financial/compliance mutation

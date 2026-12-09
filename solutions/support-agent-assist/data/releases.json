@@ -3,6 +3,17 @@
   "solution_name": "Omnichannel Support Deflection, Live Agent Assist & SOP Mastery Coach",
   "releases": [
     {
+      "version": "0.2.0",
+      "date": "2026-12-08",
+      "stage": "Phase 1 · Google ADK 2.16 Multimodal Engines, Hybrid Vector RRF & Adaptive Coach",
+      "highlights": [
+        "Implemented Google ADK 2.16 SequentialAgent Omnichannel Support Engine (IntakeGuardAgent -> MultimodalVisionTriageAgent -> HybridKBRetrieverAgent -> ResolutionAndAssistAgent -> CitationAndPolicyCriticAgent) with EventActions state deltas and live BigQuery analytics telemetry.",
+        "Built Gemini 4 Vision triage engine for console screenshot and hardware LED/LCD OCR alongside BigQuery Hybrid Search (gemini-embedding-2 3072-d cosine similarity fused with lexical scoring via RRF k=60).",
+        "Added Firestore Native DB HandoffBroker (two-click SHA-256 + approval_token CRM wrap-up FSM with SSRF-guarded webhook dispatch), ADK Adaptive SOP Mastery Coach with 4-learner cohort Team Readiness Heatmap, Single-Shot Baseline comparator, and identifier-scrubbed Replay recorder.",
+        "Built idempotent live GCP seeder (scripts/seed_data.py) and verified live GCS/BigQuery/Firestore seeding plus AST FinOps label guardrails across every BigQuery and Vertex AI SDK call."
+      ]
+    },
+    {
       "version": "0.1.0",
       "date": "2026-12-08",
       "stage": "Phase 0 · Foundation, Fail-Closed FSMs & Real Public Knowledge Packs",
@@ -10,7 +21,7 @@
         "Defined illegal-states-unrepresentable Ticket Routing, Two-Click Rep Assist / CRM Wrap-Up (SHA-256 digest + approval token), and Adaptive SOP Mastery Coach state machines.",
         "Built deterministic O(|C|+|R|) [KB:...] citation & policy-promise critic (blocking autonomous refunds, cancellations, and compliance waivers), direct/base64 prompt-injection scanner, Cloud DLP PII/PCI scrubber, and SSRF-hardened CRM webhook validator.",
         "Added Gemini 4 family (gemini-4-hydrogen default, neon, argon, carbon) + Anthropic Claude Opus 5.5 + legacy Gemini 2.5 catalog, judge != synthesis guard, and Tier-1 vs. Tier-2 Monthly TCO & Support Deflection/AHT ROI modeler.",
-        "Curated 3 real public packs with SHA-256 MANIFEST verification (Kubernetes/OpenTelemetry/RFC 9110, OpenWrt/FCC 47 CFR 64, and FDA 21 CFR 211/HIPAA 45 CFR 164/NIST OSCAL) plus 6 deterministic high-DPI diagnostic Vision PNG screenshots."
+        "Curated 3 real public packs with SHA-256 MANIFEST verification (Kubernetes/OpenTelemetry/RFC 9110, IETF RFC 2131/2516 & FCC 47 CFR Parts 4/8/64, and FDA 21 CFR 211/HIPAA 45 CFR 164/NIST OSCAL) plus 6 deterministic high-DPI diagnostic Vision PNG screenshots."
       ]
     }
   ]
