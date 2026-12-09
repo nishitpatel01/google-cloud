@@ -2,7 +2,7 @@
 
 **Unify multimodal customer self-service deflection, real-time split-screen live rep assist, and adaptive SOP mastery coaching on one grounded Google Cloud knowledge plane powered by Google ADK `2.16`, Vertex AI Gemini 4 Vision, BigQuery Hybrid Search (`gemini-embedding-2` + RRF), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: Engines Ready (v0.2.0)](https://img.shields.io/badge/status-Engines%20Ready%20(v0.2.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20Vision%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20Hybrid%20%C2%B7%20Firestore%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: API & Eval Ready (v0.3.0)](https://img.shields.io/badge/status-API%20%26%20Eval%20Ready%20(v0.3.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20Vision%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20Hybrid%20%C2%B7%20Firestore%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -97,11 +97,14 @@ solutions/support-agent-assist/
 ├── backend/
 │   ├── requirements.txt                # Direct Python dependencies (ADK 2.16, GenAI, BQ, Firestore, DLP, Pillow)
 │   ├── app/
+│   │   ├── main.py                     # FastAPI app factory with CORS, SecurityMiddleware & SPA mount
+│   │   ├── api/routes.py               # 22 HTTP & SSE endpoints (/support, /handoff, /coach, /compare, /ingest, /tco)
 │   │   ├── core/
 │   │   │   ├── models.py               # Domain contracts & fail-closed Routing, Handoff/CRM & Coach FSMs
 │   │   │   ├── citation_policy_critic.py # O(|C|+|R|) [KB:...] verifier, injection & policy-promise blocker
 │   │   │   ├── dlp_guard.py            # Cloud DLP PII/PCI/API-key scrubber + offline deterministic fallback
 │   │   │   ├── ssrf_guard.py           # Strict HTTPS SSRF-hardened CRM webhook URL validator
+│   │   │   ├── security.py             # Strict CSP, sliding-window rate limiter, ES256 IAP & Model Armor v1
 │   │   │   ├── config.py               # Runtime settings, Gemini 4 + Claude Opus 5.5 catalog
 │   │   │   ├── pricing.py              # Per-session cost & Tier-1 vs. Tier-2 Monthly TCO/ROI modeler
 │   │   │   ├── gcp_clients.py          # Thread-safe lazy pool for Vertex AI, BigQuery, Firestore & GCS
@@ -115,8 +118,13 @@ solutions/support-agent-assist/
 │   │   │   ├── handoff_broker.py       # Firestore two-click SHA-256 CRM wrap-up FSM & audit ledger
 │   │   │   ├── adaptive_coach_agent.py # ADK Socratic SOP Mastery Coach & Team Readiness Heatmap engine
 │   │   │   └── replay.py               # Identifier-scrubbed Replay recorder & SSE cadence player
+│   │   ├── evaluation/
+│   │   │   ├── judge.py                # Independent judges (Vertex GenAI Eval, Claude Opus 5.5, Gemini 4; judge!=synthesis)
+│   │   │   └── leaderboard.py          # Benchmark aggregation with transparent Engine $ vs. Judge $ accounting
+│   │   ├── ingestion/
+│   │   │   └── dataset_ingestor.py     # Self-service BYO KB/SOP upload with Cloud DLP preview & BQ indexing
 │   │   └── packs/loader.py             # Declarative pack.yaml + SHA-256 MANIFEST + safe asset loader
-│   └── tests/                          # Offline TDD tests (FSMs, guards, engines, AST FinOps guardrail)
+│   └── tests/                          # Offline TDD tests (FSMs, guards, engines, API/security, AST FinOps guardrail)
 ├── packs/
 │   ├── saas_tech_support/              # pack.yaml + corpus + 3 console error Vision PNGs + MANIFEST
 │   ├── telecom_device_vision/          # pack.yaml + corpus + 3 router/meter Vision PNGs + MANIFEST
@@ -139,10 +147,13 @@ cd solutions/support-agent-assist
 uv venv .venv --python python3
 uv pip install --python .venv/bin/python -r backend/requirements.txt
 
-# 2. Run the offline unit test suite (verifies FSMs, guards, engines, AST FinOps guardrail & packs)
+# 2. Run the offline unit & API security test suite
 PYTHONPATH=backend .venv/bin/pytest backend/tests -v
 
-# 3. Seed GCS, BigQuery (gemini-embedding-2 vectors), and Firestore Native DB into your GCP project
+# 3. Start the FastAPI server locally in zero-credential Replay mode (http://127.0.0.1:8080/api/docs)
+PYTHONPATH=backend DEMO_MODE=replay .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8080
+
+# 4. (Optional Live Mode) Seed GCS, BigQuery (gemini-embedding-2 vectors), and Firestore Native DB
 cp .env.example .env   # Set GCP_PROJECT_ID
 .venv/bin/python scripts/seed_data.py
 ```

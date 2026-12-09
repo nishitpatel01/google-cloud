@@ -3,6 +3,17 @@
   "solution_name": "Omnichannel Support Deflection, Live Agent Assist & SOP Mastery Coach",
   "releases": [
     {
+      "version": "0.3.0",
+      "date": "2026-12-09",
+      "stage": "Phase 2 · FastAPI HTTP/SSE Runtime, Security Guards, BYO DLP Ingestor & Independent Judges",
+      "highlights": [
+        "Implemented 22 FastAPI HTTP and Server-Sent Events (SSE) endpoints covering multimodal /support/stream, two-click SHA-256 /handoff/* CRM wrap-up, /coach/* Socratic drills and Team Readiness Heatmap, /compare/stream, /ingest/* BYO KB uploads, /benchmarks/summary, and /tco/estimate.",
+        "Added defense-in-depth SecurityMiddleware with strict style-src 'self' CSP headers, sliding-window rate limiting (429), fail-closed ES256 Cloud IAP JWT validation (401), and Google Cloud Model Armor REST v1 (:sanitizeUserPrompt) screening (403).",
+        "Built BYO KB & SOP Document Ingestor with path-traversal/extension/size validation (400/413), Cloud DLP PII/PCI redaction preview, and live BigQuery gemini-embedding-2 indexing.",
+        "Implemented independent evaluation judges (Vertex AI GenAI Evaluation :evaluateInstances, Anthropic Claude Opus 5.5, and cross-model Gemini 4/2.5) strictly enforcing judge_model != synthesis_model with split Engine $ vs. Judge $ leaderboard accounting."
+      ]
+    },
+    {
       "version": "0.2.0",
       "date": "2026-12-08",
       "stage": "Phase 1 · Google ADK 2.16 Multimodal Engines, Hybrid Vector RRF & Adaptive Coach",
