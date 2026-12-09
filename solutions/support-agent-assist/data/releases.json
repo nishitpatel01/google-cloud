@@ -3,6 +3,16 @@
   "solution_name": "Omnichannel Support Deflection, Live Agent Assist & SOP Mastery Coach",
   "releases": [
     {
+      "version": "0.4.0",
+      "date": "2026-12-09",
+      "stage": "Phase 3 · Warm Modern Bohemian 6-Tab React 19 + TypeScript Executive Cockpit",
+      "highlights": [
+        "Built full-width Warm Modern Bohemian React 19 + TypeScript SPA featuring Split-Screen Support & Live Rep Assist (multimodal Vision upload + SSE telemetry + synchronized two-click SHA-256 CRM wrap-up), Adaptive SOP Mastery Coach (SVG Competency Radar & live Team Readiness Heatmap), AI Comparison (ADK vs. Single-Shot Bot), BYO KB & SOP Upload with Cloud DLP preview, Monthly GCP TCO/ROI Calculator (all Gemini 4 models + Anthropic Claude Opus 5.5), and Releases.",
+        "Enforced strict Content-Security-Policy compliance verified by automated frontend security tests: zero inline style={{}}, zero dangerouslySetInnerHTML/innerHTML, zero localStorage/sessionStorage, and zero external CDN links.",
+        "Verified interactive end-to-end rendering, SSE streaming, two-click CRM wrap-up, SVG charts, and zero browser console errors in headless Chrome."
+      ]
+    },
+    {
       "version": "0.3.0",
       "date": "2026-12-09",
       "stage": "Phase 2 · FastAPI HTTP/SSE Runtime, Security Guards, BYO DLP Ingestor & Independent Judges",
