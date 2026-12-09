@@ -2,7 +2,7 @@
 
 **Unify multimodal customer self-service deflection, real-time split-screen live rep assist, and adaptive SOP mastery coaching on one grounded Google Cloud knowledge plane powered by Google ADK `2.16`, Vertex AI Gemini 4 Vision, BigQuery Hybrid Search (`gemini-embedding-2` + RRF), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: API & Eval Ready (v0.3.0)](https://img.shields.io/badge/status-API%20%26%20Eval%20Ready%20(v0.3.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20Vision%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20Hybrid%20%C2%B7%20Firestore%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: UI Ready (v0.4.0)](https://img.shields.io/badge/status-UI%20Ready%20(v0.4.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20Vision%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20Hybrid%20%C2%B7%20Firestore%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -125,6 +125,21 @@ solutions/support-agent-assist/
 │   │   │   └── dataset_ingestor.py     # Self-service BYO KB/SOP upload with Cloud DLP preview & BQ indexing
 │   │   └── packs/loader.py             # Declarative pack.yaml + SHA-256 MANIFEST + safe asset loader
 │   └── tests/                          # Offline TDD tests (FSMs, guards, engines, API/security, AST FinOps guardrail)
+├── frontend/
+│   ├── package.json                    # React 19, TypeScript, Vite 6, Lucide icons
+│   ├── src/
+│   │   ├── App.tsx                     # Full-width 6-tab cockpit, mode/model/speed bar & pack switcher
+│   │   ├── api/client.ts               # Typed Fetch + SSE stream client
+│   │   ├── components/
+│   │   │   ├── SupportSplitTab.tsx     # Split-Screen Customer Portal + Vision & Live Rep Assist CRM Gate
+│   │   │   ├── CoachTab.tsx            # Adaptive SOP Mastery Coach + SVG Radar & Team Readiness Heatmap
+│   │   │   ├── CompareTab.tsx          # Head-to-Head ADK vs. Single-Shot Bot with independent judge
+│   │   │   ├── ByoKbTab.tsx            # Self-service BYO SOP upload with Cloud DLP redaction preview
+│   │   │   ├── RoiBenchmarksTab.tsx    # Monthly GCP Tier-1/Tier-2 TCO/ROI calculator & leaderboard
+│   │   │   ├── ReleasesTab.tsx         # Semantic changelog & governance posture
+│   │   │   └── VisualWidgets.tsx       # Pure-SVG charts & safe [KB:...] citation renderer
+│   │   └── styles/theme.css            # Warm Modern Bohemian full-width theme (zero inline styles)
+│   └── tests/frontend.test.ts          # Automated strict-CSP, zero web-storage & security invariant checks
 ├── packs/
 │   ├── saas_tech_support/              # pack.yaml + corpus + 3 console error Vision PNGs + MANIFEST
 │   ├── telecom_device_vision/          # pack.yaml + corpus + 3 router/meter Vision PNGs + MANIFEST
@@ -147,10 +162,11 @@ cd solutions/support-agent-assist
 uv venv .venv --python python3
 uv pip install --python .venv/bin/python -r backend/requirements.txt
 
-# 2. Run the offline unit & API security test suite
+# 2. Build the React 19 UI and run frontend + backend tests
+(cd frontend && npm install && npm run test && npm run build)
 PYTHONPATH=backend .venv/bin/pytest backend/tests -v
 
-# 3. Start the FastAPI server locally in zero-credential Replay mode (http://127.0.0.1:8080/api/docs)
+# 3. Launch the unified FastAPI + React UI in zero-credential Replay mode (http://127.0.0.1:8080)
 PYTHONPATH=backend DEMO_MODE=replay .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8080
 
 # 4. (Optional Live Mode) Seed GCS, BigQuery (gemini-embedding-2 vectors), and Firestore Native DB
