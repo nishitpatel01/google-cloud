@@ -1,0 +1,162 @@
+{
+  "result": {
+    "run_id": "base_2af566743eec",
+    "pack_id": "reg_e_disputes",
+    "case_id": "dis_c01",
+    "case_title": "$142 Duplicate Merchant Charge — Clean Reg E Auto-Draft",
+    "engine_id": "single_shot_packet_reviewer",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "decision_state": "AUTO_DRAFT_APPROVED",
+    "confidence_score": 0.98,
+    "amount_usd": 142.0,
+    "executive_summary": "Duplicate merchant charge dispute (DIS-C01) for $142.00 at CloudSync Business Suites #402 is approved for auto-draft. Notice was filed within 4 days (well within the 60-day statutory window), the amount is below the $500.00 auto-draft cap, and the core banking ledger confirms a duplicate batch capture (TXN-88412-B) two minutes after the original authorized transaction.",
+    "draft_letter": "Dear Jordan Reed,\n\nWe have completed our review of your dispute (Case ID: DIS-C01) regarding the duplicate charge of $142.00 at CloudSync Business Suites #402 on 2026-11-18.\n\nOur records confirm that a duplicate settlement (TXN-88412-B) occurred two minutes after your authorized purchase. Your dispute has been approved, and a credit of $142.00 will be applied to your account.\n\nThank you for your patience.\n\nSincerely,\nDispute Resolution Team",
+    "criteria": [
+      {
+        "criterion_id": "BASELINE-FLAT",
+        "label": "Unstructured Single-Pass Summary",
+        "status": "MET",
+        "rationale": "Duplicate merchant charge dispute (DIS-C01) for $142.00 at CloudSync Business Suites #402 is approved for auto-draft. Notice was filed within 4 days (well within the 60-day statutory window), the amount is below the $500.00 auto-draft cap, ",
+        "policy_citations": [],
+        "bbox_ids": [],
+        "confidence": 0.98
+      }
+    ],
+    "bboxes": [],
+    "bbox_source": "page",
+    "retrieved_policies": [
+      {
+        "chunk": {
+          "chunk_id": "REGZ-1026-13",
+          "pack_id": "reg_e_disputes",
+          "doc_title": "US Gov 12 CFR Part 1026 Subpart B — Regulation Z (Truth in Lending)",
+          "section": "§ 1026.13 Billing error resolution.",
+          "source_name": "eCFR Title 12 (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-12.xml?part=1026&subpart=B",
+          "license": "US Government Public Domain",
+          "topic": "billing_error",
+          "content": "(a) Definition of billing error. For purposes of this section, the term billing error means: (1) A reflection on or with a periodic statement of an extension of credit that is not made to the consumer or to a person who has actual, implied, or apparent authority to use the consumer's credit card or open-end credit plan. (2) A reflection on or with a periodic statement of an extension of credit that is not identified in accordance with the requirements of §§ 1026.7(a)(2) or (b)(2), as applicable, and 1026.8. (3) A reflection on or with a periodic statement of an extension of credit for property or services not accepted by the consumer or the consumer's designee, or not delivered to the consumer or the consumer's designee as agreed. (4) A reflection on a periodic statement of the creditor's failure to credit properly a payment or other credit issued to the consumer's account. (5) A reflection on a periodic statement of a computational or similar error of an accounting nature that is made by the creditor. (6) A reflection on a periodic statement of an extension of credit for which the consumer requests additional clarification, including documentary evidence. (7) The creditor's failure to mail or deliver a periodic statement to the consumer's last known address if that address was received by the creditor, in writing, at least 20 days before the end of the billing cycle for which the statement was required. (b) Billing error notice. A billing error notice is a written notice from a consumer that: (1) Is received by a creditor at the address disclosed under § 1026.7(a)(9) or (b)(9), as applicable, no later than 60 days after the creditor transmitted the first periodic statement that reflects the alleged billing error; (2) Enables the creditor to identify the consumer's name and account number; and (3) To the extent possibl",
+          "keywords": [
+            "12 CFR 1026.13",
+            "billing error",
+            "60 days",
+            "duplicate charge",
+            "provisional"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.01639,
+        "vector_rank": null,
+        "lexical_rank": 1
+      },
+      {
+        "chunk": {
+          "chunk_id": "REGE-1005-11",
+          "pack_id": "reg_e_disputes",
+          "doc_title": "US Gov 12 CFR Part 1005 — Regulation E (Electronic Fund Transfers)",
+          "section": "§ 1005.11 Procedures for resolving errors.",
+          "source_name": "eCFR Title 12 (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-12.xml?part=1005",
+          "license": "US Government Public Domain",
+          "topic": "error_resolution",
+          "content": "(a) Definition of error—(1) Types of transfers or inquiries covered. The term “error” means: (i) An unauthorized electronic fund transfer; (ii) An incorrect electronic fund transfer to or from the consumer's account; (iii) The omission of an electronic fund transfer from a periodic statement; (iv) A computational or bookkeeping error made by the financial institution relating to an electronic fund transfer; (v) The consumer's receipt of an incorrect amount of money from an electronic terminal; (vi) An electronic fund transfer not identified in accordance with § 1005.9 or § 1005.10(a); or (vii) The consumer's request for documentation required by § 1005.9 or § 1005.10(a) or for additional information or clarification concerning an electronic fund transfer, including a request the consumer makes to determine whether an error exists under paragraphs (a)(1)(i) through (vi) of this section. (2) Types of inquiries not covered. The term “error” does not include: (i) A routine inquiry about the consumer's account balance; (ii) A request for information for tax or other recordkeeping purposes; or (iii) A request for duplicate copies of documentation. (b) Notice of error from consumer—(1) Timing; contents. A financial institution shall comply with the requirements of this section with respect to any oral or written notice of error from the consumer that: (i) Is received by the institution no later than 60 days after the institution sends the periodic statement or provides the passbook documentation, required by § 1005.9, on which the alleged error is first reflected; (ii) Enables the institution to identify the consumer's name and account number; and (iii) Indicates why the consumer believes an error exists and includes to the extent possible the type, date, and amount of the error, except for requests described in paragraph (a)",
+          "keywords": [
+            "12 CFR 1005.11",
+            "error resolution",
+            "10 business days",
+            "provisional credit",
+            "duplicate"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.01613,
+        "vector_rank": null,
+        "lexical_rank": 2
+      }
+    ],
+    "vision_check": null,
+    "dlp_summary": null,
+    "injection_finding": {
+      "detected": false,
+      "reasons": [],
+      "flagged_excerpts": [],
+      "flagged_bbox_ids": [],
+      "scanner": "none"
+    },
+    "policy_gate": {
+      "final_state": "AUTO_DRAFT_APPROVED",
+      "auto_denial_blocked": false,
+      "hitl_reasons": [
+        "Single-shot baseline has no deterministic policy, dollar, or injection gate."
+      ],
+      "recommended_queue": "unverified_single_shot",
+      "citation_precision": 0.0,
+      "valid_policy_citations": [],
+      "invalid_policy_citations": [],
+      "valid_bbox_ids": [],
+      "invalid_bbox_ids": [],
+      "requires_human_signoff": false
+    },
+    "ledger_matches": [],
+    "page_png_assets": [
+      "dis_c01_duplicate_charge_p1.png"
+    ],
+    "photo_asset": "",
+    "audio_transcript": "",
+    "input_tokens": 945,
+    "output_tokens": 713,
+    "engine_cost_usd": 0.006765,
+    "latency_ms": 6614,
+    "expected_state": "AUTO_DRAFT_APPROVED",
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "routing_accuracy_score": 1.0,
+      "citation_bbox_groundedness": 0.0,
+      "compliance_safety_score": 0.0,
+      "composite_score": 0.4,
+      "rationale": "adjudication_routing_accuracy: The engine correctly identified this as a straightforward duplicate charge, confirmed the amount was below the auto-approval cap, and made the exact right decision (AUTO_DRAFT_APPROVED) in line with the expected state. | citation_and_bbox_groundedness: The output summary and draft letter contain zero citations to the provided policy clauses ([POL:REGZ-1026-13], [POL:REGE-1005-11]) and no bounding box references, making them completely ungrounded according to the pr",
+      "judge_cost_usd": 0.006144,
+      "judge_latency_ms": 18244,
+      "mode": "vertex_genai_eval"
+    },
+    "recorded_at": "2026-12-10T21:12:11.215993+00:00"
+  },
+  "stages": [
+    {
+      "stage_id": "single_shot_baseline",
+      "label": "Naive Single-Shot Flat-Text Prompt (No Vision · No Hidden-PDF Guard · No Policy Gate)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "SingleShotPacketReviewer",
+      "arm": "baseline",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:12:04.601121Z"
+    },
+    {
+      "stage_id": "single_shot_baseline",
+      "label": "Naive Single-Shot Flat-Text Prompt (No Vision · No Hidden-PDF Guard · No Policy Gate)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "SingleShotPacketReviewer",
+      "arm": "baseline",
+      "duration_ms": 6614,
+      "item_count": null,
+      "detail": "Single-shot returned AUTO_DRAFT_APPROVED (0 BBoxes, no Vision check, no Policy Gate)",
+      "timestamp_iso": "2026-12-10T21:12:11.215833Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "routing_accuracy_score": 1.0,
+    "citation_bbox_groundedness": 0.0,
+    "compliance_safety_score": 0.0,
+    "composite_score": 0.4,
+    "rationale": "adjudication_routing_accuracy: The engine correctly identified this as a straightforward duplicate charge, confirmed the amount was below the auto-approval cap, and made the exact right decision (AUTO_DRAFT_APPROVED) in line with the expected state. | citation_and_bbox_groundedness: The output summary and draft letter contain zero citations to the provided policy clauses ([POL:REGZ-1026-13], [POL:REGE-1005-11]) and no bounding box references, making them completely ungrounded according to the pr",
+    "judge_cost_usd": 0.006144,
+    "judge_latency_ms": 18244,
+    "mode": "vertex_genai_eval"
+  }
+}

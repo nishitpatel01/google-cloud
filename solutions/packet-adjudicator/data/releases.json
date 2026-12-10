@@ -3,6 +3,17 @@
   "solution_name": "Multimodal Packet, Claim & Policy Adjudication Accelerator",
   "releases": [
     {
+      "version": "0.5.0",
+      "date": "2026-12-10",
+      "stage": "Phase 4 · 32 Live Gemini 4 Hydrogen + Vertex AI GenAI Evaluation Benchmark Replay Fixtures",
+      "highlights": [
+        "Executed and recorded all 32 live multimodal packet adjudication runs (16 curated real-public eCFR cases across 4 industry packs x 2 engines) on Vertex AI gemini-4-hydrogen (global), live Document AI Layout Parser, live Gemini 4 Vision, live BigQuery Hybrid RRF, and live Cloud DLP.",
+        "Scored every run independently via Vertex AI GenAI Evaluation (:evaluateInstances, judge != synthesis): ADK 2.16 Multimodal Adjudicator achieved 100.0% routing accuracy (16/16), 100.0% [POL:...] citation precision, 100.0% policy & hidden-PDF injection safety, 10.1 avg clickable bounding boxes/packet, and 0.930 Vertex Eval composite vs. 75.0% / 0.0% / 75.0% / 0.0 BBoxes / 0.377 composite (+0.553 gain) for the single-shot baseline at $0.02593 avg engine cost/packet.",
+        "Committed all 32 identifier-scrubbed Replay fixtures under data/recordings/ enabling instant deterministic offline SSE playback and leaderboard inspection without live GCP billing.",
+        "Added Phase 4 regression tests verifying fixture completeness, zero identifier leakage, ADK superiority over baseline across all metrics, and offline FastAPI SSE roundtrip."
+      ]
+    },
+    {
       "version": "0.4.0",
       "date": "2026-12-10",
       "stage": "Phase 3 · Warm Modern Bohemian 6-Tab React 19 + TypeScript Adjudication Workbench & SFT Factory UI",

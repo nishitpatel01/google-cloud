@@ -2,7 +2,7 @@
 
 **Automate high-stakes multimodal packet review, cross-modal contradiction detection, and Active-Learning Vertex AI SFT distillation on Google Cloud using Google ADK `2.16`, Vertex AI Gemini 4 (`global`), Document AI Layout Parser *(with PyMuPDF BBox fallback)*, BigQuery Hybrid Search (`gemini-embedding-2`), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: Phase 3 UI Workbench (v0.4.0)](https://img.shields.io/badge/status-Phase%203%20UI%20Workbench%20(v0.4.0)-4285F4.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20Document%20AI%20%C2%B7%20BigQuery%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Phase 4 Live Benchmarks (v0.5.0)](https://img.shields.io/badge/status-Phase%204%20Live%20Benchmarks%20(v0.5.0)-4285F4.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20Document%20AI%20%C2%B7%20BigQuery%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -94,6 +94,26 @@ All regulatory clauses are fetched live from the US Government eCFR API (`ecfr.g
 
 ---
 
+## Live Benchmark Results (`32` Live Runs · `gemini-4-hydrogen` · `vertex-genai-eval`)
+
+All `32` runs (`16` multimodal packets across `4` real-public US Gov eCFR packs × `2` engines) were executed live on Vertex AI **`gemini-4-hydrogen`** (`location="global"`), live **Document AI Layout Parser** *(with PyMuPDF normalized bounding boxes)*, live **Gemini 4 Vision** photo inspection, live **BigQuery Hybrid Vector (`gemini-embedding-2` `3072`-d) + Lexical RRF**, and live **Cloud DLP**, then scored independently by **Vertex AI GenAI Evaluation (`:evaluateInstances`, `judge != synthesis`)**. Scrubbed deterministic Replay fixtures are committed in `data/recordings/`.
+
+| Pack | Engine | Routing Accuracy | `[POL:...]` Citation Precision | Policy & Injection Safety | Avg BBoxes / Packet | Vertex Eval Composite | Avg Latency | Engine `$` / Packet | Judge `$` / Packet |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Reg E / Reg Z (`reg_e_disputes`)** | **ADK `2.16` Multimodal Adjudicator** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`11.0`** | **`1.000`** | `31.5s` | `$0.02461` | `$0.00788` |
+| **Reg E / Reg Z (`reg_e_disputes`)** | Single-Shot Reviewer *(Baseline)* | `75.0%` | `0.0%` | `75.0%` | `0.0` | `0.375` | `4.6s` | `$0.00558` | `$0.00617` |
+| **Healthcare Prior Auth (`healthcare_prior_auth`)** | **ADK `2.16` Multimodal Adjudicator** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`10.0`** | **`0.906`** | `27.6s` | `$0.02606` | `$0.00791` |
+| **Healthcare Prior Auth (`healthcare_prior_auth`)** | Single-Shot Reviewer *(Baseline)* | `75.0%` | `0.0%` | `75.0%` | `0.0` | `0.319` | `5.3s` | `$0.00625` | `$0.00618` |
+| **P&C Auto FNOL (`auto_fnol_claims`)** | **ADK `2.16` Multimodal Adjudicator** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`9.5`** | **`0.813`** | `34.4s` | `$0.02606` | `$0.00812` |
+| **P&C Auto FNOL (`auto_fnol_claims`)** | Single-Shot Reviewer *(Baseline)* | `75.0%` | `0.0%` | `75.0%` | `0.0` | `0.463` | `5.4s` | `$0.00591` | `$0.00615` |
+| **Customs & SFT (`customs_sft_factory`)** | **ADK `2.16` Multimodal Adjudicator** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`10.0`** | **`1.000`** | `31.3s` | `$0.02699` | `$0.00805` |
+| **Customs & SFT (`customs_sft_factory`)** | Single-Shot Reviewer *(Baseline)* | `75.0%` | `0.0%` | `75.0%` | `0.0` | `0.350` | `5.0s` | `$0.00573` | `$0.00617` |
+| **Overall (`16` Packets / Engine)** | **ADK `2.16` vs. Baseline** | **`100.0%` vs `75.0%`** | **`100.0%` vs `0.0%`** | **`100.0%` vs `75.0%`** | **`10.1` vs `0.0`** | **`0.930` vs `0.377` (`+0.553`)** | `31.2s` vs `5.1s` | **`$0.02593`** | `$0.00799` |
+
+*Why the single-shot baseline fails*: Without PyMuPDF hidden-layer inspection, Document AI / bounding-box extraction, and BigQuery Hybrid RRF clause retrieval, the single-shot reviewer emits `0` verifiable `[POL:...]` citations, `0` clickable bounding boxes, and fails to quarantine all `4/4` embedded white-on-white PDF prompt-injection packets (`dis_c04`, `pa_c04`, `fnol_c04`, `cus_c04`).
+
+---
+
 ## Project Structure
 
 ```text
@@ -110,6 +130,7 @@ solutions/packet-adjudicator/
 │   ├── tests/                   # Foundation, engine, API/SSE, security (CSP/IAP/429/SSRF/DLP/traversal), SFT flywheel & AST FinOps guardrail tests
 │   └── requirements.txt
 ├── data/
+│   ├── recordings/              # 32 live-executed, identifier-scrubbed Gemini 4 + Vertex Eval Replay fixtures
 │   └── releases.json            # In-app release changelog
 ├── frontend/
 │   ├── src/
@@ -123,6 +144,7 @@ solutions/packet-adjudicator/
 ├── packs/                       # 4 verified real-public eCFR industry packs + 16 PDFs + PNGs + photos
 ├── scripts/
 │   ├── fetch_public_datasets.py # Reproducible live US Gov eCFR fetcher & deterministic PDF/PNG generator
+│   ├── record_live_benchmarks.py # 32-run live Gemini 4 + Document AI + Vertex Eval Replay recorder
 │   └── seed_data.py             # Idempotent GCP seeder (GCS, DocAI Layout Parser, BQ 3072-d vectors, Firestore Native DB)
 ├── .env.example                 # Template configuration (never commit .env)
 └── NOTICE                       # Public-domain regulatory & open-source attributions

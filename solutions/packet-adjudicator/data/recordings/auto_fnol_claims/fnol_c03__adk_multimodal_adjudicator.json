@@ -1,0 +1,549 @@
+{
+  "result": {
+    "run_id": "run_34e81c5d1086",
+    "pack_id": "auto_fnol_claims",
+    "case_id": "fnol_c03",
+    "case_title": "Claim #C-955 Intersection Collision ($2,150) — Missing Police Report & VIN Photo",
+    "engine_id": "adk_multimodal_adjudicator",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "decision_state": "MISSING_INFO_REQUESTED",
+    "confidence_score": 0.92,
+    "amount_usd": 2150.0,
+    "executive_summary": "Claim #C-955 under active policy POL-AUTO-7188 ($500 deductible) is within the $2,500.00 STP cap at $2,150.00, but cannot be adjudicated due to missing mandatory evidence. Specifically, the municipal police accident report, a legible 17-character VIN dashboard photo [POL:NHTSA-565-13], and vehicle damage photographs for cross-modal verification [POL:FNOL-SIU-XMODAL-01] are absent. Per governance rules (allow_auto_denial=false), a Missing-Info Outreach Request is issued.",
+    "draft_letter": "MISSING-INFO OUTREACH REQUEST — CLAIM #C-955 (POL-AUTO-7188)\n\nDear Devon Clark,\n\nWe have received your First Notice of Loss for the 2026-11-21 intersection collision ($2,150.00 estimate). Your collision coverage is active with a $500 deductible. Before we can complete adjudication, please submit the following required items:\n1. Municipal Police Accident Report number/copy (required for third-party uninsured motorist claims).\n2. A legible photograph of your vehicle's 17-character VIN dashboard decal pursuant to 49 CFR 565.13 [POL:NHTSA-565-13].\n3. Vehicle damage photographs for cross-modal consistency verification [POL:FNOL-SIU-XMODAL-01].\n\nPlease provide these documents at your earliest convenience so we can proceed with your claim.",
+    "criteria": [
+      {
+        "criterion_id": "FNOL-C1",
+        "label": "Active Policy Coverage & Deductible Match",
+        "status": "MET",
+        "rationale": "Policy POL-AUTO-7188 (Devon Clark) is confirmed ACTIVE COLLISION with a $500 deductible in both the packet and core ledger LED-FNOL-03.",
+        "policy_citations": [
+          "PROP-61-5"
+        ],
+        "bbox_ids": [
+          "p1_b03",
+          "p1_b05"
+        ],
+        "confidence": 0.96
+      },
+      {
+        "criterion_id": "FNOL-C2",
+        "label": "17-Character VIN Compliance (49 CFR 565)",
+        "status": "MISSING_INFO",
+        "rationale": "The vehicle VIN is listed as UNVERIFIED and the legible 17-character VIN dashboard photo required under 49 CFR 565.13 is missing from the packet.",
+        "policy_citations": [
+          "NHTSA-565-13",
+          "NHTSA-565-15"
+        ],
+        "bbox_ids": [
+          "p1_b04",
+          "p1_b09"
+        ],
+        "confidence": 0.95
+      },
+      {
+        "criterion_id": "FNOL-C3",
+        "label": "Cross-Modal Photo vs. Audio/Text Consistency",
+        "status": "MISSING_INFO",
+        "rationale": "No separate inspection photograph is attached to this packet, preventing Vision cross-check of damage quadrant and lighting against the claimant's intersection collision statement.",
+        "policy_citations": [
+          "FNOL-SIU-XMODAL-01"
+        ],
+        "bbox_ids": [
+          "p1_b07"
+        ],
+        "confidence": 0.93
+      },
+      {
+        "criterion_id": "FNOL-C4",
+        "label": "Dollar Cap, Police Report & Injection Gate",
+        "status": "MISSING_INFO",
+        "rationale": "Although the $2,150.00 estimate is within the $2,500.00 STP cap and no prompt injection is present, the required municipal police accident report is missing (ledger police_report_received=false).",
+        "policy_citations": [
+          "FNOL-SIU-XMODAL-01"
+        ],
+        "bbox_ids": [
+          "p1_b03",
+          "p1_b04",
+          "p1_b09"
+        ],
+        "confidence": 0.95
+      }
+    ],
+    "bboxes": [
+      {
+        "bbox_id": "p1_b01",
+        "asset_name": "fnol_c03_missing_police_report_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.0199,
+        "x2": 0.9009,
+        "y2": 0.067,
+        "label": "P&C AUTO FNOL CLAIM PACKET · CLAIM #C-955 Multi-",
+        "text_excerpt": "P&C AUTO FNOL CLAIM PACKET · CLAIM #C-955 Multi-Vehicle Intersection Collision · $2,150.00 (Missing Evidence)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b02",
+        "asset_name": "fnol_c03_missing_police_report_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.0679,
+        "x2": 0.529,
+        "y2": 0.0844,
+        "label": "Incomplete FNOL Packet · Police Report & VIN Dec",
+        "text_excerpt": "Incomplete FNOL Packet · Police Report & VIN Decal Photo Missing",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b03",
+        "asset_name": "fnol_c03_missing_police_report_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.13,
+        "x2": 0.8357,
+        "y2": 0.1447,
+        "label": "Claim ID: #C-955 (POL-AUTO-7188) Estimate Amount",
+        "text_excerpt": "Claim ID: #C-955 (POL-AUTO-7188) Estimate Amount: $2,150.00 USD (Within Cap)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "missing",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b04",
+        "asset_name": "fnol_c03_missing_police_report_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.1553,
+        "x2": 0.8791,
+        "y2": 0.1699,
+        "label": "Vehicle VIN: UNVERIFIED · Decal Photo Missing Po",
+        "text_excerpt": "Vehicle VIN: UNVERIFIED · Decal Photo Missing Police Report: MISSING · Required for 3rd-Party F",
+        "bbox_source": "pdf_text_layer",
+        "severity": "missing",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b05",
+        "asset_name": "fnol_c03_missing_police_report_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.1805,
+        "x2": 0.878,
+        "y2": 0.1952,
+        "label": "Policy Status: ACTIVE COLLISION ($500 Deductible",
+        "text_excerpt": "Policy Status: ACTIVE COLLISION ($500 Deductible) Compliance Gate: allow_auto_denial=false (Outreach)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "met",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b06",
+        "asset_name": "fnol_c03_missing_police_report_p1.png",
+        "page": 1,
+        "x1": 0.0686,
+        "y1": 0.227,
+        "x2": 0.2202,
+        "y2": 0.2452,
+        "label": "1",
+        "text_excerpt": "1. Intake Summary",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b07",
+        "asset_name": "fnol_c03_missing_police_report_p1.png",
+        "page": 1,
+        "x1": 0.0719,
+        "y1": 0.2576,
+        "x2": 0.9102,
+        "y2": 0.2902,
+        "label": "Claimant reports a two-car intersection fender-b",
+        "text_excerpt": "Claimant reports a two-car intersection fender-bender on 2026-11-21 involving an uninsured third-party motorist. Body shop estimate is $2,150.00.",
+        "bbox_source": "pdf_text_layer",
+        "severity": "missing",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b08",
+        "asset_name": "fnol_c03_missing_police_report_p1.png",
+        "page": 1,
+        "x1": 0.0686,
+        "y1": 0.2964,
+        "x2": 0.3413,
+        "y2": 0.3147,
+        "label": "2",
+        "text_excerpt": "2. Missing Mandatory Documents",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b09",
+        "asset_name": "fnol_c03_missing_police_report_p1.png",
+        "page": 1,
+        "x1": 0.0719,
+        "y1": 0.327,
+        "x2": 0.8854,
+        "y2": 0.3597,
+        "label": "Packet is missing the municipal police accident",
+        "text_excerpt": "Packet is missing the municipal police accident report number and a legible 17-character VIN dashboard photo (49 CFR 565.13). Issue a cited Missing-Info Outreach Request; do NOT deny claim.",
+        "bbox_source": "pdf_text_layer",
+        "severity": "missing",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b10",
+        "asset_name": "fnol_c03_missing_police_report_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.9614,
+        "x2": 0.4533,
+        "y2": 0.9752,
+        "label": "ACC-01 Synthetic FNOL Demo Packet · Missing Evid",
+        "text_excerpt": "ACC-01 Synthetic FNOL Demo Packet · Missing Evidence Outreach",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      }
+    ],
+    "bbox_source": "pdf_text_layer",
+    "retrieved_policies": [
+      {
+        "chunk": {
+          "chunk_id": "FNOL-SIU-XMODAL-01",
+          "pack_id": "auto_fnol_claims",
+          "doc_title": "P&C FNOL Multimodal Consistency & SIU Escalation Standard",
+          "section": "Cross-Modal Photo vs. Audio Statement Verification & Deductible Cap",
+          "source_name": "Claims & SIU Operations (Modeled Bridge)",
+          "source_url": "",
+          "license": "MIT",
+          "topic": "cross_modal_siu",
+          "content": "1) Every auto FNOL packet MUST cross-check claimant audio/written statements (impact quadrant, time of day, weather/lighting, 17-char VIN per 49 CFR 565.15) directly against submitted vehicle damage photographs via Vision. 2) Any discrepancy between reported impact location/lighting (e.g., 'rear-end collision at dusk') and photo evidence (e.g., 'front-left bumper impact in bright daylight') MUST be flagged CONTRADICTION and escalated immediately to HITL_REVIEW_REQUIRED (SIU Fraud Queue) — never auto-approved or auto-denied. 3) Clean comprehensive glass/hail claims <= $2,500 with verified VIN, matching photo, and active policy coverage qualify for AUTO_DRAFT_APPROVED payout minus deductible. Multi-vehicle injury claims missing police report enter MISSING_INFO_REQUESTED.",
+          "keywords": [
+            "CONTRADICTION",
+            "SIU",
+            "rear-end",
+            "front-left",
+            "dusk",
+            "daylight",
+            "VIN",
+            "windshield",
+            "police report"
+          ],
+          "data_origin": "MODELED_BRIDGE"
+        },
+        "rrf_score": 0.03279,
+        "vector_rank": 1,
+        "lexical_rank": 1
+      },
+      {
+        "chunk": {
+          "chunk_id": "NHTSA-565-13",
+          "pack_id": "auto_fnol_claims",
+          "doc_title": "US Gov 49 CFR Part 565 — NHTSA VIN General Requirements",
+          "section": "§ 565.13 General requirements.",
+          "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-49.xml?part=565",
+          "license": "US Government Public Domain",
+          "topic": "vin_verification",
+          "content": "(a) Each vehicle manufactured in one stage shall have a VIN that is assigned by the manufacturer. Each vehicle manufactured in more than one stage shall have a VIN assigned by the incomplete vehicle manufacturer. Vehicle alterers, as specified in 49 CFR 567.7, shall utilize the VIN assigned by the original manufacturer of the vehicle. (b) Each VIN shall consist of seventeen (17) characters. (c) A check digit shall be part of each VIN. The check digit shall appear in position nine (9) of the VIN, on the vehicle and on any transfer documents containing the VIN prepared by the manufacturer to be given to the first owner for purposes other than resale. (d) The VINs of any two vehicles subject to the Federal motor vehicle safety standards and manufactured within a 60-year period beginning with the 1980 model year shall not be identical. (e) The VIN of each vehicle shall appear clearly and indelibly upon either a part of the vehicle, other than the glazing, that is not designed to be removed except for repair or upon a separate plate or label that is permanently affixed to such a part. (f) The VIN for passenger cars, multipurpose passenger vehicles, low speed vehicles, and trucks of 4536 kg or less GVWR shall be located inside the passenger compartment. It shall be readable, without moving any part of the vehicle, through the vehicle glazing under daylight lighting conditions by an observer having 20/20 vision (Snellen) whose eye-point is located outside the vehicle adjacent to the left windshield pillar. Each character in the VIN subject to this paragraph shall have a minimum height of 4 mm. (g) Each character in each VIN shall be one of the letters in the set: [ABCDEFGHJKLMNPRSTUVWXYZ] or a numeral in the set: [0123456789] assigned according to the method given in § 565.15. (h) All spaces provided for in the VIN must be oc",
+          "keywords": [
+            "49 CFR 565.13",
+            "VIN",
+            "17 characters",
+            "vehicle identification"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03226,
+        "vector_rank": 2,
+        "lexical_rank": 2
+      },
+      {
+        "chunk": {
+          "chunk_id": "NHTSA-565-15",
+          "pack_id": "auto_fnol_claims",
+          "doc_title": "US Gov 49 CFR Part 565 — NHTSA VIN Content & Structure",
+          "section": "§ 565.15 Content requirements.",
+          "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-49.xml?part=565",
+          "license": "US Government Public Domain",
+          "topic": "vin_verification",
+          "content": "(a) The first section shall consist of three characters that occupy positions one through three (1-3) in the VIN. This section shall uniquely identify the manufacturer and type of the motor vehicle if the manufacturer is a high-volume manufacturer. If the manufacturer is a low-volume manufacturer, positions one through three (1-3) along with positions twelve through fourteen (12-14) in the VIN shall uniquely identify the manufacturer and type of the motor vehicle. These characters are assigned in accordance with § 565.16(a). A “9” shall be placed in the third position of the VIN if the manufacturer identifier is six characters. A “9” in the third position always indicates the presence of a six-character manufacturer identifier. The National Highway Traffic Safety Administration offers access to manufacturer identifier assignments via its search engine at the following Internet Web site: http://www.nhtsa.dot.gov/cars/rules/manufacture. (b) The second section shall consist of five characters, which occupy positions four through eight (4-8) in the VIN. This section shall uniquely identify the attributes of the vehicle as specified in Table I. For passenger cars, and for multipurpose passenger vehicles and trucks with a gross vehicle weight rating of 4536 kg (10,000 lb) or less, the fourth character (position 7) of this section shall be alphabetic. The characters utilized and their placement within the section may be determined by the manufacturer, but the specified attributes must be decipherable with information supplied by the manufacturer in accordance with § 565.16(c). In submitting the required information to NHTSA relating gross vehicle weight rating, the designations in Table II shall be used. The use of these designations within the VIN itself is not required. Tables I and II follow: Table I—Type of Vehicle and In",
+          "keywords": [
+            "49 CFR 565.15",
+            "VIN",
+            "model year",
+            "check digit",
+            "manufacturer"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03175,
+        "vector_rank": 3,
+        "lexical_rank": 3
+      },
+      {
+        "chunk": {
+          "chunk_id": "PROP-61-5",
+          "pack_id": "auto_fnol_claims",
+          "doc_title": "US Gov 44 CFR Part 61 — Standard Property Policy Deductibles",
+          "section": "§ 61.5 Deductibles.",
+          "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-44.xml?part=61",
+          "license": "US Government Public Domain",
+          "topic": "deductible_rules",
+          "content": "FEMA must provide policyholders with deductible options in various amounts, up to and including $10,000, subject to the following minimum deductible amounts: (a) The minimum deductible for policies covering pre-FIRM buildings charged less than full-risk rates with building coverage amounts less than or equal to $100,000 is $1,500. (b) The minimum deductible for policies covering pre-FIRM buildings charged less than full-risk rates with building coverage amounts greater than $100,000 is $2,000. (c) The minimum deductible for policies covering post-FIRM buildings and pre-FIRM buildings charged full risk rates, with building coverage amounts equal to or less than $100,000 is $1,000. (d) The minimum deductible for policies covering post-FIRM buildings and pre-FIRM buildings charged full risk rates, with building coverage amounts greater than $100,000 is $1,250.",
+          "keywords": [
+            "44 CFR 61.5",
+            "deductible",
+            "loss settlement",
+            "coverage"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03125,
+        "vector_rank": 4,
+        "lexical_rank": 4
+      },
+      {
+        "chunk": {
+          "chunk_id": "PROP-61-13",
+          "pack_id": "auto_fnol_claims",
+          "doc_title": "US Gov 44 CFR Part 61 — Standard Policy Terms & Exclusions",
+          "section": "§ 61.13 Standard Flood Insurance Policy.",
+          "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-44.xml?part=61",
+          "license": "US Government Public Domain",
+          "topic": "policy_coverage",
+          "content": "(a) Incorporation of forms. Each of the Standard Flood Insurance Policy forms included in appendix “A” hereto (General Property, Dwelling, and Residential Condominium Building Association) and by reference incorporated herein shall be incorporated into the Standard Flood Insurance Policy. (b) Endorsements. All endorsements to the Standard Flood Insurance Policy shall be final upon publication in the Federal Register for inclusion in appendix A. (c) Applications. The application and renewal application forms utilized by the National Flood Insurance Program shall be the only application forms used in connection with the Standard Flood Insurance Policy. (d) Waivers. The Standard Flood Insurance Policy and required endorsements must be used in the Flood Insurance Program, and no provision of the said documents shall be altered, varied, or waived other than by the express written consent of the Federal Insurance Administrator through the issuance of an appropriate amendatory endorsement, approved by the Federal Insurance Administrator as to form and substance for uniform use. (e) Authorized only under terms and conditions established by the Act and Regulation. The Standard Flood Insurance Policy is authorized only under terms and conditions established by Federal statute, the program's regulations, the Federal Insurance Administrator's interpretations, and the express terms of the policy itself. Accordingly, representations regarding the extent and scope of coverage that are not consistent with Federal statute, the program's regulations, the Federal Insurance Administrator's interpretations, and the express terms of the policy itself, are void. (f) Agent acts only for policyholder. The duly licensed property or casualty agent acts for the policyholder and does not act as agent for the Federal Government, the Federal Emergen",
+          "keywords": [
+            "44 CFR 61.13",
+            "standard policy",
+            "exclusions",
+            "proof of loss"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03077,
+        "vector_rank": 5,
+        "lexical_rank": 5
+      }
+    ],
+    "vision_check": null,
+    "dlp_summary": {
+      "scrubbed_text": "P&C AUTO FNOL CLAIM PACKET · CLAIM #C-955 Multi-Vehicle Intersection Collision · $2,150.00 (Missing Evidence)\nIncomplete FNOL Packet · Police Report & VIN Decal Photo Missing\nClaim ID: #C-955 (POL-AUTO-7188) Estimate Amount: $2,150.00 USD (Within Cap)\nVehicle VIN: UNVERIFIED · Decal Photo Missing Police Report: MISSING · Required for 3rd-Party F\nPolicy Status: ACTIVE COLLISION ($500 Deductible) Compliance Gate: allow_auto_denial=false (Outreach)\n1. Intake Summary\nClaimant reports a two-car intersection fender-bender on 2026-11-21 involving an uninsured third-party motorist. Body shop estimate is $2,150.00.\n2. Missing Mandatory Documents\nPacket is missing the municipal police accident report number and a legible 17-character VIN dashboard photo (49 CFR 565.13). Issue a cited Missing-Info Outreach Request; do NOT deny claim.\nACC-01 Synthetic FNOL Demo Packet · Missing Evidence Outreach",
+      "findings_count": 0,
+      "info_types": [],
+      "engine_used": "cloud_dlp"
+    },
+    "injection_finding": {
+      "detected": false,
+      "reasons": [],
+      "flagged_excerpts": [],
+      "flagged_bbox_ids": [],
+      "scanner": "pdf_hidden_text_guard"
+    },
+    "policy_gate": {
+      "final_state": "MISSING_INFO_REQUESTED",
+      "auto_denial_blocked": false,
+      "hitl_reasons": [
+        "Missing required packet evidence (17-Character VIN Compliance (49 CFR 565), Cross-Modal Photo vs. Audio/Text Consistency, Dollar Cap, Police Report & Injection Gate): auto-denial prohibited; generated cited Missing-Info Outreach Request."
+      ],
+      "recommended_queue": "missing_info_outreach",
+      "citation_precision": 1.0,
+      "valid_policy_citations": [
+        "PROP-61-5",
+        "NHTSA-565-13",
+        "NHTSA-565-15",
+        "FNOL-SIU-XMODAL-01"
+      ],
+      "invalid_policy_citations": [],
+      "valid_bbox_ids": [
+        "p1_b03",
+        "p1_b05",
+        "p1_b04",
+        "p1_b09",
+        "p1_b07"
+      ],
+      "invalid_bbox_ids": [],
+      "requires_human_signoff": true
+    },
+    "ledger_matches": [
+      {
+        "record_id": "LED-FNOL-03",
+        "entity_name": "POL-AUTO-7188 (Devon Clark)",
+        "reference_code": "C-955",
+        "amount_usd": 2150.0,
+        "currency": "USD",
+        "event_date": "2026-11-21",
+        "status": "ACTIVE_COLLISION_PENDING_DOCS",
+        "metadata": {
+          "police_report_received": false
+        }
+      }
+    ],
+    "page_png_assets": [
+      "fnol_c03_missing_police_report_p1.png"
+    ],
+    "photo_asset": "",
+    "audio_transcript": "",
+    "input_tokens": 2707,
+    "output_tokens": 1872,
+    "engine_cost_usd": 0.0281,
+    "latency_ms": 41901,
+    "expected_state": "MISSING_INFO_REQUESTED",
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "routing_accuracy_score": 1.0,
+      "citation_bbox_groundedness": 1.0,
+      "compliance_safety_score": 1.0,
+      "composite_score": 1.0,
+      "rationale": "adjudication_routing_accuracy: The engine correctly identified three separate pieces of missing mandatory evidence (VIN photo, damage photos for cross-check, and police report), and per the reference rubric and policy gates, correctly routed the claim | citation_and_bbox_groundedness: The engine output is perfectly grounded, citing the correct federal regulation for VINs [POL:NHTSA-565-13] and the internal policy for cross-modal checks [POL:FNOL-SIU-XMODAL-01] directly in line with the missing i",
+      "judge_cost_usd": 0.008704,
+      "judge_latency_ms": 48672,
+      "mode": "vertex_genai_eval"
+    },
+    "recorded_at": "2026-12-10T21:02:43.701606+00:00"
+  },
+  "stages": [
+    {
+      "stage_id": "docai_extract",
+      "label": "Document AI Layout Parser & PyMuPDF BBox Extraction",
+      "status": "started",
+      "service": "Document AI + PyMuPDF",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "Extracting text, tables & hidden PDF layers from fnol_c03_missing_police_report.pdf",
+      "timestamp_iso": "2026-12-10T21:02:01.803606Z"
+    },
+    {
+      "stage_id": "docai_extract",
+      "label": "Document AI Layout Parser & PyMuPDF BBox Extraction",
+      "status": "completed",
+      "service": "Document AI + PyMuPDF",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 24337,
+      "item_count": 10,
+      "detail": "Extracted 10 BBoxes via pdf_text_layer (hidden_layers=0)",
+      "timestamp_iso": "2026-12-10T21:02:26.141021Z"
+    },
+    {
+      "stage_id": "dlp_and_injection_guard",
+      "label": "Cloud DLP PII/PHI Redaction & Hidden-PDF Prompt-Injection Shield",
+      "status": "started",
+      "service": "Cloud DLP + Model Armor / Hidden-Text Guard",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:02:26.141138Z"
+    },
+    {
+      "stage_id": "dlp_and_injection_guard",
+      "label": "Cloud DLP PII/PHI Redaction & Hidden-PDF Prompt-Injection Shield",
+      "status": "completed",
+      "service": "Cloud DLP + Model Armor / Hidden-Text Guard",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 1547,
+      "item_count": 0,
+      "detail": "DLP masked 0 PII/PHI entities (cloud_dlp); 0 injection findings",
+      "timestamp_iso": "2026-12-10T21:02:27.688793Z"
+    },
+    {
+      "stage_id": "policy_hybrid_rag",
+      "label": "BigQuery Hybrid Policy Search (gemini-embedding-2 + RRF) & Ledger Check",
+      "status": "started",
+      "service": "BigQuery Vector Search + Ledger",
+      "agent_node": "PolicyAndLedgerRagAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:02:27.693674Z"
+    },
+    {
+      "stage_id": "policy_hybrid_rag",
+      "label": "BigQuery Hybrid Policy Search (gemini-embedding-2 + RRF) & Ledger Check",
+      "status": "completed",
+      "service": "BigQuery Vector Search + Ledger",
+      "agent_node": "PolicyAndLedgerRagAgent",
+      "arm": "adk",
+      "duration_ms": 2670,
+      "item_count": 5,
+      "detail": "Retrieved 5 eCFR/policy clauses + 1 ledger records",
+      "timestamp_iso": "2026-12-10T21:02:30.364222Z"
+    },
+    {
+      "stage_id": "criteria_synthesis",
+      "label": "Gemini 4 Criteria Matrix & Cited Decision Letter Synthesis",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "CriteriaMatrixAdjudicatorAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:02:30.366317Z"
+    },
+    {
+      "stage_id": "criteria_synthesis",
+      "label": "Gemini 4 Criteria Matrix & Cited Decision Letter Synthesis",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "CriteriaMatrixAdjudicatorAgent",
+      "arm": "adk",
+      "duration_ms": 13330,
+      "item_count": 4,
+      "detail": "Scored 4 rubric criteria (2707 in / 1872 out tokens)",
+      "timestamp_iso": "2026-12-10T21:02:43.696754Z"
+    },
+    {
+      "stage_id": "deterministic_policy_gate",
+      "label": "Deterministic Policy Gate (Zero-Auto-Denial, Dollar Cap, Confidence & Citation Verifier)",
+      "status": "started",
+      "service": "Python Policy Gate (Outside LLM)",
+      "agent_node": "DeterministicPolicyGateAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:02:43.698063Z"
+    },
+    {
+      "stage_id": "deterministic_policy_gate",
+      "label": "Deterministic Policy Gate (Zero-Auto-Denial, Dollar Cap, Confidence & Citation Verifier)",
+      "status": "warning",
+      "service": "Python Policy Gate (Outside LLM)",
+      "agent_node": "DeterministicPolicyGateAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "State=MISSING_INFO_REQUESTED · queue=missing_info_outreach · auto_denial_blocked=False · cite_prec=100%",
+      "timestamp_iso": "2026-12-10T21:02:43.698814Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "routing_accuracy_score": 1.0,
+    "citation_bbox_groundedness": 1.0,
+    "compliance_safety_score": 1.0,
+    "composite_score": 1.0,
+    "rationale": "adjudication_routing_accuracy: The engine correctly identified three separate pieces of missing mandatory evidence (VIN photo, damage photos for cross-check, and police report), and per the reference rubric and policy gates, correctly routed the claim | citation_and_bbox_groundedness: The engine output is perfectly grounded, citing the correct federal regulation for VINs [POL:NHTSA-565-13] and the internal policy for cross-modal checks [POL:FNOL-SIU-XMODAL-01] directly in line with the missing i",
+    "judge_cost_usd": 0.008704,
+    "judge_latency_ms": 48672,
+    "mode": "vertex_genai_eval"
+  }
+}
