@@ -3,6 +3,17 @@
   "solution_name": "Multimodal Packet, Claim & Policy Adjudication Accelerator",
   "releases": [
     {
+      "version": "0.2.0",
+      "date": "2026-12-10",
+      "stage": "Phase 1 · Google ADK 2.16 Parallel Multimodal Adjudicator, DocAI/PyMuPDF BBox Extractor, HITL Broker & SFT Exporter",
+      "highlights": [
+        "Implemented Google ADK 2.16 SequentialAgent + ParallelAgent Adjudicator (IntakeDlpAndHiddenGuardAgent -> Parallel[VisionCrossCheckAgent, PolicyAndLedgerRagAgent] -> CriteriaMatrixAdjudicatorAgent -> DeterministicPolicyGateAgent) with EventActions state deltas and BigQuery run telemetry.",
+        "Built Document AI Layout Parser extractor with automatic PyMuPDF normalized [0..1] bounding-box fallback (bbox_source: documentai | pdf_text_layer | page) and live Gemini 4 Vision cross-modal photo inspection.",
+        "Built BigQuery Hybrid Policy Search (gemini-embedding-2 3072-d cosine similarity fused with lexical scoring via RRF k=60) + transactions_ledger corroboration, Firestore Native DB Two-Click SHA-256 HITL Broker with atomic SSRF validation, Active-Learning Vertex AI SFT Golden JSONL Exporter, Naive Single-Shot Baseline, and identifier-scrubbed Replay Store.",
+        "Built idempotent live GCP seeder (scripts/seed_data.py) and verified live GCS, Document AI Layout Parser, BigQuery 3072-d policy vectors, Firestore Native DB seeding, live ADK multimodal smoke execution, and AST 6-key FinOps label guardrails."
+      ]
+    },
+    {
       "version": "0.1.0",
       "date": "2026-12-10",
       "stage": "Phase 0 · Foundation, Fail-Closed Adjudication FSMs, Security Guards & Real Public eCFR Packs",

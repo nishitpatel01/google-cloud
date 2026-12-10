@@ -2,7 +2,7 @@
 
 **Automate high-stakes multimodal packet review, cross-modal contradiction detection, and Active-Learning Vertex AI SFT distillation on Google Cloud using Google ADK `2.16`, Vertex AI Gemini 4 (`global`), Document AI Layout Parser *(with PyMuPDF BBox fallback)*, BigQuery Hybrid Search (`gemini-embedding-2`), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: Phase 0 Foundation (v0.1.0)](https://img.shields.io/badge/status-Phase%200%20Foundation%20(v0.1.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20Document%20AI%20%C2%B7%20BigQuery%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Phase 1 Engines (v0.2.0)](https://img.shields.io/badge/status-Phase%201%20Engines%20(v0.2.0)-4285F4.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20Document%20AI%20%C2%B7%20BigQuery%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -100,9 +100,10 @@ All regulatory clauses are fetched live from the US Government eCFR API (`ecfr.g
 solutions/packet-adjudicator/
 ├── backend/
 │   ├── app/
-│   │   ├── core/                # Domain FSMs, deterministic policy gate, hidden-PDF guard, DLP, SSRF, pricing, config
+│   │   ├── core/                # Domain FSMs, deterministic policy gate, hidden-PDF guard, DLP, SSRF, GCP client pool, SSE emitter
+│   │   ├── engines/             # ADK 2.16 Parallel+Sequential adjudicator, DocAI/PyMuPDF BBox, Gemini 4 Vision, BQ Hybrid RRF, HITL broker, SFT exporter, Replay
 │   │   └── packs/               # Declarative PackRegistry with SHA-256 MANIFEST verification
-│   ├── tests/                   # Unit, FSM invariant, hidden-PDF injection, security & pack tests
+│   ├── tests/                   # Foundation, engine, hidden-PDF injection, SSRF atomicity, SFT flywheel & AST FinOps guardrail tests
 │   └── requirements.txt
 ├── data/
 │   └── releases.json            # In-app release changelog
@@ -110,7 +111,8 @@ solutions/packet-adjudicator/
 │   └── sql/bigquery_schema.sql  # BigQuery DDL (policy_chunks, ledger, runs, golden_corrections, sft_jobs)
 ├── packs/                       # 4 verified real-public eCFR industry packs + 16 PDFs + PNGs + photos
 ├── scripts/
-│   └── fetch_public_datasets.py # Reproducible live US Gov eCFR fetcher & deterministic PDF/PNG generator
+│   ├── fetch_public_datasets.py # Reproducible live US Gov eCFR fetcher & deterministic PDF/PNG generator
+│   └── seed_data.py             # Idempotent GCP seeder (GCS, DocAI Layout Parser, BQ 3072-d vectors, Firestore Native DB)
 ├── .env.example                 # Template configuration (never commit .env)
 └── NOTICE                       # Public-domain regulatory & open-source attributions
 ```
@@ -126,16 +128,19 @@ solutions/packet-adjudicator/
 
 ---
 
-## Local Verification (Phase 0)
+## Local Verification & Live GCP Seeding
 
 ```bash
 cd solutions/packet-adjudicator
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r backend/requirements.txt
 
-# Refresh all 4 real-public eCFR packs + 16 multimodal PDF/PNG packets
+# 1. Refresh all 4 real-public eCFR packs + 16 multimodal PDF/PNG packets
 .venv/bin/python scripts/fetch_public_datasets.py
 
-# Run foundation, FSM, hidden-PDF injection & security test suite
+# 2. Run foundation, engine, hidden-PDF injection, SFT flywheel & AST FinOps tests
 PYTHONPATH=backend .venv/bin/pytest -v backend/tests/
+
+# 3. Seed GCS, Document AI Layout Parser, BigQuery 3072-d policy vectors & Firestore Native DB
+GCP_PROJECT_ID=your-gcp-project .venv/bin/python scripts/seed_data.py
 ```
