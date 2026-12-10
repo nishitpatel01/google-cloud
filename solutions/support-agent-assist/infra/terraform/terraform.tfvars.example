@@ -1,0 +1,8 @@
+project_id              = "your-gcp-project-id"
+region                  = "us-central1"
+bq_location             = "US"
+env                     = "demo"
+image_uri               = "us-central1-docker.pkg.dev/your-gcp-project-id/acc03-support-agent-assist/support-agent-assist:v0.6.0"
+enable_enterprise_scale = false
+deploy_replay_service   = true
+model_armor_template_id = "acc03-support-agent-assist-guardrail"

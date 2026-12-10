@@ -3,6 +3,17 @@
   "solution_name": "Omnichannel Support Deflection, Live Agent Assist & SOP Mastery Coach",
   "releases": [
     {
+      "version": "0.6.0",
+      "date": "2026-12-10",
+      "stage": "Phase 5 · Production Ready: Multi-Stage Container, Terraform Tier-1/Tier-2 IaC & Dual Cloud Run Deploy",
+      "highlights": [
+        "Packaged multi-stage non-root (UID 10001) Dockerfile compiling React 19 SPA and installing pinned backend/requirements.lock with /api/v1/health container healthcheck.",
+        "Added modular Tier-1 Serverless / Tier-2 Enterprise Terraform IaC (infra/terraform/) provisioning least-privilege runtime SA, role-less Replay SA, Artifact Registry, hardened GCS bucket, BigQuery dataset, named Firestore Native DB, and dual Cloud Run services with 6-key FinOps labels.",
+        "Added idempotent operational scripts (scripts/deploy.sh, scripts/provision_model_armor.py, scripts/inventory_resources.sh, scripts/teardown.sh) with automatic Cloud IAP fallback when org policies restrict public access.",
+        "Verified live Cloud Build container build, Model Armor template provisioning, dual Cloud Run deployment (Live + Replay), Cloud Asset Inventory audit, and 4 high-resolution UI walkthrough screenshots."
+      ]
+    },
+    {
       "version": "0.5.0",
       "date": "2026-12-09",
       "stage": "Phase 4 · 30 Live Gemini 4 Hydrogen Benchmarks & Zero-Credential Replay Fixtures",

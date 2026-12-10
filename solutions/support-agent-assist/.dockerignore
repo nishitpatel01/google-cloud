@@ -1,0 +1,17 @@
+.git/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+!.env.example
+deploy/cloudrun.env
+frontend/node_modules/
+frontend/dist/
+frontend/package-lock.json
+docs/
+infra/terraform/.terraform/
+*.tfstate*
+*.log
