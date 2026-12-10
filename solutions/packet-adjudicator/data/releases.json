@@ -3,6 +3,17 @@
   "solution_name": "Multimodal Packet, Claim & Policy Adjudication Accelerator",
   "releases": [
     {
+      "version": "0.3.0",
+      "date": "2026-12-10",
+      "stage": "Phase 2 · FastAPI HTTP/SSE Runtime, Security Guards, BYO Packet/Policy Ingestor & Independent Judges",
+      "highlights": [
+        "Implemented 23 FastAPI HTTP & Server-Sent Events (SSE) endpoints covering /adjudicate/stream, /compare/stream, two-click SHA-256 /hitl/* sign-off, Active-Learning /sft/* Golden JSONL export & tuning launch, /ingest/* BYO policy & PDF uploads, /benchmarks/summary, and /tco/estimate.",
+        "Added SecurityMiddleware enforcing strict style-src 'self' CSP headers, sliding-window rate limiting (429), fail-closed ES256 Cloud IAP JWT verification (401), and Google Cloud Model Armor REST v1 (:sanitizeUserPrompt) screening (403).",
+        "Built BYO Policy & Multimodal Packet PDF Ingestor with path-traversal/extension/size validation (400/413), sandboxed PyMuPDF page PNG rendering, Cloud DLP PII/PHI redaction preview, hidden white-text injection detection, and live BigQuery gemini-embedding-2 indexing.",
+        "Implemented independent evaluation judges (Vertex AI GenAI Evaluation :evaluateInstances with 90s timeout & backoff, Anthropic Claude Opus 5.5, and cross-model Gemini 4/2.5) enforcing judge_model != synthesis_model with split Engine $ vs. Judge $ leaderboard accounting."
+      ]
+    },
+    {
       "version": "0.2.0",
       "date": "2026-12-10",
       "stage": "Phase 1 · Google ADK 2.16 Parallel Multimodal Adjudicator, DocAI/PyMuPDF BBox Extractor, HITL Broker & SFT Exporter",
