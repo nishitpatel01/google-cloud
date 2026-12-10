@@ -2,7 +2,7 @@
 
 **Automate high-stakes multimodal packet review, cross-modal contradiction detection, and Active-Learning Vertex AI SFT distillation on Google Cloud using Google ADK `2.16`, Vertex AI Gemini 4 (`global`), Document AI Layout Parser *(with PyMuPDF BBox fallback)*, BigQuery Hybrid Search (`gemini-embedding-2`), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: Phase 1 Engines (v0.2.0)](https://img.shields.io/badge/status-Phase%201%20Engines%20(v0.2.0)-4285F4.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20Document%20AI%20%C2%B7%20BigQuery%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Phase 2 API & Eval (v0.3.0)](https://img.shields.io/badge/status-Phase%202%20API%20%26%20Eval%20(v0.3.0)-4285F4.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20Document%20AI%20%C2%B7%20BigQuery%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -100,10 +100,14 @@ All regulatory clauses are fetched live from the US Government eCFR API (`ecfr.g
 solutions/packet-adjudicator/
 ├── backend/
 │   ├── app/
-│   │   ├── core/                # Domain FSMs, deterministic policy gate, hidden-PDF guard, DLP, SSRF, GCP client pool, SSE emitter
+│   │   ├── api/                 # 23 FastAPI HTTP & SSE endpoints (/adjudicate/stream, /compare/stream, /hitl/*, /sft/*, /ingest/*, /benchmarks/summary, /tco/estimate)
+│   │   ├── core/                # Domain FSMs, deterministic policy gate, hidden-PDF guard, DLP, SSRF, CSP/IAP/Model Armor SecurityMiddleware, GCP client pool, SSE emitter
 │   │   ├── engines/             # ADK 2.16 Parallel+Sequential adjudicator, DocAI/PyMuPDF BBox, Gemini 4 Vision, BQ Hybrid RRF, HITL broker, SFT exporter, Replay
-│   │   └── packs/               # Declarative PackRegistry with SHA-256 MANIFEST verification
-│   ├── tests/                   # Foundation, engine, hidden-PDF injection, SSRF atomicity, SFT flywheel & AST FinOps guardrail tests
+│   │   ├── evaluation/          # Independent judges (Vertex AI GenAI Eval :evaluateInstances, Claude Opus 5.5, Gemini 4; judge != synthesis) & leaderboard
+│   │   ├── ingestion/           # Sandboxed BYO policy & multimodal PDF packet ingestor with Cloud DLP preview & hidden-PDF scan
+│   │   ├── packs/               # Declarative PackRegistry with SHA-256 MANIFEST verification
+│   │   └── main.py              # FastAPI app factory with CORS, SecurityMiddleware & SPA static serving
+│   ├── tests/                   # Foundation, engine, API/SSE, security (CSP/IAP/429/SSRF/DLP/traversal), SFT flywheel & AST FinOps guardrail tests
 │   └── requirements.txt
 ├── data/
 │   └── releases.json            # In-app release changelog

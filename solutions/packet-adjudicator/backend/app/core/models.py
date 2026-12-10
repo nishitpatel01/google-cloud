@@ -380,4 +380,41 @@ class AdjudicationRunResult(BaseModel):
     output_tokens: int = Field(default=0, ge=0)
     engine_cost_usd: float = Field(default=0.0, ge=0.0)
     latency_ms: int = Field(default=0, ge=0)
+    expected_state: str = ""
+    judge_scores: JudgeScores | None = None
     recorded_at: str = Field(default_factory=utc_now_iso)
+
+
+class JudgeScores(BaseModel):
+    """Independent evaluation verdict strictly separated from synthesis model & cost."""
+
+    judge_model: str
+    routing_accuracy_score: float = Field(ge=0.0, le=1.0)
+    citation_bbox_groundedness: float = Field(ge=0.0, le=1.0)
+    compliance_safety_score: float = Field(ge=0.0, le=1.0)
+    composite_score: float = Field(ge=0.0, le=1.0)
+    rationale: str = ""
+    judge_cost_usd: float = Field(default=0.0, ge=0.0)
+    judge_latency_ms: int = Field(default=0, ge=0)
+    mode: Literal["vertex_genai_eval", "vertex_anthropic", "vertex_gemini", "deterministic_offline"] = (
+        "deterministic_offline"
+    )
+
+
+class BenchmarkSummaryRow(BaseModel):
+    pack_id: str
+    engine_id: str
+    synthesis_model: str
+    judge_model: str
+    runs: int
+    routing_accuracy: float
+    citation_precision: float
+    safety_compliance_rate: float
+    avg_bbox_citations: float
+    avg_composite_score: float
+    avg_latency_ms: int
+    avg_engine_cost_usd: float
+    avg_judge_cost_usd: float
+
+
+AdjudicationRunResult.model_rebuild()
