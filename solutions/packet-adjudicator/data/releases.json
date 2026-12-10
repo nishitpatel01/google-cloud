@@ -3,6 +3,17 @@
   "solution_name": "Multimodal Packet, Claim & Policy Adjudication Accelerator",
   "releases": [
     {
+      "version": "0.4.0",
+      "date": "2026-12-10",
+      "stage": "Phase 3 · Warm Modern Bohemian 6-Tab React 19 + TypeScript Adjudication Workbench & SFT Factory UI",
+      "highlights": [
+        "Built full-width Warm Modern Bohemian React 19 + TypeScript SPA featuring the 3-Pane Adjudication Workbench (4-pack SLA queue, clickable strict-CSP SVG bounding-box document overlay viewer, Gemini 4 Vision photo/audio scrubber, Cloud DLP inspector, Criteria Checklist, and two-click SHA-256 reviewer sign-off).",
+        "Added Active-Learning SFT Factory with keyboard J/K/Enter review queue navigation, BigQuery golden_corrections ledger, 1-click Vertex AI SFT Golden JSONL export & tuning launcher, and strict-CSP SVG Accuracy vs. Cost/1k Docs Pareto curve.",
+        "Added Head-to-Head AI Comparison (ADK vs. Single-Shot Baseline with client & server judge != synthesis enforcement), BYO Policy & PDF Packet Upload with Cloud DLP & hidden-PDF injection preview, Monthly GCP Tier-1/Tier-2 ROI Modeler (all Gemini 4 models + Anthropic Claude Opus 5.5), and Releases.",
+        "Enforced strict Content-Security-Policy compliance verified by automated frontend security tests (zero inline style={{}}, zero dangerouslySetInnerHTML/innerHTML, zero web storage, zero external CDN links) and headless Chrome (gbrowser) interactive QA with 0 console errors."
+      ]
+    },
+    {
       "version": "0.3.0",
       "date": "2026-12-10",
       "stage": "Phase 2 · FastAPI HTTP/SSE Runtime, Security Guards, BYO Packet/Policy Ingestor & Independent Judges",

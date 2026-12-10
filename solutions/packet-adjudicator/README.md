@@ -2,7 +2,7 @@
 
 **Automate high-stakes multimodal packet review, cross-modal contradiction detection, and Active-Learning Vertex AI SFT distillation on Google Cloud using Google ADK `2.16`, Vertex AI Gemini 4 (`global`), Document AI Layout Parser *(with PyMuPDF BBox fallback)*, BigQuery Hybrid Search (`gemini-embedding-2`), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: Phase 2 API & Eval (v0.3.0)](https://img.shields.io/badge/status-Phase%202%20API%20%26%20Eval%20(v0.3.0)-4285F4.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20Document%20AI%20%C2%B7%20BigQuery%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Phase 3 UI Workbench (v0.4.0)](https://img.shields.io/badge/status-Phase%203%20UI%20Workbench%20(v0.4.0)-4285F4.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20Document%20AI%20%C2%B7%20BigQuery%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -111,6 +111,13 @@ solutions/packet-adjudicator/
 │   └── requirements.txt
 ├── data/
 │   └── releases.json            # In-app release changelog
+├── frontend/
+│   ├── src/
+│   │   ├── components/          # 6 tabs (Workbench, SFT Factory, Compare, BYO Ingest, ROI & Benchmarks, Releases) + strict-CSP SVG BBox & Pareto charts
+│   │   ├── App.tsx              # Warm Modern Bohemian full-width shell (Light/Dark/System, persistent tabs)
+│   │   ├── api.ts               # Typed REST & SSE stream client
+│   │   └── styles.css           # Strict style-src 'self' stylesheet
+│   └── tests/frontend.test.ts   # Automated strict-CSP, zero web-storage & security invariant suite
 ├── infra/
 │   └── sql/bigquery_schema.sql  # BigQuery DDL (policy_chunks, ledger, runs, golden_corrections, sft_jobs)
 ├── packs/                       # 4 verified real-public eCFR industry packs + 16 PDFs + PNGs + photos
