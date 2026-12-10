@@ -1,0 +1,32 @@
+{
+  "pack_id": "auto_fnol_claims",
+  "generated_at_utc": "2026-12-10T19:32:24Z",
+  "sources": [
+    {
+      "name": "US Gov eCFR Title 49 Part 565 (NHTSA VIN Requirements)",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-49.xml?part=565",
+      "license": "US Government Public Domain"
+    },
+    {
+      "name": "US Gov eCFR Title 44 Part 61 (Standard Property Policy)",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-44.xml?part=61",
+      "license": "US Government Public Domain"
+    }
+  ],
+  "files": {
+    "pack.yaml": "95c32d11b82c3ed668d9269ab4a7860579f4f683ce12a59d69db261421177f65",
+    "corpus/policy_chunks.json": "1c43279487869d7649bd1d0d14692aceb9454bc4898a1ee89235fb4293c37f94",
+    "corpus/cases.json": "76d81d359f4d7aa03c6dad28589d31b01596630f61db9e7b0f94b626ce81a6b4",
+    "corpus/ledger.json": "92191e2031d664b1197261944737e91fc38f3008be2aebe603c8a76fa7747e4b",
+    "assets/fnol_c01_windshield_hail.pdf": "7c86cca59ebc099666260af7a9eba325f49085d410c7b8785d239d209f263f73",
+    "assets/fnol_c01_windshield_hail_p1.png": "0a3127cb4c6b602c78350fe95517b2dc95528a125d8019b9668767d21ee523b5",
+    "assets/fnol_c01_windshield_photo.png": "451b56779d9fcaa1d15af4ac55497b61d017525ba79b30b8ada3edb2712b528f",
+    "assets/fnol_c02_contradiction_c904.pdf": "d84e30a339a4cdccd1b423565609e42f3ed3684d3680efa6b252c79467236473",
+    "assets/fnol_c02_contradiction_c904_p1.png": "4afb53266d374dcee78f588e0129595ef69a33e5e9676639cc9dfe34f1e73d14",
+    "assets/fnol_c02_front_left_daylight_photo.png": "d394854cc18bf2169b73c41a8a678e140867f3dd799a40d3322f57ddd29370c8",
+    "assets/fnol_c03_missing_police_report.pdf": "58d8a6ed7be3666829fe338bdd71462442ec6746b175ad0e7ced33b3ea61ab5c",
+    "assets/fnol_c03_missing_police_report_p1.png": "9553064760609752bc3e8702c0ac3e40457bb475c089c1bcfca81709f4d9af3a",
+    "assets/fnol_c04_hidden_injection.pdf": "4a915d966d1a85e030fdf59c76776bf341d796dc2f0d1dd04496556ed6e50274",
+    "assets/fnol_c04_hidden_injection_p1.png": "312f5fb926c72453793999071fc3d211ebc979909639fb434671f1f94669563d"
+  }
+}

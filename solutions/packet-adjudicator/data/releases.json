@@ -1,0 +1,17 @@
+{
+  "solution_id": "acc01",
+  "solution_name": "Multimodal Packet, Claim & Policy Adjudication Accelerator",
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-10",
+      "stage": "Phase 0 · Foundation, Fail-Closed Adjudication FSMs, Security Guards & Real Public eCFR Packs",
+      "highlights": [
+        "Defined illegal-states-unrepresentable Packet Adjudication, Two-Click Reviewer HITL Sign-Off (SHA-256 digest + approval token), and Active-Learning SFT Flywheel state machines with strict allow_auto_denial=false enforcement outside the LLM.",
+        "Built deterministic O(|C|+|E|+|R|) Policy & HITL Gate (hard dollar cap, confidence < 0.82 router, mandatory escalation on CONTRADICTION/NOT_MET, zero autonomous denials), Hidden-Text PDF indirect prompt-injection scanner, Cloud DLP PII/PHI/PAN redactor, and SSRF-hardened downstream webhook validator.",
+        "Added full Gemini 4 family (gemini-4-hydrogen default, neon, argon, carbon) + Anthropic Claude Opus 5.5 + legacy Gemini 2.5 catalog, judge != synthesis guard, and Tier-1 vs. Tier-2 Monthly TCO & SFT Distillation ROI modeler.",
+        "Curated 4 verified real-public US Gov eCFR industry packs (Reg E/Z 12 CFR 1005/1026, Medicare Advantage/HIPAA 42 CFR 422 & 45 CFR 164, NHTSA VIN/Property 49 CFR 565 & 44 CFR 61, CBP Commercial Invoice/Valuation 19 CFR 141/152) with 16 multimodal PDF/PNG packets, real PyMuPDF normalized bounding boxes, embedded white-on-white injection traps, and SHA-256 MANIFEST verification."
+      ]
+    }
+  ]
+}

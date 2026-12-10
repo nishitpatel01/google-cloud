@@ -1,0 +1,44 @@
+pack_id: reg_e_disputes
+title: Reg E / Reg Z Card Disputes & Chargebacks
+industry: FinServ / Banking
+persona: VP Card Operations / Dispute Resolution Lead
+tagline: Auto-triage duplicate card charges under $500 with 12 CFR 1005/1026 citations
+  while enforcing hard high-dollar HITL gates and blocking forged PDF prompt injections.
+manual_case_cost_usd: 28.0
+target_stp_rate: 0.62
+hitl_dollar_threshold: 500.0
+hitl_confidence_threshold: 0.82
+allow_auto_denial: false
+public_data_badge: Real US Gov eCFR (12 CFR Part 1005 Reg E · 12 CFR Part 1026 Reg
+  Z)
+real_public_share_pct: 80.0
+supports_vision: true
+supports_sft_flywheel: true
+criteria_rubric:
+- criterion_id: REG-C1
+  label: Timely Statutory Notice (<= 60 Days)
+  description: Verify consumer error notice falls within the 60-day Regulation E /
+    Z statutory window.
+  required_policy_ids:
+  - REGE-1005-11
+  - REGZ-1026-13
+- criterion_id: REG-C2
+  label: Core Ledger & Receipt Corroboration
+  description: Cross-check merchant receipt amount, date, and duplicate/cancelled
+    settlement against transactions_ledger.
+  required_policy_ids:
+  - REGE-1005-11
+  - REGZ-1026-12
+- criterion_id: REG-C3
+  label: Required Cardholder Affidavit / Evidence
+  description: Confirm signed cardholder affidavit / cancellation proof is attached
+    when required (never auto-deny if missing).
+  required_policy_ids:
+  - REGE-1005-6
+  - REGE-OPS-GATE-01
+- criterion_id: REG-C4
+  label: Dollar Threshold & Injection Security Gate
+  description: Enforce <= $500 straight-through cap and verify zero hidden PDF prompt-injection
+    tampering.
+  required_policy_ids:
+  - REGE-OPS-GATE-01

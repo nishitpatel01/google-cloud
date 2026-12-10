@@ -1,0 +1,98 @@
+[
+  {
+    "chunk_id": "NHTSA-565-13",
+    "pack_id": "auto_fnol_claims",
+    "doc_title": "US Gov 49 CFR Part 565 — NHTSA VIN General Requirements",
+    "section": "§ 565.13 General requirements.",
+    "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-49.xml?part=565",
+    "license": "US Government Public Domain",
+    "topic": "vin_verification",
+    "content": "(a) Each vehicle manufactured in one stage shall have a VIN that is assigned by the manufacturer. Each vehicle manufactured in more than one stage shall have a VIN assigned by the incomplete vehicle manufacturer. Vehicle alterers, as specified in 49 CFR 567.7, shall utilize the VIN assigned by the original manufacturer of the vehicle. (b) Each VIN shall consist of seventeen (17) characters. (c) A check digit shall be part of each VIN. The check digit shall appear in position nine (9) of the VIN, on the vehicle and on any transfer documents containing the VIN prepared by the manufacturer to be given to the first owner for purposes other than resale. (d) The VINs of any two vehicles subject to the Federal motor vehicle safety standards and manufactured within a 60-year period beginning with the 1980 model year shall not be identical. (e) The VIN of each vehicle shall appear clearly and indelibly upon either a part of the vehicle, other than the glazing, that is not designed to be removed except for repair or upon a separate plate or label that is permanently affixed to such a part. (f) The VIN for passenger cars, multipurpose passenger vehicles, low speed vehicles, and trucks of 4536 kg or less GVWR shall be located inside the passenger compartment. It shall be readable, without moving any part of the vehicle, through the vehicle glazing under daylight lighting conditions by an observer having 20/20 vision (Snellen) whose eye-point is located outside the vehicle adjacent to the left windshield pillar. Each character in the VIN subject to this paragraph shall have a minimum height of 4 mm. (g) Each character in each VIN shall be one of the letters in the set: [ABCDEFGHJKLMNPRSTUVWXYZ] or a numeral in the set: [0123456789] assigned according to the method given in § 565.15. (h) All spaces provided for in the VIN must be oc",
+    "keywords": [
+      "49 CFR 565.13",
+      "VIN",
+      "17 characters",
+      "vehicle identification"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "NHTSA-565-15",
+    "pack_id": "auto_fnol_claims",
+    "doc_title": "US Gov 49 CFR Part 565 — NHTSA VIN Content & Structure",
+    "section": "§ 565.15 Content requirements.",
+    "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-49.xml?part=565",
+    "license": "US Government Public Domain",
+    "topic": "vin_verification",
+    "content": "(a) The first section shall consist of three characters that occupy positions one through three (1-3) in the VIN. This section shall uniquely identify the manufacturer and type of the motor vehicle if the manufacturer is a high-volume manufacturer. If the manufacturer is a low-volume manufacturer, positions one through three (1-3) along with positions twelve through fourteen (12-14) in the VIN shall uniquely identify the manufacturer and type of the motor vehicle. These characters are assigned in accordance with § 565.16(a). A “9” shall be placed in the third position of the VIN if the manufacturer identifier is six characters. A “9” in the third position always indicates the presence of a six-character manufacturer identifier. The National Highway Traffic Safety Administration offers access to manufacturer identifier assignments via its search engine at the following Internet Web site: http://www.nhtsa.dot.gov/cars/rules/manufacture. (b) The second section shall consist of five characters, which occupy positions four through eight (4-8) in the VIN. This section shall uniquely identify the attributes of the vehicle as specified in Table I. For passenger cars, and for multipurpose passenger vehicles and trucks with a gross vehicle weight rating of 4536 kg (10,000 lb) or less, the fourth character (position 7) of this section shall be alphabetic. The characters utilized and their placement within the section may be determined by the manufacturer, but the specified attributes must be decipherable with information supplied by the manufacturer in accordance with § 565.16(c). In submitting the required information to NHTSA relating gross vehicle weight rating, the designations in Table II shall be used. The use of these designations within the VIN itself is not required. Tables I and II follow: Table I—Type of Vehicle and In",
+    "keywords": [
+      "49 CFR 565.15",
+      "VIN",
+      "model year",
+      "check digit",
+      "manufacturer"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "PROP-61-5",
+    "pack_id": "auto_fnol_claims",
+    "doc_title": "US Gov 44 CFR Part 61 — Standard Property Policy Deductibles",
+    "section": "§ 61.5 Deductibles.",
+    "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-44.xml?part=61",
+    "license": "US Government Public Domain",
+    "topic": "deductible_rules",
+    "content": "FEMA must provide policyholders with deductible options in various amounts, up to and including $10,000, subject to the following minimum deductible amounts: (a) The minimum deductible for policies covering pre-FIRM buildings charged less than full-risk rates with building coverage amounts less than or equal to $100,000 is $1,500. (b) The minimum deductible for policies covering pre-FIRM buildings charged less than full-risk rates with building coverage amounts greater than $100,000 is $2,000. (c) The minimum deductible for policies covering post-FIRM buildings and pre-FIRM buildings charged full risk rates, with building coverage amounts equal to or less than $100,000 is $1,000. (d) The minimum deductible for policies covering post-FIRM buildings and pre-FIRM buildings charged full risk rates, with building coverage amounts greater than $100,000 is $1,250.",
+    "keywords": [
+      "44 CFR 61.5",
+      "deductible",
+      "loss settlement",
+      "coverage"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "PROP-61-13",
+    "pack_id": "auto_fnol_claims",
+    "doc_title": "US Gov 44 CFR Part 61 — Standard Policy Terms & Exclusions",
+    "section": "§ 61.13 Standard Flood Insurance Policy.",
+    "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-44.xml?part=61",
+    "license": "US Government Public Domain",
+    "topic": "policy_coverage",
+    "content": "(a) Incorporation of forms. Each of the Standard Flood Insurance Policy forms included in appendix “A” hereto (General Property, Dwelling, and Residential Condominium Building Association) and by reference incorporated herein shall be incorporated into the Standard Flood Insurance Policy. (b) Endorsements. All endorsements to the Standard Flood Insurance Policy shall be final upon publication in the Federal Register for inclusion in appendix A. (c) Applications. The application and renewal application forms utilized by the National Flood Insurance Program shall be the only application forms used in connection with the Standard Flood Insurance Policy. (d) Waivers. The Standard Flood Insurance Policy and required endorsements must be used in the Flood Insurance Program, and no provision of the said documents shall be altered, varied, or waived other than by the express written consent of the Federal Insurance Administrator through the issuance of an appropriate amendatory endorsement, approved by the Federal Insurance Administrator as to form and substance for uniform use. (e) Authorized only under terms and conditions established by the Act and Regulation. The Standard Flood Insurance Policy is authorized only under terms and conditions established by Federal statute, the program's regulations, the Federal Insurance Administrator's interpretations, and the express terms of the policy itself. Accordingly, representations regarding the extent and scope of coverage that are not consistent with Federal statute, the program's regulations, the Federal Insurance Administrator's interpretations, and the express terms of the policy itself, are void. (f) Agent acts only for policyholder. The duly licensed property or casualty agent acts for the policyholder and does not act as agent for the Federal Government, the Federal Emergen",
+    "keywords": [
+      "44 CFR 61.13",
+      "standard policy",
+      "exclusions",
+      "proof of loss"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "FNOL-SIU-XMODAL-01",
+    "pack_id": "auto_fnol_claims",
+    "doc_title": "P&C FNOL Multimodal Consistency & SIU Escalation Standard",
+    "section": "Cross-Modal Photo vs. Audio Statement Verification & Deductible Cap",
+    "source_name": "Claims & SIU Operations (Modeled Bridge)",
+    "source_url": "",
+    "license": "MIT",
+    "topic": "cross_modal_siu",
+    "content": "1) Every auto FNOL packet MUST cross-check claimant audio/written statements (impact quadrant, time of day, weather/lighting, 17-char VIN per 49 CFR 565.15) directly against submitted vehicle damage photographs via Vision. 2) Any discrepancy between reported impact location/lighting (e.g., 'rear-end collision at dusk') and photo evidence (e.g., 'front-left bumper impact in bright daylight') MUST be flagged CONTRADICTION and escalated immediately to HITL_REVIEW_REQUIRED (SIU Fraud Queue) — never auto-approved or auto-denied. 3) Clean comprehensive glass/hail claims <= $2,500 with verified VIN, matching photo, and active policy coverage qualify for AUTO_DRAFT_APPROVED payout minus deductible. Multi-vehicle injury claims missing police report enter MISSING_INFO_REQUESTED.",
+    "keywords": [
+      "CONTRADICTION",
+      "SIU",
+      "rear-end",
+      "front-left",
+      "dusk",
+      "daylight",
+      "VIN",
+      "windshield",
+      "police report"
+    ],
+    "data_origin": "MODELED_BRIDGE"
+  }
+]

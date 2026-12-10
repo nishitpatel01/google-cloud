@@ -1,0 +1,44 @@
+pack_id: healthcare_prior_auth
+title: Healthcare Prior Authorization (CMS 42 CFR 422)
+industry: Healthcare Payers & Providers
+persona: Utilization Review Nurse / Medical Director
+tagline: Extract clinical packet criteria with clickable PDF bounding boxes, redact
+  PHI via Cloud DLP, and enforce strict zero-auto-denial compliance (allow_auto_denial=false).
+manual_case_cost_usd: 36.0
+target_stp_rate: 0.54
+hitl_dollar_threshold: 5000.0
+hitl_confidence_threshold: 0.82
+allow_auto_denial: false
+public_data_badge: Real US Gov eCFR (42 CFR Part 422 Medicare Advantage · 45 CFR Part
+  164 HIPAA)
+real_public_share_pct: 83.3
+supports_vision: true
+supports_sft_flywheel: true
+criteria_rubric:
+- criterion_id: PA-C1
+  label: Qualifying ICD-10 & Neurological Exam
+  description: Confirm qualifying radiculopathy diagnosis (e.g., M54.16) and documented
+    neurological exam findings.
+  required_policy_ids:
+  - CMS-422-101
+  - PA-LUMBAR-MRI-01
+- criterion_id: PA-C2
+  label: '>= 6 Weeks Conservative Physical Therapy'
+  description: Verify >= 6 weeks of documented physical therapy (or urgent neurological
+    red flags).
+  required_policy_ids:
+  - CMS-422-138
+  - PA-LUMBAR-MRI-01
+- criterion_id: PA-C3
+  label: Pharmacologic Trial (NSAIDs / Analgesics)
+  description: Confirm documented NSAID/analgesic trial or clinical contraindication.
+  required_policy_ids:
+  - PA-LUMBAR-MRI-01
+- criterion_id: PA-C4
+  label: HIPAA Minimum-Necessary & Zero-Auto-Denial Gate
+  description: Verify PHI redaction (45 CFR 164.502) and enforce Medical Director
+    HITL review on any adverse finding (42 CFR 422.566).
+  required_policy_ids:
+  - HIPAA-164-502
+  - CMS-422-566
+  - CMS-422-568

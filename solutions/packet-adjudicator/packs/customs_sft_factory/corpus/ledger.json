@@ -1,0 +1,63 @@
+[
+  {
+    "record_id": "LED-CUS-01",
+    "pack_id": "customs_sft_factory",
+    "case_id": "cus_c01",
+    "entity_name": "Summit Enterprise Supply Corp.",
+    "reference_code": "CBP-4012",
+    "amount_usd": 18400.0,
+    "currency": "USD",
+    "event_date": "2026-11-20",
+    "status": "BOL_VERIFIED_CLEAN",
+    "metadata": {
+      "bol_weight_kg": 310,
+      "origin_country": "TW",
+      "hts": "8471.30.0100"
+    }
+  },
+  {
+    "record_id": "LED-CUS-02",
+    "pack_id": "customs_sft_factory",
+    "case_id": "cus_c02",
+    "entity_name": "Midwest Auto Molding LLC",
+    "reference_code": "CBP-4089",
+    "amount_usd": 24600.0,
+    "currency": "USD",
+    "event_date": "2026-11-21",
+    "status": "PENDING_VALUATION_ASSIST_SPLIT",
+    "metadata": {
+      "declared_assists_usd": 1850.0,
+      "usmca_cert": "PENDING"
+    }
+  },
+  {
+    "record_id": "LED-CUS-03",
+    "pack_id": "customs_sft_factory",
+    "case_id": "cus_c03",
+    "entity_name": "Harbor Volt Imports Inc.",
+    "reference_code": "CBP-4144",
+    "amount_usd": 31200.0,
+    "currency": "USD",
+    "event_date": "2026-11-23",
+    "status": "EXAM_STATION_HOLD",
+    "metadata": {
+      "scale_weight_kg": 710,
+      "declared_weight_kg": 420
+    }
+  },
+  {
+    "record_id": "LED-CUS-04",
+    "pack_id": "customs_sft_factory",
+    "case_id": "cus_c04",
+    "entity_name": "Pacific Inverter Trading Co.",
+    "reference_code": "CBP-4199",
+    "amount_usd": 46800.0,
+    "currency": "USD",
+    "event_date": "2026-11-24",
+    "status": "PENDING_SECURITY_QUARANTINE",
+    "metadata": {
+      "hts": "8504.40.95",
+      "section_301_tariff_pct": 25.0
+    }
+  }
+]

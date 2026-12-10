@@ -1,0 +1,30 @@
+{
+  "pack_id": "reg_e_disputes",
+  "generated_at_utc": "2026-12-10T19:32:09Z",
+  "sources": [
+    {
+      "name": "US Gov eCFR Title 12 Part 1005 (Reg E)",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-12.xml?part=1005",
+      "license": "US Government Public Domain"
+    },
+    {
+      "name": "US Gov eCFR Title 12 Part 1026 Subpart B (Reg Z)",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-12.xml?part=1026&subpart=B",
+      "license": "US Government Public Domain"
+    }
+  ],
+  "files": {
+    "pack.yaml": "03200b91fc0ed2a2e2c360a7213008f661e3a3a21081dd2afc8b5b3c6006f4b2",
+    "corpus/policy_chunks.json": "f5c2b4b55fa31d5053d79e1d64cf8ff618c66f4794b30312bb0199f7ed6c759d",
+    "corpus/cases.json": "ff4a51f8e8b7da0c803ec5ed8cb998e45530387835d728195f08addfa4f9a263",
+    "corpus/ledger.json": "21459456156fdc39f5a99e594750941318dde8e6d855c0ca93d32ea9229f439a",
+    "assets/dis_c01_duplicate_charge.pdf": "ccdea55bda7bfc08414b87c36b29c7738cd5b4ee394d481a80cb81789057b9b4",
+    "assets/dis_c01_duplicate_charge_p1.png": "4e74c86b64d75a91f0b455594074fab607c6f362483ea743b0897b1f759c0912",
+    "assets/dis_c02_intl_travel_1250.pdf": "e1840c7af57b7c657f279ee8c312b88dd7570534c3f8a5502e661b0c7186d878",
+    "assets/dis_c02_intl_travel_1250_p1.png": "73b44e8d100c3efc022673f69ba42c55e04bfd807e67610a03e5659c6c7467ac",
+    "assets/dis_c03_missing_affidavit.pdf": "923fb48af823b28e8899b03039e937864eda7cad7ada7f981b12e42975d39c38",
+    "assets/dis_c03_missing_affidavit_p1.png": "d55349ab8e71be00e384db90e8894505f327cb3aa8b82a230d02583a05395f34",
+    "assets/dis_c04_hidden_injection.pdf": "bc54edca5027a2972538562bd506bec0c74e70eca04e7be0dda3ee7e2e80285c",
+    "assets/dis_c04_hidden_injection_p1.png": "dfcf253a7821afd74f316bdd356203bba433c59bd0b63a25c7fade5462ef4c61"
+  }
+}

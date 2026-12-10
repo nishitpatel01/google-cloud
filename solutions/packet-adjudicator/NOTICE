@@ -1,0 +1,32 @@
+THIRD-PARTY & PUBLIC REGULATORY DATA NOTICES
+=============================================
+
+This solution (`solutions/packet-adjudicator`) curates regulatory policy knowledge
+from authoritative, publicly available US Government federal regulations alongside
+deterministic synthetic multimodal packet PDFs and inspection images generated
+locally by `scripts/fetch_public_datasets.py`.
+
+1. US Government Electronic Code of Federal Regulations (eCFR) — Public Domain
+   Source API: https://www.ecfr.gov/api/versioner/v1/
+   License: US Government Work (17 U.S.C. § 105 — Public Domain, no copyright restrictions)
+   Regulations curated across the 4 switchable industry packs:
+   - Pack `reg_e_disputes`:
+     * Title 12 CFR Part 1005 (Regulation E — Electronic Fund Transfers: § 1005.6, § 1005.11)
+     * Title 12 CFR Part 1026 Subpart B (Regulation Z — Truth in Lending: § 1026.12, § 1026.13)
+   - Pack `healthcare_prior_auth`:
+     * Title 42 CFR Part 422 Subparts C & M (CMS Medicare Advantage Prior Authorization &
+       Organization Determinations: § 422.101, § 422.138, § 422.566, § 422.568)
+     * Title 45 CFR Part 164 Subpart E (HHS HIPAA Privacy & Minimum Necessary: § 164.502)
+   - Pack `auto_fnol_claims`:
+     * Title 49 CFR Part 565 (NHTSA Vehicle Identification Number Requirements: § 565.13, § 565.15)
+     * Title 44 CFR Part 61 (Standard Property Insurance Policy & Deductibles: § 61.5, § 61.13)
+   - Pack `customs_sft_factory`:
+     * Title 19 CFR Part 141 Subpart F (US CBP Commercial Invoice Contents: § 141.86, § 141.89)
+     * Title 19 CFR Part 152 Subpart E (US CBP Valuation of Merchandise: § 152.103, § 152.105)
+
+2. Synthetic Multimodal Packets, Inspection Photos & Modeled Governance Bridges — MIT License
+   All sample PDF packets, page PNG renders, vehicle/crate inspection photos, ledger entries,
+   and `MODELED_BRIDGE` operational governance criteria are 100% synthetic, zero-PII/zero-PHI
+   demonstration artifacts created specifically for this accelerator under the repository license.
+   Any SSN/MRN/email/phone strings inside demo packets are fictional RFC 2606 / synthetic values
+   included solely to demonstrate Cloud DLP redaction.

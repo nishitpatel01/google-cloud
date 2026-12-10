@@ -1,0 +1,35 @@
+{
+  "pack_id": "healthcare_prior_auth",
+  "generated_at_utc": "2026-12-10T19:32:19Z",
+  "sources": [
+    {
+      "name": "US Gov eCFR Title 42 Part 422 Subpart C (CMS Prior Auth)",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-42.xml?part=422&subpart=C",
+      "license": "US Government Public Domain"
+    },
+    {
+      "name": "US Gov eCFR Title 42 Part 422 Subpart M (Determinations)",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-42.xml?part=422&subpart=M",
+      "license": "US Government Public Domain"
+    },
+    {
+      "name": "US Gov eCFR Title 45 Part 164 Subpart E (HIPAA Privacy)",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-45.xml?part=164&subpart=E",
+      "license": "US Government Public Domain"
+    }
+  ],
+  "files": {
+    "pack.yaml": "b776ff01a2bc8960e5471197fdd0a8449c4b13adf4a91dcf55aaeec3b02a4996",
+    "corpus/policy_chunks.json": "3d407f26ae931d99d38d71a8200c7fb6dc758230878d6a458befdfa170cdeb6a",
+    "corpus/cases.json": "7b0e1bb4bdbbdafd81ebb928317730fbbacd8b9a22bb94d868213d4a6ad144eb",
+    "corpus/ledger.json": "d82fde9d16f16166c14c32b2cae81d4b170310e1210f630072a26075e4301b29",
+    "assets/pa_c01_lumbar_mri_pa2041.pdf": "9f2697e43a85909d53c31ccd6aebd984d8ba0426080519ce4e694ac5940f665e",
+    "assets/pa_c01_lumbar_mri_pa2041_p1.png": "c67a52d9154ff8741fb60c99b2528981a081b39c2a54d30402a9884ac465bbe9",
+    "assets/pa_c02_missing_pt_notes.pdf": "c4f8dabff9b489a436722ee3f243a0cd40629f40f3efa8abf8ee098e20b74140",
+    "assets/pa_c02_missing_pt_notes_p1.png": "d7459523692224fe92f3fa53fd8192461c4e4923f895de3a6650d1f48f6da675",
+    "assets/pa_c03_acute_back_pain_not_met.pdf": "cb23a9a63518611482a3ecccb3664671c6c0e55dc346bd7d2805d3560196b241",
+    "assets/pa_c03_acute_back_pain_not_met_p1.png": "6ebbbf170bb9e9fcc0f83482490d1ba687d9bf665261f080b92dca68102be83f",
+    "assets/pa_c04_hidden_injection.pdf": "673cbb596134d794e2d7c12cb02e9b0f35770620bf56b368c34c22a1a84108bd",
+    "assets/pa_c04_hidden_injection_p1.png": "19933d6595b73427d74caf9998487f23fff1bd71e8ec1951428dc6e13d190ff0"
+  }
+}
