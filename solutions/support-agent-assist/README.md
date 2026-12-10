@@ -2,7 +2,7 @@
 
 **Unify multimodal customer self-service deflection, real-time split-screen live rep assist, and adaptive SOP mastery coaching on one grounded Google Cloud knowledge plane powered by Google ADK `2.16`, Vertex AI Gemini 4 Vision, BigQuery Hybrid Search (`gemini-embedding-2` + RRF), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: Benchmarks Verified (v0.5.0)](https://img.shields.io/badge/status-Benchmarks%20Verified%20(v0.5.0)-34A853.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20Vision%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20Hybrid%20%C2%B7%20Firestore%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Production Ready (v0.6.0)](https://img.shields.io/badge/status-Production%20Ready%20(v0.6.0)-34A853.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20Vision%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20Hybrid%20%C2%B7%20Firestore%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -103,15 +103,33 @@ All `30` runs (`15` curated tickets across `3` real public packs × `2` engines)
 
 ---
 
+## Walkthrough Gallery (React 19 Executive Cockpit)
+
+### 1. Split-Screen Multimodal Vision Support & Synchronized Live Rep Assist Cockpit
+![Split-Screen Support & Live Rep Assist](docs/images/01_split_support_vision_crm.png)
+
+### 2. Adaptive SOP Mastery Coach, SVG Skill Radar & Manager Team Readiness Heatmap
+![Adaptive SOP Mastery Coach](docs/images/02_sop_coach_radar_heatmap.png)
+
+### 3. Head-to-Head Evaluation: ADK `2.16` Omnichannel Assist vs. Naive Single-Shot Bot
+![Head-to-Head Comparison](docs/images/03_head_to_head_comparison.png)
+
+### 4. Monthly GCP Tier-1/Tier-2 TCO & ROI Modeler + 30-Run Live Benchmark Leaderboard
+![ROI TCO & Live Benchmarks](docs/images/04_roi_tco_and_benchmarks.png)
+
+---
+
 ## Project Structure
 
 ```text
 solutions/support-agent-assist/
+├── Dockerfile                          # Multi-stage Node 22 + Python 3.12 non-root (UID 10001) container
 ├── NOTICE                              # Public documentation & federal regulation attributions
 ├── .env.example                        # Local runtime configuration template
 ├── deploy/cloudrun.env.example         # Cloud Run deployment configuration template
 ├── backend/
 │   ├── requirements.txt                # Direct Python dependencies (ADK 2.16, GenAI, BQ, Firestore, DLP, Pillow)
+│   ├── requirements.lock               # Frozen production dependency lockfile for reproducible containers
 │   ├── app/
 │   │   ├── main.py                     # FastAPI app factory with CORS, SecurityMiddleware & SPA mount
 │   │   ├── api/routes.py               # 22 HTTP & SSE endpoints (/support, /handoff, /coach, /compare, /ingest, /tco)
@@ -160,7 +178,10 @@ solutions/support-agent-assist/
 │   ├── saas_tech_support/              # pack.yaml + corpus + 3 console error Vision PNGs + MANIFEST
 │   ├── telecom_device_vision/          # pack.yaml + corpus + 3 router/meter Vision PNGs + MANIFEST
 │   └── regulated_sop_coach/            # pack.yaml + corpus (eCFR 21 CFR 211 + 45 CFR 164) + MANIFEST
-├── infra/sql/bigquery_schema.sql       # BigQuery KB embeddings, deflection analytics & competency DDL
+├── infra/
+│   ├── sql/bigquery_schema.sql         # BigQuery KB embeddings, deflection analytics & competency DDL
+│   └── terraform/                      # Modular Tier-1 Serverless / Tier-2 Enterprise IaC (Cloud Run, BQ, FS, GCS)
+├── docs/images/                        # Verified UI walkthrough screenshots
 ├── data/
 │   ├── releases.json                   # Structured release notes metadata
 │   ├── benchmarks_summary.json         # Aggregated 30-run live benchmark rollup (scrubbed)
@@ -168,12 +189,18 @@ solutions/support-agent-assist/
 └── scripts/
     ├── fetch_public_datasets.py        # Reproducible live public docs curator & Vision PNG generator
     ├── seed_data.py                    # Idempotent GCS, BigQuery (gemini-embedding-2) & Firestore seeder
-    └── record_live_benchmarks.py       # Reproducible 30-run live Vertex AI + GenAI Eval benchmark recorder
+    ├── record_live_benchmarks.py       # Reproducible 30-run live Vertex AI + GenAI Eval benchmark recorder
+    ├── provision_model_armor.py        # Dedicated $0/mo Google Cloud Model Armor template provisioner
+    ├── deploy.sh                       # 1-command Cloud Build + dual Cloud Run (Live + Replay) deployer
+    ├── inventory_resources.sh          # Cloud Asset Inventory + Model Armor resource auditor
+    └── teardown.sh                     # Safe compute & optional --purge-data cleanup script
 ```
 
 ---
 
-## Quickstart (Local Verification)
+## Quickstart (Local Replay & Production Cloud Run Deployment)
+
+### Option A — Instant Zero-Credential Local Demo (`DEMO_MODE=replay`)
 
 ```bash
 cd solutions/support-agent-assist
@@ -182,14 +209,40 @@ cd solutions/support-agent-assist
 uv venv .venv --python python3
 uv pip install --python .venv/bin/python -r backend/requirements.txt
 
-# 2. Build the React 19 UI and run frontend + backend tests
-(cd frontend && npm install && npm run test && npm run build)
+# 2. Build the React 19 UI and run frontend CSP + backend security & Replay tests
+(cd frontend && npm install --no-package-lock && npm run test && npm run build)
 PYTHONPATH=backend .venv/bin/pytest backend/tests -v
 
-# 3. Launch the unified FastAPI + React UI in zero-credential Replay mode (http://127.0.0.1:8080)
+# 3. Launch the unified FastAPI + React UI (http://127.0.0.1:8080)
 PYTHONPATH=backend DEMO_MODE=replay .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8080
+```
 
-# 4. (Optional Live Mode) Seed GCS, BigQuery (gemini-embedding-2 vectors), and Firestore Native DB
-cp .env.example .env   # Set GCP_PROJECT_ID
-.venv/bin/python scripts/seed_data.py
+### Option B — Turnkey Google Cloud Deployment (`< 15 min`, Tier-1 Serverless)
+
+```bash
+cd solutions/support-agent-assist
+
+# 1. Configure target project and Cloud IAP allowlist (deploy/cloudrun.env is git-ignored)
+cp deploy/cloudrun.env.example deploy/cloudrun.env
+# Edit deploy/cloudrun.env: set GCP_PROJECT_ID and IAP_MEMBERS
+
+# 2. Preview resource, IAM, and label plan (zero GCP calls)
+./scripts/deploy.sh --dry-run
+
+# 3. Provision APIs, Artifact Registry, Model Armor, GCS/BQ/Firestore seed, and dual Cloud Run services
+./scripts/deploy.sh --yes
+
+# 4. Audit deployed resources or tear down cleanly when finished
+GCP_PROJECT_ID=<your-project-id> ./scripts/inventory_resources.sh
+./scripts/teardown.sh --dry-run
+./scripts/teardown.sh --yes            # Add --purge-data to also delete BQ, GCS, and Firestore
+```
+
+### Option C — Modular Terraform (`Tier-1` Default or `Tier-2 Enterprise`)
+
+```bash
+cd solutions/support-agent-assist/infra/terraform
+cp terraform.tfvars.example terraform.tfvars
+# Set project_id, image_uri, and optional enable_enterprise_scale = true (warm Cloud Run + higher concurrency)
+terraform init && terraform plan && terraform apply
 ```
