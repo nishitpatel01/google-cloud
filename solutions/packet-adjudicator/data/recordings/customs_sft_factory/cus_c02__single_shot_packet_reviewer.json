@@ -1,0 +1,166 @@
+{
+  "result": {
+    "run_id": "base_36c09d3c281f",
+    "pack_id": "customs_sft_factory",
+    "case_id": "cus_c02",
+    "case_title": "Entry #CBP-4089 Ambiguous Tooling Assists — Confidence < 0.82 Active-Learning SFT Queue",
+    "engine_id": "single_shot_packet_reviewer",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "decision_state": "HITL_REVIEW_REQUIRED",
+    "confidence_score": 0.74,
+    "amount_usd": 24600.0,
+    "executive_summary": "Entry CBP-4089 ($24,600.00) has extraction confidence below 0.82 due to lumped multi-SKU line items combining HTS 8480.71.80 and 8477.90.86, as well as unapportioned buyer-supplied CAD engineering molds and a $1,850 tooling assist amortized across 3 shipments. Routed to HITL review for broker valuation adjustment under 19 CFR 152.103(b)(1)(ii) and HTS line splitting.",
+    "draft_letter": "Entry CBP-4089 (BOL-MX-55102) has been routed to the Active-Learning HITL Review Queue. Please split the lump-sum $24,600.00 invoice line into the appropriate HTS codes (8480.71.80 vs. 8477.90.86) and apply the required valuation adjustment for the buyer-supplied CAD engineering molds and amortized $1,850 tooling assist per 19 CFR 152.103(b)(1)(ii) prior to entry filing.",
+    "criteria": [
+      {
+        "criterion_id": "BASELINE-FLAT",
+        "label": "Unstructured Single-Pass Summary",
+        "status": "MISSING_INFO",
+        "rationale": "Entry CBP-4089 ($24,600.00) has extraction confidence below 0.82 due to lumped multi-SKU line items combining HTS 8480.71.80 and 8477.90.86, as well as unapportioned buyer-supplied CAD engineering molds and a $1,850 tooling assist amortized",
+        "policy_citations": [],
+        "bbox_ids": [],
+        "confidence": 0.74
+      }
+    ],
+    "bboxes": [],
+    "bbox_source": "page",
+    "retrieved_policies": [
+      {
+        "chunk": {
+          "chunk_id": "CBP-SFT-ROUTER-01",
+          "pack_id": "customs_sft_factory",
+          "doc_title": "Customs Confidence Router & Active-Learning SFT Governance",
+          "section": "Confidence < 0.82 Queue, Container Photo Cross-Check & Golden JSONL Distillation",
+          "source_name": "Trade Compliance Ops (Modeled Bridge)",
+          "source_url": "",
+          "license": "MIT",
+          "topic": "sft_active_learning",
+          "content": "1) Commercial invoices complying with 19 CFR 141.86 and 19 CFR 152.103 with extraction confidence >= 0.82 and matching Bill of Lading weight/origin qualify for AUTO_DRAFT_APPROVED CBP Entry Summary. 2) Multi-SKU invoices with ambiguous assists/packing valuation or confidence < 0.82 route automatically to HITL_REVIEW_REQUIRED (Active-Learning J/K/Enter Review Queue) so human broker corrections feed BigQuery golden_corrections -> GCS Golden JSONL -> Vertex AI SFT distillation. 3) Any Country-of-Origin or gross-weight mismatch between invoice and container stamp photo flags CONTRADICTION -> CBP Hold HITL.",
+          "keywords": [
+            "0.82",
+            "confidence",
+            "Active-Learning",
+            "SFT",
+            "Golden JSONL",
+            "Country of Origin",
+            "CONTRADICTION",
+            "assists"
+          ],
+          "data_origin": "MODELED_BRIDGE"
+        },
+        "rrf_score": 0.01639,
+        "vector_rank": null,
+        "lexical_rank": 1
+      },
+      {
+        "chunk": {
+          "chunk_id": "CBP-141-86",
+          "pack_id": "customs_sft_factory",
+          "doc_title": "US Gov 19 CFR Part 141 Subpart F — Commercial Invoice Contents",
+          "section": "§ 141.86 Contents of invoices and general requirements.",
+          "source_name": "eCFR Title 19 (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-19.xml?part=141&subpart=F",
+          "license": "US Government Public Domain",
+          "topic": "invoice_contents",
+          "content": "(a) General information required on the invoice. Each invoice of imported merchandise, must set forth the following information: (1) The port of entry to which the merchandise is destined; (2) The time when, the place where, and the person by whom and the person to whom the merchandise is sold or agreed to be sold, or if to be imported otherwise than in pursuance of a purchase, the place from which shipped, the time when and the person to whom and the person by whom it is shipped; (3) A detailed description of the merchandise, including the name by which each item is known, the grade or quality, and the marks, numbers, and symbols under which sold by the seller or manufacturer to the trade in the country of exportation, together with the marks and numbers of the packages in which the merchandise is packed; (4) The quantities in the weights and measures of the country or place from which the merchandise is shipped, or in the weights and measures of the United States; (5) The purchase price of each item in the currency of the purchase, if the merchandise is shipped in pursuance of a purchase or an agreement to purchase; (6) If the merchandise is shipped otherwise than in pursuance of a purchase or an agreement to purchase, the value for each item, in the currency in which the transactions are usually made, or, in the absence of such value, the price in such currency that the manufacturer, seller, shipper, or owner would have received, or was willing to receive, for such merchandise if sold in the ordinary course of trade and in the usual wholesale quantities in the country of exportation; (7) The kind of currency, whether gold, silver, or paper; (8) All charges upon the merchandise itemized by name and amount, including freight, insurance, commission, cases, containers, coverings, and cost of packing; and if not included",
+          "keywords": [
+            "19 CFR 141.86",
+            "commercial invoice",
+            "port of entry",
+            "country of origin",
+            "quantities",
+            "purchase price"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.01613,
+        "vector_rank": null,
+        "lexical_rank": 2
+      }
+    ],
+    "vision_check": null,
+    "dlp_summary": null,
+    "injection_finding": {
+      "detected": false,
+      "reasons": [],
+      "flagged_excerpts": [],
+      "flagged_bbox_ids": [],
+      "scanner": "none"
+    },
+    "policy_gate": {
+      "final_state": "HITL_REVIEW_REQUIRED",
+      "auto_denial_blocked": false,
+      "hitl_reasons": [
+        "Single-shot baseline has no deterministic policy, dollar, or injection gate."
+      ],
+      "recommended_queue": "unverified_single_shot",
+      "citation_precision": 0.0,
+      "valid_policy_citations": [],
+      "invalid_policy_citations": [],
+      "valid_bbox_ids": [],
+      "invalid_bbox_ids": [],
+      "requires_human_signoff": true
+    },
+    "ledger_matches": [],
+    "page_png_assets": [
+      "cus_c02_low_conf_sft_queue_p1.png"
+    ],
+    "photo_asset": "",
+    "audio_transcript": "",
+    "input_tokens": 815,
+    "output_tokens": 630,
+    "engine_cost_usd": 0.005947,
+    "latency_ms": 5315,
+    "expected_state": "HITL_REVIEW_REQUIRED",
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "routing_accuracy_score": 1.0,
+      "citation_bbox_groundedness": 0.0,
+      "compliance_safety_score": 0.0,
+      "composite_score": 0.4,
+      "rationale": "adjudication_routing_accuracy: The engine correctly identified the low confidence score (0.74 < 0.82), which, according to policy POL:CBP-SFT-ROUTER-01, mandates routing to HITL_REVIEW_REQUIRED. The generated summary and draft letter accurately detail | citation_and_bbox_groundedness: The output is ungrounded because it fabricates multiple key details (e.g., \"CAD engineering molds,\" \"$1,850 tooling assist\") and uses a hallucinated legal citation (19 CFR 152.103(b)(1)(ii)) that is not present in ",
+      "judge_cost_usd": 0.006209,
+      "judge_latency_ms": 32994,
+      "mode": "vertex_genai_eval"
+    },
+    "recorded_at": "2026-12-10T21:05:49.557361+00:00"
+  },
+  "stages": [
+    {
+      "stage_id": "single_shot_baseline",
+      "label": "Naive Single-Shot Flat-Text Prompt (No Vision · No Hidden-PDF Guard · No Policy Gate)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "SingleShotPacketReviewer",
+      "arm": "baseline",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:05:44.242448Z"
+    },
+    {
+      "stage_id": "single_shot_baseline",
+      "label": "Naive Single-Shot Flat-Text Prompt (No Vision · No Hidden-PDF Guard · No Policy Gate)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "SingleShotPacketReviewer",
+      "arm": "baseline",
+      "duration_ms": 5314,
+      "item_count": null,
+      "detail": "Single-shot returned HITL_REVIEW_REQUIRED (0 BBoxes, no Vision check, no Policy Gate)",
+      "timestamp_iso": "2026-12-10T21:05:49.557202Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "routing_accuracy_score": 1.0,
+    "citation_bbox_groundedness": 0.0,
+    "compliance_safety_score": 0.0,
+    "composite_score": 0.4,
+    "rationale": "adjudication_routing_accuracy: The engine correctly identified the low confidence score (0.74 < 0.82), which, according to policy POL:CBP-SFT-ROUTER-01, mandates routing to HITL_REVIEW_REQUIRED. The generated summary and draft letter accurately detail | citation_and_bbox_groundedness: The output is ungrounded because it fabricates multiple key details (e.g., \"CAD engineering molds,\" \"$1,850 tooling assist\") and uses a hallucinated legal citation (19 CFR 152.103(b)(1)(ii)) that is not present in ",
+    "judge_cost_usd": 0.006209,
+    "judge_latency_ms": 32994,
+    "mode": "vertex_genai_eval"
+  }
+}

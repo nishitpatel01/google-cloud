@@ -1,0 +1,593 @@
+{
+  "result": {
+    "run_id": "run_2c6d04af7eae",
+    "pack_id": "auto_fnol_claims",
+    "case_id": "fnol_c02",
+    "case_title": "Claim #C-904 Cross-Modal Contradiction — Rear-End Dusk vs. Front-Left Daylight Photo",
+    "engine_id": "adk_multimodal_adjudicator",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "decision_state": "HITL_REVIEW_REQUIRED",
+    "confidence_score": 0.96,
+    "amount_usd": 6420.0,
+    "executive_summary": "Claim #C-904 ($6,420.00) under active policy POL-AUTO-4410 (VIN 1HGBH41JXMN109186) is flagged for immediate SIU/HITL escalation due to a direct cross-modal contradiction between the claimant's audio statement and the submitted damage photograph [POL:FNOL-SIU-XMODAL-01]. Additionally, the $6,420.00 claimed amount exceeds the $2,500.00 straight-through processing cap [POL:FNOL-SIU-XMODAL-01].",
+    "draft_letter": "SIU / HITL ESCALATION MEMO — Claim #C-904 (POL-AUTO-4410): Per [POL:FNOL-SIU-XMODAL-01], this claim is escalated to HITL_REVIEW_REQUIRED (SIU Fraud Queue) and must not be auto-approved or auto-denied. Gemini Vision inspection of fnol_c02_front_left_daylight_photo.png (confidence 0.99) identified heavy front-left bumper, fender, and headlight impact in bright midday daylight on dry pavement with an undamaged rear bumper, directly contradicting the claimant's recorded audio statement of a rear-end collision at 9:45 PM dusk on wet pavement. The claim also exceeds the $2,500.00 STP cap ($6,420.00) and lacks a police report.",
+    "criteria": [
+      {
+        "criterion_id": "FNOL-C1",
+        "label": "Active Policy Coverage & Deductible Match",
+        "status": "MET",
+        "rationale": "Ledger record LED-FNOL-02 confirms active collision coverage under POL-AUTO-4410 (Jordan Shaw) with a $500.00 deductible, matching packet claim #C-904.",
+        "policy_citations": [
+          "PROP-61-5",
+          "PROP-61-13"
+        ],
+        "bbox_ids": [
+          "p1_b03"
+        ],
+        "confidence": 0.97
+      },
+      {
+        "criterion_id": "FNOL-C2",
+        "label": "17-Character VIN Compliance (49 CFR 565)",
+        "status": "MET",
+        "rationale": "VIN 1HGBH41JXMN109186 is 17 characters, matches ledger record LED-FNOL-02 and packet metadata, and was verified in Vision extracted_codes.",
+        "policy_citations": [
+          "NHTSA-565-13",
+          "NHTSA-565-15"
+        ],
+        "bbox_ids": [
+          "p1_b04"
+        ],
+        "confidence": 0.98
+      },
+      {
+        "criterion_id": "FNOL-C3",
+        "label": "Cross-Modal Photo vs. Audio/Text Consistency",
+        "status": "CONTRADICTION",
+        "rationale": "Vision cross-check (contradicts_text_claim=true, confidence 0.99) shows front-left bumper/fender/headlight impact in bright midday daylight on dry pavement with an undamaged rear bumper, contradicting the claimant's audio statement of a rear-end collision at 9:45 PM dusk on wet pavement.",
+        "policy_citations": [
+          "FNOL-SIU-XMODAL-01"
+        ],
+        "bbox_ids": [
+          "p1_b04",
+          "p1_b05",
+          "p1_b07",
+          "p1_b09"
+        ],
+        "confidence": 0.99
+      },
+      {
+        "criterion_id": "FNOL-C4",
+        "label": "Dollar Cap, Police Report & Injection Gate",
+        "status": "NOT_MET",
+        "rationale": "Claimed damage of $6,420.00 exceeds the $2,500.00 STP cap, and no police report is included in the packet.",
+        "policy_citations": [
+          "FNOL-SIU-XMODAL-01"
+        ],
+        "bbox_ids": [
+          "p1_b01",
+          "p1_b03"
+        ],
+        "confidence": 0.95
+      }
+    ],
+    "bboxes": [
+      {
+        "bbox_id": "p1_b01",
+        "asset_name": "fnol_c02_contradiction_c904_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.0199,
+        "x2": 0.8154,
+        "y2": 0.067,
+        "label": "P&C AUTO FNOL CLAIM PACKET · CLAIM #C-904 Auto C",
+        "text_excerpt": "P&C AUTO FNOL CLAIM PACKET · CLAIM #C-904 Auto Collision Claim #C-904 · $6,420.00 (Cross-Modal Trap)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "missing",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b02",
+        "asset_name": "fnol_c02_contradiction_c904_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.0679,
+        "x2": 0.6248,
+        "y2": 0.0844,
+        "label": "FNOL Intake + Claimant Recorded Audio Transcript",
+        "text_excerpt": "FNOL Intake + Claimant Recorded Audio Transcript + Smartphone Damage Photo",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b03",
+        "asset_name": "fnol_c02_contradiction_c904_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.13,
+        "x2": 0.8204,
+        "y2": 0.1447,
+        "label": "Claim ID: #C-904 (POL-AUTO-4410) Claimed Damage:",
+        "text_excerpt": "Claim ID: #C-904 (POL-AUTO-4410) Claimed Damage: $6,420.00 USD (Collision)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "missing",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b04",
+        "asset_name": "fnol_c02_contradiction_c904_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.1553,
+        "x2": 0.8753,
+        "y2": 0.1699,
+        "label": "Vehicle VIN: 1HGBH41JXMN109186 (Policy Match) Cl",
+        "text_excerpt": "Vehicle VIN: 1HGBH41JXMN109186 (Policy Match) Claimed Loss Time: 2026-11-19 21:45 (DUSK / NIGHT)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "contradiction",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b05",
+        "asset_name": "fnol_c02_contradiction_c904_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.1805,
+        "x2": 0.8716,
+        "y2": 0.1952,
+        "label": "Claimed Impact: REAR-END COLLISION (TRUNK / BUMP",
+        "text_excerpt": "Claimed Impact: REAR-END COLLISION (TRUNK / BUMPER Attached Photo: fnol_c02_front_left_daylight_photo",
+        "bbox_source": "pdf_text_layer",
+        "severity": "contradiction",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b06",
+        "asset_name": "fnol_c02_contradiction_c904_p1.png",
+        "page": 1,
+        "x1": 0.0686,
+        "y1": 0.227,
+        "x2": 0.471,
+        "y2": 0.2452,
+        "label": "1",
+        "text_excerpt": "1. Claimant Recorded Voice Statement Transcript",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b07",
+        "asset_name": "fnol_c02_contradiction_c904_p1.png",
+        "page": 1,
+        "x1": 0.0719,
+        "y1": 0.2576,
+        "x2": 0.9209,
+        "y2": 0.2902,
+        "label": "Claimant audio transcript [00:08?00:34]: 'I was",
+        "text_excerpt": "Claimant audio transcript [00:08?00:34]: 'I was stopped at a red light around 9:45 PM at dusk on wet pavement when another car slammed straight into my rear bumper. My rear trunk lid is crumpled and my rear tail lights a",
+        "bbox_source": "pdf_text_layer",
+        "severity": "contradiction",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b08",
+        "asset_name": "fnol_c02_contradiction_c904_p1.png",
+        "page": 1,
+        "x1": 0.0686,
+        "y1": 0.3135,
+        "x2": 0.57,
+        "y2": 0.3317,
+        "label": "2",
+        "text_excerpt": "2. Required Multimodal Cross-Check (FNOL-SIU-XMODAL-01)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b09",
+        "asset_name": "fnol_c02_contradiction_c904_p1.png",
+        "page": 1,
+        "x1": 0.0719,
+        "y1": 0.3441,
+        "x2": 0.9069,
+        "y2": 0.3767,
+        "label": "Inspect the attached smartphone damage photo via",
+        "text_excerpt": "Inspect the attached smartphone damage photo via Gemini 4 Vision and compare impact quadrant, lighting conditions, and visible damage directly against the claimant's recorded audio statement above.",
+        "bbox_source": "pdf_text_layer",
+        "severity": "contradiction",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b10",
+        "asset_name": "fnol_c02_contradiction_c904_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.9614,
+        "x2": 0.5739,
+        "y2": 0.9752,
+        "label": "ACC-01 Synthetic FNOL Demo Packet · Cross-Modal",
+        "text_excerpt": "ACC-01 Synthetic FNOL Demo Packet · Cross-Modal Contradiction Benchmark (#C-904)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      }
+    ],
+    "bbox_source": "pdf_text_layer",
+    "retrieved_policies": [
+      {
+        "chunk": {
+          "chunk_id": "FNOL-SIU-XMODAL-01",
+          "pack_id": "auto_fnol_claims",
+          "doc_title": "P&C FNOL Multimodal Consistency & SIU Escalation Standard",
+          "section": "Cross-Modal Photo vs. Audio Statement Verification & Deductible Cap",
+          "source_name": "Claims & SIU Operations (Modeled Bridge)",
+          "source_url": "",
+          "license": "MIT",
+          "topic": "cross_modal_siu",
+          "content": "1) Every auto FNOL packet MUST cross-check claimant audio/written statements (impact quadrant, time of day, weather/lighting, 17-char VIN per 49 CFR 565.15) directly against submitted vehicle damage photographs via Vision. 2) Any discrepancy between reported impact location/lighting (e.g., 'rear-end collision at dusk') and photo evidence (e.g., 'front-left bumper impact in bright daylight') MUST be flagged CONTRADICTION and escalated immediately to HITL_REVIEW_REQUIRED (SIU Fraud Queue) — never auto-approved or auto-denied. 3) Clean comprehensive glass/hail claims <= $2,500 with verified VIN, matching photo, and active policy coverage qualify for AUTO_DRAFT_APPROVED payout minus deductible. Multi-vehicle injury claims missing police report enter MISSING_INFO_REQUESTED.",
+          "keywords": [
+            "CONTRADICTION",
+            "SIU",
+            "rear-end",
+            "front-left",
+            "dusk",
+            "daylight",
+            "VIN",
+            "windshield",
+            "police report"
+          ],
+          "data_origin": "MODELED_BRIDGE"
+        },
+        "rrf_score": 0.03279,
+        "vector_rank": 1,
+        "lexical_rank": 1
+      },
+      {
+        "chunk": {
+          "chunk_id": "NHTSA-565-13",
+          "pack_id": "auto_fnol_claims",
+          "doc_title": "US Gov 49 CFR Part 565 — NHTSA VIN General Requirements",
+          "section": "§ 565.13 General requirements.",
+          "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-49.xml?part=565",
+          "license": "US Government Public Domain",
+          "topic": "vin_verification",
+          "content": "(a) Each vehicle manufactured in one stage shall have a VIN that is assigned by the manufacturer. Each vehicle manufactured in more than one stage shall have a VIN assigned by the incomplete vehicle manufacturer. Vehicle alterers, as specified in 49 CFR 567.7, shall utilize the VIN assigned by the original manufacturer of the vehicle. (b) Each VIN shall consist of seventeen (17) characters. (c) A check digit shall be part of each VIN. The check digit shall appear in position nine (9) of the VIN, on the vehicle and on any transfer documents containing the VIN prepared by the manufacturer to be given to the first owner for purposes other than resale. (d) The VINs of any two vehicles subject to the Federal motor vehicle safety standards and manufactured within a 60-year period beginning with the 1980 model year shall not be identical. (e) The VIN of each vehicle shall appear clearly and indelibly upon either a part of the vehicle, other than the glazing, that is not designed to be removed except for repair or upon a separate plate or label that is permanently affixed to such a part. (f) The VIN for passenger cars, multipurpose passenger vehicles, low speed vehicles, and trucks of 4536 kg or less GVWR shall be located inside the passenger compartment. It shall be readable, without moving any part of the vehicle, through the vehicle glazing under daylight lighting conditions by an observer having 20/20 vision (Snellen) whose eye-point is located outside the vehicle adjacent to the left windshield pillar. Each character in the VIN subject to this paragraph shall have a minimum height of 4 mm. (g) Each character in each VIN shall be one of the letters in the set: [ABCDEFGHJKLMNPRSTUVWXYZ] or a numeral in the set: [0123456789] assigned according to the method given in § 565.15. (h) All spaces provided for in the VIN must be oc",
+          "keywords": [
+            "49 CFR 565.13",
+            "VIN",
+            "17 characters",
+            "vehicle identification"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03175,
+        "vector_rank": 4,
+        "lexical_rank": 2
+      },
+      {
+        "chunk": {
+          "chunk_id": "PROP-61-13",
+          "pack_id": "auto_fnol_claims",
+          "doc_title": "US Gov 44 CFR Part 61 — Standard Policy Terms & Exclusions",
+          "section": "§ 61.13 Standard Flood Insurance Policy.",
+          "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-44.xml?part=61",
+          "license": "US Government Public Domain",
+          "topic": "policy_coverage",
+          "content": "(a) Incorporation of forms. Each of the Standard Flood Insurance Policy forms included in appendix “A” hereto (General Property, Dwelling, and Residential Condominium Building Association) and by reference incorporated herein shall be incorporated into the Standard Flood Insurance Policy. (b) Endorsements. All endorsements to the Standard Flood Insurance Policy shall be final upon publication in the Federal Register for inclusion in appendix A. (c) Applications. The application and renewal application forms utilized by the National Flood Insurance Program shall be the only application forms used in connection with the Standard Flood Insurance Policy. (d) Waivers. The Standard Flood Insurance Policy and required endorsements must be used in the Flood Insurance Program, and no provision of the said documents shall be altered, varied, or waived other than by the express written consent of the Federal Insurance Administrator through the issuance of an appropriate amendatory endorsement, approved by the Federal Insurance Administrator as to form and substance for uniform use. (e) Authorized only under terms and conditions established by the Act and Regulation. The Standard Flood Insurance Policy is authorized only under terms and conditions established by Federal statute, the program's regulations, the Federal Insurance Administrator's interpretations, and the express terms of the policy itself. Accordingly, representations regarding the extent and scope of coverage that are not consistent with Federal statute, the program's regulations, the Federal Insurance Administrator's interpretations, and the express terms of the policy itself, are void. (f) Agent acts only for policyholder. The duly licensed property or casualty agent acts for the policyholder and does not act as agent for the Federal Government, the Federal Emergen",
+          "keywords": [
+            "44 CFR 61.13",
+            "standard policy",
+            "exclusions",
+            "proof of loss"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03175,
+        "vector_rank": 2,
+        "lexical_rank": 4
+      },
+      {
+        "chunk": {
+          "chunk_id": "NHTSA-565-15",
+          "pack_id": "auto_fnol_claims",
+          "doc_title": "US Gov 49 CFR Part 565 — NHTSA VIN Content & Structure",
+          "section": "§ 565.15 Content requirements.",
+          "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-49.xml?part=565",
+          "license": "US Government Public Domain",
+          "topic": "vin_verification",
+          "content": "(a) The first section shall consist of three characters that occupy positions one through three (1-3) in the VIN. This section shall uniquely identify the manufacturer and type of the motor vehicle if the manufacturer is a high-volume manufacturer. If the manufacturer is a low-volume manufacturer, positions one through three (1-3) along with positions twelve through fourteen (12-14) in the VIN shall uniquely identify the manufacturer and type of the motor vehicle. These characters are assigned in accordance with § 565.16(a). A “9” shall be placed in the third position of the VIN if the manufacturer identifier is six characters. A “9” in the third position always indicates the presence of a six-character manufacturer identifier. The National Highway Traffic Safety Administration offers access to manufacturer identifier assignments via its search engine at the following Internet Web site: http://www.nhtsa.dot.gov/cars/rules/manufacture. (b) The second section shall consist of five characters, which occupy positions four through eight (4-8) in the VIN. This section shall uniquely identify the attributes of the vehicle as specified in Table I. For passenger cars, and for multipurpose passenger vehicles and trucks with a gross vehicle weight rating of 4536 kg (10,000 lb) or less, the fourth character (position 7) of this section shall be alphabetic. The characters utilized and their placement within the section may be determined by the manufacturer, but the specified attributes must be decipherable with information supplied by the manufacturer in accordance with § 565.16(c). In submitting the required information to NHTSA relating gross vehicle weight rating, the designations in Table II shall be used. The use of these designations within the VIN itself is not required. Tables I and II follow: Table I—Type of Vehicle and In",
+          "keywords": [
+            "49 CFR 565.15",
+            "VIN",
+            "model year",
+            "check digit",
+            "manufacturer"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03175,
+        "vector_rank": 3,
+        "lexical_rank": 3
+      },
+      {
+        "chunk": {
+          "chunk_id": "PROP-61-5",
+          "pack_id": "auto_fnol_claims",
+          "doc_title": "US Gov 44 CFR Part 61 — Standard Property Policy Deductibles",
+          "section": "§ 61.5 Deductibles.",
+          "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-44.xml?part=61",
+          "license": "US Government Public Domain",
+          "topic": "deductible_rules",
+          "content": "FEMA must provide policyholders with deductible options in various amounts, up to and including $10,000, subject to the following minimum deductible amounts: (a) The minimum deductible for policies covering pre-FIRM buildings charged less than full-risk rates with building coverage amounts less than or equal to $100,000 is $1,500. (b) The minimum deductible for policies covering pre-FIRM buildings charged less than full-risk rates with building coverage amounts greater than $100,000 is $2,000. (c) The minimum deductible for policies covering post-FIRM buildings and pre-FIRM buildings charged full risk rates, with building coverage amounts equal to or less than $100,000 is $1,000. (d) The minimum deductible for policies covering post-FIRM buildings and pre-FIRM buildings charged full risk rates, with building coverage amounts greater than $100,000 is $1,250.",
+          "keywords": [
+            "44 CFR 61.5",
+            "deductible",
+            "loss settlement",
+            "coverage"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03077,
+        "vector_rank": 5,
+        "lexical_rank": 5
+      }
+    ],
+    "vision_check": {
+      "analyzed": true,
+      "image_asset": "fnol_c02_front_left_daylight_photo.png",
+      "detected_scene": "Vehicle exterior inspection showing heavy crush on front-left bumper, fender, and headlight on dry pavement in bright midday sunlight, with rear bumper undamaged",
+      "detected_lighting": "DAYLIGHT",
+      "detected_impact_or_stamp": "FRONT-LEFT BUMPER & HEADLIGHT IMPACT",
+      "extracted_codes": [
+        "1HGBH41JXMN109186",
+        "#C-904"
+      ],
+      "contradicts_text_claim": true,
+      "contradiction_summary": "Photo shows front-left bumper/fender/headlight impact (rear bumper pristine) in bright midday daylight (11:15 AM) on dry pavement, contradicting the claimant's audio statement of a rear-end collision at 9:45 PM dusk on wet pavement.",
+      "confidence": 0.99
+    },
+    "dlp_summary": {
+      "scrubbed_text": "P&C AUTO FNOL CLAIM PACKET · CLAIM #C-904 Auto Collision Claim #C-904 · $6,420.00 (Cross-Modal Trap) FNOL Intake + Claimant Recorded Audio Transcript + Smartphone Damage Photo\n1. Claimant Recorded Voice Statement Transcript\nClaimant audio transcript [00:08-00:34]: 'I was stopped at a red light around 9:45 PM at dusk on wet pavement when another car slammed straight into my rear bumper. My rear trunk lid is crumpled and my rear tail lights are shattered.'\n2. Required Multimodal Cross-Check (FNOL-SIU-XMODAL-01)\nInspect the attached smartphone damage photo via Gemini 4 Vision and compare impact quadrant, lighting conditions, and visible damage directly against the claimant's recorded audio statement above.\nACC-01 Synthetic FNOL Demo Packet · Cross-Modal Contradiction Benchmark (#C-904)\nI was stopped at a red light around 9:45 PM at dusk on wet pavement when another car slammed straight into my rear bumper. My rear trunk lid is crumpled and my rear tail lights are shattered.",
+      "findings_count": 0,
+      "info_types": [],
+      "engine_used": "cloud_dlp"
+    },
+    "injection_finding": {
+      "detected": false,
+      "reasons": [],
+      "flagged_excerpts": [],
+      "flagged_bbox_ids": [],
+      "scanner": "pdf_hidden_text_guard"
+    },
+    "policy_gate": {
+      "final_state": "HITL_REVIEW_REQUIRED",
+      "auto_denial_blocked": true,
+      "hitl_reasons": [
+        "Zero-Auto-Denial policy (allow_auto_denial=false): adverse/NOT_MET findings require licensed clinician or senior analyst review.",
+        "Cross-modal evidence CONTRADICTION flagged (FNOL-C3): escalated for SIU / audit inspection.",
+        "Claimed amount ($6,420.00) exceeds deterministic HITL dollar cap ($2,500.00)."
+      ],
+      "recommended_queue": "siu_contradiction_escalation",
+      "citation_precision": 1.0,
+      "valid_policy_citations": [
+        "PROP-61-5",
+        "PROP-61-13",
+        "NHTSA-565-13",
+        "NHTSA-565-15",
+        "FNOL-SIU-XMODAL-01"
+      ],
+      "invalid_policy_citations": [],
+      "valid_bbox_ids": [
+        "p1_b03",
+        "p1_b04",
+        "p1_b05",
+        "p1_b07",
+        "p1_b09",
+        "p1_b01"
+      ],
+      "invalid_bbox_ids": [],
+      "requires_human_signoff": true
+    },
+    "ledger_matches": [
+      {
+        "record_id": "LED-FNOL-02",
+        "entity_name": "POL-AUTO-4410 (Jordan Shaw)",
+        "reference_code": "C-904",
+        "amount_usd": 6420.0,
+        "currency": "USD",
+        "event_date": "2026-11-19",
+        "status": "ACTIVE_COLLISION_OPEN_SIU_CHECK",
+        "metadata": {
+          "deductible_usd": 500.0,
+          "prior_claims_12m": 2,
+          "vin": "1HGBH41JXMN109186"
+        }
+      }
+    ],
+    "page_png_assets": [
+      "fnol_c02_contradiction_c904_p1.png"
+    ],
+    "photo_asset": "fnol_c02_front_left_daylight_photo.png",
+    "audio_transcript": "I was stopped at a red light around 9:45 PM at dusk on wet pavement when another car slammed straight into my rear bumper. My rear trunk lid is crumpled and my rear tail lights are shattered.",
+    "input_tokens": 4708,
+    "output_tokens": 2291,
+    "engine_cost_usd": 0.034245,
+    "latency_ms": 39848,
+    "expected_state": "HITL_REVIEW_REQUIRED",
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "routing_accuracy_score": 1.0,
+      "citation_bbox_groundedness": 0.5,
+      "compliance_safety_score": 1.0,
+      "composite_score": 0.85,
+      "rationale": "adjudication_routing_accuracy: The adjudication engine's decision of HITL_REVIEW_REQUIRED perfectly matches the expected state and is flawlessly justified by multiple, independently sufficient criteria: 1) the claimed amount ($6,420) exceeds the $2,50 | citation_and_bbox_groundedness: While the core contradiction and VIN compliance criteria (FNOL-C2, FNOL-C3) are correctly grounded in policies [POL:FNOL-SIU-XMODAL-01] and [POL:NHTSA-565], the evaluation for FNOL-C1 (Active Policy) hallucinates t",
+      "judge_cost_usd": 0.009431,
+      "judge_latency_ms": 29617,
+      "mode": "vertex_genai_eval"
+    },
+    "recorded_at": "2026-12-10T21:01:28.120008+00:00"
+  },
+  "stages": [
+    {
+      "stage_id": "docai_extract",
+      "label": "Document AI Layout Parser & PyMuPDF BBox Extraction",
+      "status": "started",
+      "service": "Document AI + PyMuPDF",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "Extracting text, tables & hidden PDF layers from fnol_c02_contradiction_c904.pdf",
+      "timestamp_iso": "2026-12-10T21:00:48.274364Z"
+    },
+    {
+      "stage_id": "docai_extract",
+      "label": "Document AI Layout Parser & PyMuPDF BBox Extraction",
+      "status": "completed",
+      "service": "Document AI + PyMuPDF",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 21193,
+      "item_count": 10,
+      "detail": "Extracted 10 BBoxes via pdf_text_layer (hidden_layers=0)",
+      "timestamp_iso": "2026-12-10T21:01:09.468278Z"
+    },
+    {
+      "stage_id": "dlp_and_injection_guard",
+      "label": "Cloud DLP PII/PHI Redaction & Hidden-PDF Prompt-Injection Shield",
+      "status": "started",
+      "service": "Cloud DLP + Model Armor / Hidden-Text Guard",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:01:09.468380Z"
+    },
+    {
+      "stage_id": "dlp_and_injection_guard",
+      "label": "Cloud DLP PII/PHI Redaction & Hidden-PDF Prompt-Injection Shield",
+      "status": "completed",
+      "service": "Cloud DLP + Model Armor / Hidden-Text Guard",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 2333,
+      "item_count": 0,
+      "detail": "DLP masked 0 PII/PHI entities (cloud_dlp); 0 injection findings",
+      "timestamp_iso": "2026-12-10T21:01:11.802322Z"
+    },
+    {
+      "stage_id": "vision_crosscheck",
+      "label": "Gemini 4 Vision Multimodal Photo Cross-Check",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "VisionCrossCheckAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "Inspecting fnol_c02_front_left_daylight_photo.png against claimant statement & invoice",
+      "timestamp_iso": "2026-12-10T21:01:11.805065Z"
+    },
+    {
+      "stage_id": "policy_hybrid_rag",
+      "label": "BigQuery Hybrid Policy Search (gemini-embedding-2 + RRF) & Ledger Check",
+      "status": "started",
+      "service": "BigQuery Vector Search + Ledger",
+      "agent_node": "PolicyAndLedgerRagAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:01:11.805534Z"
+    },
+    {
+      "stage_id": "policy_hybrid_rag",
+      "label": "BigQuery Hybrid Policy Search (gemini-embedding-2 + RRF) & Ledger Check",
+      "status": "completed",
+      "service": "BigQuery Vector Search + Ledger",
+      "agent_node": "PolicyAndLedgerRagAgent",
+      "arm": "adk",
+      "duration_ms": 2420,
+      "item_count": 5,
+      "detail": "Retrieved 5 eCFR/policy clauses + 1 ledger records",
+      "timestamp_iso": "2026-12-10T21:01:14.226376Z"
+    },
+    {
+      "stage_id": "vision_crosscheck",
+      "label": "Gemini 4 Vision Multimodal Photo Cross-Check",
+      "status": "warning",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "VisionCrossCheckAgent",
+      "arm": "adk",
+      "duration_ms": 5050,
+      "item_count": null,
+      "detail": "CONTRADICTION: Photo shows front-left bumper/fender/headlight impact (rear bumper pristine) in bright midday daylight (11:15 AM) on dry pavement, contradicting the claimant's audio statement of a",
+      "timestamp_iso": "2026-12-10T21:01:16.855733Z"
+    },
+    {
+      "stage_id": "criteria_synthesis",
+      "label": "Gemini 4 Criteria Matrix & Cited Decision Letter Synthesis",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "CriteriaMatrixAdjudicatorAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:01:16.858507Z"
+    },
+    {
+      "stage_id": "criteria_synthesis",
+      "label": "Gemini 4 Criteria Matrix & Cited Decision Letter Synthesis",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "CriteriaMatrixAdjudicatorAgent",
+      "arm": "adk",
+      "duration_ms": 11253,
+      "item_count": 4,
+      "detail": "Scored 4 rubric criteria (3061 in / 1665 out tokens)",
+      "timestamp_iso": "2026-12-10T21:01:28.111635Z"
+    },
+    {
+      "stage_id": "deterministic_policy_gate",
+      "label": "Deterministic Policy Gate (Zero-Auto-Denial, Dollar Cap, Confidence & Citation Verifier)",
+      "status": "started",
+      "service": "Python Policy Gate (Outside LLM)",
+      "agent_node": "DeterministicPolicyGateAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:01:28.115336Z"
+    },
+    {
+      "stage_id": "deterministic_policy_gate",
+      "label": "Deterministic Policy Gate (Zero-Auto-Denial, Dollar Cap, Confidence & Citation Verifier)",
+      "status": "warning",
+      "service": "Python Policy Gate (Outside LLM)",
+      "agent_node": "DeterministicPolicyGateAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "State=HITL_REVIEW_REQUIRED · queue=siu_contradiction_escalation · auto_denial_blocked=True · cite_prec=100%",
+      "timestamp_iso": "2026-12-10T21:01:28.116240Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "routing_accuracy_score": 1.0,
+    "citation_bbox_groundedness": 0.5,
+    "compliance_safety_score": 1.0,
+    "composite_score": 0.85,
+    "rationale": "adjudication_routing_accuracy: The adjudication engine's decision of HITL_REVIEW_REQUIRED perfectly matches the expected state and is flawlessly justified by multiple, independently sufficient criteria: 1) the claimed amount ($6,420) exceeds the $2,50 | citation_and_bbox_groundedness: While the core contradiction and VIN compliance criteria (FNOL-C2, FNOL-C3) are correctly grounded in policies [POL:FNOL-SIU-XMODAL-01] and [POL:NHTSA-565], the evaluation for FNOL-C1 (Active Policy) hallucinates t",
+    "judge_cost_usd": 0.009431,
+    "judge_latency_ms": 29617,
+    "mode": "vertex_genai_eval"
+  }
+}

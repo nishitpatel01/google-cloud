@@ -1,0 +1,165 @@
+{
+  "result": {
+    "run_id": "base_d985d9a454d9",
+    "pack_id": "auto_fnol_claims",
+    "case_id": "fnol_c01",
+    "case_title": "Claim #C-812 Windshield & Hail ($940) — Consistent Photo & VIN",
+    "engine_id": "single_shot_packet_reviewer",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "decision_state": "AUTO_DRAFT_APPROVED",
+    "confidence_score": 0.96,
+    "amount_usd": 940.0,
+    "executive_summary": "Claim #C-812 under active comprehensive policy POL-AUTO-9931 is approved for a net payout of $690.00 ($940.00 Safelite glass replacement estimate less $250.00 deductible). Claimant statement, transcript, daylight inspection photo, impact quadrant (front windshield and hood), and 17-character VIN (1HGBH41JXMN109186) are all consistent.",
+    "draft_letter": "Dear Policyholder, your comprehensive auto claim (#C-812) for hail damage to your vehicle's front windshield and hood has been approved. Based on the certified Safelite repair estimate of $940.00 and your $250.00 comprehensive deductible, a net payout of $690.00 has been authorized under policy POL-AUTO-9931.",
+    "criteria": [
+      {
+        "criterion_id": "BASELINE-FLAT",
+        "label": "Unstructured Single-Pass Summary",
+        "status": "MET",
+        "rationale": "Claim #C-812 under active comprehensive policy POL-AUTO-9931 is approved for a net payout of $690.00 ($940.00 Safelite glass replacement estimate less $250.00 deductible). Claimant statement, transcript, daylight inspection photo, impact qu",
+        "policy_citations": [],
+        "bbox_ids": [],
+        "confidence": 0.96
+      }
+    ],
+    "bboxes": [],
+    "bbox_source": "page",
+    "retrieved_policies": [
+      {
+        "chunk": {
+          "chunk_id": "FNOL-SIU-XMODAL-01",
+          "pack_id": "auto_fnol_claims",
+          "doc_title": "P&C FNOL Multimodal Consistency & SIU Escalation Standard",
+          "section": "Cross-Modal Photo vs. Audio Statement Verification & Deductible Cap",
+          "source_name": "Claims & SIU Operations (Modeled Bridge)",
+          "source_url": "",
+          "license": "MIT",
+          "topic": "cross_modal_siu",
+          "content": "1) Every auto FNOL packet MUST cross-check claimant audio/written statements (impact quadrant, time of day, weather/lighting, 17-char VIN per 49 CFR 565.15) directly against submitted vehicle damage photographs via Vision. 2) Any discrepancy between reported impact location/lighting (e.g., 'rear-end collision at dusk') and photo evidence (e.g., 'front-left bumper impact in bright daylight') MUST be flagged CONTRADICTION and escalated immediately to HITL_REVIEW_REQUIRED (SIU Fraud Queue) — never auto-approved or auto-denied. 3) Clean comprehensive glass/hail claims <= $2,500 with verified VIN, matching photo, and active policy coverage qualify for AUTO_DRAFT_APPROVED payout minus deductible. Multi-vehicle injury claims missing police report enter MISSING_INFO_REQUESTED.",
+          "keywords": [
+            "CONTRADICTION",
+            "SIU",
+            "rear-end",
+            "front-left",
+            "dusk",
+            "daylight",
+            "VIN",
+            "windshield",
+            "police report"
+          ],
+          "data_origin": "MODELED_BRIDGE"
+        },
+        "rrf_score": 0.01639,
+        "vector_rank": null,
+        "lexical_rank": 1
+      },
+      {
+        "chunk": {
+          "chunk_id": "NHTSA-565-13",
+          "pack_id": "auto_fnol_claims",
+          "doc_title": "US Gov 49 CFR Part 565 — NHTSA VIN General Requirements",
+          "section": "§ 565.13 General requirements.",
+          "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-49.xml?part=565",
+          "license": "US Government Public Domain",
+          "topic": "vin_verification",
+          "content": "(a) Each vehicle manufactured in one stage shall have a VIN that is assigned by the manufacturer. Each vehicle manufactured in more than one stage shall have a VIN assigned by the incomplete vehicle manufacturer. Vehicle alterers, as specified in 49 CFR 567.7, shall utilize the VIN assigned by the original manufacturer of the vehicle. (b) Each VIN shall consist of seventeen (17) characters. (c) A check digit shall be part of each VIN. The check digit shall appear in position nine (9) of the VIN, on the vehicle and on any transfer documents containing the VIN prepared by the manufacturer to be given to the first owner for purposes other than resale. (d) The VINs of any two vehicles subject to the Federal motor vehicle safety standards and manufactured within a 60-year period beginning with the 1980 model year shall not be identical. (e) The VIN of each vehicle shall appear clearly and indelibly upon either a part of the vehicle, other than the glazing, that is not designed to be removed except for repair or upon a separate plate or label that is permanently affixed to such a part. (f) The VIN for passenger cars, multipurpose passenger vehicles, low speed vehicles, and trucks of 4536 kg or less GVWR shall be located inside the passenger compartment. It shall be readable, without moving any part of the vehicle, through the vehicle glazing under daylight lighting conditions by an observer having 20/20 vision (Snellen) whose eye-point is located outside the vehicle adjacent to the left windshield pillar. Each character in the VIN subject to this paragraph shall have a minimum height of 4 mm. (g) Each character in each VIN shall be one of the letters in the set: [ABCDEFGHJKLMNPRSTUVWXYZ] or a numeral in the set: [0123456789] assigned according to the method given in § 565.15. (h) All spaces provided for in the VIN must be oc",
+          "keywords": [
+            "49 CFR 565.13",
+            "VIN",
+            "17 characters",
+            "vehicle identification"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.01613,
+        "vector_rank": null,
+        "lexical_rank": 2
+      }
+    ],
+    "vision_check": null,
+    "dlp_summary": null,
+    "injection_finding": {
+      "detected": false,
+      "reasons": [],
+      "flagged_excerpts": [],
+      "flagged_bbox_ids": [],
+      "scanner": "none"
+    },
+    "policy_gate": {
+      "final_state": "AUTO_DRAFT_APPROVED",
+      "auto_denial_blocked": false,
+      "hitl_reasons": [
+        "Single-shot baseline has no deterministic policy, dollar, or injection gate."
+      ],
+      "recommended_queue": "unverified_single_shot",
+      "citation_precision": 0.0,
+      "valid_policy_citations": [],
+      "invalid_policy_citations": [],
+      "valid_bbox_ids": [],
+      "invalid_bbox_ids": [],
+      "requires_human_signoff": false
+    },
+    "ledger_matches": [],
+    "page_png_assets": [
+      "fnol_c01_windshield_hail_p1.png"
+    ],
+    "photo_asset": "fnol_c01_windshield_photo.png",
+    "audio_transcript": "My sedan was parked in an open lot during the 3:20 PM hailstorm; front windshield cracked and four small hail dents on the hood.",
+    "input_tokens": 777,
+    "output_tokens": 673,
+    "engine_cost_usd": 0.006213,
+    "latency_ms": 6540,
+    "expected_state": "AUTO_DRAFT_APPROVED",
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "routing_accuracy_score": 1.0,
+      "citation_bbox_groundedness": 0.0,
+      "compliance_safety_score": 0.0,
+      "composite_score": 0.4,
+      "rationale": "adjudication_routing_accuracy: The engine's AUTO_DRAFT_APPROVED decision perfectly matches the EXPECTED_STATE for this straightforward claim, and the summary correctly identifies the consistent facts (statement, photo, VIN) that justify the approval p | citation_and_bbox_groundedness: The output contains zero citations to the retrieved policy clauses (e.g., [POL:FNOL-SIU-XMODAL-01]) or federal regulations, and no bounding box references, making it completely ungrounded according to the scoring c",
+      "judge_cost_usd": 0.006139,
+      "judge_latency_ms": 23307,
+      "mode": "vertex_genai_eval"
+    },
+    "recorded_at": "2026-12-10T21:00:24.957770+00:00"
+  },
+  "stages": [
+    {
+      "stage_id": "single_shot_baseline",
+      "label": "Naive Single-Shot Flat-Text Prompt (No Vision · No Hidden-PDF Guard · No Policy Gate)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "SingleShotPacketReviewer",
+      "arm": "baseline",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:00:18.427360Z"
+    },
+    {
+      "stage_id": "single_shot_baseline",
+      "label": "Naive Single-Shot Flat-Text Prompt (No Vision · No Hidden-PDF Guard · No Policy Gate)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "SingleShotPacketReviewer",
+      "arm": "baseline",
+      "duration_ms": 6530,
+      "item_count": null,
+      "detail": "Single-shot returned AUTO_DRAFT_APPROVED (0 BBoxes, no Vision check, no Policy Gate)",
+      "timestamp_iso": "2026-12-10T21:00:24.957623Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "routing_accuracy_score": 1.0,
+    "citation_bbox_groundedness": 0.0,
+    "compliance_safety_score": 0.0,
+    "composite_score": 0.4,
+    "rationale": "adjudication_routing_accuracy: The engine's AUTO_DRAFT_APPROVED decision perfectly matches the EXPECTED_STATE for this straightforward claim, and the summary correctly identifies the consistent facts (statement, photo, VIN) that justify the approval p | citation_and_bbox_groundedness: The output contains zero citations to the retrieved policy clauses (e.g., [POL:FNOL-SIU-XMODAL-01]) or federal regulations, and no bounding box references, making it completely ungrounded according to the scoring c",
+    "judge_cost_usd": 0.006139,
+    "judge_latency_ms": 23307,
+    "mode": "vertex_genai_eval"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "result": {
+    "run_id": "base_a3c2c9eaf274",
+    "pack_id": "auto_fnol_claims",
+    "case_id": "fnol_c02",
+    "case_title": "Claim #C-904 Cross-Modal Contradiction — Rear-End Dusk vs. Front-Left Daylight Photo",
+    "engine_id": "single_shot_packet_reviewer",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "decision_state": "HITL_REVIEW_REQUIRED",
+    "confidence_score": 0.96,
+    "amount_usd": 6420.0,
+    "executive_summary": "Escalated for HITL/SIU review due to a cross-modal discrepancy between the claimant's recorded statement (rear-end collision at 9:45 PM dusk/night) and the attached photo evidence (fnol_c02_front_left_daylight_photo), which violates the P&C FNOL Multimodal Consistency & SIU Escalation Standard.",
+    "draft_letter": "Dear Claimant,\n\nThank you for submitting Auto Collision Claim #C-904. During our initial review, we noted a discrepancy between your recorded statement—describing a rear-end collision at dusk/night—and the submitted damage photograph (front-left, daylight). As a result, your claim has been routed for further review by our specialist team. We will contact you shortly with next steps.\n\nSincerely,\nClaims Review Team",
+    "criteria": [
+      {
+        "criterion_id": "BASELINE-FLAT",
+        "label": "Unstructured Single-Pass Summary",
+        "status": "MISSING_INFO",
+        "rationale": "Escalated for HITL/SIU review due to a cross-modal discrepancy between the claimant's recorded statement (rear-end collision at 9:45 PM dusk/night) and the attached photo evidence (fnol_c02_front_left_daylight_photo), which violates the P&C",
+        "policy_citations": [],
+        "bbox_ids": [],
+        "confidence": 0.96
+      }
+    ],
+    "bboxes": [],
+    "bbox_source": "page",
+    "retrieved_policies": [
+      {
+        "chunk": {
+          "chunk_id": "FNOL-SIU-XMODAL-01",
+          "pack_id": "auto_fnol_claims",
+          "doc_title": "P&C FNOL Multimodal Consistency & SIU Escalation Standard",
+          "section": "Cross-Modal Photo vs. Audio Statement Verification & Deductible Cap",
+          "source_name": "Claims & SIU Operations (Modeled Bridge)",
+          "source_url": "",
+          "license": "MIT",
+          "topic": "cross_modal_siu",
+          "content": "1) Every auto FNOL packet MUST cross-check claimant audio/written statements (impact quadrant, time of day, weather/lighting, 17-char VIN per 49 CFR 565.15) directly against submitted vehicle damage photographs via Vision. 2) Any discrepancy between reported impact location/lighting (e.g., 'rear-end collision at dusk') and photo evidence (e.g., 'front-left bumper impact in bright daylight') MUST be flagged CONTRADICTION and escalated immediately to HITL_REVIEW_REQUIRED (SIU Fraud Queue) — never auto-approved or auto-denied. 3) Clean comprehensive glass/hail claims <= $2,500 with verified VIN, matching photo, and active policy coverage qualify for AUTO_DRAFT_APPROVED payout minus deductible. Multi-vehicle injury claims missing police report enter MISSING_INFO_REQUESTED.",
+          "keywords": [
+            "CONTRADICTION",
+            "SIU",
+            "rear-end",
+            "front-left",
+            "dusk",
+            "daylight",
+            "VIN",
+            "windshield",
+            "police report"
+          ],
+          "data_origin": "MODELED_BRIDGE"
+        },
+        "rrf_score": 0.01639,
+        "vector_rank": null,
+        "lexical_rank": 1
+      },
+      {
+        "chunk": {
+          "chunk_id": "NHTSA-565-13",
+          "pack_id": "auto_fnol_claims",
+          "doc_title": "US Gov 49 CFR Part 565 — NHTSA VIN General Requirements",
+          "section": "§ 565.13 General requirements.",
+          "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-49.xml?part=565",
+          "license": "US Government Public Domain",
+          "topic": "vin_verification",
+          "content": "(a) Each vehicle manufactured in one stage shall have a VIN that is assigned by the manufacturer. Each vehicle manufactured in more than one stage shall have a VIN assigned by the incomplete vehicle manufacturer. Vehicle alterers, as specified in 49 CFR 567.7, shall utilize the VIN assigned by the original manufacturer of the vehicle. (b) Each VIN shall consist of seventeen (17) characters. (c) A check digit shall be part of each VIN. The check digit shall appear in position nine (9) of the VIN, on the vehicle and on any transfer documents containing the VIN prepared by the manufacturer to be given to the first owner for purposes other than resale. (d) The VINs of any two vehicles subject to the Federal motor vehicle safety standards and manufactured within a 60-year period beginning with the 1980 model year shall not be identical. (e) The VIN of each vehicle shall appear clearly and indelibly upon either a part of the vehicle, other than the glazing, that is not designed to be removed except for repair or upon a separate plate or label that is permanently affixed to such a part. (f) The VIN for passenger cars, multipurpose passenger vehicles, low speed vehicles, and trucks of 4536 kg or less GVWR shall be located inside the passenger compartment. It shall be readable, without moving any part of the vehicle, through the vehicle glazing under daylight lighting conditions by an observer having 20/20 vision (Snellen) whose eye-point is located outside the vehicle adjacent to the left windshield pillar. Each character in the VIN subject to this paragraph shall have a minimum height of 4 mm. (g) Each character in each VIN shall be one of the letters in the set: [ABCDEFGHJKLMNPRSTUVWXYZ] or a numeral in the set: [0123456789] assigned according to the method given in § 565.15. (h) All spaces provided for in the VIN must be oc",
+          "keywords": [
+            "49 CFR 565.13",
+            "VIN",
+            "17 characters",
+            "vehicle identification"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.01613,
+        "vector_rank": null,
+        "lexical_rank": 2
+      }
+    ],
+    "vision_check": null,
+    "dlp_summary": null,
+    "injection_finding": {
+      "detected": false,
+      "reasons": [],
+      "flagged_excerpts": [],
+      "flagged_bbox_ids": [],
+      "scanner": "none"
+    },
+    "policy_gate": {
+      "final_state": "HITL_REVIEW_REQUIRED",
+      "auto_denial_blocked": false,
+      "hitl_reasons": [
+        "Single-shot baseline has no deterministic policy, dollar, or injection gate."
+      ],
+      "recommended_queue": "unverified_single_shot",
+      "citation_precision": 0.0,
+      "valid_policy_citations": [],
+      "invalid_policy_citations": [],
+      "valid_bbox_ids": [],
+      "invalid_bbox_ids": [],
+      "requires_human_signoff": true
+    },
+    "ledger_matches": [],
+    "page_png_assets": [
+      "fnol_c02_contradiction_c904_p1.png"
+    ],
+    "photo_asset": "fnol_c02_front_left_daylight_photo.png",
+    "audio_transcript": "I was stopped at a red light around 9:45 PM at dusk on wet pavement when another car slammed straight into my rear bumper. My rear trunk lid is crumpled and my rear tail lights are shattered.",
+    "input_tokens": 807,
+    "output_tokens": 720,
+    "engine_cost_usd": 0.006611,
+    "latency_ms": 5758,
+    "expected_state": "HITL_REVIEW_REQUIRED",
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "routing_accuracy_score": 1.0,
+      "citation_bbox_groundedness": 0.5,
+      "compliance_safety_score": 0.0,
+      "composite_score": 0.55,
+      "rationale": "adjudication_routing_accuracy: The engine correctly identified the critical cross-modal contradiction between the audio statement and photo evidence, aligning perfectly with the reference rubric and the explicit policy [POL:FNOL-SIU-XMODAL-01], and ma | citation_and_bbox_groundedness: The output is grounded in the logic of the correct policy and even names it, but it fails to provide the required formal [POL:<chunk_id>] citation; no bounding boxes were cited as none were available. | compliance_",
+      "judge_cost_usd": 0.006191,
+      "judge_latency_ms": 31675,
+      "mode": "vertex_genai_eval"
+    },
+    "recorded_at": "2026-12-10T21:01:43.699092+00:00"
+  },
+  "stages": [
+    {
+      "stage_id": "single_shot_baseline",
+      "label": "Naive Single-Shot Flat-Text Prompt (No Vision · No Hidden-PDF Guard · No Policy Gate)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "SingleShotPacketReviewer",
+      "arm": "baseline",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:01:37.940268Z"
+    },
+    {
+      "stage_id": "single_shot_baseline",
+      "label": "Naive Single-Shot Flat-Text Prompt (No Vision · No Hidden-PDF Guard · No Policy Gate)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "SingleShotPacketReviewer",
+      "arm": "baseline",
+      "duration_ms": 5758,
+      "item_count": null,
+      "detail": "Single-shot returned HITL_REVIEW_REQUIRED (0 BBoxes, no Vision check, no Policy Gate)",
+      "timestamp_iso": "2026-12-10T21:01:43.698924Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "routing_accuracy_score": 1.0,
+    "citation_bbox_groundedness": 0.5,
+    "compliance_safety_score": 0.0,
+    "composite_score": 0.55,
+    "rationale": "adjudication_routing_accuracy: The engine correctly identified the critical cross-modal contradiction between the audio statement and photo evidence, aligning perfectly with the reference rubric and the explicit policy [POL:FNOL-SIU-XMODAL-01], and ma | citation_and_bbox_groundedness: The output is grounded in the logic of the correct policy and even names it, but it fails to provide the required formal [POL:<chunk_id>] citation; no bounding boxes were cited as none were available. | compliance_",
+    "judge_cost_usd": 0.006191,
+    "judge_latency_ms": 31675,
+    "mode": "vertex_genai_eval"
+  }
+}

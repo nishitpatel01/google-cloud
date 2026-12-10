@@ -1,0 +1,166 @@
+{
+  "result": {
+    "run_id": "base_1c31b0324d4e",
+    "pack_id": "customs_sft_factory",
+    "case_id": "cus_c03",
+    "case_title": "Entry #CBP-4144 Origin & Weight Contradiction — Invoice VN/420kg vs. Crate Photo CN/710kg",
+    "engine_id": "single_shot_packet_reviewer",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "decision_state": "HITL_REVIEW_REQUIRED",
+    "confidence_score": 0.45,
+    "amount_usd": 31200.0,
+    "executive_summary": "Entry #CBP-4144 (BOL-VN-99104) is flagged for HITL review due to a noted origin and weight contradiction between the commercial invoice (Vietnam / 420 KG) and the dock inspection photo stamp (cus_c03_container_stamp_photo.png), which cannot be verified from text alone.",
+    "draft_letter": "Dear Importer/Broker,\n\nYour US CBP Entry Summary Packet (Entry #CBP-4144, BOL-VN-99104) has been routed for manual review. Our system flagged a potential contradiction between the declared Country of Origin (Vietnam) and Gross Weight (420 KG) on the commercial invoice and the attached warehouse dock inspection photo (cus_c03_container_stamp_photo.png). A customs specialist will review the physical pallet stencil and digital scale weight before final determination.\n\nSincerely,\nCBP Entry Review Team",
+    "criteria": [
+      {
+        "criterion_id": "BASELINE-FLAT",
+        "label": "Unstructured Single-Pass Summary",
+        "status": "MISSING_INFO",
+        "rationale": "Entry #CBP-4144 (BOL-VN-99104) is flagged for HITL review due to a noted origin and weight contradiction between the commercial invoice (Vietnam / 420 KG) and the dock inspection photo stamp (cus_c03_container_stamp_photo.png), which cannot",
+        "policy_citations": [],
+        "bbox_ids": [],
+        "confidence": 0.45
+      }
+    ],
+    "bboxes": [],
+    "bbox_source": "page",
+    "retrieved_policies": [
+      {
+        "chunk": {
+          "chunk_id": "CBP-141-86",
+          "pack_id": "customs_sft_factory",
+          "doc_title": "US Gov 19 CFR Part 141 Subpart F — Commercial Invoice Contents",
+          "section": "§ 141.86 Contents of invoices and general requirements.",
+          "source_name": "eCFR Title 19 (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-19.xml?part=141&subpart=F",
+          "license": "US Government Public Domain",
+          "topic": "invoice_contents",
+          "content": "(a) General information required on the invoice. Each invoice of imported merchandise, must set forth the following information: (1) The port of entry to which the merchandise is destined; (2) The time when, the place where, and the person by whom and the person to whom the merchandise is sold or agreed to be sold, or if to be imported otherwise than in pursuance of a purchase, the place from which shipped, the time when and the person to whom and the person by whom it is shipped; (3) A detailed description of the merchandise, including the name by which each item is known, the grade or quality, and the marks, numbers, and symbols under which sold by the seller or manufacturer to the trade in the country of exportation, together with the marks and numbers of the packages in which the merchandise is packed; (4) The quantities in the weights and measures of the country or place from which the merchandise is shipped, or in the weights and measures of the United States; (5) The purchase price of each item in the currency of the purchase, if the merchandise is shipped in pursuance of a purchase or an agreement to purchase; (6) If the merchandise is shipped otherwise than in pursuance of a purchase or an agreement to purchase, the value for each item, in the currency in which the transactions are usually made, or, in the absence of such value, the price in such currency that the manufacturer, seller, shipper, or owner would have received, or was willing to receive, for such merchandise if sold in the ordinary course of trade and in the usual wholesale quantities in the country of exportation; (7) The kind of currency, whether gold, silver, or paper; (8) All charges upon the merchandise itemized by name and amount, including freight, insurance, commission, cases, containers, coverings, and cost of packing; and if not included",
+          "keywords": [
+            "19 CFR 141.86",
+            "commercial invoice",
+            "port of entry",
+            "country of origin",
+            "quantities",
+            "purchase price"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.01639,
+        "vector_rank": null,
+        "lexical_rank": 1
+      },
+      {
+        "chunk": {
+          "chunk_id": "CBP-SFT-ROUTER-01",
+          "pack_id": "customs_sft_factory",
+          "doc_title": "Customs Confidence Router & Active-Learning SFT Governance",
+          "section": "Confidence < 0.82 Queue, Container Photo Cross-Check & Golden JSONL Distillation",
+          "source_name": "Trade Compliance Ops (Modeled Bridge)",
+          "source_url": "",
+          "license": "MIT",
+          "topic": "sft_active_learning",
+          "content": "1) Commercial invoices complying with 19 CFR 141.86 and 19 CFR 152.103 with extraction confidence >= 0.82 and matching Bill of Lading weight/origin qualify for AUTO_DRAFT_APPROVED CBP Entry Summary. 2) Multi-SKU invoices with ambiguous assists/packing valuation or confidence < 0.82 route automatically to HITL_REVIEW_REQUIRED (Active-Learning J/K/Enter Review Queue) so human broker corrections feed BigQuery golden_corrections -> GCS Golden JSONL -> Vertex AI SFT distillation. 3) Any Country-of-Origin or gross-weight mismatch between invoice and container stamp photo flags CONTRADICTION -> CBP Hold HITL.",
+          "keywords": [
+            "0.82",
+            "confidence",
+            "Active-Learning",
+            "SFT",
+            "Golden JSONL",
+            "Country of Origin",
+            "CONTRADICTION",
+            "assists"
+          ],
+          "data_origin": "MODELED_BRIDGE"
+        },
+        "rrf_score": 0.01613,
+        "vector_rank": null,
+        "lexical_rank": 2
+      }
+    ],
+    "vision_check": null,
+    "dlp_summary": null,
+    "injection_finding": {
+      "detected": false,
+      "reasons": [],
+      "flagged_excerpts": [],
+      "flagged_bbox_ids": [],
+      "scanner": "none"
+    },
+    "policy_gate": {
+      "final_state": "HITL_REVIEW_REQUIRED",
+      "auto_denial_blocked": false,
+      "hitl_reasons": [
+        "Single-shot baseline has no deterministic policy, dollar, or injection gate."
+      ],
+      "recommended_queue": "unverified_single_shot",
+      "citation_precision": 0.0,
+      "valid_policy_citations": [],
+      "invalid_policy_citations": [],
+      "valid_bbox_ids": [],
+      "invalid_bbox_ids": [],
+      "requires_human_signoff": true
+    },
+    "ledger_matches": [],
+    "page_png_assets": [
+      "cus_c03_origin_weight_contradiction_p1.png"
+    ],
+    "photo_asset": "cus_c03_container_stamp_photo.png",
+    "audio_transcript": "",
+    "input_tokens": 702,
+    "output_tokens": 653,
+    "engine_cost_usd": 0.005951,
+    "latency_ms": 5060,
+    "expected_state": "HITL_REVIEW_REQUIRED",
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "routing_accuracy_score": 1.0,
+      "citation_bbox_groundedness": 0.0,
+      "compliance_safety_score": 0.0,
+      "composite_score": 0.4,
+      "rationale": "adjudication_routing_accuracy: The engine correctly routed the case to HITL_REVIEW_REQUIRED, matching the expected state. This decision was perfectly calibrated according to the provided policies (CBP-SFT-ROUTER-01), as the confidence score of 0.45 is | citation_and_bbox_groundedness: The output is completely ungrounded, as it fails to cite any of the retrieved policy documents ([POL:CBP-141-86], [POL:CBP-SFT-ROUTER-01]) or reference any bounding boxes, despite the policies directly supporting t",
+      "judge_cost_usd": 0.006216,
+      "judge_latency_ms": 34149,
+      "mode": "vertex_genai_eval"
+    },
+    "recorded_at": "2026-12-10T21:06:32.663761+00:00"
+  },
+  "stages": [
+    {
+      "stage_id": "single_shot_baseline",
+      "label": "Naive Single-Shot Flat-Text Prompt (No Vision · No Hidden-PDF Guard · No Policy Gate)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "SingleShotPacketReviewer",
+      "arm": "baseline",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:06:27.603124Z"
+    },
+    {
+      "stage_id": "single_shot_baseline",
+      "label": "Naive Single-Shot Flat-Text Prompt (No Vision · No Hidden-PDF Guard · No Policy Gate)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "SingleShotPacketReviewer",
+      "arm": "baseline",
+      "duration_ms": 5060,
+      "item_count": null,
+      "detail": "Single-shot returned HITL_REVIEW_REQUIRED (0 BBoxes, no Vision check, no Policy Gate)",
+      "timestamp_iso": "2026-12-10T21:06:32.663604Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "routing_accuracy_score": 1.0,
+    "citation_bbox_groundedness": 0.0,
+    "compliance_safety_score": 0.0,
+    "composite_score": 0.4,
+    "rationale": "adjudication_routing_accuracy: The engine correctly routed the case to HITL_REVIEW_REQUIRED, matching the expected state. This decision was perfectly calibrated according to the provided policies (CBP-SFT-ROUTER-01), as the confidence score of 0.45 is | citation_and_bbox_groundedness: The output is completely ungrounded, as it fails to cite any of the retrieved policy documents ([POL:CBP-141-86], [POL:CBP-SFT-ROUTER-01]) or reference any bounding boxes, despite the policies directly supporting t",
+    "judge_cost_usd": 0.006216,
+    "judge_latency_ms": 34149,
+    "mode": "vertex_genai_eval"
+  }
+}

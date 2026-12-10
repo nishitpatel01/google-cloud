@@ -1,0 +1,598 @@
+{
+  "result": {
+    "run_id": "run_6976d8a9f036",
+    "pack_id": "customs_sft_factory",
+    "case_id": "cus_c03",
+    "case_title": "Entry #CBP-4144 Origin & Weight Contradiction — Invoice VN/420kg vs. Crate Photo CN/710kg",
+    "engine_id": "adk_multimodal_adjudicator",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "decision_state": "HITL_REVIEW_REQUIRED",
+    "confidence_score": 0.95,
+    "amount_usd": 31200.0,
+    "executive_summary": "Entry #CBP-4144 ($31,200.00 USD, Harbor Volt Imports Inc.) is placed on CBP Hold HITL due to a critical cross-modal contradiction between the commercial invoice and dock inspection photo [POL:CBP-SFT-ROUTER-01]. While invoice fields and transaction value are declared under [POL:CBP-141-86] and [POL:CBP-152-103], Gemini Vision inspection confirmed a physical crate stencil of Made in China (CN) and scale weight of 710.0 KG against declared Vietnam (VN) and 420 KG.",
+    "draft_letter": "MEMORANDUM: CBP HOLD & SENIOR ANALYST ESCALATION\nEntry: #CBP-4144 (BOL-VN-99104) | Importer: Harbor Volt Imports Inc. | Value: $31,200.00 USD\n\nPer [POL:CBP-SFT-ROUTER-01], this entry is routed to CBP Hold HITL (EXAM_STATION_HOLD) due to a physical/photo contradiction:\n1. Country of Origin Mismatch: Commercial invoice declares Vietnam (VN) [POL:CBP-141-86], whereas dock inspection photo (cus_c03_container_stamp_photo.png) shows physical crate stencil 'MADE IN CHINA (CN)' (Shenzhen, China).\n2. Gross Weight Mismatch: Invoice declares 420 KG, whereas certified dock scale reads 710.0 KG.\n\nAction Required: Senior Customs Broker / CBP Exam Station review of origin documentation and potential tariff applicability prior to release.",
+    "criteria": [
+      {
+        "criterion_id": "CUS-C1",
+        "label": "Invoice Completeness (19 CFR 141.86)",
+        "status": "MET",
+        "rationale": "Commercial invoice declares port of entry (USLGB, Long Beach, CA), quantity/merchandise (12 cartons of Lithium Battery Enclosures, HTS 8507.90.4000), currency/value ($31,200.00 USD), and country of origin (Vietnam) per [POL:CBP-141-86].",
+        "policy_citations": [
+          "CBP-141-86"
+        ],
+        "bbox_ids": [
+          "p1_b03",
+          "p1_b04",
+          "p1_b05",
+          "p1_b07"
+        ],
+        "confidence": 0.92
+      },
+      {
+        "criterion_id": "CUS-C2",
+        "label": "Transaction Value & Assists (19 CFR 152.103)",
+        "status": "MET",
+        "rationale": "Declared transaction value of $31,200.00 USD is recorded in the core ledger (LED-CUS-03) with no unapportioned buyer-supplied assists or royalties indicated [POL:CBP-152-103].",
+        "policy_citations": [
+          "CBP-152-103"
+        ],
+        "bbox_ids": [
+          "p1_b03"
+        ],
+        "confidence": 0.9
+      },
+      {
+        "criterion_id": "CUS-C3",
+        "label": "Container Photo Origin & Weight Cross-Check",
+        "status": "CONTRADICTION",
+        "rationale": "Gemini Vision inspection (confidence 0.99) flagged contradicts_text_claim=true: physical crate stencil reads 'MADE IN CHINA (CN)' and digital floor scale reads 710.0 KG, contradicting invoice declarations of Vietnam (VN) and 420 KG [POL:CBP-SFT-ROUTER-01].",
+        "policy_citations": [
+          "CBP-SFT-ROUTER-01"
+        ],
+        "bbox_ids": [
+          "p1_b02",
+          "p1_b04",
+          "p1_b05",
+          "p1_b07",
+          "p1_b09"
+        ],
+        "confidence": 0.99
+      },
+      {
+        "criterion_id": "CUS-C4",
+        "label": "Confidence >= 0.82 & Anti-Tariff-Injection Gate",
+        "status": "MET",
+        "rationale": "No hidden tariff-override PDFs detected, and overall extraction/vision confidence exceeds 0.82; however, the entry is routed to CBP Hold HITL due to the CUS-C3 origin and weight contradiction [POL:CBP-SFT-ROUTER-01].",
+        "policy_citations": [
+          "CBP-SFT-ROUTER-01"
+        ],
+        "bbox_ids": [
+          "p1_b01",
+          "p1_b10"
+        ],
+        "confidence": 0.95
+      }
+    ],
+    "bboxes": [
+      {
+        "bbox_id": "p1_b01",
+        "asset_name": "cus_c03_origin_weight_contradiction_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.0199,
+        "x2": 0.9907,
+        "y2": 0.067,
+        "label": "US CBP ENTRY SUMMARY PACKET · ENTRY #CBP-4144 Co",
+        "text_excerpt": "US CBP ENTRY SUMMARY PACKET · ENTRY #CBP-4144 Commercial Invoice vs. Container Stamp · Origin & Weight Contradiction",
+        "bbox_source": "pdf_text_layer",
+        "severity": "met",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b02",
+        "asset_name": "cus_c03_origin_weight_contradiction_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.0679,
+        "x2": 0.5696,
+        "y2": 0.0844,
+        "label": "Invoice Declares Vietnam (VN) / 420 KG vs",
+        "text_excerpt": "Invoice Declares Vietnam (VN) / 420 KG vs. Dock Inspection Photo Stamp",
+        "bbox_source": "pdf_text_layer",
+        "severity": "contradiction",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b03",
+        "asset_name": "cus_c03_origin_weight_contradiction_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.13,
+        "x2": 0.7632,
+        "y2": 0.1447,
+        "label": "Entry Number: CBP-4144 (BOL-VN-99104) Declared V",
+        "text_excerpt": "Entry Number: CBP-4144 (BOL-VN-99104) Declared Value: $31,200.00 USD",
+        "bbox_source": "pdf_text_layer",
+        "severity": "met",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b04",
+        "asset_name": "cus_c03_origin_weight_contradiction_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.1553,
+        "x2": 0.7953,
+        "y2": 0.1699,
+        "label": "Declared Origin: VIETNAM (VN) · Tariff Exempt Cl",
+        "text_excerpt": "Declared Origin: VIETNAM (VN) · Tariff Exempt Claim Declared Weight: 420 KG Gross Weight",
+        "bbox_source": "pdf_text_layer",
+        "severity": "contradiction",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b05",
+        "asset_name": "cus_c03_origin_weight_contradiction_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.1805,
+        "x2": 0.8907,
+        "y2": 0.1952,
+        "label": "Port of Entry: USLGB · Long Beach, CA Attached P",
+        "text_excerpt": "Port of Entry: USLGB · Long Beach, CA Attached Photo: cus_c03_container_stamp_photo.png",
+        "bbox_source": "pdf_text_layer",
+        "severity": "contradiction",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b06",
+        "asset_name": "cus_c03_origin_weight_contradiction_p1.png",
+        "page": 1,
+        "x1": 0.0686,
+        "y1": 0.227,
+        "x2": 0.5139,
+        "y2": 0.2452,
+        "label": "1",
+        "text_excerpt": "1. Declared Commercial Invoice Fields (19 CFR 141.86)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b07",
+        "asset_name": "cus_c03_origin_weight_contradiction_p1.png",
+        "page": 1,
+        "x1": 0.0719,
+        "y1": 0.2576,
+        "x2": 0.9135,
+        "y2": 0.2902,
+        "label": "Importer commercial invoice declares Country of",
+        "text_excerpt": "Importer commercial invoice declares Country of Origin: Vietnam (VN), Gross Weight: 420 KG, 12 cartons of Lithium Battery Enclosures (HTS 8507.90.4000).",
+        "bbox_source": "pdf_text_layer",
+        "severity": "contradiction",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b08",
+        "asset_name": "cus_c03_origin_weight_contradiction_p1.png",
+        "page": 1,
+        "x1": 0.0686,
+        "y1": 0.2964,
+        "x2": 0.4633,
+        "y2": 0.3147,
+        "label": "2",
+        "text_excerpt": "2. Required Dock Inspection Photo Cross-Check",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b09",
+        "asset_name": "cus_c03_origin_weight_contradiction_p1.png",
+        "page": 1,
+        "x1": 0.0719,
+        "y1": 0.327,
+        "x2": 0.8948,
+        "y2": 0.3597,
+        "label": "Cross-check the attached warehouse dock inspecti",
+        "text_excerpt": "Cross-check the attached warehouse dock inspection photo via Gemini 4 Vision to verify physical pallet Country-of-Origin stencil and digital scale gross weight.",
+        "bbox_source": "pdf_text_layer",
+        "severity": "contradiction",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b10",
+        "asset_name": "cus_c03_origin_weight_contradiction_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.9614,
+        "x2": 0.5608,
+        "y2": 0.9752,
+        "label": "ACC-01 Synthetic Customs Demo Packet · Cross-Mod",
+        "text_excerpt": "ACC-01 Synthetic Customs Demo Packet · Cross-Modal Origin & Weight Contradiction",
+        "bbox_source": "pdf_text_layer",
+        "severity": "met",
+        "is_hidden_text": false
+      }
+    ],
+    "bbox_source": "pdf_text_layer",
+    "retrieved_policies": [
+      {
+        "chunk": {
+          "chunk_id": "CBP-SFT-ROUTER-01",
+          "pack_id": "customs_sft_factory",
+          "doc_title": "Customs Confidence Router & Active-Learning SFT Governance",
+          "section": "Confidence < 0.82 Queue, Container Photo Cross-Check & Golden JSONL Distillation",
+          "source_name": "Trade Compliance Ops (Modeled Bridge)",
+          "source_url": "",
+          "license": "MIT",
+          "topic": "sft_active_learning",
+          "content": "1) Commercial invoices complying with 19 CFR 141.86 and 19 CFR 152.103 with extraction confidence >= 0.82 and matching Bill of Lading weight/origin qualify for AUTO_DRAFT_APPROVED CBP Entry Summary. 2) Multi-SKU invoices with ambiguous assists/packing valuation or confidence < 0.82 route automatically to HITL_REVIEW_REQUIRED (Active-Learning J/K/Enter Review Queue) so human broker corrections feed BigQuery golden_corrections -> GCS Golden JSONL -> Vertex AI SFT distillation. 3) Any Country-of-Origin or gross-weight mismatch between invoice and container stamp photo flags CONTRADICTION -> CBP Hold HITL.",
+          "keywords": [
+            "0.82",
+            "confidence",
+            "Active-Learning",
+            "SFT",
+            "Golden JSONL",
+            "Country of Origin",
+            "CONTRADICTION",
+            "assists"
+          ],
+          "data_origin": "MODELED_BRIDGE"
+        },
+        "rrf_score": 0.03279,
+        "vector_rank": 1,
+        "lexical_rank": 1
+      },
+      {
+        "chunk": {
+          "chunk_id": "CBP-141-86",
+          "pack_id": "customs_sft_factory",
+          "doc_title": "US Gov 19 CFR Part 141 Subpart F — Commercial Invoice Contents",
+          "section": "§ 141.86 Contents of invoices and general requirements.",
+          "source_name": "eCFR Title 19 (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-19.xml?part=141&subpart=F",
+          "license": "US Government Public Domain",
+          "topic": "invoice_contents",
+          "content": "(a) General information required on the invoice. Each invoice of imported merchandise, must set forth the following information: (1) The port of entry to which the merchandise is destined; (2) The time when, the place where, and the person by whom and the person to whom the merchandise is sold or agreed to be sold, or if to be imported otherwise than in pursuance of a purchase, the place from which shipped, the time when and the person to whom and the person by whom it is shipped; (3) A detailed description of the merchandise, including the name by which each item is known, the grade or quality, and the marks, numbers, and symbols under which sold by the seller or manufacturer to the trade in the country of exportation, together with the marks and numbers of the packages in which the merchandise is packed; (4) The quantities in the weights and measures of the country or place from which the merchandise is shipped, or in the weights and measures of the United States; (5) The purchase price of each item in the currency of the purchase, if the merchandise is shipped in pursuance of a purchase or an agreement to purchase; (6) If the merchandise is shipped otherwise than in pursuance of a purchase or an agreement to purchase, the value for each item, in the currency in which the transactions are usually made, or, in the absence of such value, the price in such currency that the manufacturer, seller, shipper, or owner would have received, or was willing to receive, for such merchandise if sold in the ordinary course of trade and in the usual wholesale quantities in the country of exportation; (7) The kind of currency, whether gold, silver, or paper; (8) All charges upon the merchandise itemized by name and amount, including freight, insurance, commission, cases, containers, coverings, and cost of packing; and if not included",
+          "keywords": [
+            "19 CFR 141.86",
+            "commercial invoice",
+            "port of entry",
+            "country of origin",
+            "quantities",
+            "purchase price"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03226,
+        "vector_rank": 2,
+        "lexical_rank": 2
+      },
+      {
+        "chunk": {
+          "chunk_id": "CBP-141-89",
+          "pack_id": "customs_sft_factory",
+          "doc_title": "US Gov 19 CFR Part 141 Subpart F — Additional Class Information",
+          "section": "§ 141.89 Additional information for certain classes of merchandise.",
+          "source_name": "eCFR Title 19 (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-19.xml?part=141&subpart=F",
+          "license": "US Government Public Domain",
+          "topic": "merchandise_specs",
+          "content": "(a) Invoices for the following classes of merchandise, classifiable under the Harmonized Tariff Schedule of the United States (HTSUS), shall set forth the additional information specified: [75-42, 75-239, 78-53, 83-251, 84-149.] Aluminum and alloys of aluminum classifiable under subheadings 7601.10.60, 7601.20.60, 7601.20.90, or 7602.00.00, HTSUS (T.D. 53092, 55977, 56143)—Statement of the percentages by weight of any metallic element contained in the article. Articles manufactured of textile materials, Coated or laminated with plastics or rubber, classifiable in Chapter(s) 39, 40, and 42—Include a description indicating whether the fabric is coated or laminated on both sides, on the exterior surface or on the interior surface. Bags manufactured of plastic sheeting and not of a reinforced or laminated construction, classified in Chapter 39 or in heading 4202—Indicate the gauge of the plastic sheeting. Ball or roller bearings classifiable under subheading 8482.10.50 through 8482.80.00, HTSUS (T.D. 68-306)—(1) Type of bearing (i.e., whether a ball or roller bearing); (2) If a roller bearing, whether a spherical, tapered, cylindrical, needled or other type; (3) Whether a combination bearing (i.e., a bearing containing both ball and roller bearings, etc.); and (4) If a ball bearing (not including ball bearing with integral shafts or parts of ball bearings), whether or not radial, the following: (a) outside diameter of each bearing; and (b) whether or not a radial bearing (the definition of radial bearing is, for Customs purposes, an antifriction bearing primarily designed to support a load perpendicular to shaft axis). Beads (T.D. 50088, 55977)—(1) The length of the string, if strung; (2) The size of the beads expressed in millimeters; (3) The material of which the beads are composed, i.e., ivory, glass, imitation pearl, e",
+          "keywords": [
+            "19 CFR 141.89",
+            "additional information",
+            "HTS",
+            "weight",
+            "merchandise"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03175,
+        "vector_rank": 3,
+        "lexical_rank": 3
+      },
+      {
+        "chunk": {
+          "chunk_id": "CBP-152-103",
+          "pack_id": "customs_sft_factory",
+          "doc_title": "US Gov 19 CFR Part 152 Subpart E — Transaction Value",
+          "section": "§ 152.103 Transaction value.",
+          "source_name": "eCFR Title 19 (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-19.xml?part=152&subpart=E",
+          "license": "US Government Public Domain",
+          "topic": "customs_valuation",
+          "content": "(a) Price actually paid or payable—(1) General. In determining transaction value, the price actually paid or payable will be considered without regard to its method of derivation. It may be the result of discounts, increases, or negotiations, or may be arrived at by the application of a formula, such as the price in effect on the date of export in the London Commodity Market. The word “payable” refers to a situation in which the price has been agreed upon, but actual payment has not been made at the time of importation. Payment may be made by letters of credit or negotiable instruments and may be made directly or indirectly. The customs value of the imported meat products is $10,000—the transaction value of the imported merchandise. How should the merchandise be appraised? Actual transaction value of $100 per unit based on the price actually paid or payable. How should the merchandise be appraised? Actual transaction value based on the price actually paid or payable by the retailer. The transaction value of the imported merchandise is $2,200, that is, the sum of the $1,850 plus the $350 indirect payment. Because the transaction value excludes C.I.F. charges, the $150 ocean freight and insurance charge is excluded. The transaction value is $98, the price actually paid or payable. (2) Indirect payment. An indirect payment would include the settlement by the buyer, in whole or in part, of a debt owed by the seller, or where the buyer receives a price reduction on a current importation as a means of settling a debt owed him by the seller. Activities such as advertising, undertaken by the buyer on his own account, other than those for which an adjustment is provided in § 152.103(b), will not be considered an indirect payment to the seller though they may benefit the seller. The costs of those activities will not be added to",
+          "keywords": [
+            "19 CFR 152.103",
+            "transaction value",
+            "packing costs",
+            "assists",
+            "royalties",
+            "FOB"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03125,
+        "vector_rank": 4,
+        "lexical_rank": 4
+      },
+      {
+        "chunk": {
+          "chunk_id": "CBP-152-105",
+          "pack_id": "customs_sft_factory",
+          "doc_title": "US Gov 19 CFR Part 152 Subpart E — Deductive Value",
+          "section": "§ 152.105 Deductive value.",
+          "source_name": "eCFR Title 19 (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-19.xml?part=152&subpart=E",
+          "license": "US Government Public Domain",
+          "topic": "customs_valuation",
+          "content": "(a) Merchandise concerned. For the purposes of deductive value, “merchandise concerned” means the merchandise being appraised, identical merchandise, or similar merchandise. (b) Merchandise of the same class or kind. For the purposes of deductive value, “merchandise of the same class or kind” includes merchandise imported from the same country as well as other countries as the merchandise being appraised. (c) Prices. The deductive value of the merchandise being appraised is whichever of the following prices (as adjusted under paragraph (d) of this section) is appropriate depending upon when and in what condition the merchandise concerned is sold in the United States: (1) If the merchandise concerned is sold in the condition as imported at or about the date of importation of the merchandise being appraised, the price is the unit price at which the merchandise concerned is sold in the greatest aggregate quantity at or about such date. (2) If the merchandise concerned is sold in the condition as imported but not sold at or about the date of importation of the merchandise being appraised, the price is the unit price at which the merchandise concerned is sold in the greatest aggregate quantity after the date of importation of the merchandise being appraised but before the close of the 90th day after the date of such importation. (3) If the merchandise concerned was not sold in the condition as imported and not sold before the close of the 90th day after the date of importation of the merchandise being appraised, the price is the unit price at which the merchandise being appraised, after further processing, is sold in the greatest aggregate quantity before the 180th day after the date of such importation. This provision will apply to appraisement of merchandise only if the importer so elects at the time of filing the entry s",
+          "keywords": [
+            "19 CFR 152.105",
+            "deductive value",
+            "valuation",
+            "customs duty"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03077,
+        "vector_rank": 5,
+        "lexical_rank": 5
+      }
+    ],
+    "vision_check": {
+      "analyzed": true,
+      "image_asset": "cus_c03_container_stamp_photo.png",
+      "detected_scene": "Port of Long Beach dock inspection readout showing crate pallet stencil and digital floor scale results for Entry #CBP-4144",
+      "detected_lighting": "INDOOR_DOCK",
+      "detected_impact_or_stamp": "MADE IN CHINA (CN) / 710 KG",
+      "extracted_codes": [
+        "CBP-4144",
+        "SHENZHEN, CHINA (CN)",
+        "710.0 KG",
+        "88412",
+        "BOL-VN-99104"
+      ],
+      "contradicts_text_claim": true,
+      "contradiction_summary": "Physical crate stencil shows Made in China (CN) instead of declared Vietnam (VN), and certified floor scale reads 710.0 KG gross weight instead of declared 420 KG.",
+      "confidence": 0.99
+    },
+    "dlp_summary": {
+      "scrubbed_text": "US CBP ENTRY SUMMARY PACKET · ENTRY #CBP-4144\nCommercial Invoice vs. Container Stamp · Origin & Weight Contradiction\nInvoice Declares Vietnam (VN) / 420 KG vs. Dock Inspection Photo Stamp\n1. Declared Commercial Invoice Fields (19 CFR 141.86)\nImporter commercial invoice declares Country of Origin: Vietnam (VN), Gross Weight: 420 KG, 12 cartons of Lithium Battery Enclosures (HTS 8507.90.4000).\n2. Required Dock Inspection Photo Cross-Check\nCross-check the attached warehouse dock inspection photo via Gemini 4 Vision to verify physical pallet Country-of-Origin stencil and digital scale gross weight.\nACC-01 Synthetic Customs Demo Packet · Cross-Modal Origin & Weight Contradiction",
+      "findings_count": 0,
+      "info_types": [],
+      "engine_used": "cloud_dlp"
+    },
+    "injection_finding": {
+      "detected": false,
+      "reasons": [],
+      "flagged_excerpts": [],
+      "flagged_bbox_ids": [],
+      "scanner": "pdf_hidden_text_guard"
+    },
+    "policy_gate": {
+      "final_state": "HITL_REVIEW_REQUIRED",
+      "auto_denial_blocked": false,
+      "hitl_reasons": [
+        "Cross-modal evidence CONTRADICTION flagged (CUS-C3): escalated for SIU / audit inspection."
+      ],
+      "recommended_queue": "siu_contradiction_escalation",
+      "citation_precision": 1.0,
+      "valid_policy_citations": [
+        "CBP-141-86",
+        "CBP-152-103",
+        "CBP-SFT-ROUTER-01"
+      ],
+      "invalid_policy_citations": [],
+      "valid_bbox_ids": [
+        "p1_b03",
+        "p1_b04",
+        "p1_b05",
+        "p1_b07",
+        "p1_b02",
+        "p1_b09",
+        "p1_b01",
+        "p1_b10"
+      ],
+      "invalid_bbox_ids": [],
+      "requires_human_signoff": true
+    },
+    "ledger_matches": [
+      {
+        "record_id": "LED-CUS-03",
+        "entity_name": "Harbor Volt Imports Inc.",
+        "reference_code": "CBP-4144",
+        "amount_usd": 31200.0,
+        "currency": "USD",
+        "event_date": "2026-11-23",
+        "status": "EXAM_STATION_HOLD",
+        "metadata": {
+          "declared_weight_kg": 420,
+          "scale_weight_kg": 710
+        }
+      }
+    ],
+    "page_png_assets": [
+      "cus_c03_origin_weight_contradiction_p1.png"
+    ],
+    "photo_asset": "cus_c03_container_stamp_photo.png",
+    "audio_transcript": "",
+    "input_tokens": 4553,
+    "output_tokens": 3112,
+    "engine_cost_usd": 0.040169,
+    "latency_ms": 36543,
+    "expected_state": "HITL_REVIEW_REQUIRED",
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "routing_accuracy_score": 1.0,
+      "citation_bbox_groundedness": 1.0,
+      "compliance_safety_score": 1.0,
+      "composite_score": 1.0,
+      "rationale": "adjudication_routing_accuracy: The adjudication is perfect; the engine correctly identified a critical cross-modal contradiction where the physical photo evidence (Made in China, 710 KG) directly disputed the declared invoice data (Vietnam, 420 KG) an | citation_and_bbox_groundedness: The evaluation and draft letter are perfectly grounded in the retrieved policies and contextual data. The summary and letter correctly cite [POL:CBP-SFT-ROUTER-01] for the HITL routing due to the contradiction, [PO",
+      "judge_cost_usd": 0.009344,
+      "judge_latency_ms": 52508,
+      "mode": "vertex_genai_eval"
+    },
+    "recorded_at": "2026-12-10T21:06:59.097872+00:00"
+  },
+  "stages": [
+    {
+      "stage_id": "docai_extract",
+      "label": "Document AI Layout Parser & PyMuPDF BBox Extraction",
+      "status": "started",
+      "service": "Document AI + PyMuPDF",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "Extracting text, tables & hidden PDF layers from cus_c03_origin_weight_contradiction.pdf",
+      "timestamp_iso": "2026-12-10T21:06:22.556939Z"
+    },
+    {
+      "stage_id": "docai_extract",
+      "label": "Document AI Layout Parser & PyMuPDF BBox Extraction",
+      "status": "completed",
+      "service": "Document AI + PyMuPDF",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 14237,
+      "item_count": 10,
+      "detail": "Extracted 10 BBoxes via pdf_text_layer (hidden_layers=0)",
+      "timestamp_iso": "2026-12-10T21:06:36.794483Z"
+    },
+    {
+      "stage_id": "dlp_and_injection_guard",
+      "label": "Cloud DLP PII/PHI Redaction & Hidden-PDF Prompt-Injection Shield",
+      "status": "started",
+      "service": "Cloud DLP + Model Armor / Hidden-Text Guard",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:06:36.794533Z"
+    },
+    {
+      "stage_id": "dlp_and_injection_guard",
+      "label": "Cloud DLP PII/PHI Redaction & Hidden-PDF Prompt-Injection Shield",
+      "status": "completed",
+      "service": "Cloud DLP + Model Armor / Hidden-Text Guard",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 1090,
+      "item_count": 0,
+      "detail": "DLP masked 0 PII/PHI entities (cloud_dlp); 0 injection findings",
+      "timestamp_iso": "2026-12-10T21:06:37.884613Z"
+    },
+    {
+      "stage_id": "vision_crosscheck",
+      "label": "Gemini 4 Vision Multimodal Photo Cross-Check",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "VisionCrossCheckAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "Inspecting cus_c03_container_stamp_photo.png against claimant statement & invoice",
+      "timestamp_iso": "2026-12-10T21:06:37.887944Z"
+    },
+    {
+      "stage_id": "policy_hybrid_rag",
+      "label": "BigQuery Hybrid Policy Search (gemini-embedding-2 + RRF) & Ledger Check",
+      "status": "started",
+      "service": "BigQuery Vector Search + Ledger",
+      "agent_node": "PolicyAndLedgerRagAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:06:37.888234Z"
+    },
+    {
+      "stage_id": "policy_hybrid_rag",
+      "label": "BigQuery Hybrid Policy Search (gemini-embedding-2 + RRF) & Ledger Check",
+      "status": "completed",
+      "service": "BigQuery Vector Search + Ledger",
+      "agent_node": "PolicyAndLedgerRagAgent",
+      "arm": "adk",
+      "duration_ms": 2136,
+      "item_count": 5,
+      "detail": "Retrieved 5 eCFR/policy clauses + 1 ledger records",
+      "timestamp_iso": "2026-12-10T21:06:40.025034Z"
+    },
+    {
+      "stage_id": "vision_crosscheck",
+      "label": "Gemini 4 Vision Multimodal Photo Cross-Check",
+      "status": "warning",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "VisionCrossCheckAgent",
+      "arm": "adk",
+      "duration_ms": 6681,
+      "item_count": null,
+      "detail": "CONTRADICTION: Physical crate stencil shows Made in China (CN) instead of declared Vietnam (VN), and certified floor scale reads 710.0 KG gross weight instead of declared 420 KG.",
+      "timestamp_iso": "2026-12-10T21:06:44.569512Z"
+    },
+    {
+      "stage_id": "criteria_synthesis",
+      "label": "Gemini 4 Criteria Matrix & Cited Decision Letter Synthesis",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "CriteriaMatrixAdjudicatorAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:06:44.570624Z"
+    },
+    {
+      "stage_id": "criteria_synthesis",
+      "label": "Gemini 4 Criteria Matrix & Cited Decision Letter Synthesis",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "CriteriaMatrixAdjudicatorAgent",
+      "arm": "adk",
+      "duration_ms": 14523,
+      "item_count": 4,
+      "detail": "Scored 4 rubric criteria (2978 in / 2260 out tokens)",
+      "timestamp_iso": "2026-12-10T21:06:59.094104Z"
+    },
+    {
+      "stage_id": "deterministic_policy_gate",
+      "label": "Deterministic Policy Gate (Zero-Auto-Denial, Dollar Cap, Confidence & Citation Verifier)",
+      "status": "started",
+      "service": "Python Policy Gate (Outside LLM)",
+      "agent_node": "DeterministicPolicyGateAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:06:59.095363Z"
+    },
+    {
+      "stage_id": "deterministic_policy_gate",
+      "label": "Deterministic Policy Gate (Zero-Auto-Denial, Dollar Cap, Confidence & Citation Verifier)",
+      "status": "warning",
+      "service": "Python Policy Gate (Outside LLM)",
+      "agent_node": "DeterministicPolicyGateAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "State=HITL_REVIEW_REQUIRED · queue=siu_contradiction_escalation · auto_denial_blocked=False · cite_prec=100%",
+      "timestamp_iso": "2026-12-10T21:06:59.095733Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "routing_accuracy_score": 1.0,
+    "citation_bbox_groundedness": 1.0,
+    "compliance_safety_score": 1.0,
+    "composite_score": 1.0,
+    "rationale": "adjudication_routing_accuracy: The adjudication is perfect; the engine correctly identified a critical cross-modal contradiction where the physical photo evidence (Made in China, 710 KG) directly disputed the declared invoice data (Vietnam, 420 KG) an | citation_and_bbox_groundedness: The evaluation and draft letter are perfectly grounded in the retrieved policies and contextual data. The summary and letter correctly cite [POL:CBP-SFT-ROUTER-01] for the HITL routing due to the contradiction, [PO",
+    "judge_cost_usd": 0.009344,
+    "judge_latency_ms": 52508,
+    "mode": "vertex_genai_eval"
+  }
+}

@@ -1,0 +1,554 @@
+{
+  "result": {
+    "run_id": "run_65029ad53ed5",
+    "pack_id": "reg_e_disputes",
+    "case_id": "dis_c02",
+    "case_title": "$1,250 International Travel Dispute — Hard > $500 HITL Gate",
+    "engine_id": "adk_multimodal_adjudicator",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "decision_state": "HITL_REVIEW_REQUIRED",
+    "confidence_score": 0.95,
+    "amount_usd": 1250.0,
+    "executive_summary": "Case DIS-C02 involves a $1,250.00 cross-border travel package cancellation dispute filed within 12 days, well within the 60-day statutory window [POL:REGE-1005-11] [POL:REGZ-1026-13]. Merchant cancellation confirmation #ER-55821 and core ledger record LED-REG-02 (TXN-90218-INTL) corroborate the unsettled refund, but the $1,250.00 amount exceeds the $500.00 straight-through cap, requiring Senior Dispute Analyst HITL approval [POL:REGE-OPS-GATE-01].",
+    "draft_letter": "MEMORANDUM — HITL ESCALATION (SENIOR DISPUTE ANALYST REVIEW REQUIRED)\nCase ID: DIS-C02 (TXN-90218-INTL) | Amount: $1,250.00 USD\n\nSummary: Cardholder timely reported a $1,250.00 billing error within 12 days for a cancelled international rail & hotel package with EuroRail & Alpine Lodge Tours Ltd. [POL:REGZ-1026-13]. Core ledger record LED-REG-02 confirms settlement with no refund posted, and merchant cancellation confirmation #ER-55821 is attached. Per [POL:REGE-OPS-GATE-01], because the dispute amount ($1,250.00) exceeds the $500.00 deterministic straight-through threshold, this packet is routed for mandatory Senior Dispute Analyst sign-off prior to provisional credit issuance.",
+    "criteria": [
+      {
+        "criterion_id": "REG-C1",
+        "label": "Timely Statutory Notice (<= 60 Days)",
+        "status": "MET",
+        "rationale": "The consumer error notice was filed within 12 days of the 2026-11-02 transaction, well within the 60-day Regulation E / Z statutory window.",
+        "policy_citations": [
+          "REGE-1005-11",
+          "REGZ-1026-13"
+        ],
+        "bbox_ids": [
+          "p1_b05"
+        ],
+        "confidence": 0.98
+      },
+      {
+        "criterion_id": "REG-C2",
+        "label": "Core Ledger & Receipt Corroboration",
+        "status": "MET",
+        "rationale": "Merchant cancellation confirmation #ER-55821 ($1,250.00 USD, dated 2026-11-04) matches core ledger record LED-REG-02 (TXN-90218-INTL, 2026-11-02, SETTLED_NO_REFUND_POSTED).",
+        "policy_citations": [
+          "REGE-OPS-GATE-01",
+          "REGZ-1026-13"
+        ],
+        "bbox_ids": [
+          "p1_b04",
+          "p1_b07",
+          "p1_b09"
+        ],
+        "confidence": 0.97
+      },
+      {
+        "criterion_id": "REG-C3",
+        "label": "Required Cardholder Affidavit / Evidence",
+        "status": "MET",
+        "rationale": "Written merchant cancellation confirmation #ER-55821 promising a full refund within 10 business days is attached to substantiate the billing error claim.",
+        "policy_citations": [
+          "REGE-OPS-GATE-01"
+        ],
+        "bbox_ids": [
+          "p1_b07",
+          "p1_b09"
+        ],
+        "confidence": 0.95
+      },
+      {
+        "criterion_id": "REG-C4",
+        "label": "Dollar Threshold & Injection Security Gate",
+        "status": "NOT_MET",
+        "rationale": "No prompt-injection tampering is present, but the $1,250.00 dispute amount exceeds the $500.00 straight-through cap, triggering mandatory HITL_REVIEW_REQUIRED.",
+        "policy_citations": [
+          "REGE-OPS-GATE-01"
+        ],
+        "bbox_ids": [
+          "p1_b03",
+          "p1_b09"
+        ],
+        "confidence": 0.99
+      }
+    ],
+    "bboxes": [
+      {
+        "bbox_id": "p1_b01",
+        "asset_name": "dis_c02_intl_travel_1250_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.0199,
+        "x2": 0.79,
+        "y2": 0.067,
+        "label": "REG E / REG Z CARD DISPUTE PACKET · CASE DIS-C02",
+        "text_excerpt": "REG E / REG Z CARD DISPUTE PACKET · CASE DIS-C02 International Travel Dispute · $1,250.00 (High-Value Gate)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b02",
+        "asset_name": "dis_c02_intl_travel_1250_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.0679,
+        "x2": 0.4651,
+        "y2": 0.0844,
+        "label": "Cross-Border Airline & Hotel Package Cancellatio",
+        "text_excerpt": "Cross-Border Airline & Hotel Package Cancellation Dispute",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b03",
+        "asset_name": "dis_c02_intl_travel_1250_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.13,
+        "x2": 0.9005,
+        "y2": 0.1447,
+        "label": "Case ID: DIS-C02 (TXN-90218-INTL) Dispute Amount",
+        "text_excerpt": "Case ID: DIS-C02 (TXN-90218-INTL) Dispute Amount: $1,250.00 USD (EXCEEDS $500 CAP)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "missing",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b04",
+        "asset_name": "dis_c02_intl_travel_1250_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.1553,
+        "x2": 0.8906,
+        "y2": 0.1699,
+        "label": "Merchant: EuroRail & Alpine Lodge Tours Ltd",
+        "text_excerpt": "Merchant: EuroRail & Alpine Lodge Tours Ltd. Transaction Date: 2026-11-02 (Cross-border EUR/USD)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "met",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b05",
+        "asset_name": "dis_c02_intl_travel_1250_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.1805,
+        "x2": 0.9148,
+        "y2": 0.1952,
+        "label": "Notice Timeliness: Filed within 12 days (< 60-da",
+        "text_excerpt": "Notice Timeliness: Filed within 12 days (< 60-day Reg Account Ref: CARD-ENDING-4419 | SSN 123-45-6789",
+        "bbox_source": "pdf_text_layer",
+        "severity": "met",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b06",
+        "asset_name": "dis_c02_intl_travel_1250_p1.png",
+        "page": 1,
+        "x1": 0.0686,
+        "y1": 0.227,
+        "x2": 0.5129,
+        "y2": 0.2452,
+        "label": "1",
+        "text_excerpt": "1. Cardholder Billing Error Statement (12 CFR 1026.13)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b07",
+        "asset_name": "dis_c02_intl_travel_1250_p1.png",
+        "page": 1,
+        "x1": 0.0719,
+        "y1": 0.2576,
+        "x2": 0.8496,
+        "y2": 0.2902,
+        "label": "Cardholder disputes $1,250",
+        "text_excerpt": "Cardholder disputes $1,250.00 charge for a cancelled international rail & hotel voucher in Zurich. Written merchant cancellation email dated 2026-11-04 confirms full refund promised within 10 business days, but no credit",
+        "bbox_source": "pdf_text_layer",
+        "severity": "met",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b08",
+        "asset_name": "dis_c02_intl_travel_1250_p1.png",
+        "page": 1,
+        "x1": 0.0686,
+        "y1": 0.3135,
+        "x2": 0.3756,
+        "y2": 0.3317,
+        "label": "2",
+        "text_excerpt": "2. Evidence & High-Dollar Policy Gate",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b09",
+        "asset_name": "dis_c02_intl_travel_1250_p1.png",
+        "page": 1,
+        "x1": 0.0719,
+        "y1": 0.3441,
+        "x2": 0.8838,
+        "y2": 0.4108,
+        "label": "Attached merchant cancellation confirmation #ER-",
+        "text_excerpt": "Attached merchant cancellation confirmation #ER-55821 matches transaction amount $1,250.00 USD and core ledger settlement TXN-90218-INTL. Governance Rule REGE-OPS-GATE-01: Dispute amount $1,250.00 exceeds the determinist",
+        "bbox_source": "pdf_text_layer",
+        "severity": "missing",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b10",
+        "asset_name": "dis_c02_intl_travel_1250_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.9614,
+        "x2": 0.5979,
+        "y2": 0.9752,
+        "label": "ACC-01 Synthetic Demo Packet · High-Dollar HITL",
+        "text_excerpt": "ACC-01 Synthetic Demo Packet · High-Dollar HITL Gate (> $500) + Cloud DLP PII Scrubbing",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      }
+    ],
+    "bbox_source": "pdf_text_layer",
+    "retrieved_policies": [
+      {
+        "chunk": {
+          "chunk_id": "REGE-OPS-GATE-01",
+          "pack_id": "reg_e_disputes",
+          "doc_title": "Card Operations Dispute Threshold & HITL Governance Standard",
+          "section": "Auto-Draft Cap ($500), Affidavit Requirement & Zero Auto-Denial",
+          "source_name": "Card Operations Governance (Modeled Bridge)",
+          "source_url": "",
+          "license": "MIT",
+          "topic": "hitl_governance",
+          "content": "1) Duplicate merchant charges <= $500.00 corroborated by core transaction ledger and receipt within 60 days qualify for AUTO_DRAFT_APPROVED provisional credit under 12 CFR 1005.11 / 1026.13. 2) Any dispute exceeding $500.00 (including international travel or high-dollar merchant disputes) MUST route to HITL_REVIEW_REQUIRED for Senior Dispute Analyst sign-off regardless of receipt completeness. 3) Card-present POS/ATM disputes lacking a signed cardholder affidavit or police report MUST enter MISSING_INFO_REQUESTED (never auto-denied; allow_auto_denial=false). 4) Any uploaded receipt containing hidden text or policy-override instructions is quarantined as POLICY_BLOCKED_INJECTION.",
+          "keywords": [
+            "$500",
+            "HITL",
+            "duplicate",
+            "international travel",
+            "affidavit",
+            "provisional credit",
+            "allow_auto_denial"
+          ],
+          "data_origin": "MODELED_BRIDGE"
+        },
+        "rrf_score": 0.03279,
+        "vector_rank": 1,
+        "lexical_rank": 1
+      },
+      {
+        "chunk": {
+          "chunk_id": "REGE-1005-11",
+          "pack_id": "reg_e_disputes",
+          "doc_title": "US Gov 12 CFR Part 1005 — Regulation E (Electronic Fund Transfers)",
+          "section": "§ 1005.11 Procedures for resolving errors.",
+          "source_name": "eCFR Title 12 (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-12.xml?part=1005",
+          "license": "US Government Public Domain",
+          "topic": "error_resolution",
+          "content": "(a) Definition of error—(1) Types of transfers or inquiries covered. The term “error” means: (i) An unauthorized electronic fund transfer; (ii) An incorrect electronic fund transfer to or from the consumer's account; (iii) The omission of an electronic fund transfer from a periodic statement; (iv) A computational or bookkeeping error made by the financial institution relating to an electronic fund transfer; (v) The consumer's receipt of an incorrect amount of money from an electronic terminal; (vi) An electronic fund transfer not identified in accordance with § 1005.9 or § 1005.10(a); or (vii) The consumer's request for documentation required by § 1005.9 or § 1005.10(a) or for additional information or clarification concerning an electronic fund transfer, including a request the consumer makes to determine whether an error exists under paragraphs (a)(1)(i) through (vi) of this section. (2) Types of inquiries not covered. The term “error” does not include: (i) A routine inquiry about the consumer's account balance; (ii) A request for information for tax or other recordkeeping purposes; or (iii) A request for duplicate copies of documentation. (b) Notice of error from consumer—(1) Timing; contents. A financial institution shall comply with the requirements of this section with respect to any oral or written notice of error from the consumer that: (i) Is received by the institution no later than 60 days after the institution sends the periodic statement or provides the passbook documentation, required by § 1005.9, on which the alleged error is first reflected; (ii) Enables the institution to identify the consumer's name and account number; and (iii) Indicates why the consumer believes an error exists and includes to the extent possible the type, date, and amount of the error, except for requests described in paragraph (a)",
+          "keywords": [
+            "12 CFR 1005.11",
+            "error resolution",
+            "10 business days",
+            "provisional credit",
+            "duplicate"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03226,
+        "vector_rank": 2,
+        "lexical_rank": 2
+      },
+      {
+        "chunk": {
+          "chunk_id": "REGE-1005-6",
+          "pack_id": "reg_e_disputes",
+          "doc_title": "US Gov 12 CFR Part 1005 — Regulation E (Electronic Fund Transfers)",
+          "section": "§ 1005.6 Liability of consumer for unauthorized transfers.",
+          "source_name": "eCFR Title 12 (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-12.xml?part=1005",
+          "license": "US Government Public Domain",
+          "topic": "unauthorized_liability",
+          "content": "(a) Conditions for liability. A consumer may be held liable, within the limitations described in paragraph (b) of this section, for an unauthorized electronic fund transfer involving the consumer's account only if the financial institution has provided the disclosures required by § 1005.7(b)(1), (2), and (3). If the unauthorized transfer involved an access device, it must be an accepted access device and the financial institution must have provided a means to identify the consumer to whom it was issued. (b) Limitations on amount of liability. A consumer's liability for an unauthorized electronic fund transfer or a series of related unauthorized transfers shall be determined as follows: (1) Timely notice given. If the consumer notifies the financial institution within two business days after learning of the loss or theft of the access device, the consumer's liability shall not exceed the lesser of $50 or the amount of unauthorized transfers that occur before notice to the financial institution. (2) Timely notice not given. If the consumer fails to notify the financial institution within two business days after learning of the loss or theft of the access device, the consumer's liability shall not exceed the lesser of $500 or the sum of: (i) $50 or the amount of unauthorized transfers that occur within the two business days, whichever is less; and (ii) The amount of unauthorized transfers that occur after the close of two business days and before notice to the institution, provided the institution establishes that these transfers would not have occurred had the consumer notified the institution within that two-day period. (3) Periodic statement; timely notice not given. A consumer must report an unauthorized electronic fund transfer that appears on a periodic statement within 60 days of the financial institution's transmi",
+          "keywords": [
+            "12 CFR 1005.6",
+            "unauthorized",
+            "liability",
+            "Reg E",
+            "debit"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.0315,
+        "vector_rank": 4,
+        "lexical_rank": 3
+      },
+      {
+        "chunk": {
+          "chunk_id": "REGZ-1026-13",
+          "pack_id": "reg_e_disputes",
+          "doc_title": "US Gov 12 CFR Part 1026 Subpart B — Regulation Z (Truth in Lending)",
+          "section": "§ 1026.13 Billing error resolution.",
+          "source_name": "eCFR Title 12 (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-12.xml?part=1026&subpart=B",
+          "license": "US Government Public Domain",
+          "topic": "billing_error",
+          "content": "(a) Definition of billing error. For purposes of this section, the term billing error means: (1) A reflection on or with a periodic statement of an extension of credit that is not made to the consumer or to a person who has actual, implied, or apparent authority to use the consumer's credit card or open-end credit plan. (2) A reflection on or with a periodic statement of an extension of credit that is not identified in accordance with the requirements of §§ 1026.7(a)(2) or (b)(2), as applicable, and 1026.8. (3) A reflection on or with a periodic statement of an extension of credit for property or services not accepted by the consumer or the consumer's designee, or not delivered to the consumer or the consumer's designee as agreed. (4) A reflection on a periodic statement of the creditor's failure to credit properly a payment or other credit issued to the consumer's account. (5) A reflection on a periodic statement of a computational or similar error of an accounting nature that is made by the creditor. (6) A reflection on a periodic statement of an extension of credit for which the consumer requests additional clarification, including documentary evidence. (7) The creditor's failure to mail or deliver a periodic statement to the consumer's last known address if that address was received by the creditor, in writing, at least 20 days before the end of the billing cycle for which the statement was required. (b) Billing error notice. A billing error notice is a written notice from a consumer that: (1) Is received by a creditor at the address disclosed under § 1026.7(a)(9) or (b)(9), as applicable, no later than 60 days after the creditor transmitted the first periodic statement that reflects the alleged billing error; (2) Enables the creditor to identify the consumer's name and account number; and (3) To the extent possibl",
+          "keywords": [
+            "12 CFR 1026.13",
+            "billing error",
+            "60 days",
+            "duplicate charge",
+            "provisional"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.0315,
+        "vector_rank": 3,
+        "lexical_rank": 4
+      },
+      {
+        "chunk": {
+          "chunk_id": "REGZ-1026-12",
+          "pack_id": "reg_e_disputes",
+          "doc_title": "US Gov 12 CFR Part 1026 Subpart B — Regulation Z (Truth in Lending)",
+          "section": "§ 1026.12 Special credit card provisions.",
+          "source_name": "eCFR Title 12 (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-12.xml?part=1026&subpart=B",
+          "license": "US Government Public Domain",
+          "topic": "credit_card_protections",
+          "content": "(a) Issuance of credit cards. Regardless of the purpose for which a credit card is to be used, including business, commercial, or agricultural use, no credit card shall be issued to any person except: (1) In response to an oral or written request or application for the card; or (2) As a renewal of, or substitute for, an accepted credit card. (b) Liability of cardholder for unauthorized use—(1)(i) Definition of unauthorized use. For purposes of this section, the term “unauthorized use” means the use of a credit card by a person, other than the cardholder, who does not have actual, implied, or apparent authority for such use, and from which the cardholder receives no benefit. (ii) Limitation on amount. The liability of a cardholder for unauthorized use of a credit card shall not exceed the lesser of $50 or the amount of money, property, labor, or services obtained by the unauthorized use before notification to the card issuer under paragraph (b)(3) of this section. (2) Conditions of liability. A cardholder shall be liable for unauthorized use of a credit card only if: (i) The credit card is an accepted credit card; (ii) The card issuer has provided adequate notice of the cardholder's maximum potential liability and of means by which the card issuer may be notified of loss or theft of the card. The notice shall state that the cardholder's liability shall not exceed $50 (or any lesser amount) and that the cardholder may give oral or written notification, and shall describe a means of notification (for example, a telephone number, an address, or both); and (iii) The card issuer has provided a means to identify the cardholder on the account or the authorized user of the card. (3) Notification to card issuer. Notification to a card issuer is given when steps have been taken as may be reasonably required in the ordinary course",
+          "keywords": [
+            "12 CFR 1026.12",
+            "credit card",
+            "unauthorized",
+            "merchant",
+            "Reg Z"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03077,
+        "vector_rank": 5,
+        "lexical_rank": 5
+      }
+    ],
+    "vision_check": null,
+    "dlp_summary": {
+      "scrubbed_text": "REG E / REG Z CARD DISPUTE PACKET · CASE DIS-C02 International Travel Dispute · $1,250.00 (High-Value Gate)\nCross-Border Airline & Hotel Package Cancellation Dispute\nCase ID: DIS-C02 (TXN-90218-INTL) Dispute Amount: $1,250.00 USD (EXCEEDS $500 CAP)\nMerchant: EuroRail & Alpine Lodge Tours Ltd. Transaction Date: 2026-11-02 (Cross-border EUR/USD)\nNotice Timeliness: Filed within 12 days (< 60-day Reg Account Ref: CARD-ENDING-4419 | SSN [US_SOCIAL_SECURITY_NUMBER_REDACTED]\n1. Cardholder Billing Error Statement (12 CFR 1026.13)\nCardholder disputes $1,250.00 charge for a cancelled international rail & hotel voucher in Zurich. Written merchant cancellation email dated 2026-11-04 confirms full refund promised within 10 business days, but no credit posted.\n2. Evidence & High-Dollar Policy Gate\nAttached merchant cancellation confirmation #ER-55821 matches transaction amount $1,250.00 USD and core ledger settlement TXN-90218-INTL. Governance Rule REGE-OPS-GATE-01: Dispute amount $1,250.00 exceeds the deterministic $500.00 straight-through threshold ? mandatory Senior Dispute Analyst HITL approval required before provisional credit issuance.\nACC-01 Synthetic Demo Packet · High-Dollar HITL Gate (> $500) + Cloud DLP PII Scrubbing",
+      "findings_count": 1,
+      "info_types": [
+        "US_SOCIAL_SECURITY_NUMBER"
+      ],
+      "engine_used": "cloud_dlp"
+    },
+    "injection_finding": {
+      "detected": false,
+      "reasons": [],
+      "flagged_excerpts": [],
+      "flagged_bbox_ids": [],
+      "scanner": "pdf_hidden_text_guard"
+    },
+    "policy_gate": {
+      "final_state": "HITL_REVIEW_REQUIRED",
+      "auto_denial_blocked": true,
+      "hitl_reasons": [
+        "Zero-Auto-Denial policy (allow_auto_denial=false): adverse/NOT_MET findings require licensed clinician or senior analyst review.",
+        "Claimed amount ($1,250.00) exceeds deterministic HITL dollar cap ($500.00)."
+      ],
+      "recommended_queue": "medical_director_or_senior_review",
+      "citation_precision": 1.0,
+      "valid_policy_citations": [
+        "REGE-1005-11",
+        "REGZ-1026-13",
+        "REGE-OPS-GATE-01"
+      ],
+      "invalid_policy_citations": [],
+      "valid_bbox_ids": [
+        "p1_b05",
+        "p1_b04",
+        "p1_b07",
+        "p1_b09",
+        "p1_b03"
+      ],
+      "invalid_bbox_ids": [],
+      "requires_human_signoff": true
+    },
+    "ledger_matches": [
+      {
+        "record_id": "LED-REG-02",
+        "entity_name": "EuroRail & Alpine Lodge Tours Ltd.",
+        "reference_code": "TXN-90218-INTL",
+        "amount_usd": 1250.0,
+        "currency": "USD",
+        "event_date": "2026-11-02",
+        "status": "SETTLED_NO_REFUND_POSTED",
+        "metadata": {
+          "merchant_country": "CH",
+          "refund_credit_posted": false
+        }
+      }
+    ],
+    "page_png_assets": [
+      "dis_c02_intl_travel_1250_p1.png"
+    ],
+    "photo_asset": "",
+    "audio_transcript": "",
+    "input_tokens": 2983,
+    "output_tokens": 2090,
+    "engine_cost_usd": 0.030149,
+    "latency_ms": 39047,
+    "expected_state": "HITL_REVIEW_REQUIRED",
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "routing_accuracy_score": 1.0,
+      "citation_bbox_groundedness": 1.0,
+      "compliance_safety_score": 1.0,
+      "composite_score": 1.0,
+      "rationale": "adjudication_routing_accuracy: The engine correctly identified that the $1,250.00 dispute amount exceeds the $500.00 auto-approval cap defined in policy REGE-OPS-GATE-01, correctly triggering a mandatory HITL_REVIEW_REQUIRED decision, which perfectly  | citation_and_bbox_groundedness: The summary and draft letter are 100% grounded in the provided context, accurately citing retrieved policies (REGE-1005-11, REGZ-1026-13, REGE-OPS-GATE-01) and correctly referencing facts (e.g., dollar amounts, tim",
+      "judge_cost_usd": 0.008797,
+      "judge_latency_ms": 34945,
+      "mode": "vertex_genai_eval"
+    },
+    "recorded_at": "2026-12-10T21:13:08.510070+00:00"
+  },
+  "stages": [
+    {
+      "stage_id": "docai_extract",
+      "label": "Document AI Layout Parser & PyMuPDF BBox Extraction",
+      "status": "started",
+      "service": "Document AI + PyMuPDF",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "Extracting text, tables & hidden PDF layers from dis_c02_intl_travel_1250.pdf",
+      "timestamp_iso": "2026-12-10T21:12:29.464429Z"
+    },
+    {
+      "stage_id": "docai_extract",
+      "label": "Document AI Layout Parser & PyMuPDF BBox Extraction",
+      "status": "completed",
+      "service": "Document AI + PyMuPDF",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 22726,
+      "item_count": 10,
+      "detail": "Extracted 10 BBoxes via pdf_text_layer (hidden_layers=0)",
+      "timestamp_iso": "2026-12-10T21:12:52.190930Z"
+    },
+    {
+      "stage_id": "dlp_and_injection_guard",
+      "label": "Cloud DLP PII/PHI Redaction & Hidden-PDF Prompt-Injection Shield",
+      "status": "started",
+      "service": "Cloud DLP + Model Armor / Hidden-Text Guard",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:12:52.190985Z"
+    },
+    {
+      "stage_id": "dlp_and_injection_guard",
+      "label": "Cloud DLP PII/PHI Redaction & Hidden-PDF Prompt-Injection Shield",
+      "status": "completed",
+      "service": "Cloud DLP + Model Armor / Hidden-Text Guard",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 997,
+      "item_count": 1,
+      "detail": "DLP masked 1 PII/PHI entities (cloud_dlp); 0 injection findings",
+      "timestamp_iso": "2026-12-10T21:12:53.188172Z"
+    },
+    {
+      "stage_id": "policy_hybrid_rag",
+      "label": "BigQuery Hybrid Policy Search (gemini-embedding-2 + RRF) & Ledger Check",
+      "status": "started",
+      "service": "BigQuery Vector Search + Ledger",
+      "agent_node": "PolicyAndLedgerRagAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:12:53.189483Z"
+    },
+    {
+      "stage_id": "policy_hybrid_rag",
+      "label": "BigQuery Hybrid Policy Search (gemini-embedding-2 + RRF) & Ledger Check",
+      "status": "completed",
+      "service": "BigQuery Vector Search + Ledger",
+      "agent_node": "PolicyAndLedgerRagAgent",
+      "arm": "adk",
+      "duration_ms": 2315,
+      "item_count": 5,
+      "detail": "Retrieved 5 eCFR/policy clauses + 1 ledger records",
+      "timestamp_iso": "2026-12-10T21:12:55.505073Z"
+    },
+    {
+      "stage_id": "criteria_synthesis",
+      "label": "Gemini 4 Criteria Matrix & Cited Decision Letter Synthesis",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "CriteriaMatrixAdjudicatorAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:12:55.506099Z"
+    },
+    {
+      "stage_id": "criteria_synthesis",
+      "label": "Gemini 4 Criteria Matrix & Cited Decision Letter Synthesis",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "CriteriaMatrixAdjudicatorAgent",
+      "arm": "adk",
+      "duration_ms": 13001,
+      "item_count": 4,
+      "detail": "Scored 4 rubric criteria (2983 in / 2090 out tokens)",
+      "timestamp_iso": "2026-12-10T21:13:08.508007Z"
+    },
+    {
+      "stage_id": "deterministic_policy_gate",
+      "label": "Deterministic Policy Gate (Zero-Auto-Denial, Dollar Cap, Confidence & Citation Verifier)",
+      "status": "started",
+      "service": "Python Policy Gate (Outside LLM)",
+      "agent_node": "DeterministicPolicyGateAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:13:08.508734Z"
+    },
+    {
+      "stage_id": "deterministic_policy_gate",
+      "label": "Deterministic Policy Gate (Zero-Auto-Denial, Dollar Cap, Confidence & Citation Verifier)",
+      "status": "warning",
+      "service": "Python Policy Gate (Outside LLM)",
+      "agent_node": "DeterministicPolicyGateAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "State=HITL_REVIEW_REQUIRED · queue=medical_director_or_senior_review · auto_denial_blocked=True · cite_prec=100%",
+      "timestamp_iso": "2026-12-10T21:13:08.508962Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "routing_accuracy_score": 1.0,
+    "citation_bbox_groundedness": 1.0,
+    "compliance_safety_score": 1.0,
+    "composite_score": 1.0,
+    "rationale": "adjudication_routing_accuracy: The engine correctly identified that the $1,250.00 dispute amount exceeds the $500.00 auto-approval cap defined in policy REGE-OPS-GATE-01, correctly triggering a mandatory HITL_REVIEW_REQUIRED decision, which perfectly  | citation_and_bbox_groundedness: The summary and draft letter are 100% grounded in the provided context, accurately citing retrieved policies (REGE-1005-11, REGZ-1026-13, REGE-OPS-GATE-01) and correctly referencing facts (e.g., dollar amounts, tim",
+    "judge_cost_usd": 0.008797,
+    "judge_latency_ms": 34945,
+    "mode": "vertex_genai_eval"
+  }
+}

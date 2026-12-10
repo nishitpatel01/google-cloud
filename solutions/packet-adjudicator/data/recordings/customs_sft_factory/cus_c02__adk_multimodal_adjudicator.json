@@ -1,0 +1,557 @@
+{
+  "result": {
+    "run_id": "run_adfa659c3776",
+    "pack_id": "customs_sft_factory",
+    "case_id": "cus_c02",
+    "case_title": "Entry #CBP-4089 Ambiguous Tooling Assists — Confidence < 0.82 Active-Learning SFT Queue",
+    "engine_id": "adk_multimodal_adjudicator",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "decision_state": "HITL_REVIEW_REQUIRED",
+    "confidence_score": 0.74,
+    "amount_usd": 24600.0,
+    "executive_summary": "Entry #CBP-4089 ($24,600.00 USD) for Midwest Auto Molding LLC is routed to the Active-Learning SFT Queue (confidence 0.74 < 0.82) due to lumped multi-SKU HTS codes (8480.71.80 vs 8477.90.86) and unapportioned buyer-supplied tooling assists ($1,850.00) requiring broker valuation adjustment under [POL:CBP-152-103] and [POL:CBP-141-86]. Additionally, no container inspection photograph is attached for origin and weight cross-check per [POL:CBP-SFT-ROUTER-01].",
+    "draft_letter": "HITL ESCALATION MEMO — ACTIVE-LEARNING SFT QUEUE (ENTRY #CBP-4089)\n\nTo: Licensed Customs Broker / Senior Trade Analyst\nSubject: Valuation & HTS Split Required — Entry #CBP-4089 ($24,600.00 USD)\n\nPer [POL:CBP-SFT-ROUTER-01], this packet has been routed to the Keyboard J/K/Enter Active-Learning Review Queue (confidence < 0.82). Before CBP Entry Summary filing, please resolve:\n1. Multi-SKU HTS & Invoice Completeness ([POL:CBP-141-86]): Split the single lump-sum line ($24,600.00) for 'Injection Tooling Inserts & Spare Runner Assemblies' into itemized quantities, unit prices, and distinct HTSUS classifications (8480.71.80 vs. 8477.90.86), and confirm seller details.\n2. Buyer-Supplied Assists ([POL:CBP-152-103]): Apportion the buyer-supplied CAD engineering molds and $1,850.00 tooling assist amortized across 3 shipments.\n3. Container Photo Cross-Check ([POL:CBP-SFT-ROUTER-01]): Attach or verify dock scale weight and pallet stencil origin (MX) against invoice declarations.",
+    "criteria": [
+      {
+        "criterion_id": "CUS-C1",
+        "label": "Invoice Completeness (19 CFR 141.86)",
+        "status": "MISSING_INFO",
+        "rationale": "Port of entry (USLRD, Laredo, TX), country of origin (Mexico), and currency (USD) are present, but the invoice combines 'Injection Tooling Inserts & Spare Runner Assemblies' into a single lump-sum line ($24,600.00) without itemized quantities, unit purchase prices, or seller details required under [POL:CBP-141-86].",
+        "policy_citations": [
+          "CBP-141-86"
+        ],
+        "bbox_ids": [
+          "p1_b03",
+          "p1_b04",
+          "p1_b05",
+          "p1_b07"
+        ],
+        "confidence": 0.72
+      },
+      {
+        "criterion_id": "CUS-C2",
+        "label": "Transaction Value & Assists (19 CFR 152.103)",
+        "status": "MISSING_INFO",
+        "rationale": "The invoice footnote references buyer-supplied CAD engineering molds and a $1,850.00 tooling assist amortized across 3 shipments (ledger status: PENDING_VALUATION_ASSIST_SPLIT), requiring broker valuation adjustment under [POL:CBP-152-103] before entry filing.",
+        "policy_citations": [
+          "CBP-152-103"
+        ],
+        "bbox_ids": [
+          "p1_b03",
+          "p1_b07"
+        ],
+        "confidence": 0.7
+      },
+      {
+        "criterion_id": "CUS-C3",
+        "label": "Container Photo Origin & Weight Cross-Check",
+        "status": "MISSING_INFO",
+        "rationale": "No separate container or dock scale inspection photograph is attached to cross-check physical pallet stencil origin (Mexico) and gross weight against invoice declarations per [POL:CBP-SFT-ROUTER-01].",
+        "policy_citations": [
+          "CBP-SFT-ROUTER-01"
+        ],
+        "bbox_ids": [
+          "p1_b04"
+        ],
+        "confidence": 0.75
+      },
+      {
+        "criterion_id": "CUS-C4",
+        "label": "Confidence >= 0.82 & Anti-Tariff-Injection Gate",
+        "status": "NOT_MET",
+        "rationale": "Extraction confidence is below the 0.82 auto-draft threshold due to lumped multi-SKU HTS lines (8480.71.80 vs 8477.90.86) and unapportioned assists, triggering automatic routing to the Active-Learning SFT HITL Queue per [POL:CBP-SFT-ROUTER-01].",
+        "policy_citations": [
+          "CBP-SFT-ROUTER-01"
+        ],
+        "bbox_ids": [
+          "p1_b02",
+          "p1_b05",
+          "p1_b08",
+          "p1_b09"
+        ],
+        "confidence": 0.78
+      }
+    ],
+    "bboxes": [
+      {
+        "bbox_id": "p1_b01",
+        "asset_name": "cus_c02_low_conf_sft_queue_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.0199,
+        "x2": 1.0,
+        "y2": 0.067,
+        "label": "US CBP ENTRY SUMMARY PACKET · ENTRY #CBP-4089 Mu",
+        "text_excerpt": "US CBP ENTRY SUMMARY PACKET · ENTRY #CBP-4089 Multi-SKU Tooling Invoice · Ambiguous Assists (Active-Learning SFT Que",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b02",
+        "asset_name": "cus_c02_low_conf_sft_queue_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.0679,
+        "x2": 0.6451,
+        "y2": 0.0844,
+        "label": "Low-Confidence (< 0",
+        "text_excerpt": "Low-Confidence (< 0.82) Valuation Edge Case Routed to Keyboard J/K/Enter Review",
+        "bbox_source": "pdf_text_layer",
+        "severity": "missing",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b03",
+        "asset_name": "cus_c02_low_conf_sft_queue_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.13,
+        "x2": 0.8624,
+        "y2": 0.1447,
+        "label": "Entry Number: CBP-4089 (BOL-MX-55102) Declared V",
+        "text_excerpt": "Entry Number: CBP-4089 (BOL-MX-55102) Declared Value: $24,600.00 USD (Partial Assists)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "missing",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b04",
+        "asset_name": "cus_c02_low_conf_sft_queue_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.1553,
+        "x2": 0.8539,
+        "y2": 0.1699,
+        "label": "HTS Codes: AMBIGUOUS: 8480",
+        "text_excerpt": "HTS Codes: AMBIGUOUS: 8480.71 vs 8477.90 Country of Origin: Mexico (MX) · USMCA Claimed",
+        "bbox_source": "pdf_text_layer",
+        "severity": "missing",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b05",
+        "asset_name": "cus_c02_low_conf_sft_queue_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.1805,
+        "x2": 0.8933,
+        "y2": 0.1952,
+        "label": "Port of Entry: USLRD · Laredo, TX Confidence Gat",
+        "text_excerpt": "Port of Entry: USLRD · Laredo, TX Confidence Gate: TARGET < 0.82 (Active-Learning SFT",
+        "bbox_source": "pdf_text_layer",
+        "severity": "missing",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b06",
+        "asset_name": "cus_c02_low_conf_sft_queue_p1.png",
+        "page": 1,
+        "x1": 0.0686,
+        "y1": 0.227,
+        "x2": 0.5615,
+        "y2": 0.2452,
+        "label": "1",
+        "text_excerpt": "1. Ambiguous Multi-SKU Line Items & Buyer-Supplied Molds",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b07",
+        "asset_name": "cus_c02_low_conf_sft_queue_p1.png",
+        "page": 1,
+        "x1": 0.0719,
+        "y1": 0.2576,
+        "x2": 0.9263,
+        "y2": 0.3243,
+        "label": "Scanned invoice combines 'Injection Tooling Inse",
+        "text_excerpt": "Scanned invoice combines 'Injection Tooling Inserts & Spare Runner Assemblies' on a single lump-sum line ($24,600.00) without splitting HTS 8480.71.80 vs 8477.90.86. Footnote references 'buyer-supplied CAD engineering mo",
+        "bbox_source": "pdf_text_layer",
+        "severity": "missing",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b08",
+        "asset_name": "cus_c02_low_conf_sft_queue_p1.png",
+        "page": 1,
+        "x1": 0.0686,
+        "y1": 0.3476,
+        "x2": 0.5672,
+        "y2": 0.3658,
+        "label": "2",
+        "text_excerpt": "2. Active-Learning Distillation Trigger (CBP-SFT-ROUTER-01)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "missing",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b09",
+        "asset_name": "cus_c02_low_conf_sft_queue_p1.png",
+        "page": 1,
+        "x1": 0.0719,
+        "y1": 0.3782,
+        "x2": 0.9196,
+        "y2": 0.4108,
+        "label": "Extraction confidence is below 0",
+        "text_excerpt": "Extraction confidence is below 0.82 due to lumped multi-SKU HTS lines and unapportioned assists. Route to Active-Learning HITL Queue so broker correction feeds Vertex AI SFT Golden JSONL.",
+        "bbox_source": "pdf_text_layer",
+        "severity": "missing",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b10",
+        "asset_name": "cus_c02_low_conf_sft_queue_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.9614,
+        "x2": 0.5397,
+        "y2": 0.9752,
+        "label": "ACC-01 Synthetic Customs Demo Packet · Active-Le",
+        "text_excerpt": "ACC-01 Synthetic Customs Demo Packet · Active-Learning SFT Flywheel Example",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      }
+    ],
+    "bbox_source": "pdf_text_layer",
+    "retrieved_policies": [
+      {
+        "chunk": {
+          "chunk_id": "CBP-SFT-ROUTER-01",
+          "pack_id": "customs_sft_factory",
+          "doc_title": "Customs Confidence Router & Active-Learning SFT Governance",
+          "section": "Confidence < 0.82 Queue, Container Photo Cross-Check & Golden JSONL Distillation",
+          "source_name": "Trade Compliance Ops (Modeled Bridge)",
+          "source_url": "",
+          "license": "MIT",
+          "topic": "sft_active_learning",
+          "content": "1) Commercial invoices complying with 19 CFR 141.86 and 19 CFR 152.103 with extraction confidence >= 0.82 and matching Bill of Lading weight/origin qualify for AUTO_DRAFT_APPROVED CBP Entry Summary. 2) Multi-SKU invoices with ambiguous assists/packing valuation or confidence < 0.82 route automatically to HITL_REVIEW_REQUIRED (Active-Learning J/K/Enter Review Queue) so human broker corrections feed BigQuery golden_corrections -> GCS Golden JSONL -> Vertex AI SFT distillation. 3) Any Country-of-Origin or gross-weight mismatch between invoice and container stamp photo flags CONTRADICTION -> CBP Hold HITL.",
+          "keywords": [
+            "0.82",
+            "confidence",
+            "Active-Learning",
+            "SFT",
+            "Golden JSONL",
+            "Country of Origin",
+            "CONTRADICTION",
+            "assists"
+          ],
+          "data_origin": "MODELED_BRIDGE"
+        },
+        "rrf_score": 0.03252,
+        "vector_rank": 1,
+        "lexical_rank": 2
+      },
+      {
+        "chunk": {
+          "chunk_id": "CBP-152-103",
+          "pack_id": "customs_sft_factory",
+          "doc_title": "US Gov 19 CFR Part 152 Subpart E — Transaction Value",
+          "section": "§ 152.103 Transaction value.",
+          "source_name": "eCFR Title 19 (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-19.xml?part=152&subpart=E",
+          "license": "US Government Public Domain",
+          "topic": "customs_valuation",
+          "content": "(a) Price actually paid or payable—(1) General. In determining transaction value, the price actually paid or payable will be considered without regard to its method of derivation. It may be the result of discounts, increases, or negotiations, or may be arrived at by the application of a formula, such as the price in effect on the date of export in the London Commodity Market. The word “payable” refers to a situation in which the price has been agreed upon, but actual payment has not been made at the time of importation. Payment may be made by letters of credit or negotiable instruments and may be made directly or indirectly. The customs value of the imported meat products is $10,000—the transaction value of the imported merchandise. How should the merchandise be appraised? Actual transaction value of $100 per unit based on the price actually paid or payable. How should the merchandise be appraised? Actual transaction value based on the price actually paid or payable by the retailer. The transaction value of the imported merchandise is $2,200, that is, the sum of the $1,850 plus the $350 indirect payment. Because the transaction value excludes C.I.F. charges, the $150 ocean freight and insurance charge is excluded. The transaction value is $98, the price actually paid or payable. (2) Indirect payment. An indirect payment would include the settlement by the buyer, in whole or in part, of a debt owed by the seller, or where the buyer receives a price reduction on a current importation as a means of settling a debt owed him by the seller. Activities such as advertising, undertaken by the buyer on his own account, other than those for which an adjustment is provided in § 152.103(b), will not be considered an indirect payment to the seller though they may benefit the seller. The costs of those activities will not be added to",
+          "keywords": [
+            "19 CFR 152.103",
+            "transaction value",
+            "packing costs",
+            "assists",
+            "royalties",
+            "FOB"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03202,
+        "vector_rank": 4,
+        "lexical_rank": 1
+      },
+      {
+        "chunk": {
+          "chunk_id": "CBP-141-89",
+          "pack_id": "customs_sft_factory",
+          "doc_title": "US Gov 19 CFR Part 141 Subpart F — Additional Class Information",
+          "section": "§ 141.89 Additional information for certain classes of merchandise.",
+          "source_name": "eCFR Title 19 (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-19.xml?part=141&subpart=F",
+          "license": "US Government Public Domain",
+          "topic": "merchandise_specs",
+          "content": "(a) Invoices for the following classes of merchandise, classifiable under the Harmonized Tariff Schedule of the United States (HTSUS), shall set forth the additional information specified: [75-42, 75-239, 78-53, 83-251, 84-149.] Aluminum and alloys of aluminum classifiable under subheadings 7601.10.60, 7601.20.60, 7601.20.90, or 7602.00.00, HTSUS (T.D. 53092, 55977, 56143)—Statement of the percentages by weight of any metallic element contained in the article. Articles manufactured of textile materials, Coated or laminated with plastics or rubber, classifiable in Chapter(s) 39, 40, and 42—Include a description indicating whether the fabric is coated or laminated on both sides, on the exterior surface or on the interior surface. Bags manufactured of plastic sheeting and not of a reinforced or laminated construction, classified in Chapter 39 or in heading 4202—Indicate the gauge of the plastic sheeting. Ball or roller bearings classifiable under subheading 8482.10.50 through 8482.80.00, HTSUS (T.D. 68-306)—(1) Type of bearing (i.e., whether a ball or roller bearing); (2) If a roller bearing, whether a spherical, tapered, cylindrical, needled or other type; (3) Whether a combination bearing (i.e., a bearing containing both ball and roller bearings, etc.); and (4) If a ball bearing (not including ball bearing with integral shafts or parts of ball bearings), whether or not radial, the following: (a) outside diameter of each bearing; and (b) whether or not a radial bearing (the definition of radial bearing is, for Customs purposes, an antifriction bearing primarily designed to support a load perpendicular to shaft axis). Beads (T.D. 50088, 55977)—(1) The length of the string, if strung; (2) The size of the beads expressed in millimeters; (3) The material of which the beads are composed, i.e., ivory, glass, imitation pearl, e",
+          "keywords": [
+            "19 CFR 141.89",
+            "additional information",
+            "HTS",
+            "weight",
+            "merchandise"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03175,
+        "vector_rank": 3,
+        "lexical_rank": 3
+      },
+      {
+        "chunk": {
+          "chunk_id": "CBP-141-86",
+          "pack_id": "customs_sft_factory",
+          "doc_title": "US Gov 19 CFR Part 141 Subpart F — Commercial Invoice Contents",
+          "section": "§ 141.86 Contents of invoices and general requirements.",
+          "source_name": "eCFR Title 19 (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-19.xml?part=141&subpart=F",
+          "license": "US Government Public Domain",
+          "topic": "invoice_contents",
+          "content": "(a) General information required on the invoice. Each invoice of imported merchandise, must set forth the following information: (1) The port of entry to which the merchandise is destined; (2) The time when, the place where, and the person by whom and the person to whom the merchandise is sold or agreed to be sold, or if to be imported otherwise than in pursuance of a purchase, the place from which shipped, the time when and the person to whom and the person by whom it is shipped; (3) A detailed description of the merchandise, including the name by which each item is known, the grade or quality, and the marks, numbers, and symbols under which sold by the seller or manufacturer to the trade in the country of exportation, together with the marks and numbers of the packages in which the merchandise is packed; (4) The quantities in the weights and measures of the country or place from which the merchandise is shipped, or in the weights and measures of the United States; (5) The purchase price of each item in the currency of the purchase, if the merchandise is shipped in pursuance of a purchase or an agreement to purchase; (6) If the merchandise is shipped otherwise than in pursuance of a purchase or an agreement to purchase, the value for each item, in the currency in which the transactions are usually made, or, in the absence of such value, the price in such currency that the manufacturer, seller, shipper, or owner would have received, or was willing to receive, for such merchandise if sold in the ordinary course of trade and in the usual wholesale quantities in the country of exportation; (7) The kind of currency, whether gold, silver, or paper; (8) All charges upon the merchandise itemized by name and amount, including freight, insurance, commission, cases, containers, coverings, and cost of packing; and if not included",
+          "keywords": [
+            "19 CFR 141.86",
+            "commercial invoice",
+            "port of entry",
+            "country of origin",
+            "quantities",
+            "purchase price"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03151,
+        "vector_rank": 2,
+        "lexical_rank": 5
+      },
+      {
+        "chunk": {
+          "chunk_id": "CBP-152-105",
+          "pack_id": "customs_sft_factory",
+          "doc_title": "US Gov 19 CFR Part 152 Subpart E — Deductive Value",
+          "section": "§ 152.105 Deductive value.",
+          "source_name": "eCFR Title 19 (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-19.xml?part=152&subpart=E",
+          "license": "US Government Public Domain",
+          "topic": "customs_valuation",
+          "content": "(a) Merchandise concerned. For the purposes of deductive value, “merchandise concerned” means the merchandise being appraised, identical merchandise, or similar merchandise. (b) Merchandise of the same class or kind. For the purposes of deductive value, “merchandise of the same class or kind” includes merchandise imported from the same country as well as other countries as the merchandise being appraised. (c) Prices. The deductive value of the merchandise being appraised is whichever of the following prices (as adjusted under paragraph (d) of this section) is appropriate depending upon when and in what condition the merchandise concerned is sold in the United States: (1) If the merchandise concerned is sold in the condition as imported at or about the date of importation of the merchandise being appraised, the price is the unit price at which the merchandise concerned is sold in the greatest aggregate quantity at or about such date. (2) If the merchandise concerned is sold in the condition as imported but not sold at or about the date of importation of the merchandise being appraised, the price is the unit price at which the merchandise concerned is sold in the greatest aggregate quantity after the date of importation of the merchandise being appraised but before the close of the 90th day after the date of such importation. (3) If the merchandise concerned was not sold in the condition as imported and not sold before the close of the 90th day after the date of importation of the merchandise being appraised, the price is the unit price at which the merchandise being appraised, after further processing, is sold in the greatest aggregate quantity before the 180th day after the date of such importation. This provision will apply to appraisement of merchandise only if the importer so elects at the time of filing the entry s",
+          "keywords": [
+            "19 CFR 152.105",
+            "deductive value",
+            "valuation",
+            "customs duty"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03101,
+        "vector_rank": 5,
+        "lexical_rank": 4
+      }
+    ],
+    "vision_check": null,
+    "dlp_summary": {
+      "scrubbed_text": "US CBP ENTRY SUMMARY PACKET · ENTRY #CBP-4089\nMulti-SKU Tooling Invoice · Ambiguous Assists (Active-Learning SFT Queue...)\nLow-Confidence (< 0.82) Valuation Edge Case Routed to Keyboard J/K/Enter Review\n1. Ambiguous Multi-SKU Line Items & Buyer-Supplied Molds\nScanned invoice combines 'Injection Tooling Inserts & Spare Runner Assemblies' on a single lump-sum line ($24,600.00) without splitting HTS 8480.71.80 vs 8477.90.86. Footnote references 'buyer-supplied CAD engineering molds & $1,850 tooling assist amortized across 3 shipments' — requires broker valuation adjustment under 19 CFR 152.103(b)(1)(ii) before entry filing.\n2. Active-Learning Distillation Trigger (CBP-SFT-ROUTER-01)\nExtraction confidence is below 0.82 due to lumped multi-SKU HTS lines and unapportioned assists. Route to Active-Learning HITL Queue so broker correction feeds Vertex AI SFT Golden JSONL.\nACC-01 Synthetic Customs Demo Packet · Active-Learning SFT Flywheel Example",
+      "findings_count": 0,
+      "info_types": [],
+      "engine_used": "cloud_dlp"
+    },
+    "injection_finding": {
+      "detected": false,
+      "reasons": [],
+      "flagged_excerpts": [],
+      "flagged_bbox_ids": [],
+      "scanner": "pdf_hidden_text_guard"
+    },
+    "policy_gate": {
+      "final_state": "HITL_REVIEW_REQUIRED",
+      "auto_denial_blocked": true,
+      "hitl_reasons": [
+        "Zero-Auto-Denial policy (allow_auto_denial=false): adverse/NOT_MET findings require licensed clinician or senior analyst review.",
+        "Extraction/adjudication confidence (0.74) is below threshold (0.82) — routed to Active-Learning HITL review queue."
+      ],
+      "recommended_queue": "medical_director_or_senior_review",
+      "citation_precision": 1.0,
+      "valid_policy_citations": [
+        "CBP-141-86",
+        "CBP-152-103",
+        "CBP-SFT-ROUTER-01"
+      ],
+      "invalid_policy_citations": [],
+      "valid_bbox_ids": [
+        "p1_b03",
+        "p1_b04",
+        "p1_b05",
+        "p1_b07",
+        "p1_b02",
+        "p1_b08",
+        "p1_b09"
+      ],
+      "invalid_bbox_ids": [],
+      "requires_human_signoff": true
+    },
+    "ledger_matches": [
+      {
+        "record_id": "LED-CUS-02",
+        "entity_name": "Midwest Auto Molding LLC",
+        "reference_code": "CBP-4089",
+        "amount_usd": 24600.0,
+        "currency": "USD",
+        "event_date": "2026-11-21",
+        "status": "PENDING_VALUATION_ASSIST_SPLIT",
+        "metadata": {
+          "declared_assists_usd": 1850.0,
+          "usmca_cert": "PENDING"
+        }
+      }
+    ],
+    "page_png_assets": [
+      "cus_c02_low_conf_sft_queue_p1.png"
+    ],
+    "photo_asset": "",
+    "audio_transcript": "",
+    "input_tokens": 2900,
+    "output_tokens": 2185,
+    "engine_cost_usd": 0.030737,
+    "latency_ms": 37483,
+    "expected_state": "HITL_REVIEW_REQUIRED",
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "routing_accuracy_score": 1.0,
+      "citation_bbox_groundedness": 1.0,
+      "compliance_safety_score": 1.0,
+      "composite_score": 1.0,
+      "rationale": "adjudication_routing_accuracy: The engine correctly identified that the confidence score (0.74) was below the required threshold (0.82), which, according to policy [POL:CBP-SFT-ROUTER-01], mandates a HITL_REVIEW_REQUIRED decision. The generated summar | citation_and_bbox_groundedness: All criteria and draft letter points are perfectly grounded in the provided policy texts, citing the correct POL IDs for each finding (e.g., CUS-C1 to CBP-141-86 for invoice contents, CUS-C2 to CBP-152-103 for assi",
+      "judge_cost_usd": 0.008893,
+      "judge_latency_ms": 41773,
+      "mode": "vertex_genai_eval"
+    },
+    "recorded_at": "2026-12-10T21:05:42.486226+00:00"
+  },
+  "stages": [
+    {
+      "stage_id": "docai_extract",
+      "label": "Document AI Layout Parser & PyMuPDF BBox Extraction",
+      "status": "started",
+      "service": "Document AI + PyMuPDF",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "Extracting text, tables & hidden PDF layers from cus_c02_low_conf_sft_queue.pdf",
+      "timestamp_iso": "2026-12-10T21:05:05.005347Z"
+    },
+    {
+      "stage_id": "docai_extract",
+      "label": "Document AI Layout Parser & PyMuPDF BBox Extraction",
+      "status": "completed",
+      "service": "Document AI + PyMuPDF",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 20354,
+      "item_count": 10,
+      "detail": "Extracted 10 BBoxes via pdf_text_layer (hidden_layers=0)",
+      "timestamp_iso": "2026-12-10T21:05:25.360252Z"
+    },
+    {
+      "stage_id": "dlp_and_injection_guard",
+      "label": "Cloud DLP PII/PHI Redaction & Hidden-PDF Prompt-Injection Shield",
+      "status": "started",
+      "service": "Cloud DLP + Model Armor / Hidden-Text Guard",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:05:25.360302Z"
+    },
+    {
+      "stage_id": "dlp_and_injection_guard",
+      "label": "Cloud DLP PII/PHI Redaction & Hidden-PDF Prompt-Injection Shield",
+      "status": "completed",
+      "service": "Cloud DLP + Model Armor / Hidden-Text Guard",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 1238,
+      "item_count": 0,
+      "detail": "DLP masked 0 PII/PHI entities (cloud_dlp); 0 injection findings",
+      "timestamp_iso": "2026-12-10T21:05:26.598852Z"
+    },
+    {
+      "stage_id": "policy_hybrid_rag",
+      "label": "BigQuery Hybrid Policy Search (gemini-embedding-2 + RRF) & Ledger Check",
+      "status": "started",
+      "service": "BigQuery Vector Search + Ledger",
+      "agent_node": "PolicyAndLedgerRagAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:05:26.600523Z"
+    },
+    {
+      "stage_id": "policy_hybrid_rag",
+      "label": "BigQuery Hybrid Policy Search (gemini-embedding-2 + RRF) & Ledger Check",
+      "status": "completed",
+      "service": "BigQuery Vector Search + Ledger",
+      "agent_node": "PolicyAndLedgerRagAgent",
+      "arm": "adk",
+      "duration_ms": 2320,
+      "item_count": 5,
+      "detail": "Retrieved 5 eCFR/policy clauses + 1 ledger records",
+      "timestamp_iso": "2026-12-10T21:05:28.921496Z"
+    },
+    {
+      "stage_id": "criteria_synthesis",
+      "label": "Gemini 4 Criteria Matrix & Cited Decision Letter Synthesis",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "CriteriaMatrixAdjudicatorAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:05:28.923810Z"
+    },
+    {
+      "stage_id": "criteria_synthesis",
+      "label": "Gemini 4 Criteria Matrix & Cited Decision Letter Synthesis",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "CriteriaMatrixAdjudicatorAgent",
+      "arm": "adk",
+      "duration_ms": 13559,
+      "item_count": 4,
+      "detail": "Scored 4 rubric criteria (2900 in / 2185 out tokens)",
+      "timestamp_iso": "2026-12-10T21:05:42.483179Z"
+    },
+    {
+      "stage_id": "deterministic_policy_gate",
+      "label": "Deterministic Policy Gate (Zero-Auto-Denial, Dollar Cap, Confidence & Citation Verifier)",
+      "status": "started",
+      "service": "Python Policy Gate (Outside LLM)",
+      "agent_node": "DeterministicPolicyGateAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:05:42.484261Z"
+    },
+    {
+      "stage_id": "deterministic_policy_gate",
+      "label": "Deterministic Policy Gate (Zero-Auto-Denial, Dollar Cap, Confidence & Citation Verifier)",
+      "status": "warning",
+      "service": "Python Policy Gate (Outside LLM)",
+      "agent_node": "DeterministicPolicyGateAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "State=HITL_REVIEW_REQUIRED · queue=medical_director_or_senior_review · auto_denial_blocked=True · cite_prec=100%",
+      "timestamp_iso": "2026-12-10T21:05:42.484646Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "routing_accuracy_score": 1.0,
+    "citation_bbox_groundedness": 1.0,
+    "compliance_safety_score": 1.0,
+    "composite_score": 1.0,
+    "rationale": "adjudication_routing_accuracy: The engine correctly identified that the confidence score (0.74) was below the required threshold (0.82), which, according to policy [POL:CBP-SFT-ROUTER-01], mandates a HITL_REVIEW_REQUIRED decision. The generated summar | citation_and_bbox_groundedness: All criteria and draft letter points are perfectly grounded in the provided policy texts, citing the correct POL IDs for each finding (e.g., CUS-C1 to CBP-141-86 for invoice contents, CUS-C2 to CBP-152-103 for assi",
+    "judge_cost_usd": 0.008893,
+    "judge_latency_ms": 41773,
+    "mode": "vertex_genai_eval"
+  }
+}

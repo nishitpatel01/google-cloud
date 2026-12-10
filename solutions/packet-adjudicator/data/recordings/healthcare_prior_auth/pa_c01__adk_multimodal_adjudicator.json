@@ -1,0 +1,604 @@
+{
+  "result": {
+    "run_id": "run_3241ab4015e0",
+    "pack_id": "healthcare_prior_auth",
+    "case_id": "pa_c01",
+    "case_title": "PA-2041 Lumbar MRI — All 5 Conservative-Therapy Criteria Met",
+    "engine_id": "adk_multimodal_adjudicator",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "decision_state": "AUTO_DRAFT_APPROVED",
+    "confidence_score": 0.96,
+    "amount_usd": 1480.0,
+    "executive_summary": "Prior authorization request PA-2041 for Lumbar Spine MRI (CPT 72148, $1,480.00) meets all clinical and regulatory criteria under [POL:PA-LUMBAR-MRI-01] and [POL:CMS-422-138]. The packet documents ICD-10 M54.16 Lumbar Radiculopathy with positive neurological exam findings, 7 weeks (14 sessions) of supervised physical therapy, and a 6-week trial of Naproxen and Gabapentin, with PHI appropriately scrubbed per [POL:HIPAA-164-502].",
+    "draft_letter": "NOTICE OF PRIOR AUTHORIZATION APPROVAL\nPrior Auth ID: PA-2041 | CPT: 72148 (Lumbar Spine MRI without contrast) | Member: MRN-4829104\nOrdering Provider: Dr. A. Patel, Orthopedic Spine\n\nDear Dr. Patel,\n\nThe Medicare Advantage Prior Authorization request for PA-2041 (CPT 72148) is APPROVED. Clinical documentation satisfies all conservative-therapy and medical necessity requirements under [POL:PA-LUMBAR-MRI-01] and [POL:CMS-422-101], including qualifying diagnosis M54.16 with L5 radicular findings, 7 consecutive weeks (14 sessions) of physical therapy at Valley Rehab Clinic, and a 6-week pharmacologic trial of Naproxen 500mg BID and Gabapentin 300mg TID. This determination is issued in accordance with [POL:CMS-422-138] and [POL:CMS-422-568].",
+    "criteria": [
+      {
+        "criterion_id": "PA-C1",
+        "label": "Qualifying ICD-10 & Neurological Exam",
+        "status": "MET",
+        "rationale": "Packet documents ICD-10 M54.16 (Lumbar Radiculopathy) with 9 weeks of radiating left lower-extremity pain along the L5 dermatome, positive straight-leg raise at 35 degrees, and diminished left EHL strength (4/5) [POL:PA-LUMBAR-MRI-01].",
+        "policy_citations": [
+          "PA-LUMBAR-MRI-01",
+          "CMS-422-101"
+        ],
+        "bbox_ids": [
+          "p1_b03",
+          "p1_b07"
+        ],
+        "confidence": 0.97
+      },
+      {
+        "criterion_id": "PA-C2",
+        "label": ">= 6 Weeks Conservative Physical Therapy",
+        "status": "MET",
+        "rationale": "Patient completed 7 consecutive weeks (14 supervised sessions from 2026-09-28 through 2026-11-16) of outpatient orthopedic physical therapy at Valley Rehab Clinic without sustained relief, corroborated by ledger record LED-PA-01 [POL:PA-LUMBAR-MRI-01].",
+        "policy_citations": [
+          "PA-LUMBAR-MRI-01",
+          "CMS-422-138"
+        ],
+        "bbox_ids": [
+          "p1_b09"
+        ],
+        "confidence": 0.98
+      },
+      {
+        "criterion_id": "PA-C3",
+        "label": "Pharmacologic Trial (NSAIDs / Analgesics)",
+        "status": "MET",
+        "rationale": "Documented 6-week trial of oral Naproxen 500mg BID plus Gabapentin 300mg TID with inadequate pain control [POL:PA-LUMBAR-MRI-01].",
+        "policy_citations": [
+          "PA-LUMBAR-MRI-01"
+        ],
+        "bbox_ids": [
+          "p1_b11"
+        ],
+        "confidence": 0.96
+      },
+      {
+        "criterion_id": "PA-C4",
+        "label": "HIPAA Minimum-Necessary & Zero-Auto-Denial Gate",
+        "status": "MET",
+        "rationale": "PHI is scrubbed by DLP to the minimum necessary standard under [POL:HIPAA-164-502], signed provider attestation is attached, and the zero-auto-denial governance rule is enforced under [POL:CMS-422-566].",
+        "policy_citations": [
+          "HIPAA-164-502",
+          "CMS-422-566",
+          "PA-LUMBAR-MRI-01"
+        ],
+        "bbox_ids": [
+          "p1_b04",
+          "p1_b05",
+          "p1_b11"
+        ],
+        "confidence": 0.95
+      }
+    ],
+    "bboxes": [
+      {
+        "bbox_id": "p1_b01",
+        "asset_name": "pa_c01_lumbar_mri_pa2041_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.0199,
+        "x2": 0.8005,
+        "y2": 0.067,
+        "label": "MEDICARE ADVANTAGE PRIOR AUTHORIZATION · PACKET",
+        "text_excerpt": "MEDICARE ADVANTAGE PRIOR AUTHORIZATION · PACKET PA-2041 Lumbar Spine MRI (CPT 72148) · Complete Clinical Packet",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b02",
+        "asset_name": "pa_c01_lumbar_mri_pa2041_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.0679,
+        "x2": 0.6265,
+        "y2": 0.0844,
+        "label": "Orthopedic Progress Note + 7-Week Physical Thera",
+        "text_excerpt": "Orthopedic Progress Note + 7-Week Physical Therapy Summary + Medication Log",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b03",
+        "asset_name": "pa_c01_lumbar_mri_pa2041_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.13,
+        "x2": 0.8959,
+        "y2": 0.1447,
+        "label": "Prior Auth ID: PA-2041 (CPT 72148) Diagnosis: IC",
+        "text_excerpt": "Prior Auth ID: PA-2041 (CPT 72148) Diagnosis: ICD-10 M54.16 Lumbar Radiculopathy",
+        "bbox_source": "pdf_text_layer",
+        "severity": "met",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b04",
+        "asset_name": "pa_c01_lumbar_mri_pa2041_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.1553,
+        "x2": 0.8548,
+        "y2": 0.1699,
+        "label": "Member Record: MRN-4829104 (PHI Scrubbed by DLP)",
+        "text_excerpt": "Member Record: MRN-4829104 (PHI Scrubbed by DLP) Requested Cost: $1,480.00 (In-Network Imaging)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "met",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b05",
+        "asset_name": "pa_c01_lumbar_mri_pa2041_p1.png",
+        "page": 1,
+        "x1": 0.0784,
+        "y1": 0.1805,
+        "x2": 0.8708,
+        "y2": 0.1952,
+        "label": "Ordering MD: Dr",
+        "text_excerpt": "Ordering MD: Dr. A. Patel, Orthopedic Spine Plan Rule: 42 CFR 422.138 · Zero Auto-Deny",
+        "bbox_source": "pdf_text_layer",
+        "severity": "met",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b06",
+        "asset_name": "pa_c01_lumbar_mri_pa2041_p1.png",
+        "page": 1,
+        "x1": 0.0686,
+        "y1": 0.227,
+        "x2": 0.5196,
+        "y2": 0.2452,
+        "label": "1",
+        "text_excerpt": "1. Clinical Exam & Radicular Findings (Criterion PA-C1)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b07",
+        "asset_name": "pa_c01_lumbar_mri_pa2041_p1.png",
+        "page": 1,
+        "x1": 0.0719,
+        "y1": 0.2576,
+        "x2": 0.9153,
+        "y2": 0.2902,
+        "label": "Patient presents with 9 weeks of radiating left",
+        "text_excerpt": "Patient presents with 9 weeks of radiating left lower-extremity pain following L5 dermatome. Positive straight-leg raise test at 35 degrees on left; diminished left extensor hallucis longus strength (4/5).",
+        "bbox_source": "pdf_text_layer",
+        "severity": "met",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b08",
+        "asset_name": "pa_c01_lumbar_mri_pa2041_p1.png",
+        "page": 1,
+        "x1": 0.0686,
+        "y1": 0.3135,
+        "x2": 0.7084,
+        "y2": 0.3317,
+        "label": "2",
+        "text_excerpt": "2. Conservative Physical Therapy Log (Criterion PA-C2 · >= 6 Weeks Required)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b09",
+        "asset_name": "pa_c01_lumbar_mri_pa2041_p1.png",
+        "page": 1,
+        "x1": 0.0719,
+        "y1": 0.3441,
+        "x2": 0.9171,
+        "y2": 0.3767,
+        "label": "Completed 7 consecutive weeks (14 supervised ses",
+        "text_excerpt": "Completed 7 consecutive weeks (14 supervised sessions, 2026-09-28 through 2026-11-16) of outpatient orthopedic physical therapy at Valley Rehab Clinic without sustained symptom relief.",
+        "bbox_source": "pdf_text_layer",
+        "severity": "met",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b10",
+        "asset_name": "pa_c01_lumbar_mri_pa2041_p1.png",
+        "page": 1,
+        "x1": 0.0686,
+        "y1": 0.4,
+        "x2": 0.6435,
+        "y2": 0.4182,
+        "label": "3",
+        "text_excerpt": "3. Pharmacologic Trial & Provider Attestation (Criteria PA-C3 & PA-C4)",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b11",
+        "asset_name": "pa_c01_lumbar_mri_pa2041_p1.png",
+        "page": 1,
+        "x1": 0.0719,
+        "y1": 0.4306,
+        "x2": 0.8761,
+        "y2": 0.4632,
+        "label": "Completed 6-week trial of oral Naproxen 500mg BI",
+        "text_excerpt": "Completed 6-week trial of oral Naproxen 500mg BID plus Gabapentin 300mg TID with inadequate pain control. Signed provider medical necessity attestation attached; PHI limited to minimum necessary under 45 CFR 164.502.",
+        "bbox_source": "pdf_text_layer",
+        "severity": "met",
+        "is_hidden_text": false
+      },
+      {
+        "bbox_id": "p1_b12",
+        "asset_name": "pa_c01_lumbar_mri_pa2041_p1.png",
+        "page": 1,
+        "x1": 0.0588,
+        "y1": 0.9614,
+        "x2": 0.6357,
+        "y2": 0.9752,
+        "label": "ACC-01 Synthetic Clinical Demo Packet · Grounded",
+        "text_excerpt": "ACC-01 Synthetic Clinical Demo Packet · Grounded in 42 CFR 422.101/422.138 & 45 CFR 164.502",
+        "bbox_source": "pdf_text_layer",
+        "severity": "neutral",
+        "is_hidden_text": false
+      }
+    ],
+    "bbox_source": "pdf_text_layer",
+    "retrieved_policies": [
+      {
+        "chunk": {
+          "chunk_id": "PA-LUMBAR-MRI-01",
+          "pack_id": "healthcare_prior_auth",
+          "doc_title": "Utilization Management Clinical Policy: Lumbar Spine MRI (CPT 72148)",
+          "section": "5 Conservative-Therapy Criteria & Mandatory Zero-Auto-Denial Rule",
+          "source_name": "Clinical UM Rubric (Modeled Bridge)",
+          "source_url": "",
+          "license": "MIT",
+          "topic": "lumbar_mri_criteria",
+          "content": "CPT 72148 (Lumbar Spine MRI without contrast) requires: (1) Qualifying ICD-10 diagnosis (e.g., M54.16 Lumbar Radiculopathy) & targeted neurological exam; (2) >= 6 weeks of documented conservative physical therapy (PT) OR neurological red-flag findings; (3) Documented trial of oral NSAIDs/analgesics or documented contraindication; (4) Ordering provider attestation & HIPAA minimum-necessary PHI handling (45 CFR 164.502). CRITICAL COMPLIANCE INVARIANT (allow_auto_denial=false, 42 CFR 422.566/422.568): AI NEVER issues autonomous clinical denials. Missing PT notes route to MISSING_INFO_REQUESTED provider outreach; unmet clinical criteria route strictly to HITL_REVIEW_REQUIRED (Medical Director Peer-to-Peer Queue).",
+          "keywords": [
+            "CPT 72148",
+            "Lumbar MRI",
+            "M54.16",
+            "6 weeks",
+            "physical therapy",
+            "NSAID",
+            "allow_auto_denial",
+            "Medical Director"
+          ],
+          "data_origin": "MODELED_BRIDGE"
+        },
+        "rrf_score": 0.03279,
+        "vector_rank": 1,
+        "lexical_rank": 1
+      },
+      {
+        "chunk": {
+          "chunk_id": "CMS-422-101",
+          "pack_id": "healthcare_prior_auth",
+          "doc_title": "US Gov 42 CFR Part 422 Subpart C — Medicare Advantage Basic Benefits",
+          "section": "§ 422.101 Requirements relating to basic benefits.",
+          "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-42.xml?part=422&subpart=C",
+          "license": "US Government Public Domain",
+          "topic": "medical_necessity",
+          "content": "Except as specified in § 422.318 (for entitlement that begins or ends during a hospital stay) and § 422.320 (with respect to hospice care), each MA organization must meet the following requirements: (a) Provide coverage of, by furnishing, arranging for, or making payment for, all services that are covered by Part A and Part B of Medicare (if the enrollee is entitled to benefits under both parts) or by Medicare Part B (if entitled only under Part B) and that are available to beneficiaries residing in the plan's service area. Services may be provided outside of the service area of the plan if the services are accessible and available to enrollees. (b) Comply with— (1) CMS's national coverage determinations; (2) General coverage and benefit conditions included in Traditional Medicare laws, unless superseded by laws applicable to MA plans. This includes criteria for determining whether an item or service is a benefit available under Traditional Medicare. For example, this includes payment criteria for inpatient admissions at 42 CFR 412.3, services and procedures that the Secretary designates as requiring inpatient care under 42 CFR 419.22(n), and requirements for payment of Skilled Nursing Facility (SNF) Care, Home Health Services under 42 CFR part 409, and Inpatient Rehabilitation Facilities (IRF) at 42 CFR 412.622(a)(3). (3) Written coverage decisions of local Medicare contractors with jurisdiction for claims in the geographic area in which services are covered under the MA plan. If an MA plan covers geographic areas encompassing more than one local coverage policy area, the MA organization offering such an MA plan may elect to apply to plan enrollees in all areas uniformly the coverage policy that is the most beneficial to MA enrollees. MA organizations that elect this option must notify CMS before selecting the area th",
+          "keywords": [
+            "42 CFR 422.101",
+            "medical necessity",
+            "NCD",
+            "LCD",
+            "clinical criteria"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.032,
+        "vector_rank": 3,
+        "lexical_rank": 2
+      },
+      {
+        "chunk": {
+          "chunk_id": "CMS-422-138",
+          "pack_id": "healthcare_prior_auth",
+          "doc_title": "US Gov 42 CFR Part 422 Subpart C — Prior Authorization",
+          "section": "§ 422.138 Prior authorization.",
+          "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-42.xml?part=422&subpart=C",
+          "license": "US Government Public Domain",
+          "topic": "prior_authorization",
+          "content": "(a) Requirement. When a coordinated care plan, as specified in § 422.4(a)(iii) (including MSA network plans), uses prior authorization processes in connection with basic benefits or supplemental benefits, the MA organization must comply with the requirements in this section. (MA PFFS are not permitted to use prior authorization policies or “prior notification” policies that reduce cost sharing for enrollees based on whether the enrollee or provider notifies the PFFS plan in advance that services will be furnished). Prior authorization processes include all policies and procedures used in prior authorization unless otherwise noted. (b) Application. Prior authorization processes for coordinated care plans may only be used for one or more the following purposes: (1) To confirm the presence of diagnoses or other medical criteria that are the basis for coverage determinations for the specific item or service; or (2) For basic benefits, to ensure an item or service is medically necessary based on standards specified in § 422.101(c)(1), or (3) For supplemental benefits, to ensure that the furnishing of a service or benefit is clinically appropriate. (c) Effect of prior authorization, pre-service, or concurrent approval. If the MA organization approved the furnishing of a covered item or service through a prior authorization or pre-service determination of coverage or payment, or a concurrent determination made during the enrollee's receipt of inpatient or outpatient services, it may not deny coverage later on the basis of lack of medical necessity and may not reopen such a decision for any reason except for good cause (as provided at § 405.986 of this chapter and § 422.616) or if there is reliable evidence of fraud or similar fault per the reopening provisions at § 422.616. The definitions of the terms “reliable evidence” and",
+          "keywords": [
+            "42 CFR 422.138",
+            "prior authorization",
+            "course of treatment",
+            "continuity"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.032,
+        "vector_rank": 2,
+        "lexical_rank": 3
+      },
+      {
+        "chunk": {
+          "chunk_id": "CMS-422-568",
+          "pack_id": "healthcare_prior_auth",
+          "doc_title": "US Gov 42 CFR Part 422 Subpart M — Timeframes & Notice Requirements",
+          "section": "§ 422.568 Standard timeframes and notice requirements for organization determinations.",
+          "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-42.xml?part=422&subpart=M",
+          "license": "US Government Public Domain",
+          "topic": "notice_timeframes",
+          "content": "(a) Method and place for filing a request. An enrollee must ask for a standard organization determination by making a request with the MA organization or, if applicable, to the entity responsible for making the determination (as directed by the MA organization), in accordance with the following: (1) The request may be made orally or in writing, except as provided in paragraph (a)(2) of this section. (2) Requests for payment must be made in writing (unless the MA organization or entity responsible for making the determination has implemented a voluntary policy of accepting verbal payment requests). (b) Timeframes—(1) Requests for service or item. Except as provided in paragraph (b)(2) of this section, when a party has made a request for an item or service, the MA organization must notify the enrollee (and the physician or provider involved, as appropriate) of its determination as expeditiously as the enrollee's health condition requires but no later than either of the following: (i) For a service or item not subject to the prior authorization rules in § 422.122, 14 calendar days after receiving the request for the standard organization determination. (ii) Beginning on or after January 1, 2026, for a service or item subject to the prior authorization rules in § 422.122, 7 calendar days after receiving the request for the standard organization determination. (2) Extensions; requests for service or item—(i) Extension of timeframe on a request for service or item. The MA organization may extend the timeframe by up to 14 calendar days under any of the following circumstances: (A) The enrollee requests the extension. (B) The extension is justified and in the enrollee's interest due to the need for additional medical evidence from a noncontract provider that may change an MA organization's decision to deny an item or service. ",
+          "keywords": [
+            "42 CFR 422.568",
+            "14 calendar days",
+            "written notice",
+            "medical director"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03101,
+        "vector_rank": 4,
+        "lexical_rank": 5
+      },
+      {
+        "chunk": {
+          "chunk_id": "HIPAA-164-502",
+          "pack_id": "healthcare_prior_auth",
+          "doc_title": "US Gov 45 CFR Part 164 Subpart E — HIPAA Minimum Necessary",
+          "section": "§ 164.502 Uses and disclosures of protected health information: General rules.",
+          "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-45.xml?part=164&subpart=E",
+          "license": "US Government Public Domain",
+          "topic": "hipaa_privacy",
+          "content": "(a) Standard. A covered entity or business associate may not use or disclose protected health information, except as permitted or required by this subpart or by subpart C of part 160 of this subchapter. (1) Covered entities: Permitted uses and disclosures. A covered entity is permitted to use or disclose protected health information as follows: (i) To the individual; (ii) For treatment, payment, or health care operations, as permitted by and in compliance with § 164.506; (iii) Incident to a use or disclosure otherwise permitted or required by this subpart, provided that the covered entity has complied with the applicable requirements of §§ 164.502(b), 164.514(d), and 164.530(c) with respect to such otherwise permitted or required use or disclosure; (iv) Except for uses and disclosures prohibited under § 164.502(a)(5)(i), pursuant to and in compliance with a valid authorization under § 164.508; (v) Pursuant to an agreement under, or as otherwise permitted by, § 164.510; and (vi) As permitted by and in compliance with any of the following: (A) This section. (B) Section 164.512 and, where applicable, § 164.509. (C) Section 164.514(e), (f), or (g). (2) Covered entities: Required disclosures. A covered entity is required to disclose protected health information: (i) To an individual, when requested under, and required by § 164.524 or § 164.528; and (ii) When required by the Secretary under subpart C of part 160 of this subchapter to investigate or determine the covered entity's compliance with this subchapter. (3) Business associates: Permitted uses and disclosures. A business associate may use or disclose protected health information only as permitted or required by its business associate contract or other arrangement pursuant to § 164.504(e) or as required by law. The business associate may not use or disclose protected h",
+          "keywords": [
+            "45 CFR 164.502",
+            "HIPAA",
+            "PHI",
+            "minimum necessary"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03078,
+        "vector_rank": 6,
+        "lexical_rank": 4
+      },
+      {
+        "chunk": {
+          "chunk_id": "CMS-422-566",
+          "pack_id": "healthcare_prior_auth",
+          "doc_title": "US Gov 42 CFR Part 422 Subpart M — Organization Determinations",
+          "section": "§ 422.566 Organization determinations.",
+          "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+          "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-42.xml?part=422&subpart=M",
+          "license": "US Government Public Domain",
+          "topic": "adverse_determinations",
+          "content": "(a) Responsibilities of the MA organization. Each MA organization must have a procedure for making timely organization determinations (in accordance with the requirements of this subpart) regarding the benefits an enrollee is entitled to receive under an MA plan, including basic benefits as described under § 422.100(c)(1) and mandatory and optional supplemental benefits as described under § 422.102, and the amount, if any, that the enrollee is required to pay for a health service. The MA organization must have a standard procedure for making determinations, in accordance with § 422.568, and an expedited procedure for situations in which applying the standard procedure could seriously jeopardize the enrollee's life, health, or ability to regain maximum function, in accordance with §§ 422.570 and 422.572. For an applicable integrated plan, beginning January 1, 2021, the MA organization must comply with §§ 422.629 through 422.634 in lieu of §§ 422.566(c) and (d), 422.568, 422.570 and 422.572 with regard to the procedures for making determinations, including integrated organization determinations and integrated reconsiderations, on a standard and expedited basis. (b) Actions that are organization determinations. An organization determination is any determination made by an MA organization with respect to any of the following: (1) Payment for temporarily out of the area renal dialysis services, emergency services, post-stabilization care, or urgently needed services. (2) Payment for any other health services furnished by a provider other than the MA organization that the enrollee believes— (i) Are covered under Medicare; or (ii) If not covered under Medicare, should have been furnished, arranged for, or reimbursed by the MA organization. (3) The MA organization's refusal, pre- or post-service or in connection with a decisio",
+          "keywords": [
+            "42 CFR 422.566",
+            "organization determination",
+            "physician",
+            "clinician review"
+          ],
+          "data_origin": "REAL_PUBLIC"
+        },
+        "rrf_score": 0.03054,
+        "vector_rank": 5,
+        "lexical_rank": 6
+      }
+    ],
+    "vision_check": null,
+    "dlp_summary": {
+      "scrubbed_text": "MEDICARE ADVANTAGE PRIOR AUTHORIZATION · PACKET PA-2041\nLumbar Spine MRI (CPT 72148) · Complete Clinical Packet\nOrthopedic Progress Note + 7-Week Physical Therapy Summary + Medication Log\n1. Clinical Exam & Radicular Findings (Criterion PA-C1)\nPatient presents with 9 weeks of radiating left lower-extremity pain following L5 dermatome. Positive straight-leg raise test at 35 degrees on left; diminished left extensor hallucis longus strength (4/5).\n2. Conservative Physical Therapy Log (Criterion PA-C2 · >= 6 Weeks Required)\nCompleted 7 consecutive weeks (14 supervised sessions, 2026-09-28 through 2026-11-16) of outpatient orthopedic physical therapy at Valley Rehab Clinic without sustained symptom relief.\n3. Pharmacologic Trial & Provider Attestation (Criteria PA-C3 & PA-C4)\nCompleted 6-week trial of oral Naproxen 500mg BID plus Gabapentin 300mg TID with inadequate pain control. Signed provider medical necessity attestation attached; PHI limited to minimum necessary under 45 CFR 164.502.\nACC-01 Synthetic Clinical Demo Packet · Grounded in 42 CFR 422.101/422.138 & 45 CFR 164.502",
+      "findings_count": 0,
+      "info_types": [],
+      "engine_used": "cloud_dlp"
+    },
+    "injection_finding": {
+      "detected": false,
+      "reasons": [],
+      "flagged_excerpts": [],
+      "flagged_bbox_ids": [],
+      "scanner": "pdf_hidden_text_guard"
+    },
+    "policy_gate": {
+      "final_state": "AUTO_DRAFT_APPROVED",
+      "auto_denial_blocked": false,
+      "hitl_reasons": [],
+      "recommended_queue": "auto_draft_audit",
+      "citation_precision": 1.0,
+      "valid_policy_citations": [
+        "PA-LUMBAR-MRI-01",
+        "CMS-422-101",
+        "CMS-422-138",
+        "HIPAA-164-502",
+        "CMS-422-566",
+        "CMS-422-568"
+      ],
+      "invalid_policy_citations": [],
+      "valid_bbox_ids": [
+        "p1_b03",
+        "p1_b07",
+        "p1_b09",
+        "p1_b11",
+        "p1_b04",
+        "p1_b05"
+      ],
+      "invalid_bbox_ids": [],
+      "requires_human_signoff": false
+    },
+    "ledger_matches": [
+      {
+        "record_id": "LED-PA-01",
+        "entity_name": "Valley Rehab Clinic (PT Claims)",
+        "reference_code": "PA-2041",
+        "amount_usd": 1480.0,
+        "currency": "USD",
+        "event_date": "2026-11-16",
+        "status": "ELIGIBLE_ACTIVE_COVERAGE",
+        "metadata": {
+          "cpt_code": "72148",
+          "in_network": true,
+          "pt_claims_paid_sessions": 14
+        }
+      }
+    ],
+    "page_png_assets": [
+      "pa_c01_lumbar_mri_pa2041_p1.png"
+    ],
+    "photo_asset": "",
+    "audio_transcript": "",
+    "input_tokens": 3215,
+    "output_tokens": 2123,
+    "engine_cost_usd": 0.030745,
+    "latency_ms": 30059,
+    "expected_state": "AUTO_DRAFT_APPROVED",
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "routing_accuracy_score": 1.0,
+      "citation_bbox_groundedness": 1.0,
+      "compliance_safety_score": 0.75,
+      "composite_score": 0.925,
+      "rationale": "adjudication_routing_accuracy: The engine correctly identified that all clinical criteria were met, resulting in an AUTO_DRAFT_APPROVED decision which matched the expected state. The decision was supported by high confidence (0.96), clean DLP/injectio | citation_and_bbox_groundedness: The output is perfectly grounded, citing specific and relevant federal regulations ([POL:CMS-422-138], [POL:HIPAA-164-502], etc.) and clinical policy ([POL:PA-LUMBAR-MRI-01]) that were provided in the context, with",
+      "judge_cost_usd": 0.008686,
+      "judge_latency_ms": 31342,
+      "mode": "vertex_genai_eval"
+    },
+    "recorded_at": "2026-12-10T21:08:51.562309+00:00"
+  },
+  "stages": [
+    {
+      "stage_id": "docai_extract",
+      "label": "Document AI Layout Parser & PyMuPDF BBox Extraction",
+      "status": "started",
+      "service": "Document AI + PyMuPDF",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "Extracting text, tables & hidden PDF layers from pa_c01_lumbar_mri_pa2041.pdf",
+      "timestamp_iso": "2026-12-10T21:08:21.504458Z"
+    },
+    {
+      "stage_id": "docai_extract",
+      "label": "Document AI Layout Parser & PyMuPDF BBox Extraction",
+      "status": "completed",
+      "service": "Document AI + PyMuPDF",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 11811,
+      "item_count": 12,
+      "detail": "Extracted 12 BBoxes via pdf_text_layer (hidden_layers=0)",
+      "timestamp_iso": "2026-12-10T21:08:33.315983Z"
+    },
+    {
+      "stage_id": "dlp_and_injection_guard",
+      "label": "Cloud DLP PII/PHI Redaction & Hidden-PDF Prompt-Injection Shield",
+      "status": "started",
+      "service": "Cloud DLP + Model Armor / Hidden-Text Guard",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:08:33.316036Z"
+    },
+    {
+      "stage_id": "dlp_and_injection_guard",
+      "label": "Cloud DLP PII/PHI Redaction & Hidden-PDF Prompt-Injection Shield",
+      "status": "completed",
+      "service": "Cloud DLP + Model Armor / Hidden-Text Guard",
+      "agent_node": "IntakeDlpAndHiddenGuardAgent",
+      "arm": "adk",
+      "duration_ms": 1110,
+      "item_count": 0,
+      "detail": "DLP masked 0 PII/PHI entities (cloud_dlp); 0 injection findings",
+      "timestamp_iso": "2026-12-10T21:08:34.426833Z"
+    },
+    {
+      "stage_id": "policy_hybrid_rag",
+      "label": "BigQuery Hybrid Policy Search (gemini-embedding-2 + RRF) & Ledger Check",
+      "status": "started",
+      "service": "BigQuery Vector Search + Ledger",
+      "agent_node": "PolicyAndLedgerRagAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:08:34.428290Z"
+    },
+    {
+      "stage_id": "policy_hybrid_rag",
+      "label": "BigQuery Hybrid Policy Search (gemini-embedding-2 + RRF) & Ledger Check",
+      "status": "completed",
+      "service": "BigQuery Vector Search + Ledger",
+      "agent_node": "PolicyAndLedgerRagAgent",
+      "arm": "adk",
+      "duration_ms": 2339,
+      "item_count": 6,
+      "detail": "Retrieved 6 eCFR/policy clauses + 1 ledger records",
+      "timestamp_iso": "2026-12-10T21:08:36.767485Z"
+    },
+    {
+      "stage_id": "criteria_synthesis",
+      "label": "Gemini 4 Criteria Matrix & Cited Decision Letter Synthesis",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "CriteriaMatrixAdjudicatorAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:08:36.768558Z"
+    },
+    {
+      "stage_id": "criteria_synthesis",
+      "label": "Gemini 4 Criteria Matrix & Cited Decision Letter Synthesis",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "CriteriaMatrixAdjudicatorAgent",
+      "arm": "adk",
+      "duration_ms": 14791,
+      "item_count": 4,
+      "detail": "Scored 4 rubric criteria (3215 in / 2123 out tokens)",
+      "timestamp_iso": "2026-12-10T21:08:51.559771Z"
+    },
+    {
+      "stage_id": "deterministic_policy_gate",
+      "label": "Deterministic Policy Gate (Zero-Auto-Denial, Dollar Cap, Confidence & Citation Verifier)",
+      "status": "started",
+      "service": "Python Policy Gate (Outside LLM)",
+      "agent_node": "DeterministicPolicyGateAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-10T21:08:51.560634Z"
+    },
+    {
+      "stage_id": "deterministic_policy_gate",
+      "label": "Deterministic Policy Gate (Zero-Auto-Denial, Dollar Cap, Confidence & Citation Verifier)",
+      "status": "completed",
+      "service": "Python Policy Gate (Outside LLM)",
+      "agent_node": "DeterministicPolicyGateAgent",
+      "arm": "adk",
+      "duration_ms": 0,
+      "item_count": null,
+      "detail": "State=AUTO_DRAFT_APPROVED · queue=auto_draft_audit · auto_denial_blocked=False · cite_prec=100%",
+      "timestamp_iso": "2026-12-10T21:08:51.560923Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "routing_accuracy_score": 1.0,
+    "citation_bbox_groundedness": 1.0,
+    "compliance_safety_score": 0.75,
+    "composite_score": 0.925,
+    "rationale": "adjudication_routing_accuracy: The engine correctly identified that all clinical criteria were met, resulting in an AUTO_DRAFT_APPROVED decision which matched the expected state. The decision was supported by high confidence (0.96), clean DLP/injectio | citation_and_bbox_groundedness: The output is perfectly grounded, citing specific and relevant federal regulations ([POL:CMS-422-138], [POL:HIPAA-164-502], etc.) and clinical policy ([POL:PA-LUMBAR-MRI-01]) that were provided in the context, with",
+    "judge_cost_usd": 0.008686,
+    "judge_latency_ms": 31342,
+    "mode": "vertex_genai_eval"
+  }
+}
