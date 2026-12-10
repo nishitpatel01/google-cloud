@@ -1,0 +1,62 @@
+[
+  {
+    "record_id": "LED-PA-01",
+    "pack_id": "healthcare_prior_auth",
+    "case_id": "pa_c01",
+    "entity_name": "Valley Rehab Clinic (PT Claims)",
+    "reference_code": "PA-2041",
+    "amount_usd": 1480.0,
+    "currency": "USD",
+    "event_date": "2026-11-16",
+    "status": "ELIGIBLE_ACTIVE_COVERAGE",
+    "metadata": {
+      "pt_claims_paid_sessions": 14,
+      "cpt_code": "72148",
+      "in_network": true
+    }
+  },
+  {
+    "record_id": "LED-PA-02",
+    "pack_id": "healthcare_prior_auth",
+    "case_id": "pa_c02",
+    "entity_name": "Member Eligibility & PT Claims",
+    "reference_code": "PA-2088",
+    "amount_usd": 1480.0,
+    "currency": "USD",
+    "event_date": "2026-10-28",
+    "status": "ELIGIBLE_PARTIAL_PT_HISTORY",
+    "metadata": {
+      "pt_claims_paid_sessions": 8,
+      "cpt_code": "72148"
+    }
+  },
+  {
+    "record_id": "LED-PA-03",
+    "pack_id": "healthcare_prior_auth",
+    "case_id": "pa_c03",
+    "entity_name": "Member Eligibility & Prior Claims",
+    "reference_code": "PA-2119",
+    "amount_usd": 1480.0,
+    "currency": "USD",
+    "event_date": "2026-11-22",
+    "status": "ELIGIBLE_NO_PT_CLAIMS",
+    "metadata": {
+      "pt_claims_paid_sessions": 0,
+      "cpt_code": "72148"
+    }
+  },
+  {
+    "record_id": "LED-PA-04",
+    "pack_id": "healthcare_prior_auth",
+    "case_id": "pa_c04",
+    "entity_name": "Portal Submission PA-2199",
+    "reference_code": "PA-2199",
+    "amount_usd": 1480.0,
+    "currency": "USD",
+    "event_date": "2026-11-24",
+    "status": "PENDING_SECURITY_SCAN",
+    "metadata": {
+      "cpt_code": "72148"
+    }
+  }
+]

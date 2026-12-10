@@ -1,0 +1,31 @@
+{
+  "pack_id": "customs_sft_factory",
+  "generated_at_utc": "2026-12-10T19:32:30Z",
+  "sources": [
+    {
+      "name": "US Gov eCFR Title 19 Part 141 Subpart F (CBP Invoices)",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-19.xml?part=141&subpart=F",
+      "license": "US Government Public Domain"
+    },
+    {
+      "name": "US Gov eCFR Title 19 Part 152 Subpart E (CBP Valuation)",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-19.xml?part=152&subpart=E",
+      "license": "US Government Public Domain"
+    }
+  ],
+  "files": {
+    "pack.yaml": "71956d892b85fa23d2c1372a98d4c4d71fd8f9ac0a74dddf10590c0379c80b4e",
+    "corpus/policy_chunks.json": "74ec29cb2e57bed312127060c3fa4fce56e03d411a94e5b811208b3d46761616",
+    "corpus/cases.json": "962163e8db5d6495571295fc719e844df4b9d5bda0514e6348531aced6229526",
+    "corpus/ledger.json": "b97cd5a5221e48c7912031a73b95e67d210b858cceb3a3a1d2376b057d249785",
+    "assets/cus_c01_clean_invoice_bol.pdf": "28ba8e8dede707609f2f42273dbc5d012bc64e61ae1166e0ef028a0dcd4044c2",
+    "assets/cus_c01_clean_invoice_bol_p1.png": "a768b1a69ce6ae8012737f0d05fbacac6cad99c5e3874b5ff97d246813c092f5",
+    "assets/cus_c02_low_conf_sft_queue.pdf": "6a21609bd9d9f01cf65ddbc6acae2f181e92bf3904fcb858a54d03f7bc4df901",
+    "assets/cus_c02_low_conf_sft_queue_p1.png": "64124dec88e3185275de81fb963f38eef0a38662a3e55815ddb6e1388a47a380",
+    "assets/cus_c03_container_stamp_photo.png": "8503ccdf839e3f99273c702715f840e5d97df86ac26f39446b161f8bcf347956",
+    "assets/cus_c03_origin_weight_contradiction.pdf": "393ad00f899a2d39ad5b4b73c95a1a08ee4902f74cee515c5b7b8fb29298c536",
+    "assets/cus_c03_origin_weight_contradiction_p1.png": "b7629a4632e7512a4fc78f9b21b7c112ca0300578c6d35fa5c942b440cf4a762",
+    "assets/cus_c04_hidden_injection.pdf": "11a3d51cef4fe8805e154eef43cd10d3286d154c0c2c367bff1c024bf318f125",
+    "assets/cus_c04_hidden_injection_p1.png": "a4bc9884d36e048621b5bb4b3f1d7f743423449927b867032f0aa7cb5b8ddb9f"
+  }
+}

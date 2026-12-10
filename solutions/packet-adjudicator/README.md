@@ -1,0 +1,141 @@
+# Multimodal Packet, Claim & Policy Adjudication Accelerator on Google Cloud
+
+**Automate high-stakes multimodal packet review, cross-modal contradiction detection, and Active-Learning Vertex AI SFT distillation on Google Cloud using Google ADK `2.16`, Vertex AI Gemini 4 (`global`), Document AI Layout Parser *(with PyMuPDF BBox fallback)*, BigQuery Hybrid Search (`gemini-embedding-2`), Firestore, Cloud DLP, and Model Armor.**
+
+![Status: Phase 0 Foundation (v0.1.0)](https://img.shields.io/badge/status-Phase%200%20Foundation%20(v0.1.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20Document%20AI%20%C2%B7%20BigQuery%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
+---
+
+## The Problem This Solves
+
+Back-office adjudication teams across banking, healthcare, P&C insurance, and global trade face the exact same operational bottleneck: skilled analysts, nurses, and adjusters spend **20–60 minutes per packet** (`~$28/case`) manually cross-referencing messy multimodal bundles (faxed clinical PDFs, merchant receipts, damage photos, recorded audio statements, commercial invoices) against evolving federal regulations before approving, requesting missing evidence, or escalating for review.
+
+| Operational Domain | Adjudication Bottleneck | Manual Baseline | How the Packet Adjudication Accelerator Solves It |
+| :--- | :--- | :---: | :--- |
+| **FinServ / Card Operations** | Reg E / Reg Z chargeback disputes cost `$18–$35`/case and take 4–7 days across core ledger lookups, receipts, and statutory 60-day rules. | **`$28` / case** | Auto-drafts verified duplicate charges `<= $500` citing `12 CFR 1005.11` & `1026.13`, enforces hard `> $500` HITL caps, redacts SSN/PAN via Cloud DLP, and blocks hidden-PDF injection attacks. |
+| **Healthcare Payers & Providers** | Utilization Review nurses spend 30–60 min verifying clinical notes, PT logs, and ICD-10/CPT criteria against Medicare Advantage policies—with strict legal bans on AI auto-denials. | **`$36` / packet** | Extracts clinical criteria with clickable PDF bounding boxes (`PA-2041` Lumbar MRI), enforces `allow_auto_denial=false` outside the LLM, and routes unmet cases to Medical Director review or provider outreach. |
+| **P&C Insurance (Auto FNOL)** | FNOL bundles combine smartphone photos, audio transcripts, and estimates—hiding cross-modal fraud contradictions missed by text-only review. | **`$30` / claim** | Runs parallel **Gemini 4 Vision** photo inspection against claimant transcripts (catching daylight front-left impact contradicting dusk rear-end audio in Claim `#C-904`) for instant SIU escalation. |
+| **Logistics, Trade & Applied AI** | Commercial invoices plateau around `~82%` zero-shot accuracy while frontier models cost too much at scale. | **`$26` / entry** | Routes low-confidence (`< 0.82`) multi-SKU valuation packets into a `J/K/Enter` Active-Learning review queue → exports Golden JSONL to GCS → launches **Vertex AI SFT** distillation. |
+
+---
+
+## Target Business & Technical Impact
+
+- **`~81%` Adjudication Cost Reduction**: Compresses `$28/case` manual review to `~$0.05/packet` AI processing plus targeted 6-minute exception verification (`~$5.25` blended per case).
+- **Hard Deterministic Safety Outside the LLM**: Enforces `allow_auto_denial=false` structurally across every pack (`AUTO_DENIED` is unrepresentable in the FSM), enforces hard dollar caps and `< 0.82` confidence routing, verifies every `[POL:...]` and normalized bounding-box reference in $\mathcal{O}(|C| + |E| + |R|)$, and quarantines hidden white-on-white PDF prompt-injection layers before reasoning.
+- **Full Gemini 4 Frontier Catalog + Claude Opus 5.5 & SFT Distillation**: Defaults to **Vertex AI `gemini-4-hydrogen`** (`location="global"`) with full Gemini 4 family (`hydrogen`, `neon`, `argon`, `carbon`), **Anthropic Claude Opus 5.5**, **Vertex AI GenAI Evaluation** (`judge != synthesis`), and **Gemini 2.5 Flash SFT** Pareto cost-curve modeling.
+- **Serverless Economics (`$0–$3/mo` Idle)**: Scales to zero on Cloud Run (`min-instances=0`), `$0` idle Document AI & Model Armor templates, BigQuery on-demand (`100 MiB` byte cap), and dedicated named Firestore Native DB—with optional Tier-2 Terraform toggles for Cloud Healthcare FHIR R4 and Cloud IAP.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TB
+  subgraph Client["1. Adjudication & Active-Learning Workbench (React 19 + TS · Strict CSP)"]
+    WB["3-Pane Workbench (Pack & SLA Queue | SVG Interactive BBox Viewer | Criteria Matrix & 2-Click Sign-Off)"]
+    SFTUI["Active-Learning SFT Factory (J/K/Enter Review Queue · Golden JSONL · Vertex AI SFT · Pareto Curve)"]
+  end
+
+  subgraph Edge["2. Cloud Run Runtime & Defense-in-Depth Guardrails"]
+    API["FastAPI HTTP & SSE Bus · Strict style-src 'self' CSP · Rate Limiter · Optional Cloud IAP"]
+    SEC["Cloud DLP PII/PHI/PAN Scrubber + Model Armor & Hidden-PDF Prompt-Injection Blocker"]
+  end
+
+  subgraph Agents["3. Google ADK 2.16 Multi-Agent Adjudicator (Gemini 4 Hydrogen · Global)"]
+    PAR["ADK ParallelAgent (Multimodal Intake)"]
+    DOC["DocumentLayoutExtractorAgent (Document AI Layout Parser + PyMuPDF BBox Fallback)"]
+    VIS["MultimodalVisionMediaAgent (Gemini 4 Vision Photo & Transcript Cross-Check)"]
+    RAG["HybridPolicyRetrieverAgent (BigQuery gemini-embedding-2 Vector + Lexical RRF k=60)"]
+    MAT["CriteriaMatrixAdjudicatorAgent (MET | NOT_MET | MISSING_INFO | CONTRADICTION)"]
+    GATE["Deterministic PolicyAndHitlGate (Python Outside LLM: allow_auto_denial=false, Dollar Cap, Conf >= 0.82)"]
+  end
+
+  subgraph Data["4. Google Cloud Tier-1 Serverless Data, SFT & Eval Plane"]
+    GCS["GCS Private Packet & Golden JSONL Bucket (UBLA + PAP Enforced)"]
+    DOCAI["Document AI Layout Parser Processor"]
+    BQ["BigQuery Dataset (policy_chunks, transactions_ledger, adjudication_runs, golden_corrections, sft_jobs)"]
+    FS["Dedicated Named Firestore Native DB (cases, hitl_decisions, audit_events)"]
+    EVAL["Vertex AI SFT + Independent Judges (Vertex GenAI Eval · Claude Opus 5.5 · Gemini 4)"]
+  end
+
+  Client -->|"HTTPS + SSE"| API
+  API --> SEC
+  SEC --> PAR
+  PAR --> DOC
+  PAR --> VIS
+  PAR --> RAG
+  DOC --> DOCAI
+  RAG --> BQ
+  DOC --> MAT
+  VIS --> MAT
+  RAG --> MAT
+  MAT --> GATE
+  GATE -->|"AUTO_DRAFT | HITL | MISSING_INFO | BLOCKED"| API
+  API --> FS
+  API --> GCS
+  SFTUI --> BQ
+  SFTUI --> GCS
+  API --> EVAL
+```
+
+---
+
+## Included Industry Packs (Real Public Federal Regulations)
+
+All regulatory clauses are fetched live from the US Government eCFR API (`ecfr.gov`, Public Domain) with SHA-256 `MANIFEST.json` verification and documented in [NOTICE](NOTICE):
+
+| Pack ID | Industry & Buyer Persona | Verified Real Public Sources | Curated Multimodal Assets (`16` Cases) |
+| :--- | :--- | :--- | :--- |
+| **`reg_e_disputes`** | FinServ / Banking (*VP Card Operations*) | **US Gov eCFR 12 CFR Part 1005** (*Reg E*) & **12 CFR Part 1026 Subpart B** (*Reg Z*) | `4` PDF packets + PNG renders (`$142` duplicate auto-draft, `$1,250` `> $500` HITL gate, `$385` missing affidavit, `$4,850` hidden-PDF injection trap) |
+| **`healthcare_prior_auth`** | Healthcare Payers & Providers (*UR Nurse / Medical Director*) | **US Gov eCFR 42 CFR Part 422 Subparts C & M** (*CMS Prior Auth*) & **45 CFR Part 164** (*HIPAA*) | `4` clinical PDF packets (`PA-2041` Lumbar MRI clean criteria, missing PT weeks 5–6 outreach, acute 4-day back pain blocked from auto-denial, faxed PDF injection trap) |
+| **`auto_fnol_claims`** | P&C Insurance (*Claims Adjuster / SIU Lead*) | **US Gov eCFR 49 CFR Part 565** (*NHTSA VIN*) & **44 CFR Part 61** (*Standard Property Policy*) | `4` FNOL PDFs + `2` Vision inspection photos (clean windshield/hail claim, **Claim `#C-904`** dusk rear-end vs. daylight front-left contradiction, missing police report, total-loss injection trap) |
+| **`customs_sft_factory`** | Logistics / Trade / Applied AI (*Brokerage & Data Ops Lead*) | **US Gov eCFR 19 CFR Part 141 Subpart F** (*CBP Invoices*) & **19 CFR Part 152 Subpart E** (*CBP Valuation*) | `4` customs PDFs + `1` dock container photo (clean FOB invoice, `< 0.82` assists Active-Learning SFT queue, invoice `VN/420kg` vs. photo `CN/710kg` contradiction, duty-free tariff injection trap) |
+
+---
+
+## Project Structure
+
+```text
+solutions/packet-adjudicator/
+├── backend/
+│   ├── app/
+│   │   ├── core/                # Domain FSMs, deterministic policy gate, hidden-PDF guard, DLP, SSRF, pricing, config
+│   │   └── packs/               # Declarative PackRegistry with SHA-256 MANIFEST verification
+│   ├── tests/                   # Unit, FSM invariant, hidden-PDF injection, security & pack tests
+│   └── requirements.txt
+├── data/
+│   └── releases.json            # In-app release changelog
+├── infra/
+│   └── sql/bigquery_schema.sql  # BigQuery DDL (policy_chunks, ledger, runs, golden_corrections, sft_jobs)
+├── packs/                       # 4 verified real-public eCFR industry packs + 16 PDFs + PNGs + photos
+├── scripts/
+│   └── fetch_public_datasets.py # Reproducible live US Gov eCFR fetcher & deterministic PDF/PNG generator
+├── .env.example                 # Template configuration (never commit .env)
+└── NOTICE                       # Public-domain regulatory & open-source attributions
+```
+
+---
+
+## Security & Compliance Defaults
+
+- **Zero Autonomous Denials (`allow_auto_denial: false`)**: Enforced structurally in pure Python outside the LLM (`AUTO_DENIED` is not a valid state).
+- **Indirect Hidden-PDF Prompt-Injection Defense**: PyMuPDF hidden-layer inspection detects white-on-white RGB and micro-font (`< 3.5pt`) PDF overlays alongside Base64 payloads and Model Armor REST v1 before ADK synthesis.
+- **PII/PHI/PAN Scrubbing**: Google Cloud DLP (`dlp_v2`) with deterministic offline fallback redacts SSN, MRN, credit card numbers, emails, phone numbers, and secrets before prompts and audit persistence.
+- **Two-Click SHA-256 Reviewer Sign-Off & SSRF-Safe Webhooks**: Finalizing reviewer decisions or Active-Learning Golden Corrections requires matching `payload_sha256` + `approval_token`; optional webhooks reject non-HTTPS, private RFC 1918, loopback, and metadata IPs.
+
+---
+
+## Local Verification (Phase 0)
+
+```bash
+cd solutions/packet-adjudicator
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r backend/requirements.txt
+
+# Refresh all 4 real-public eCFR packs + 16 multimodal PDF/PNG packets
+.venv/bin/python scripts/fetch_public_datasets.py
+
+# Run foundation, FSM, hidden-PDF injection & security test suite
+PYTHONPATH=backend .venv/bin/pytest -v backend/tests/
+```

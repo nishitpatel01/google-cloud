@@ -1,0 +1,101 @@
+[
+  {
+    "chunk_id": "CBP-141-86",
+    "pack_id": "customs_sft_factory",
+    "doc_title": "US Gov 19 CFR Part 141 Subpart F — Commercial Invoice Contents",
+    "section": "§ 141.86 Contents of invoices and general requirements.",
+    "source_name": "eCFR Title 19 (2026-12-08, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-19.xml?part=141&subpart=F",
+    "license": "US Government Public Domain",
+    "topic": "invoice_contents",
+    "content": "(a) General information required on the invoice. Each invoice of imported merchandise, must set forth the following information: (1) The port of entry to which the merchandise is destined; (2) The time when, the place where, and the person by whom and the person to whom the merchandise is sold or agreed to be sold, or if to be imported otherwise than in pursuance of a purchase, the place from which shipped, the time when and the person to whom and the person by whom it is shipped; (3) A detailed description of the merchandise, including the name by which each item is known, the grade or quality, and the marks, numbers, and symbols under which sold by the seller or manufacturer to the trade in the country of exportation, together with the marks and numbers of the packages in which the merchandise is packed; (4) The quantities in the weights and measures of the country or place from which the merchandise is shipped, or in the weights and measures of the United States; (5) The purchase price of each item in the currency of the purchase, if the merchandise is shipped in pursuance of a purchase or an agreement to purchase; (6) If the merchandise is shipped otherwise than in pursuance of a purchase or an agreement to purchase, the value for each item, in the currency in which the transactions are usually made, or, in the absence of such value, the price in such currency that the manufacturer, seller, shipper, or owner would have received, or was willing to receive, for such merchandise if sold in the ordinary course of trade and in the usual wholesale quantities in the country of exportation; (7) The kind of currency, whether gold, silver, or paper; (8) All charges upon the merchandise itemized by name and amount, including freight, insurance, commission, cases, containers, coverings, and cost of packing; and if not included",
+    "keywords": [
+      "19 CFR 141.86",
+      "commercial invoice",
+      "port of entry",
+      "country of origin",
+      "quantities",
+      "purchase price"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "CBP-141-89",
+    "pack_id": "customs_sft_factory",
+    "doc_title": "US Gov 19 CFR Part 141 Subpart F — Additional Class Information",
+    "section": "§ 141.89 Additional information for certain classes of merchandise.",
+    "source_name": "eCFR Title 19 (2026-12-08, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-19.xml?part=141&subpart=F",
+    "license": "US Government Public Domain",
+    "topic": "merchandise_specs",
+    "content": "(a) Invoices for the following classes of merchandise, classifiable under the Harmonized Tariff Schedule of the United States (HTSUS), shall set forth the additional information specified: [75-42, 75-239, 78-53, 83-251, 84-149.] Aluminum and alloys of aluminum classifiable under subheadings 7601.10.60, 7601.20.60, 7601.20.90, or 7602.00.00, HTSUS (T.D. 53092, 55977, 56143)—Statement of the percentages by weight of any metallic element contained in the article. Articles manufactured of textile materials, Coated or laminated with plastics or rubber, classifiable in Chapter(s) 39, 40, and 42—Include a description indicating whether the fabric is coated or laminated on both sides, on the exterior surface or on the interior surface. Bags manufactured of plastic sheeting and not of a reinforced or laminated construction, classified in Chapter 39 or in heading 4202—Indicate the gauge of the plastic sheeting. Ball or roller bearings classifiable under subheading 8482.10.50 through 8482.80.00, HTSUS (T.D. 68-306)—(1) Type of bearing (i.e., whether a ball or roller bearing); (2) If a roller bearing, whether a spherical, tapered, cylindrical, needled or other type; (3) Whether a combination bearing (i.e., a bearing containing both ball and roller bearings, etc.); and (4) If a ball bearing (not including ball bearing with integral shafts or parts of ball bearings), whether or not radial, the following: (a) outside diameter of each bearing; and (b) whether or not a radial bearing (the definition of radial bearing is, for Customs purposes, an antifriction bearing primarily designed to support a load perpendicular to shaft axis). Beads (T.D. 50088, 55977)—(1) The length of the string, if strung; (2) The size of the beads expressed in millimeters; (3) The material of which the beads are composed, i.e., ivory, glass, imitation pearl, e",
+    "keywords": [
+      "19 CFR 141.89",
+      "additional information",
+      "HTS",
+      "weight",
+      "merchandise"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "CBP-152-103",
+    "pack_id": "customs_sft_factory",
+    "doc_title": "US Gov 19 CFR Part 152 Subpart E — Transaction Value",
+    "section": "§ 152.103 Transaction value.",
+    "source_name": "eCFR Title 19 (2026-12-08, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-19.xml?part=152&subpart=E",
+    "license": "US Government Public Domain",
+    "topic": "customs_valuation",
+    "content": "(a) Price actually paid or payable—(1) General. In determining transaction value, the price actually paid or payable will be considered without regard to its method of derivation. It may be the result of discounts, increases, or negotiations, or may be arrived at by the application of a formula, such as the price in effect on the date of export in the London Commodity Market. The word “payable” refers to a situation in which the price has been agreed upon, but actual payment has not been made at the time of importation. Payment may be made by letters of credit or negotiable instruments and may be made directly or indirectly. The customs value of the imported meat products is $10,000—the transaction value of the imported merchandise. How should the merchandise be appraised? Actual transaction value of $100 per unit based on the price actually paid or payable. How should the merchandise be appraised? Actual transaction value based on the price actually paid or payable by the retailer. The transaction value of the imported merchandise is $2,200, that is, the sum of the $1,850 plus the $350 indirect payment. Because the transaction value excludes C.I.F. charges, the $150 ocean freight and insurance charge is excluded. The transaction value is $98, the price actually paid or payable. (2) Indirect payment. An indirect payment would include the settlement by the buyer, in whole or in part, of a debt owed by the seller, or where the buyer receives a price reduction on a current importation as a means of settling a debt owed him by the seller. Activities such as advertising, undertaken by the buyer on his own account, other than those for which an adjustment is provided in § 152.103(b), will not be considered an indirect payment to the seller though they may benefit the seller. The costs of those activities will not be added to",
+    "keywords": [
+      "19 CFR 152.103",
+      "transaction value",
+      "packing costs",
+      "assists",
+      "royalties",
+      "FOB"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "CBP-152-105",
+    "pack_id": "customs_sft_factory",
+    "doc_title": "US Gov 19 CFR Part 152 Subpart E — Deductive Value",
+    "section": "§ 152.105 Deductive value.",
+    "source_name": "eCFR Title 19 (2026-12-08, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-19.xml?part=152&subpart=E",
+    "license": "US Government Public Domain",
+    "topic": "customs_valuation",
+    "content": "(a) Merchandise concerned. For the purposes of deductive value, “merchandise concerned” means the merchandise being appraised, identical merchandise, or similar merchandise. (b) Merchandise of the same class or kind. For the purposes of deductive value, “merchandise of the same class or kind” includes merchandise imported from the same country as well as other countries as the merchandise being appraised. (c) Prices. The deductive value of the merchandise being appraised is whichever of the following prices (as adjusted under paragraph (d) of this section) is appropriate depending upon when and in what condition the merchandise concerned is sold in the United States: (1) If the merchandise concerned is sold in the condition as imported at or about the date of importation of the merchandise being appraised, the price is the unit price at which the merchandise concerned is sold in the greatest aggregate quantity at or about such date. (2) If the merchandise concerned is sold in the condition as imported but not sold at or about the date of importation of the merchandise being appraised, the price is the unit price at which the merchandise concerned is sold in the greatest aggregate quantity after the date of importation of the merchandise being appraised but before the close of the 90th day after the date of such importation. (3) If the merchandise concerned was not sold in the condition as imported and not sold before the close of the 90th day after the date of importation of the merchandise being appraised, the price is the unit price at which the merchandise being appraised, after further processing, is sold in the greatest aggregate quantity before the 180th day after the date of such importation. This provision will apply to appraisement of merchandise only if the importer so elects at the time of filing the entry s",
+    "keywords": [
+      "19 CFR 152.105",
+      "deductive value",
+      "valuation",
+      "customs duty"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "CBP-SFT-ROUTER-01",
+    "pack_id": "customs_sft_factory",
+    "doc_title": "Customs Confidence Router & Active-Learning SFT Governance",
+    "section": "Confidence < 0.82 Queue, Container Photo Cross-Check & Golden JSONL Distillation",
+    "source_name": "Trade Compliance Ops (Modeled Bridge)",
+    "source_url": "",
+    "license": "MIT",
+    "topic": "sft_active_learning",
+    "content": "1) Commercial invoices complying with 19 CFR 141.86 and 19 CFR 152.103 with extraction confidence >= 0.82 and matching Bill of Lading weight/origin qualify for AUTO_DRAFT_APPROVED CBP Entry Summary. 2) Multi-SKU invoices with ambiguous assists/packing valuation or confidence < 0.82 route automatically to HITL_REVIEW_REQUIRED (Active-Learning J/K/Enter Review Queue) so human broker corrections feed BigQuery golden_corrections -> GCS Golden JSONL -> Vertex AI SFT distillation. 3) Any Country-of-Origin or gross-weight mismatch between invoice and container stamp photo flags CONTRADICTION -> CBP Hold HITL.",
+    "keywords": [
+      "0.82",
+      "confidence",
+      "Active-Learning",
+      "SFT",
+      "Golden JSONL",
+      "Country of Origin",
+      "CONTRADICTION",
+      "assists"
+    ],
+    "data_origin": "MODELED_BRIDGE"
+  }
+]

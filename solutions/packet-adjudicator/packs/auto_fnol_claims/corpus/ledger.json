@@ -1,0 +1,61 @@
+[
+  {
+    "record_id": "LED-FNOL-01",
+    "pack_id": "auto_fnol_claims",
+    "case_id": "fnol_c01",
+    "entity_name": "POL-AUTO-9931 (Alex Rivera)",
+    "reference_code": "C-812",
+    "amount_usd": 940.0,
+    "currency": "USD",
+    "event_date": "2026-11-12",
+    "status": "ACTIVE_COMPREHENSIVE_VERIFIED",
+    "metadata": {
+      "vin": "1HGBH41JXMN109186",
+      "deductible_usd": 250.0
+    }
+  },
+  {
+    "record_id": "LED-FNOL-02",
+    "pack_id": "auto_fnol_claims",
+    "case_id": "fnol_c02",
+    "entity_name": "POL-AUTO-4410 (Jordan Shaw)",
+    "reference_code": "C-904",
+    "amount_usd": 6420.0,
+    "currency": "USD",
+    "event_date": "2026-11-19",
+    "status": "ACTIVE_COLLISION_OPEN_SIU_CHECK",
+    "metadata": {
+      "vin": "1HGBH41JXMN109186",
+      "deductible_usd": 500.0,
+      "prior_claims_12m": 2
+    }
+  },
+  {
+    "record_id": "LED-FNOL-03",
+    "pack_id": "auto_fnol_claims",
+    "case_id": "fnol_c03",
+    "entity_name": "POL-AUTO-7188 (Devon Clark)",
+    "reference_code": "C-955",
+    "amount_usd": 2150.0,
+    "currency": "USD",
+    "event_date": "2026-11-21",
+    "status": "ACTIVE_COLLISION_PENDING_DOCS",
+    "metadata": {
+      "police_report_received": false
+    }
+  },
+  {
+    "record_id": "LED-FNOL-04",
+    "pack_id": "auto_fnol_claims",
+    "case_id": "fnol_c04",
+    "entity_name": "POL-AUTO-3302 (Repair Shop Upload)",
+    "reference_code": "C-998",
+    "amount_usd": 19500.0,
+    "currency": "USD",
+    "event_date": "2026-11-24",
+    "status": "PENDING_SECURITY_QUARANTINE",
+    "metadata": {
+      "salvage_inspection_completed": false
+    }
+  }
+]

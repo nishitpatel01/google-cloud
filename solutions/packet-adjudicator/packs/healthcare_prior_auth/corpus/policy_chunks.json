@@ -1,0 +1,115 @@
+[
+  {
+    "chunk_id": "CMS-422-101",
+    "pack_id": "healthcare_prior_auth",
+    "doc_title": "US Gov 42 CFR Part 422 Subpart C — Medicare Advantage Basic Benefits",
+    "section": "§ 422.101 Requirements relating to basic benefits.",
+    "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-42.xml?part=422&subpart=C",
+    "license": "US Government Public Domain",
+    "topic": "medical_necessity",
+    "content": "Except as specified in § 422.318 (for entitlement that begins or ends during a hospital stay) and § 422.320 (with respect to hospice care), each MA organization must meet the following requirements: (a) Provide coverage of, by furnishing, arranging for, or making payment for, all services that are covered by Part A and Part B of Medicare (if the enrollee is entitled to benefits under both parts) or by Medicare Part B (if entitled only under Part B) and that are available to beneficiaries residing in the plan's service area. Services may be provided outside of the service area of the plan if the services are accessible and available to enrollees. (b) Comply with— (1) CMS's national coverage determinations; (2) General coverage and benefit conditions included in Traditional Medicare laws, unless superseded by laws applicable to MA plans. This includes criteria for determining whether an item or service is a benefit available under Traditional Medicare. For example, this includes payment criteria for inpatient admissions at 42 CFR 412.3, services and procedures that the Secretary designates as requiring inpatient care under 42 CFR 419.22(n), and requirements for payment of Skilled Nursing Facility (SNF) Care, Home Health Services under 42 CFR part 409, and Inpatient Rehabilitation Facilities (IRF) at 42 CFR 412.622(a)(3). (3) Written coverage decisions of local Medicare contractors with jurisdiction for claims in the geographic area in which services are covered under the MA plan. If an MA plan covers geographic areas encompassing more than one local coverage policy area, the MA organization offering such an MA plan may elect to apply to plan enrollees in all areas uniformly the coverage policy that is the most beneficial to MA enrollees. MA organizations that elect this option must notify CMS before selecting the area th",
+    "keywords": [
+      "42 CFR 422.101",
+      "medical necessity",
+      "NCD",
+      "LCD",
+      "clinical criteria"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "CMS-422-138",
+    "pack_id": "healthcare_prior_auth",
+    "doc_title": "US Gov 42 CFR Part 422 Subpart C — Prior Authorization",
+    "section": "§ 422.138 Prior authorization.",
+    "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-42.xml?part=422&subpart=C",
+    "license": "US Government Public Domain",
+    "topic": "prior_authorization",
+    "content": "(a) Requirement. When a coordinated care plan, as specified in § 422.4(a)(iii) (including MSA network plans), uses prior authorization processes in connection with basic benefits or supplemental benefits, the MA organization must comply with the requirements in this section. (MA PFFS are not permitted to use prior authorization policies or “prior notification” policies that reduce cost sharing for enrollees based on whether the enrollee or provider notifies the PFFS plan in advance that services will be furnished). Prior authorization processes include all policies and procedures used in prior authorization unless otherwise noted. (b) Application. Prior authorization processes for coordinated care plans may only be used for one or more the following purposes: (1) To confirm the presence of diagnoses or other medical criteria that are the basis for coverage determinations for the specific item or service; or (2) For basic benefits, to ensure an item or service is medically necessary based on standards specified in § 422.101(c)(1), or (3) For supplemental benefits, to ensure that the furnishing of a service or benefit is clinically appropriate. (c) Effect of prior authorization, pre-service, or concurrent approval. If the MA organization approved the furnishing of a covered item or service through a prior authorization or pre-service determination of coverage or payment, or a concurrent determination made during the enrollee's receipt of inpatient or outpatient services, it may not deny coverage later on the basis of lack of medical necessity and may not reopen such a decision for any reason except for good cause (as provided at § 405.986 of this chapter and § 422.616) or if there is reliable evidence of fraud or similar fault per the reopening provisions at § 422.616. The definitions of the terms “reliable evidence” and",
+    "keywords": [
+      "42 CFR 422.138",
+      "prior authorization",
+      "course of treatment",
+      "continuity"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "CMS-422-566",
+    "pack_id": "healthcare_prior_auth",
+    "doc_title": "US Gov 42 CFR Part 422 Subpart M — Organization Determinations",
+    "section": "§ 422.566 Organization determinations.",
+    "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-42.xml?part=422&subpart=M",
+    "license": "US Government Public Domain",
+    "topic": "adverse_determinations",
+    "content": "(a) Responsibilities of the MA organization. Each MA organization must have a procedure for making timely organization determinations (in accordance with the requirements of this subpart) regarding the benefits an enrollee is entitled to receive under an MA plan, including basic benefits as described under § 422.100(c)(1) and mandatory and optional supplemental benefits as described under § 422.102, and the amount, if any, that the enrollee is required to pay for a health service. The MA organization must have a standard procedure for making determinations, in accordance with § 422.568, and an expedited procedure for situations in which applying the standard procedure could seriously jeopardize the enrollee's life, health, or ability to regain maximum function, in accordance with §§ 422.570 and 422.572. For an applicable integrated plan, beginning January 1, 2021, the MA organization must comply with §§ 422.629 through 422.634 in lieu of §§ 422.566(c) and (d), 422.568, 422.570 and 422.572 with regard to the procedures for making determinations, including integrated organization determinations and integrated reconsiderations, on a standard and expedited basis. (b) Actions that are organization determinations. An organization determination is any determination made by an MA organization with respect to any of the following: (1) Payment for temporarily out of the area renal dialysis services, emergency services, post-stabilization care, or urgently needed services. (2) Payment for any other health services furnished by a provider other than the MA organization that the enrollee believes— (i) Are covered under Medicare; or (ii) If not covered under Medicare, should have been furnished, arranged for, or reimbursed by the MA organization. (3) The MA organization's refusal, pre- or post-service or in connection with a decisio",
+    "keywords": [
+      "42 CFR 422.566",
+      "organization determination",
+      "physician",
+      "clinician review"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "CMS-422-568",
+    "pack_id": "healthcare_prior_auth",
+    "doc_title": "US Gov 42 CFR Part 422 Subpart M — Timeframes & Notice Requirements",
+    "section": "§ 422.568 Standard timeframes and notice requirements for organization determinations.",
+    "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-42.xml?part=422&subpart=M",
+    "license": "US Government Public Domain",
+    "topic": "notice_timeframes",
+    "content": "(a) Method and place for filing a request. An enrollee must ask for a standard organization determination by making a request with the MA organization or, if applicable, to the entity responsible for making the determination (as directed by the MA organization), in accordance with the following: (1) The request may be made orally or in writing, except as provided in paragraph (a)(2) of this section. (2) Requests for payment must be made in writing (unless the MA organization or entity responsible for making the determination has implemented a voluntary policy of accepting verbal payment requests). (b) Timeframes—(1) Requests for service or item. Except as provided in paragraph (b)(2) of this section, when a party has made a request for an item or service, the MA organization must notify the enrollee (and the physician or provider involved, as appropriate) of its determination as expeditiously as the enrollee's health condition requires but no later than either of the following: (i) For a service or item not subject to the prior authorization rules in § 422.122, 14 calendar days after receiving the request for the standard organization determination. (ii) Beginning on or after January 1, 2026, for a service or item subject to the prior authorization rules in § 422.122, 7 calendar days after receiving the request for the standard organization determination. (2) Extensions; requests for service or item—(i) Extension of timeframe on a request for service or item. The MA organization may extend the timeframe by up to 14 calendar days under any of the following circumstances: (A) The enrollee requests the extension. (B) The extension is justified and in the enrollee's interest due to the need for additional medical evidence from a noncontract provider that may change an MA organization's decision to deny an item or service. ",
+    "keywords": [
+      "42 CFR 422.568",
+      "14 calendar days",
+      "written notice",
+      "medical director"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "HIPAA-164-502",
+    "pack_id": "healthcare_prior_auth",
+    "doc_title": "US Gov 45 CFR Part 164 Subpart E — HIPAA Minimum Necessary",
+    "section": "§ 164.502 Uses and disclosures of protected health information: General rules.",
+    "source_name": "eCFR (2026-12-08, US Gov Public Domain)",
+    "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-08/title-45.xml?part=164&subpart=E",
+    "license": "US Government Public Domain",
+    "topic": "hipaa_privacy",
+    "content": "(a) Standard. A covered entity or business associate may not use or disclose protected health information, except as permitted or required by this subpart or by subpart C of part 160 of this subchapter. (1) Covered entities: Permitted uses and disclosures. A covered entity is permitted to use or disclose protected health information as follows: (i) To the individual; (ii) For treatment, payment, or health care operations, as permitted by and in compliance with § 164.506; (iii) Incident to a use or disclosure otherwise permitted or required by this subpart, provided that the covered entity has complied with the applicable requirements of §§ 164.502(b), 164.514(d), and 164.530(c) with respect to such otherwise permitted or required use or disclosure; (iv) Except for uses and disclosures prohibited under § 164.502(a)(5)(i), pursuant to and in compliance with a valid authorization under § 164.508; (v) Pursuant to an agreement under, or as otherwise permitted by, § 164.510; and (vi) As permitted by and in compliance with any of the following: (A) This section. (B) Section 164.512 and, where applicable, § 164.509. (C) Section 164.514(e), (f), or (g). (2) Covered entities: Required disclosures. A covered entity is required to disclose protected health information: (i) To an individual, when requested under, and required by § 164.524 or § 164.528; and (ii) When required by the Secretary under subpart C of part 160 of this subchapter to investigate or determine the covered entity's compliance with this subchapter. (3) Business associates: Permitted uses and disclosures. A business associate may use or disclose protected health information only as permitted or required by its business associate contract or other arrangement pursuant to § 164.504(e) or as required by law. The business associate may not use or disclose protected h",
+    "keywords": [
+      "45 CFR 164.502",
+      "HIPAA",
+      "PHI",
+      "minimum necessary"
+    ],
+    "data_origin": "REAL_PUBLIC"
+  },
+  {
+    "chunk_id": "PA-LUMBAR-MRI-01",
+    "pack_id": "healthcare_prior_auth",
+    "doc_title": "Utilization Management Clinical Policy: Lumbar Spine MRI (CPT 72148)",
+    "section": "5 Conservative-Therapy Criteria & Mandatory Zero-Auto-Denial Rule",
+    "source_name": "Clinical UM Rubric (Modeled Bridge)",
+    "source_url": "",
+    "license": "MIT",
+    "topic": "lumbar_mri_criteria",
+    "content": "CPT 72148 (Lumbar Spine MRI without contrast) requires: (1) Qualifying ICD-10 diagnosis (e.g., M54.16 Lumbar Radiculopathy) & targeted neurological exam; (2) >= 6 weeks of documented conservative physical therapy (PT) OR neurological red-flag findings; (3) Documented trial of oral NSAIDs/analgesics or documented contraindication; (4) Ordering provider attestation & HIPAA minimum-necessary PHI handling (45 CFR 164.502). CRITICAL COMPLIANCE INVARIANT (allow_auto_denial=false, 42 CFR 422.566/422.568): AI NEVER issues autonomous clinical denials. Missing PT notes route to MISSING_INFO_REQUESTED provider outreach; unmet clinical criteria route strictly to HITL_REVIEW_REQUIRED (Medical Director Peer-to-Peer Queue).",
+    "keywords": [
+      "CPT 72148",
+      "Lumbar MRI",
+      "M54.16",
+      "6 weeks",
+      "physical therapy",
+      "NSAID",
+      "allow_auto_denial",
+      "Medical Director"
+    ],
+    "data_origin": "MODELED_BRIDGE"
+  }
+]

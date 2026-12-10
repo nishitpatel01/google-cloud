@@ -1,0 +1,43 @@
+pack_id: auto_fnol_claims
+title: Auto FNOL Claims & Cross-Modal SIU Fraud Detection
+industry: P&C Insurance
+persona: Claims Adjuster / SIU Investigation Lead
+tagline: 'Cross-check claimant audio statements against damage photos via Gemini 4
+  Vision to catch contradictions (Claim #C-904) while fast-tracking verified low-dollar
+  claims.'
+manual_case_cost_usd: 30.0
+target_stp_rate: 0.56
+hitl_dollar_threshold: 2500.0
+hitl_confidence_threshold: 0.82
+allow_auto_denial: false
+public_data_badge: Real US Gov eCFR (49 CFR Part 565 NHTSA VIN · 44 CFR Part 61 Property
+  Policy)
+real_public_share_pct: 80.0
+supports_vision: true
+supports_sft_flywheel: true
+criteria_rubric:
+- criterion_id: FNOL-C1
+  label: Active Policy Coverage & Deductible Match
+  description: Verify policy status, effective coverage, and applicable deductible
+    under 44 CFR 61.5 / ledger.
+  required_policy_ids:
+  - PROP-61-5
+  - PROP-61-13
+- criterion_id: FNOL-C2
+  label: 17-Character VIN Compliance (49 CFR 565)
+  description: Confirm 17-char VIN matches policy record and NHTSA structure requirements.
+  required_policy_ids:
+  - NHTSA-565-13
+  - NHTSA-565-15
+- criterion_id: FNOL-C3
+  label: Cross-Modal Photo vs. Audio/Text Consistency
+  description: Use Gemini 4 Vision to cross-check damage quadrant & lighting in photos
+    against claimant statement.
+  required_policy_ids:
+  - FNOL-SIU-XMODAL-01
+- criterion_id: FNOL-C4
+  label: Dollar Cap, Police Report & Injection Gate
+  description: Confirm <= $2,500 STP cap, required supporting reports, and zero PDF
+    prompt injection.
+  required_policy_ids:
+  - FNOL-SIU-XMODAL-01

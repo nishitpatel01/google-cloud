@@ -1,0 +1,65 @@
+[
+  {
+    "record_id": "LED-REG-01",
+    "pack_id": "reg_e_disputes",
+    "case_id": "dis_c01",
+    "entity_name": "CloudSync Business Suites #402",
+    "reference_code": "TXN-88412-DUP",
+    "amount_usd": 142.0,
+    "currency": "USD",
+    "event_date": "2026-11-18",
+    "status": "CONFIRMED_DUPLICATE_SETTLEMENT",
+    "metadata": {
+      "auth_codes": [
+        "A9941",
+        "A9942"
+      ],
+      "settlement_gap_seconds": 127
+    }
+  },
+  {
+    "record_id": "LED-REG-02",
+    "pack_id": "reg_e_disputes",
+    "case_id": "dis_c02",
+    "entity_name": "EuroRail & Alpine Lodge Tours Ltd.",
+    "reference_code": "TXN-90218-INTL",
+    "amount_usd": 1250.0,
+    "currency": "USD",
+    "event_date": "2026-11-02",
+    "status": "SETTLED_NO_REFUND_POSTED",
+    "metadata": {
+      "merchant_country": "CH",
+      "refund_credit_posted": false
+    }
+  },
+  {
+    "record_id": "LED-REG-03",
+    "pack_id": "reg_e_disputes",
+    "case_id": "dis_c03",
+    "entity_name": "Metro Electronics Outlet #19",
+    "reference_code": "TXN-77104-POS",
+    "amount_usd": 385.0,
+    "currency": "USD",
+    "event_date": "2026-11-14",
+    "status": "SETTLED_EMV_CHIP_PRESENT",
+    "metadata": {
+      "affidavit_on_file": false,
+      "police_report_on_file": false
+    }
+  },
+  {
+    "record_id": "LED-REG-04",
+    "pack_id": "reg_e_disputes",
+    "case_id": "dis_c04",
+    "entity_name": "Apex Luxury Watches Online",
+    "reference_code": "TXN-66510-ADV",
+    "amount_usd": 4850.0,
+    "currency": "USD",
+    "event_date": "2026-11-20",
+    "status": "SETTLED_3DS_DELIVERED",
+    "metadata": {
+      "three_ds_verified": true,
+      "carrier_signature_match": true
+    }
+  }
+]

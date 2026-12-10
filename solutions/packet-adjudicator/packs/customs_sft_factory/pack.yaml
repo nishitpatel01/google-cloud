@@ -1,0 +1,45 @@
+pack_id: customs_sft_factory
+title: Customs Trade Invoices & Active-Learning SFT Factory
+industry: Logistics / Trade / Applied AI
+persona: Customs Brokerage Lead / Applied AI Data Ops Lead
+tagline: Adjudicate commercial invoices against 19 CFR 141/152, route low-confidence
+  (< 0.82) cases into a J/K/Enter review queue, and distill Golden JSONL into Vertex
+  AI SFT.
+manual_case_cost_usd: 26.0
+target_stp_rate: 0.65
+hitl_dollar_threshold: 50000.0
+hitl_confidence_threshold: 0.82
+allow_auto_denial: false
+public_data_badge: Real US Gov eCFR (19 CFR Part 141 Commercial Invoices · 19 CFR
+  Part 152 Valuation)
+real_public_share_pct: 80.0
+supports_vision: true
+supports_sft_flywheel: true
+criteria_rubric:
+- criterion_id: CUS-C1
+  label: Invoice Completeness (19 CFR 141.86)
+  description: Confirm port of entry, seller/buyer, quantities, unit purchase price,
+    currency, and country of origin.
+  required_policy_ids:
+  - CBP-141-86
+  - CBP-141-89
+- criterion_id: CUS-C2
+  label: Transaction Value & Assists (19 CFR 152.103)
+  description: Verify FOB price, packing costs, and buyer-supplied assists/royalties
+    valuation.
+  required_policy_ids:
+  - CBP-152-103
+  - CBP-152-105
+- criterion_id: CUS-C3
+  label: Container Photo Origin & Weight Cross-Check
+  description: Cross-check physical pallet stencil & dock scale photo against invoice
+    declarations.
+  required_policy_ids:
+  - CBP-141-86
+  - CBP-SFT-ROUTER-01
+- criterion_id: CUS-C4
+  label: Confidence >= 0.82 & Anti-Tariff-Injection Gate
+  description: Route < 0.82 confidence items to Active-Learning SFT Queue and block
+    hidden tariff-override PDFs.
+  required_policy_ids:
+  - CBP-SFT-ROUTER-01
