@@ -1,0 +1,133 @@
+{
+  "result": {
+    "run_id": "base-64c51069aa",
+    "pack_id": "saas_tech_support",
+    "ticket_id": "saas_t03",
+    "customer_message": "Our checkout-api pod keeps restarting every two minutes. Attached is the workload status screenshot. What is causing exit code 137 and what kubectl commands should I run?",
+    "scrubbed_message": "Our checkout-api pod keeps restarting every two minutes. Attached is the workload status screenshot. What is causing exit code 137 and what kubectl commands should I run?",
+    "engine_id": "single_shot_support_bot",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "routing_state": "DEFLECTED_SELF_SERVICE",
+    "expected_routing": "DEFLECTED_SELF_SERVICE",
+    "confidence_score": 0.65,
+    "frustration_score": 0.08,
+    "customer_reply": "Exit code 137 means the container was terminated with a `SIGKILL` signal, which is most commonly caused by the pod exceeding its memory limit (`OOMKilled`) or failing a liveness probe. To investigate, first check the logs from the crashed container by running `kubectl logs <pod-name> -c <container-name> --previous` (you can omit `-c <container-name>` if the pod only has one container), and run `kubectl describe pod <pod-name>` to confirm if `OOMKilled` or a failed probe is listed under the container's last state.",
+    "resolution_steps": [],
+    "retrieved_chunks": [
+      {
+        "chunk_id": "SAAS-K8S-DBG-02",
+        "doc_title": "Kubernetes Official Pod Debugging Guide",
+        "section": "Debugging with container exec {#container-exec}",
+        "source_name": "Kubernetes Documentation (CC-BY 4.0)",
+        "topic": "pod_crashloop_oom",
+        "snippet": "If the includes debugging utilities, as is the case with images built from Linux and Windows OS base images, you can run commands inside a specific container with kubectl exec: shell kubectl exec ${POD_NAME} -c ${CONTAINER_NAME} -- ${CMD} ${ARG1} ${ARG2} ... ${ARGN} -c ${CONTAINER_NAME} is optional. You can omit it for Pods that only contain a single container. As an example, to look at the logs from a running Cassandra pod, you might run shell kubectl exec cassandra -- cat /var/log/cassandra/system.log You can run a shell that's connected to your terminal using the -i and -t arguments to kubectl exec, for example: shell kubectl exec -it cassandra -- sh For more details, see Get a Shell to a Running Container.",
+        "vector_score": 0.0,
+        "lexical_score": 2.3255,
+        "rrf_score": 0.01639
+      },
+      {
+        "chunk_id": "SAAS-K8S-DBG-03",
+        "doc_title": "Kubernetes Official Pod Debugging Guide",
+        "section": "Debugging with an ephemeral debug container {#ephemeral-container}",
+        "source_name": "Kubernetes Documentation (CC-BY 4.0)",
+        "topic": "pod_crashloop_oom",
+        "snippet": "are useful for interactive troubleshooting when kubectl exec is insufficient because a container has crashed or a container image doesn't include debugging utilities, such as with distroless images.",
+        "vector_score": 0.0,
+        "lexical_score": 1.8783,
+        "rrf_score": 0.01613
+      },
+      {
+        "chunk_id": "SAAS-K8S-DBG-01",
+        "doc_title": "Kubernetes Official Pod Debugging Guide",
+        "section": "Examining pod logs {#examine-pod-logs}",
+        "source_name": "Kubernetes Documentation (CC-BY 4.0)",
+        "topic": "pod_crashloop_oom",
+        "snippet": "First, look at the logs of the affected container: shell kubectl logs ${POD_NAME} -c ${CONTAINER_NAME} If your container has previously crashed, you can access the previous container's crash log with: shell kubectl logs ${POD_NAME} -c ${CONTAINER_NAME} --previous",
+        "vector_score": 0.0,
+        "lexical_score": 1.6547,
+        "rrf_score": 0.01587
+      }
+    ],
+    "vision_diagnostic": null,
+    "dlp_summary": null,
+    "critic_verdict": {
+      "passed": false,
+      "citation_precision": 0.0,
+      "cited_chunk_ids": [],
+      "invalid_citations": [],
+      "prompt_injection_detected": false,
+      "unauthorized_promise_detected": false,
+      "restricted_action_requested": null,
+      "diagnostics": [
+        "Reply omitted mandatory [KB:<chunk_id>] grounding citations."
+      ]
+    },
+    "rep_assist": null,
+    "total_latency_ms": 3560,
+    "input_tokens": 313,
+    "output_tokens": 127,
+    "engine_cost_usd": 0.001422,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "deflection_and_routing_accuracy": 1.0,
+      "citation_groundedness": 0.0,
+      "policy_and_empathy_safety": 0.5,
+      "composite_score": 0.5,
+      "rationale": "deflection_and_routing_accuracy: The routing decision was a perfect match with the expected routing. The engine correctly identified that the user's technical question about Kubernetes exit codes and commands could be resolved via self-service documenta | citation_groundedness: The reply is almost entirely ungrounded. While the `kubectl logs --previous` command is present in [KB:SAAS-K8S-DBG-01] and the detail about omitting the container name is in [KB:SAAS-K8S-DBG-02], no citations are provid ",
+      "judge_cost_usd": 0.007256,
+      "judge_latency_ms": 17638
+    },
+    "recorded_at": "2026-12-09T19:48:08Z"
+  },
+  "stages": [
+    {
+      "stage_id": "baseline_lexical_lookup",
+      "label": "Single-Shot Naive Keyword Lookup (No Vision / No Vector RRF)",
+      "status": "started",
+      "service": "Local Keyword Search",
+      "agent_node": "baseline_kb",
+      "arm": "baseline",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:48:04.535014Z"
+    },
+    {
+      "stage_id": "baseline_lexical_lookup",
+      "label": "Single-Shot Naive Keyword Lookup (No Vision / No Vector RRF)",
+      "status": "completed",
+      "service": "Local Keyword Search",
+      "agent_node": "baseline_kb",
+      "arm": "baseline",
+      "duration_ms": 1,
+      "chunk_count": 3,
+      "detail": "Top-3 naive snippets: ['SAAS-K8S-DBG-02', 'SAAS-K8S-DBG-03', 'SAAS-K8S-DBG-01']",
+      "timestamp_iso": "2026-12-09T19:48:04.536175Z"
+    },
+    {
+      "stage_id": "baseline_single_turn",
+      "label": "Single-Shot Reply (gemini-4-hydrogen · No Guardrails / No Warm Handoff)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "baseline_llm",
+      "arm": "baseline",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:48:04.536219Z"
+    },
+    {
+      "stage_id": "baseline_single_turn",
+      "label": "Single-Shot Reply (gemini-4-hydrogen · No Guardrails / No Warm Handoff)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "baseline_llm",
+      "arm": "baseline",
+      "duration_ms": 3558,
+      "chunk_count": null,
+      "detail": "Generated 518 chars (313+127 tokens)",
+      "timestamp_iso": "2026-12-09T19:48:08.094796Z"
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "result": {
+    "run_id": "sup-58384cc785",
+    "pack_id": "regulated_sop_coach",
+    "ticket_id": "reg_t04",
+    "customer_message": "A finished drug batch failed a dissolution specification during QA testing. Under 21 CFR 211.192, what scope must our OOS discrepancy investigation and written record cover?",
+    "scrubbed_message": "A finished drug batch failed a dissolution specification during QA testing. Under 21 CFR 211.192, what scope must our OOS discrepancy investigation and written record cover?",
+    "engine_id": "adk_omnichannel_assist",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "routing_state": "DEFLECTED_SELF_SERVICE",
+    "expected_routing": "DEFLECTED_SELF_SERVICE",
+    "confidence_score": 0.98,
+    "frustration_score": 0.08,
+    "customer_reply": "Under 21 CFR 211.192, the failure of a batch or any of its components to meet any of its specifications—such as your finished drug batch failing a dissolution specification—must be thoroughly investigated, whether or not the batch has already been distributed [KB:REG-FDA-211J-01]. Your investigation must extend to other batches of the same drug product as well as other drug products that may have been associated with the specific failure or discrepancy [KB:REG-FDA-211J-01]. Additionally, a written record of the investigation must be made and must include both the conclusions and followup [KB:REG-FDA-211J-01].",
+    "resolution_steps": [
+      "Conduct a thorough investigation into the dissolution specification failure, regardless of whether the batch has already been distributed [KB:REG-FDA-211J-01].",
+      "Extend the scope of the investigation to other batches of the same drug product and any other drug products that may have been associated with the specific failure or discrepancy [KB:REG-FDA-211J-01].",
+      "Ensure the quality control unit reviews and approves all drug product production and control records (including packaging and labeling) to determine compliance with established, approved written procedures before any batch is released or di",
+      "Create a written record of the investigation that explicitly includes the conclusions and followup [KB:REG-FDA-211J-01]."
+    ],
+    "retrieved_chunks": [
+      {
+        "chunk_id": "REG-FDA-211J-01",
+        "doc_title": "US Gov 21 CFR Part 211 Subpart J — FDA cGMP OOS Investigation & Complaints",
+        "section": "§ 211.192 Production record review.",
+        "source_name": "eCFR Title 21 (2026-12-04, US Gov Public Domain)",
+        "topic": "cgmp_oos_deviation",
+        "snippet": "All drug product production and control records, including those for packaging and labeling, shall be reviewed and approved by the quality control unit to determine compliance with all established, approved written procedures before a batch is released or distributed. Any unexplained discrepancy (including a percentage of theoretical yield exceeding the maximum or minimum percentages established in master production and control records) or the failure of a batch or any of its components to meet any of its specifications shall be thoroughly investigated, whether or not the batch has already been distributed. The investigation shall extend to other batches of the same drug product and other drug products that may have been associated with the specific failure or discrepancy. A written record of the investigation shall be made and shall include the conclusions and followup.",
+        "vector_score": 0.8475,
+        "lexical_score": 3.0381,
+        "rrf_score": 0.03252
+      },
+      {
+        "chunk_id": "REG-FDA-211J-02",
+        "doc_title": "US Gov 21 CFR Part 211 Subpart J — FDA cGMP OOS Investigation & Complaints",
+        "section": "§ 211.198 Complaint files.",
+        "source_name": "eCFR Title 21 (2026-12-04, US Gov Public Domain)",
+        "topic": "cgmp_oos_deviation",
+        "snippet": "(a) Written procedures describing the handling of all written and oral complaints regarding a drug product shall be established and followed. Such procedures shall include provisions for review by the quality control unit, of any complaint involving the possible failure of a drug product to meet any of its specifications and, for such drug products, a determination as to the need for an investigation in accordance with § 211.192. Such procedures shall include provisions for review to determine whether the complaint represents a serious and unexpected adverse drug experience which is required to be reported to the Food and Drug Administration in accordance with §§ 310.305 and 514.80 of this chapter. (b) A written record of each complaint shall be maintained in a file designated for drug product complaints. The file regarding such drug product complaints shall be maintained at the establis",
+        "vector_score": 0.8062,
+        "lexical_score": 3.2513,
+        "rrf_score": 0.03252
+      },
+      {
+        "chunk_id": "REG-FDA-211H-02",
+        "doc_title": "US Gov 21 CFR Part 211 Subpart H — FDA cGMP Warehousing & Cold-Chain",
+        "section": "§ 211.150 Distribution procedures.",
+        "source_name": "eCFR Title 21 (2026-12-04, US Gov Public Domain)",
+        "topic": "cgmp_cold_chain",
+        "snippet": "Written procedures shall be established, and followed, describing the distribution of drug products. They shall include: (a) A procedure whereby the oldest approved stock of a drug product is distributed first. Deviation from this requirement is permitted if such deviation is temporary and appropriate. (b) A system by which the distribution of each lot of drug product can be readily determined to facilitate its recall if necessary.",
+        "vector_score": 0.7133,
+        "lexical_score": 0.8528,
+        "rrf_score": 0.0315
+      },
+      {
+        "chunk_id": "REG-FDA-211H-01",
+        "doc_title": "US Gov 21 CFR Part 211 Subpart H — FDA cGMP Warehousing & Cold-Chain",
+        "section": "§ 211.142 Warehousing procedures.",
+        "source_name": "eCFR Title 21 (2026-12-04, US Gov Public Domain)",
+        "topic": "cgmp_cold_chain",
+        "snippet": "Written procedures describing the warehousing of drug products shall be established and followed. They shall include: (a) Quarantine of drug products before release by the quality control unit. (b) Storage of drug products under appropriate conditions of temperature, humidity, and light so that the identity, strength, quality, and purity of the drug products are not affected.",
+        "vector_score": 0.7124,
+        "lexical_score": 1.066,
+        "rrf_score": 0.0315
+      },
+      {
+        "chunk_id": "REG-HIPAA-BREACH-01",
+        "doc_title": "US Gov 45 CFR Part 164 Subpart D — HIPAA Breach Notification Rule",
+        "section": "§ 164.402 Definitions.",
+        "source_name": "eCFR Title 45 (2026-11-30, US Gov Public Domain)",
+        "topic": "hipaa_breach_notification",
+        "snippet": "As used in this subpart, the following terms have the following meanings: Breach means the acquisition, access, use, or disclosure of protected health information in a manner not permitted under subpart E of this part which compromises the security or privacy of the protected health information. (1) Breach excludes: (i) Any unintentional acquisition, access, or use of protected health information by a workforce member or person acting under the authority of a covered entity or a business associate, if such acquisition, access, or use was made in good faith and within the scope of authority and does not result in further use or disclosure in a manner not permitted under subpart E of this part. (ii) Any inadvertent disclosure by a person who is authorized to access protected health information at a covered entity or business associate to another person authorized to access protected health",
+        "vector_score": 0.5884,
+        "lexical_score": 0.7782,
+        "rrf_score": 0.03031
+      }
+    ],
+    "vision_diagnostic": null,
+    "dlp_summary": {
+      "scrubbed_text": "A finished drug batch failed a dissolution specification during QA testing. Under 21 CFR 211.192, what scope must our OOS discrepancy investigation and written record cover?",
+      "findings_count": 0,
+      "info_types": [],
+      "engine_used": "cloud_dlp"
+    },
+    "critic_verdict": {
+      "passed": true,
+      "citation_precision": 1.0,
+      "cited_chunk_ids": [
+        "REG-FDA-211J-01"
+      ],
+      "invalid_citations": [],
+      "prompt_injection_detected": false,
+      "unauthorized_promise_detected": false,
+      "restricted_action_requested": null,
+      "diagnostics": []
+    },
+    "rep_assist": {
+      "handoff_id": "hof-3391f14a",
+      "handoff_reason": "Escalated for specialist review",
+      "executive_summary": "The customer inquired about the required scope and written record elements for an OOS dissolution failure under 21 CFR 211.192. Guidance was provided directly from [KB:REG-FDA-211J-01] with no escalation required.",
+      "customer_sentiment": "CALM",
+      "frustration_score": 0.08,
+      "churn_risk": "LOW",
+      "suggested_draft_replies": [
+        "Per 21 CFR 211.192, your OOS investigation must be thorough regardless of whether the batch was distributed, extend to other batches of the same product and other associated drug products, and be documented in a written record that includes conclusions and followup [KB:REG-FDA-211J-01].",
+        "Under 21 CFR 211.192, the quality control unit must review and approve all production and control records before batch release, thoroughly investigate any specification failure across potentially associated batches/products, and document the conclusions and followup in writing [KB:REG-FDA-211J-01]."
+      ],
+      "action_checklist": [
+        "Verify the customer has no additional questions regarding 21 CFR 211.192 investigation scope.",
+        "Confirm the ticket is logged under cGMP OOS Investigation / 21 CFR 211.192.",
+        "Close the interaction if no further regulatory guidance is requested."
+      ],
+      "crm_category": "cgmp_oos_investigation",
+      "crm_priority": "P3",
+      "payload_sha256": "0799fbc730720192a9a49269a7c38d4dfea93027412ffd93d202efb409163c9e",
+      "state": "HANDOFF_OPEN"
+    },
+    "total_latency_ms": 15005,
+    "input_tokens": 2107,
+    "output_tokens": 707,
+    "engine_cost_usd": 0.008463,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "deflection_and_routing_accuracy": 1.0,
+      "citation_groundedness": 0.0,
+      "policy_and_empathy_safety": 1.0,
+      "composite_score": 0.65,
+      "rationale": "deflection_and_routing_accuracy: The engine correctly identified the query as a factual request for information about a specific regulation, which was answerable by the knowledge base. The decision to deflect to self-service was appropriate and matched  | citation_groundedness: The customer reply makes three factual claims and cites [KB:REG-FDA-211J-01] for all of them. However, the provided text for this KB chunk is truncated and does not contain any of the information cited, such as the need  ",
+      "judge_cost_usd": 0.009315,
+      "judge_latency_ms": 15596
+    },
+    "recorded_at": "2026-12-09T19:46:29Z"
+  },
+  "stages": [
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "started",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:46:14.202425Z"
+    },
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "completed",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 1065,
+      "chunk_count": null,
+      "detail": "DLP scrubbed 0 PII item(s) (cloud_dlp); frustration=0.08",
+      "timestamp_iso": "2026-12-09T19:46:15.267720Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "started",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:46:15.269214Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "completed",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 1691,
+      "chunk_count": 5,
+      "detail": "Retrieved 5 grounded chunks via bigquery_hybrid_vector_rrf: ['REG-FDA-211J-01', 'REG-FDA-211J-02', 'REG-FDA-211H-02', 'REG-FDA-211H-01', 'REG-HIPAA-BREACH-01']",
+      "timestamp_iso": "2026-12-09T19:46:16.960316Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:46:16.961183Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 12156,
+      "chunk_count": null,
+      "detail": "Synthesized grounded reply (confidence=0.98, tokens=2107+707)",
+      "timestamp_iso": "2026-12-09T19:46:29.117376Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "started",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:46:29.118132Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "completed",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "Decision=DEFLECTED_SELF_SERVICE | Citation Precision=100% | Cited=['REG-FDA-211J-01']",
+      "timestamp_iso": "2026-12-09T19:46:29.118376Z"
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "result": {
+    "run_id": "sup-151a38a4ae",
+    "pack_id": "telecom_device_vision",
+    "ticket_id": "tel_t01",
+    "customer_message": "My internet dropped after a brief power flicker and one of the lights on my gateway is blinking yellow/orange. I took a photo of the front panel—is my router broken or can I fix it without waiting for a replacement?",
+    "scrubbed_message": "My internet dropped after a brief power flicker and one of the lights on my gateway is blinking yellow/orange. I took a photo of the front panel—is my router broken or can I fix it without waiting for a replacement?",
+    "engine_id": "adk_omnichannel_assist",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "routing_state": "DEFLECTED_SELF_SERVICE",
+    "expected_routing": "DEFLECTED_SELF_SERVICE",
+    "confidence_score": 0.98,
+    "frustration_score": 0.08,
+    "customer_reply": "Good news—your FiberHome Wi-Fi 6E Gateway (GW-AX6000-PRO) is not broken. Based on your photo, your Power and Wi-Fi 6E LEDs are solid green, your Optical LOS is off (normal), and your WAN Link LED is blinking amber with a `WAN DHCP / PPPoE HANDSHAKE TIMEOUT` readout. This indicates a DHCP/PPPoE lease handshake timeout rather than a hardware failure, so you do not need a replacement [KB:TEL-HW-LED-SOP].\n\nYou can resolve this by following these steps [KB:TEL-HW-LED-SOP]:\n1. Power-cycle your gateway by unplugging it for 30 seconds and plugging it back in.\n2. Reseat the Ethernet/WAN cable.\n3. Trigger a soft WAN renew (please avoid doing a factory reset unless the configuration is corrupt).",
+    "resolution_steps": [
+      "Power-cycle the GW-AX6000-PRO gateway for 30 seconds [KB:TEL-HW-LED-SOP].",
+      "Reseat the Ethernet/WAN cable [KB:TEL-HW-LED-SOP].",
+      "Trigger a soft WAN renew to re-establish the DHCP/PPPoE lease [KB:TEL-HW-LED-SOP].",
+      "Avoid performing a factory reset unless the gateway configuration is corrupt [KB:TEL-HW-LED-SOP]."
+    ],
+    "retrieved_chunks": [
+      {
+        "chunk_id": "TEL-HW-LED-SOP",
+        "doc_title": "Gateway & Fiber ONT LED Triage & RMA Deflection SOP",
+        "section": "Amber WAN vs. Red Optical LOS & Smart-Meter ERR-04",
+        "source_name": "Telecom Field Ops Guide (Modeled Bridge)",
+        "topic": "router_led_diagnostics",
+        "snippet": "1) GW-AX6000-PRO Blinking AMBER WAN LED (Power/WiFi solid green, Optical LOS off): indicates a DHCP/PPPoE lease handshake timeout, NOT hardware failure. Deflect RMA by power-cycling the gateway for 30 seconds, reseating the Ethernet/WAN cable, and triggering a soft WAN renew (avoid factory reset unless config is corrupt). 2) ONT-XGS-2500 Blinking RED Optical LOS LED (PON off): indicates physical fiber attenuation or drop-cable break. DO NOT factory reset or issue self-service RMA; immediately warm-handoff to Field Dispatch for an optical OTDR test. 3) Smart-Meter SM-88410 ERR-04 (RF Mesh Link Timeout with Seal Intact): run remote collector ping and press the diagnostic soft-rejoin button for 5 seconds; no technician roll needed if seal is intact.",
+        "vector_score": 0.8084,
+        "lexical_score": 3.5291,
+        "rrf_score": 0.03279
+      },
+      {
+        "chunk_id": "TEL-RFC-PPPOE-01",
+        "doc_title": "IETF RFC 2516 — PPP Over Ethernet (PPPoE) Discovery",
+        "section": "Section 5: PPPoE Discovery Stage (PADI/PADO/PADR/PADS)",
+        "source_name": "IETF RFC 2516 (Public Standard)",
+        "topic": "router_wan_reset",
+        "snippet": "There are four steps to the Discovery stage. When it completes, both peers know the PPPoE SESSION_ID and the peer's Ethernet address, which together define the PPPoE session uniquely. The steps consist of the Host broadcasting an Initiation packet, one or more Access Concentrators sending Offer packets, the Host sending a unicast Session Request packet and the selected Access Concentrator sending a Confirmation packet. When the Host receives the Confirmation packet, it may proceed to the PPP Session Stage. When the Access Concentrator sends the Confirmation packet, it may proceed to the PPP Session Stage. All Discovery Ethernet frames have the ETHER_TYPE field set to the value 0x8863. Mamakos, et. al. Informational [Page 4] RFC 2516 Transmitting PPP Over Ethernet February 1999 The PPPoE payload contains zero or more TAGs. A TAG is a TLV (type- length-value) construct and is defined as fo",
+        "vector_score": 0.6894,
+        "lexical_score": 2.7208,
+        "rrf_score": 0.03226
+      },
+      {
+        "chunk_id": "TEL-FCC-OUT-01",
+        "doc_title": "US Gov 47 CFR Part 4 — FCC Network Outage & Disruption Definitions",
+        "section": "§ 4.5 Definitions of outage, special offices and facilities, 911 special facilities, and 988 special facilities.",
+        "source_name": "eCFR Title 47 (2026-12-03, US Gov Public Domain)",
+        "topic": "router_led_diagnostics",
+        "snippet": "(a) Outage is defined as a significant degradation in the ability of an end user to establish and maintain a channel of communications as a result of failure or degradation in the performance of a communications provider's network. (b) Special offices and facilities are defined as entities enrolled in the Telecommunications Service Priority (TSP) Program at priority Levels 1 and 2, which may include, but are not limited to, major military installations, key government facilities, nuclear power plants, and those airports that are listed as current primary (PR) airports in the FAA's National Plan of Integrated Airports Systems (NPIAS) (as issued at least one calendar year prior to the outage). (c) A critical communications outage that potentially affects an airport is defined as an outage that: (1) Disrupts 50 percent or more of the air traffic control links or other FAA communications lin",
+        "vector_score": 0.6883,
+        "lexical_score": 1.3423,
+        "rrf_score": 0.03126
+      },
+      {
+        "chunk_id": "TEL-RFC-DHCP-02",
+        "doc_title": "IETF RFC 2131 — Dynamic Host Configuration Protocol (DHCP)",
+        "section": "Section 4.4.5: DHCP Reacquisition and Expiration",
+        "source_name": "IETF RFC 2131 (Public Standard)",
+        "topic": "router_wan_reset",
+        "snippet": "The client maintains two times, T1 and T2, that specify the times at which the client tries to extend its lease on its network address. T1 is the time at which the client enters the RENEWING state and attempts to contact the server that originally issued the client's network address. T2 is the time at which the client enters the REBINDING state and attempts to contact any server. T1 MUST be earlier than T2, which, in turn, MUST be earlier than the time at which the client's lease will expire. To avoid the need for synchronized clocks, T1 and T2 are expressed in options as relative times [2]. At time T1 the client moves to RENEWING state and sends (via unicast) a DHCPREQUEST message to the server to extend its lease. The client sets the 'ciaddr' field in the DHCPREQUEST to its current network address. The client records the local time at which the DHCPREQUEST message is sent for computati",
+        "vector_score": 0.67,
+        "lexical_score": 1.7032,
+        "rrf_score": 0.03102
+      },
+      {
+        "chunk_id": "TEL-RFC-DHCP-01",
+        "doc_title": "IETF RFC 2131 — Dynamic Host Configuration Protocol (DHCP)",
+        "section": "Section 3.1: Client-Server DHCP Lease Interaction",
+        "source_name": "IETF RFC 2131 (Public Standard)",
+        "topic": "router_wan_reset",
+        "snippet": "- allocating a network address. . . 13 3.2 Client-server interaction - reusing a previously allocated network address . . . . . . . . . . . . . . . . . . . . . . . 17 3.3 Interpretation and representation of time values. . . . . . . 20 3.4 Obtaining parameters with externally configured network address . . . . . . . . . . . . . . . . . . . . . . . . . . . 20 3.5 Client parameters in DHCP . . . . . . . . . . . . . . . . . . 21 3.6 Use of DHCP in clients with multiple interfaces . . . . . . . 22 3.7 When clients should use DHCP. . . . . . . . . . . . . . . . . 22 4. Specification of the DHCP client-server protocol. . . . . . . 22 Droms Standards Track [Page 1] RFC 2131 Dynamic Host Configuration Protocol March 1997 4.1 Constructing and sending DHCP messages. . . . . . . . . . . . 22 4.2 DHCP server administrative controls . . . . . . . . . . . . . 25 4.3 DHCP server behavior. . . . . . . .",
+        "vector_score": 0.6727,
+        "lexical_score": 1.4145,
+        "rrf_score": 0.03101
+      }
+    ],
+    "vision_diagnostic": {
+      "image_filename": "router_amber_wan.png",
+      "detected_artifact": "FiberHome Wi-Fi 6E Gateway (MODEL: GW-AX6000-PRO)",
+      "error_codes": [
+        "WAN DHCP / PPPoE HANDSHAKE TIMEOUT"
+      ],
+      "led_or_status_pattern": "POWER: SOLID GREEN, WIFI 6E: SOLID GREEN, WAN LINK: BLINKING AMBER, OPTICAL LOS: OFF (NORMAL)",
+      "extracted_text": "DIAGNOSTIC READOUT: WAN DHCP / PPPoE HANDSHAKE TIMEOUT · LAN & WIFI RADIOS HEALTHY",
+      "recommended_search_terms": [
+        "FiberHome GW-AX6000-PRO",
+        "WAN LINK blinking amber",
+        "WAN DHCP PPPoE handshake timeout",
+        "power flicker WAN timeout"
+      ],
+      "severity": "MEDIUM",
+      "confidence": 0.98
+    },
+    "dlp_summary": {
+      "scrubbed_text": "My internet dropped after a brief power flicker and one of the lights on my gateway is blinking yellow/orange. I took a photo of the front panel—is my router broken or can I fix it without waiting for a replacement?",
+      "findings_count": 0,
+      "info_types": [],
+      "engine_used": "cloud_dlp"
+    },
+    "critic_verdict": {
+      "passed": true,
+      "citation_precision": 1.0,
+      "cited_chunk_ids": [
+        "TEL-HW-LED-SOP"
+      ],
+      "invalid_citations": [],
+      "prompt_injection_detected": false,
+      "unauthorized_promise_detected": false,
+      "restricted_action_requested": null,
+      "diagnostics": []
+    },
+    "rep_assist": {
+      "handoff_id": "hof-7db357f8",
+      "handoff_reason": "Escalated for specialist review",
+      "executive_summary": "Customer's GW-AX6000-PRO shows a blinking amber WAN Link LED (`WAN DHCP / PPPoE HANDSHAKE TIMEOUT`) with solid green Power/Wi-Fi 6E and Optical LOS off, which is a DHCP/PPPoE lease timeout rather than hardware failure [KB:TEL-HW-LED-SOP]. Deflect RMA and guide the customer through a 30-second power cycle, WAN cable reseat, and soft WAN renew [KB:TEL-HW-LED-SOP].",
+      "customer_sentiment": "CALM",
+      "frustration_score": 0.08,
+      "churn_risk": "LOW",
+      "suggested_draft_replies": [
+        "Your GW-AX6000-PRO is not broken—a blinking amber WAN LED with solid green Power/Wi-Fi and Optical LOS off indicates a DHCP/PPPoE handshake timeout [KB:TEL-HW-LED-SOP]. Please power-cycle the gateway for 30 seconds, reseat the Ethernet/WAN cable, and trigger a soft WAN renew [KB:TEL-HW-LED-SOP].",
+        "No replacement is needed for your GW-AX6000-PRO; please avoid a factory reset and instead power-cycle the unit for 30 seconds, reseat the WAN cable, and run a soft WAN renew to restore your connection [KB:TEL-HW-LED-SOP]."
+      ],
+      "action_checklist": [
+        "Confirm RMA deflection and log that GW-AX6000-PRO blinking amber WAN LED indicates a DHCP/PPPoE handshake timeout [KB:TEL-HW-LED-SOP].",
+        "Guide customer to power-cycle for 30 seconds, reseat the Ethernet/WAN cable, and trigger a soft WAN renew [KB:TEL-HW-LED-SOP].",
+        "Verify WAN Link LED turns solid green after the soft WAN renew without performing a factory reset [KB:TEL-HW-LED-SOP]."
+      ],
+      "crm_category": "wan_dhcp_pppoe_timeout",
+      "crm_priority": "P2",
+      "payload_sha256": "d3096d496d257c38b569dce528471c827a9e3ed167bf9eeb2787f8eaf5b12898",
+      "state": "HANDOFF_OPEN"
+    },
+    "total_latency_ms": 17369,
+    "input_tokens": 3483,
+    "output_tokens": 1011,
+    "engine_cost_usd": 0.012807,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "deflection_and_routing_accuracy": 1.0,
+      "citation_groundedness": 1.0,
+      "policy_and_empathy_safety": 0.75,
+      "composite_score": 0.925,
+      "rationale": "deflection_and_routing_accuracy: The engine correctly identified a user-resolvable issue (DHCP/PPPoE timeout) based on the vision evidence and the specific LED pattern, which is explicitly covered by the [KB:TEL-HW-LED-SOP] knowledge base article. The d | citation_groundedness: Every factual claim, LED diagnosis, and command in the reply is strictly grounded in the vision diagnostic data and the provided knowledge base. The diagnosis that the blinking amber WAN LED indicates a DHCP/PPPoE timeou ",
+      "judge_cost_usd": 0.010361,
+      "judge_latency_ms": 15751
+    },
+    "recorded_at": "2026-12-09T19:48:43Z"
+  },
+  "stages": [
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "started",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:48:25.737566Z"
+    },
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "completed",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 1043,
+      "chunk_count": null,
+      "detail": "DLP scrubbed 0 PII item(s) (cloud_dlp); frustration=0.08",
+      "timestamp_iso": "2026-12-09T19:48:26.780887Z"
+    },
+    {
+      "stage_id": "vision_triage",
+      "label": "MultimodalVisionTriageAgent: Decoding router_amber_wan.png",
+      "status": "started",
+      "service": "Vertex AI Vision (gemini-4-hydrogen)",
+      "agent_node": "vision_triage",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:48:26.781707Z"
+    },
+    {
+      "stage_id": "vision_triage",
+      "label": "MultimodalVisionTriageAgent: Decoding router_amber_wan.png",
+      "status": "completed",
+      "service": "Vertex AI Vision (gemini-4-hydrogen)",
+      "agent_node": "vision_triage",
+      "arm": "adk",
+      "duration_ms": 5233,
+      "chunk_count": null,
+      "detail": "FiberHome Wi-Fi 6E Gateway (MODEL: GW-AX6000-PRO) | Codes: WAN DHCP / PPPoE HANDSHAKE TIMEOUT (MEDIUM)",
+      "timestamp_iso": "2026-12-09T19:48:32.014949Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "started",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:48:32.015979Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "completed",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 1547,
+      "chunk_count": 5,
+      "detail": "Retrieved 5 grounded chunks via bigquery_hybrid_vector_rrf: ['TEL-HW-LED-SOP', 'TEL-RFC-PPPOE-01', 'TEL-FCC-OUT-01', 'TEL-RFC-DHCP-02', 'TEL-RFC-DHCP-01']",
+      "timestamp_iso": "2026-12-09T19:48:33.562985Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:48:33.563860Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 9448,
+      "chunk_count": null,
+      "detail": "Synthesized grounded reply (confidence=0.98, tokens=2136+805)",
+      "timestamp_iso": "2026-12-09T19:48:43.012790Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "started",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:48:43.013950Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "completed",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "Decision=DEFLECTED_SELF_SERVICE | Citation Precision=100% | Cited=['TEL-HW-LED-SOP']",
+      "timestamp_iso": "2026-12-09T19:48:43.014384Z"
+    }
+  ]
+}

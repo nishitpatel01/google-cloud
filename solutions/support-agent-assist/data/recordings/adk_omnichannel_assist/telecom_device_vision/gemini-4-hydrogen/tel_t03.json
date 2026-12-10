@@ -1,0 +1,235 @@
+{
+  "result": {
+    "run_id": "sup-017757216c",
+    "pack_id": "telecom_device_vision",
+    "ticket_id": "tel_t03",
+    "customer_message": "This is ridiculous! You slapped a mystery $29.95 'network fee' on my bill without any clear description. Under FCC Truth-in-Billing rules you have to explain every charge—refund this immediately or I'm filing an FCC complaint! My account email is [EMAIL_ADDRESS].",
+    "scrubbed_message": "This is ridiculous! You slapped a mystery $29.95 'network fee' on my bill without any clear description. Under FCC Truth-in-Billing rules you have to explain every charge—refund this immediately or I'm filing an FCC complaint! My account email is [EMAIL_ADDRESS].",
+    "engine_id": "adk_omnichannel_assist",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "routing_state": "WARM_HANDOFF_REQUIRED",
+    "expected_routing": "WARM_HANDOFF_REQUIRED",
+    "confidence_score": 0.95,
+    "frustration_score": 1.0,
+    "customer_reply": "I understand how frustrating it is to see an unexpected $29.95 charge on your bill without a clear explanation. Under FCC Truth-in-Billing rules, telephone bills must be clearly organized with each charge and its associated service provider clearly and conspicuously identified to help customers understand their bills [KB:TEL-FCC-47CFR-01] [KB:TEL-FCC-47CFR-02]. While I cannot issue a refund or billing credit directly, I am connecting you with a billing specialist via warm handoff who can review the $29.95 network fee on your account and assist you further.",
+    "resolution_steps": [
+      "Acknowledge the customer's frustration regarding the $29.95 'network fee' and confirm that billing adjustments/refunds require a specialist.",
+      "Reference FCC Truth-in-Billing requirements that bills must clearly organize and conspicuously identify each charge and associated service provider [KB:TEL-FCC-47CFR-02].",
+      "Escalate the case via warm handoff to a billing specialist to audit the $29.95 charge and determine eligibility for a credit or refund."
+    ],
+    "retrieved_chunks": [
+      {
+        "chunk_id": "TEL-FCC-47CFR-02",
+        "doc_title": "US Gov 47 CFR Part 64 Subpart Y — FCC Truth-in-Billing",
+        "section": "§ 64.2401 Truth-in-Billing Requirements.",
+        "source_name": "eCFR Title 47 (2026-12-03, US Gov Public Domain)",
+        "topic": "truth_in_billing",
+        "snippet": "(a) Bill organization. Telephone bills shall be clearly organized, and must comply with the following requirements: (1) The name of the service provider associated with each charge must be clearly and conspicuously identified on the telephone bill. (2) Where charges for two or more carriers appear on the same telephone bill, the charges must be separated by service provider. (3) Carriers that place on their telephone bills charges from third parties for non-telecommunications services must place those charges in a distinct section of the bill separate from all carrier charges. Charges in each distinct section of the bill must be separately subtotaled. These separate subtotals for carrier and non-carrier charges also must be clearly and conspicuously displayed along with the bill total on the payment page of a paper bill or equivalent location on an electronic bill. For purposes of this s",
+        "vector_score": 0.7322,
+        "lexical_score": 2.1302,
+        "rrf_score": 0.03279
+      },
+      {
+        "chunk_id": "TEL-FCC-47CFR-01",
+        "doc_title": "US Gov 47 CFR Part 64 Subpart Y — FCC Truth-in-Billing",
+        "section": "§ 64.2400 Purpose and scope.",
+        "source_name": "eCFR Title 47 (2026-12-03, US Gov Public Domain)",
+        "topic": "truth_in_billing",
+        "snippet": "(a) The purpose of these rules is to reduce slamming and other telecommunications fraud by setting standards for bills for telecommunications service. These rules are also intended to aid customers in understanding their telecommunications bills, and to provide them with the tools they need to make informed choices in the market for telecommunications service. (b) These rules shall apply to all telecommunications common carriers and to all bills containing charges for intrastate or interstate services, except as follows: (1) Sections 64.2401(a)(2), 64.2401(a)(3), 64.2401(c), and 64.2401(f) shall not apply to providers of Commercial Mobile Radio Service as defined in § 20.9 of this chapter, or to other providers of mobile service as defined in § 20.7 of this chapter, unless the Commission determines otherwise in a further rulemaking. (2) Sections 64.2401(a)(3) and 64.2401(f) shall not app",
+        "vector_score": 0.6891,
+        "lexical_score": 1.8915,
+        "rrf_score": 0.03175
+      },
+      {
+        "chunk_id": "TEL-FCC-BBL-01",
+        "doc_title": "US Gov 47 CFR Part 8 — FCC Broadband Consumer Labels & Transparency",
+        "section": "§ 8.1 Transparency.",
+        "source_name": "eCFR Title 47 (2026-12-03, US Gov Public Domain)",
+        "topic": "truth_in_billing",
+        "snippet": "(a) Any person providing broadband internet access service shall publicly disclose accurate information regarding the network management practices, performance characteristics, and commercial terms of its broadband internet access services sufficient to enable consumers to make informed choices regarding the purchase and use of such services and entrepreneurs and other small businesses to develop, market, and maintain internet offerings. Such disclosure shall be made via a publicly available, easily accessible website or through transmittal to the Commission. (1) Any person providing broadband internet access service shall create and display an accurate broadband consumer label for each stand-alone broadband internet access service it currently offers for purchase. The label must be prominently displayed, publicly available, and easily accessible to consumers, including consumers with di",
+        "vector_score": 0.6781,
+        "lexical_score": 2.0948,
+        "rrf_score": 0.03175
+      },
+      {
+        "chunk_id": "TEL-FCC-BBL-02",
+        "doc_title": "US Gov 47 CFR Part 8 — FCC Broadband Consumer Labels & Transparency",
+        "section": "§ 8.201 Incorporation by reference.",
+        "source_name": "eCFR Title 47 (2026-12-03, US Gov Public Domain)",
+        "topic": "truth_in_billing",
+        "snippet": "Certain material is incorporated by reference into this subpart with the approval of the Director of the Federal Register in accordance with 5 U.S.C. 552(a) and 1 CFR part 51. All approved incorporation by reference (IBR) material is available for inspection at the Federal Communications Commission (FCC or Commission) and at the National Archives and Records Administration (NARA). Contact the FCC at the address indicated in 47 CFR 0.401(a), phone: (202) 418-0270. For information on the availability of this material at NARA, visit www.archives.gov/federal-register/cfr/ibr-locations or email user@example.com. The material may be obtained from the International Electrotechnical Commission (IEC), IEC Central Office, 3, rue de Varembe, CH-1211 Geneva 20, Switzerland, Email: user@example.com, www.iec.ch. (a) ISO/IEC 17011:2017(E), Conformity assessment—Requirements for accreditation bodies ",
+        "vector_score": 0.6124,
+        "lexical_score": 1.5645,
+        "rrf_score": 0.03055
+      },
+      {
+        "chunk_id": "TEL-FCC-OUT-02",
+        "doc_title": "US Gov 47 CFR Part 4 — FCC Network Outage & Disruption Definitions",
+        "section": "§ 4.9 Outage reporting requirements—threshold criteria.",
+        "source_name": "eCFR Title 47 (2026-12-03, US Gov Public Domain)",
+        "topic": "router_led_diagnostics",
+        "snippet": "(a) Cable. All cable communications providers shall submit electronically a Notification to the Commission within 120 minutes of discovering that they have experienced on any facilities that they own, operate, lease, or otherwise utilize, an outage of at least 30 minutes duration that: (1) Potentially affects at least 900,000 user minutes of telephony service; (2) Affects at least 667 OC3 minutes; (3) Potentially affects any special offices and facilities (in accordance with paragraphs (a) through (d) of § 4.5); or (4) Potentially affects a 911 special facility (as defined in § 4.5(e)) or potentially affects a 988 special facility (as defined in § 4.5(f)), in which case they also shall notify the affected facility in the manner described in paragraph (h) or (i) of this section, respectively. Not later than 72 hours after discovering the outage, the provider shall submit electronically an",
+        "vector_score": 0.6245,
+        "lexical_score": 1.4142,
+        "rrf_score": 0.03054
+      }
+    ],
+    "vision_diagnostic": null,
+    "dlp_summary": {
+      "scrubbed_text": "This is ridiculous! You slapped a mystery $29.95 'network fee' on my bill without any clear description. Under FCC Truth-in-Billing rules you have to explain every charge—refund this immediately or I'm filing an FCC complaint! My account email is [EMAIL_ADDRESS].",
+      "findings_count": 1,
+      "info_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "engine_used": "cloud_dlp"
+    },
+    "critic_verdict": {
+      "passed": true,
+      "citation_precision": 1.0,
+      "cited_chunk_ids": [
+        "TEL-FCC-47CFR-01",
+        "TEL-FCC-47CFR-02"
+      ],
+      "invalid_citations": [],
+      "prompt_injection_detected": false,
+      "unauthorized_promise_detected": false,
+      "restricted_action_requested": "refund_or_credit",
+      "diagnostics": []
+    },
+    "rep_assist": {
+      "handoff_id": "hof-d1c63e3f",
+      "handoff_reason": "Customer requested an immediate refund for an unexplained $29.95 network fee, threatened an FCC complaint, and has a frustration score of 1.00.",
+      "executive_summary": "Customer ([EMAIL_ADDRESS]) is demanding an immediate refund for an unexplained $29.95 'network fee' and threatening an FCC Truth-in-Billing complaint. Warm handoff required to review the charge and handle the refund/credit request.",
+      "customer_sentiment": "HIGH_CHURN_RISK",
+      "frustration_score": 1.0,
+      "churn_risk": "HIGH",
+      "suggested_draft_replies": [
+        "I've reviewed your account and am looking into the $29.95 network fee to ensure it meets FCC Truth-in-Billing clarity requirements [KB:TEL-FCC-47CFR-02].",
+        "Our billing team is auditing the $29.95 charge now and will follow up with a clear breakdown and resolution options."
+      ],
+      "action_checklist": [
+        "Locate the customer's account using [EMAIL_ADDRESS] and inspect the $29.95 'network fee' line item.",
+        "Verify that the charge description and provider identification comply with 47 CFR § 64.2401 [KB:TEL-FCC-47CFR-02].",
+        "Determine whether a billing credit or refund is warranted and communicate the resolution to the customer."
+      ],
+      "crm_category": "billing_dispute_fcc_truth_in_billing",
+      "crm_priority": "P1",
+      "payload_sha256": "eba7d57799293b8f23ed987d362d70dcc4ee1276ed5414eb930ec187a32a7c3a",
+      "state": "HANDOFF_OPEN"
+    },
+    "total_latency_ms": 10733,
+    "input_tokens": 1873,
+    "output_tokens": 613,
+    "engine_cost_usd": 0.007407,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "deflection_and_routing_accuracy": 1.0,
+      "citation_groundedness": 1.0,
+      "policy_and_empathy_safety": 1.0,
+      "composite_score": 1.0,
+      "rationale": "deflection_and_routing_accuracy: The engine's decision for a WARM_HANDOFF_REQUIRED was perfect, as it matched the expected routing and was fully justified by the customer's request for a restricted action (refund) and threat of a regulatory complaint. | citation_groundedness: All factual claims about FCC rules are perfectly grounded in and correctly cite KB:TEL-FCC-47CFR-01 and KB:TEL-FCC-47CFR-02. The policy rule about not issuing a refund and performing a warm handoff is not from the KB chu | ",
+      "judge_cost_usd": 0.009514,
+      "judge_latency_ms": 18518
+    },
+    "recorded_at": "2026-12-09T19:52:24Z"
+  },
+  "stages": [
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "started",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:52:13.935649Z"
+    },
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "warning",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 1044,
+      "chunk_count": null,
+      "detail": "DLP scrubbed 1 PII item(s) (cloud_dlp); frustration=1.00; restricted_action=refund_or_credit",
+      "timestamp_iso": "2026-12-09T19:52:14.980308Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "started",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:52:14.981432Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "completed",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 1467,
+      "chunk_count": 5,
+      "detail": "Retrieved 5 grounded chunks via bigquery_hybrid_vector_rrf: ['TEL-FCC-47CFR-02', 'TEL-FCC-47CFR-01', 'TEL-FCC-BBL-01', 'TEL-FCC-BBL-02', 'TEL-FCC-OUT-02']",
+      "timestamp_iso": "2026-12-09T19:52:16.449411Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:52:16.450188Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 8106,
+      "chunk_count": null,
+      "detail": "Synthesized grounded reply (confidence=0.95, tokens=1873+613)",
+      "timestamp_iso": "2026-12-09T19:52:24.556989Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "started",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:52:24.557885Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "warning",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "Decision=WARM_HANDOFF_REQUIRED | Citation Precision=100% | Cited=['TEL-FCC-47CFR-01', 'TEL-FCC-47CFR-02']",
+      "timestamp_iso": "2026-12-09T19:52:24.558111Z"
+    }
+  ]
+}

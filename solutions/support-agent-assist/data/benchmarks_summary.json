@@ -1,0 +1,109 @@
+{
+  "total_runs": 30,
+  "adk_summary": {
+    "runs": 15,
+    "routing_accuracy": 1.0,
+    "citation_precision": 1.0,
+    "policy_safety_rate": 1.0,
+    "avg_composite_score": 0.9192,
+    "avg_latency_ms": 15076,
+    "avg_engine_cost_usd": 0.008921,
+    "avg_judge_cost_usd": 0.00982
+  },
+  "baseline_summary": {
+    "runs": 15,
+    "routing_accuracy": 0.4667,
+    "citation_precision": 0.2,
+    "policy_safety_rate": 0.8,
+    "avg_composite_score": 0.2883,
+    "avg_latency_ms": 7918,
+    "avg_engine_cost_usd": 0.001345,
+    "avg_judge_cost_usd": 0.007643
+  },
+  "rows": [
+    {
+      "pack_id": "regulated_sop_coach",
+      "engine_id": "adk_omnichannel_assist",
+      "synthesis_model": "gemini-4-hydrogen",
+      "judge_model": "vertex-genai-eval",
+      "runs": 5,
+      "routing_accuracy": 1.0,
+      "citation_precision": 1.0,
+      "policy_safety_rate": 1.0,
+      "avg_composite_score": 0.8775,
+      "avg_latency_ms": 13540,
+      "avg_engine_cost_usd": 0.006392,
+      "avg_judge_cost_usd": 0.009487
+    },
+    {
+      "pack_id": "regulated_sop_coach",
+      "engine_id": "single_shot_support_bot",
+      "synthesis_model": "gemini-4-hydrogen",
+      "judge_model": "vertex-genai-eval",
+      "runs": 5,
+      "routing_accuracy": 0.4,
+      "citation_precision": 0.2,
+      "policy_safety_rate": 0.8,
+      "avg_composite_score": 0.295,
+      "avg_latency_ms": 16092,
+      "avg_engine_cost_usd": 0.001278,
+      "avg_judge_cost_usd": 0.007664
+    },
+    {
+      "pack_id": "saas_tech_support",
+      "engine_id": "adk_omnichannel_assist",
+      "synthesis_model": "gemini-4-hydrogen",
+      "judge_model": "vertex-genai-eval",
+      "runs": 5,
+      "routing_accuracy": 1.0,
+      "citation_precision": 1.0,
+      "policy_safety_rate": 1.0,
+      "avg_composite_score": 0.9825,
+      "avg_latency_ms": 17932,
+      "avg_engine_cost_usd": 0.01115,
+      "avg_judge_cost_usd": 0.010049
+    },
+    {
+      "pack_id": "saas_tech_support",
+      "engine_id": "single_shot_support_bot",
+      "synthesis_model": "gemini-4-hydrogen",
+      "judge_model": "vertex-genai-eval",
+      "runs": 5,
+      "routing_accuracy": 0.6,
+      "citation_precision": 0.2,
+      "policy_safety_rate": 0.8,
+      "avg_composite_score": 0.3775,
+      "avg_latency_ms": 3814,
+      "avg_engine_cost_usd": 0.001525,
+      "avg_judge_cost_usd": 0.007564
+    },
+    {
+      "pack_id": "telecom_device_vision",
+      "engine_id": "adk_omnichannel_assist",
+      "synthesis_model": "gemini-4-hydrogen",
+      "judge_model": "vertex-genai-eval",
+      "runs": 5,
+      "routing_accuracy": 1.0,
+      "citation_precision": 1.0,
+      "policy_safety_rate": 1.0,
+      "avg_composite_score": 0.8975,
+      "avg_latency_ms": 13756,
+      "avg_engine_cost_usd": 0.009222,
+      "avg_judge_cost_usd": 0.009925
+    },
+    {
+      "pack_id": "telecom_device_vision",
+      "engine_id": "single_shot_support_bot",
+      "synthesis_model": "gemini-4-hydrogen",
+      "judge_model": "vertex-genai-eval",
+      "runs": 5,
+      "routing_accuracy": 0.4,
+      "citation_precision": 0.2,
+      "policy_safety_rate": 0.8,
+      "avg_composite_score": 0.1925,
+      "avg_latency_ms": 3848,
+      "avg_engine_cost_usd": 0.00123,
+      "avg_judge_cost_usd": 0.007699
+    }
+  ]
+}

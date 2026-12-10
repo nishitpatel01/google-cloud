@@ -3,6 +3,16 @@
   "solution_name": "Omnichannel Support Deflection, Live Agent Assist & SOP Mastery Coach",
   "releases": [
     {
+      "version": "0.5.0",
+      "date": "2026-12-09",
+      "stage": "Phase 4 · 30 Live Gemini 4 Hydrogen Benchmarks & Zero-Credential Replay Fixtures",
+      "highlights": [
+        "Recorded 30 genuine live-executed, identifier-scrubbed Replay fixtures (15 public tickets x 2 engines on Vertex AI gemini-4-hydrogen with live BigQuery Hybrid RRF, Gemini 4 Vision OCR, and Cloud DLP), scored independently by Vertex AI GenAI Evaluation (:evaluateInstances).",
+        "Flagship ADK 2.16 Omnichannel Assist achieved 100.0% routing accuracy, 100.0% [KB:...] citation precision, 100.0% policy safety, and 0.919 composite score at $0.00892/ticket vs. 46.7% routing, 20.0% citations, 80.0% safety, and 0.288 composite for the naive single-shot baseline (+0.631 lift).",
+        "Added automated Replay roundtrip and structural zero-leak regression tests verifying all 30 fixtures serve cleanly offline across /support/stream, /compare/stream, and /benchmarks/summary."
+      ]
+    },
+    {
       "version": "0.4.0",
       "date": "2026-12-09",
       "stage": "Phase 3 · Warm Modern Bohemian 6-Tab React 19 + TypeScript Executive Cockpit",

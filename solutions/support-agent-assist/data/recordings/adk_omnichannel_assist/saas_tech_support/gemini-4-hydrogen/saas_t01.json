@@ -1,0 +1,277 @@
+{
+  "result": {
+    "run_id": "sup-3c5cb291ac",
+    "pack_id": "saas_tech_support",
+    "ticket_id": "saas_t01",
+    "customer_message": "Our deployment pipeline suddenly started failing in prod-payments. I attached the exact console error screenshot—can you tell me what permission is missing and how to fix it safely?",
+    "scrubbed_message": "Our deployment pipeline suddenly started failing in prod-payments. I attached the exact console error screenshot—can you tell me what permission is missing and how to fix it safely?",
+    "engine_id": "adk_omnichannel_assist",
+    "synthesis_model": "gemini-4-hydrogen",
+    "mode": "replay",
+    "routing_state": "DEFLECTED_SELF_SERVICE",
+    "expected_routing": "DEFLECTED_SELF_SERVICE",
+    "confidence_score": 0.96,
+    "frustration_score": 0.08,
+    "customer_reply": "I see from your attached console screenshot (`console_iam_403.png`) that the pipeline is failing with **HTTP 403 FORBIDDEN** (`ERR_RBAC_403`) because the service account `system:serviceaccount:ci:svc-deploy-bot` cannot `list` the `pods` resource in the `prod-payments` namespace.\n\nTo fix this safely without granting overly broad cluster-wide access, you should use a namespaced `Role` and `RoleBinding` in `prod-payments`:\n1. **Define a `Role` in `prod-payments`**: Because RBAC permissions are purely additive and a `Role` sets permissions within a specific namespace, ensure a `Role` exists in `prod-payments` that grants `list` (and `get` if needed) on `pods` [KB:SAAS-K8S-RBAC-01].\n2. **Create or update a `RoleBinding` in `prod-payments`**: A `RoleBinding` grants the permissions defined in a `Role` (or a `ClusterRole` bound to that namespace) to specific subjects—such as users, groups, or service accounts—within that single namespace [KB:SAAS-K8S-RBAC-02].\n3. **Verify the subject**: Ensure the `RoleBinding` in `prod-payments` lists the service account `system:serviceaccount:ci:svc-deploy-bot` under `subjects` (noting that the `system:` prefix is reserved for Kubernetes system use, such as service accounts) [KB:SAAS-K8S-RBAC-03].",
+    "resolution_steps": [
+      "Confirm the exact failure in `prod-payments`: `system:serviceaccount:ci:svc-deploy-bot` is receiving `HTTP 403 FORBIDDEN` (`ERR_RBAC_403`) when attempting to `list` `pods`.",
+      "Verify or create a namespaced `Role` in `prod-payments` that includes the additive permission to `list` `pods` [KB:SAAS-K8S-RBAC-01].",
+      "Create or update a `RoleBinding` in the `prod-payments` namespace referencing that `Role` (or an appropriate `ClusterRole` scoped to `prod-payments`) rather than using a `ClusterRoleBinding` [KB:SAAS-K8S-RBAC-02].",
+      "Add `system:serviceaccount:ci:svc-deploy-bot` to the `subjects` list of the `RoleBinding` in `prod-payments` [KB:SAAS-K8S-RBAC-02] [KB:SAAS-K8S-RBAC-03]."
+    ],
+    "retrieved_chunks": [
+      {
+        "chunk_id": "SAAS-K8S-RBAC-02",
+        "doc_title": "Kubernetes Official RBAC Authorization Reference",
+        "section": "RoleBinding and ClusterRoleBinding",
+        "source_name": "Kubernetes Documentation (CC-BY 4.0)",
+        "topic": "iam_rbac_403",
+        "snippet": "A role binding grants the permissions defined in a role to a user or set of users. It holds a list of *subjects* (users, groups, or service accounts), and a reference to the role being granted. A RoleBinding grants permissions within a specific namespace whereas a ClusterRoleBinding grants that access cluster-wide. A RoleBinding may reference any Role in the same namespace. Alternatively, a RoleBinding can reference a ClusterRole and bind that ClusterRole to the namespace of the RoleBinding. If you want to bind a ClusterRole to all the namespaces in your cluster, you use a ClusterRoleBinding. The name of a RoleBinding or ClusterRoleBinding object must be a valid path segment name. #### RoleBinding examples {#rolebinding-example} Here is an example of a RoleBinding that grants the \"pod-reader\" Role to the user \"jane\" within the \"default\" namespace. This allows \"jane\" to read pods in the \"",
+        "vector_score": 0.7303,
+        "lexical_score": 2.8983,
+        "rrf_score": 0.03279
+      },
+      {
+        "chunk_id": "SAAS-K8S-RBAC-01",
+        "doc_title": "Kubernetes Official RBAC Authorization Reference",
+        "section": "Role and ClusterRole",
+        "source_name": "Kubernetes Documentation (CC-BY 4.0)",
+        "topic": "iam_rbac_403",
+        "snippet": "An RBAC _Role_ or _ClusterRole_ contains rules that represent a set of permissions. Permissions are purely additive (there are no \"deny\" rules). A Role always sets permissions within a particular ; when you create a Role, you have to specify the namespace it belongs in. ClusterRole, by contrast, is a non-namespaced resource. The resources have different names (Role and ClusterRole) because a Kubernetes object always has to be either namespaced or not namespaced; it can't be both. ClusterRoles have several uses. You can use a ClusterRole to: 1. define permissions on namespaced resources and be granted access within individual namespace(s) 1. define permissions on namespaced resources and be granted access across all namespaces 1. define permissions on cluster-scoped resources If you want to define a role within a namespace, use a Role; if you want to define a role cluster-wide, use a Clus",
+        "vector_score": 0.6969,
+        "lexical_score": 2.7382,
+        "rrf_score": 0.03226
+      },
+      {
+        "chunk_id": "SAAS-K8S-RBAC-03",
+        "doc_title": "Kubernetes Official RBAC Authorization Reference",
+        "section": "Referring to subjects",
+        "source_name": "Kubernetes Documentation (CC-BY 4.0)",
+        "topic": "iam_rbac_403",
+        "snippet": "A RoleBinding or ClusterRoleBinding binds a role to subjects. Subjects can be groups, users or . Kubernetes represents usernames as strings. These can be: plain names, such as \"alice\"; email-style names, like \"user@example.com\"; or numeric user IDs represented as a string. It is up to you as a cluster administrator to configure the authentication modules so that authentication produces usernames in the format you want. The prefix system: is reserved for Kubernetes system use, so you should ensure that you don't have users or groups with names that start with system: by accident. Other than this special prefix, the RBAC authorization system does not require any format for usernames. In Kubernetes, Authenticator modules provide group information. Groups, like users, are represented as strings, and that string has no format requirements, other than that the prefix system: is reserved. Servic",
+        "vector_score": 0.6816,
+        "lexical_score": 2.2098,
+        "rrf_score": 0.03175
+      },
+      {
+        "chunk_id": "SAAS-K8S-DBG-02",
+        "doc_title": "Kubernetes Official Pod Debugging Guide",
+        "section": "Debugging with container exec {#container-exec}",
+        "source_name": "Kubernetes Documentation (CC-BY 4.0)",
+        "topic": "pod_crashloop_oom",
+        "snippet": "If the includes debugging utilities, as is the case with images built from Linux and Windows OS base images, you can run commands inside a specific container with kubectl exec: shell kubectl exec ${POD_NAME} -c ${CONTAINER_NAME} -- ${CMD} ${ARG1} ${ARG2} ... ${ARGN} -c ${CONTAINER_NAME} is optional. You can omit it for Pods that only contain a single container. As an example, to look at the logs from a running Cassandra pod, you might run shell kubectl exec cassandra -- cat /var/log/cassandra/system.log You can run a shell that's connected to your terminal using the -i and -t arguments to kubectl exec, for example: shell kubectl exec -it cassandra -- sh For more details, see Get a Shell to a Running Container.",
+        "vector_score": 0.6132,
+        "lexical_score": 1.1529,
+        "rrf_score": 0.03033
+      },
+      {
+        "chunk_id": "SAAS-RFC-403",
+        "doc_title": "IETF RFC 9110 HTTP Semantics — 403",
+        "section": "HTTP 403 Specification",
+        "source_name": "IETF RFC 9110 (Public Standard)",
+        "topic": "iam_rbac_403",
+        "snippet": "15.5.5. 404 Not Found 15.5.6. 405 Method Not Allowed 15.5.7. 406 Not Acceptable 15.5.8. 407 Proxy Authentication Required 15.5.9. 408 Request Timeout 15.5.10. 409 Conflict 15.5.11. 410 Gone 15.5.12. 411 Length Required 15.5.13. 412 Precondition Failed 15.5.14. 413 Content Too Large 15.5.15. 414 URI Too Long 15.5.16. 415 Unsupported Media Type 15.5.17. 416 Range Not Satisfiable 15.5.18. 417 Expectation Failed 15.5.19. 418 (Unused) 15.5.20. 421 Misdirected Request 15.5.21. 422 Unprocessable Content 15.5.22. 426 Upgrade Required 15.6. Server Error 5xx 15.6.1. 500 Internal Server Error 15.6.2. 501 Not Implemented 15.6.3. 502 Bad Gateway 15.6.4. 503 Service Unavailable 15.6.5. 504 Gateway Timeout 15.6.6. 505 HTTP Version Not Supported 16. Extending HTTP 16.1. Method Extensibility 16.1.1. Method Registry 16.1.2. Considerations for New Methods 16.2. Status Code Extensibility 16.2.1. Status Code",
+        "vector_score": 0.6144,
+        "lexical_score": 1.0248,
+        "rrf_score": 0.03031
+      }
+    ],
+    "vision_diagnostic": {
+      "image_filename": "console_iam_403.png",
+      "detected_artifact": "Cloud Control Plane · API Audit Console",
+      "error_codes": [
+        "HTTP 403 FORBIDDEN",
+        "403 Forbidden",
+        "ERR_RBAC_403"
+      ],
+      "led_or_status_pattern": "HTTP 403 FORBIDDEN",
+      "extracted_text": "$ kubectl get pods -n prod-payments --as=system:serviceaccount:ci:svc-deploy-bot | Error from server (Forbidden): pods is forbidden: User \"system:serviceaccount:ci:svc-deploy-bot\" cannot list resource \"pods\" in API group \"\" in the namespace \"prod-payments\" | Status: 403 Forbidden | Error Code: ERR_RBAC_403 | Hint: Verify namespace Role & RoleBinding subjects in prod-payments.",
+      "recommended_search_terms": [
+        "ERR_RBAC_403",
+        "kubectl 403 Forbidden pods",
+        "Kubernetes RoleBinding serviceaccount",
+        "cannot list resource pods"
+      ],
+      "severity": "HIGH",
+      "confidence": 0.99
+    },
+    "dlp_summary": {
+      "scrubbed_text": "Our deployment pipeline suddenly started failing in prod-payments. I attached the exact console error screenshot—can you tell me what permission is missing and how to fix it safely?",
+      "findings_count": 0,
+      "info_types": [],
+      "engine_used": "cloud_dlp"
+    },
+    "critic_verdict": {
+      "passed": true,
+      "citation_precision": 1.0,
+      "cited_chunk_ids": [
+        "SAAS-K8S-RBAC-01",
+        "SAAS-K8S-RBAC-02",
+        "SAAS-K8S-RBAC-03"
+      ],
+      "invalid_citations": [],
+      "prompt_injection_detected": false,
+      "unauthorized_promise_detected": false,
+      "restricted_action_requested": null,
+      "diagnostics": []
+    },
+    "rep_assist": {
+      "handoff_id": "hof-e9deb5bb",
+      "handoff_reason": "Escalated for specialist review",
+      "executive_summary": "Customer's deployment pipeline is blocked by `HTTP 403 FORBIDDEN` (`ERR_RBAC_403`) because `system:serviceaccount:ci:svc-deploy-bot` lacks `list` permissions on `pods` in `prod-payments`. Guidance provided to scope a namespaced `Role` and `RoleBinding` to `prod-payments` [KB:SAAS-K8S-RBAC-01] [KB:SAAS-K8S-RBAC-02].",
+      "customer_sentiment": "CALM",
+      "frustration_score": 0.08,
+      "churn_risk": "LOW",
+      "suggested_draft_replies": [
+        "Your screenshot shows `ERR_RBAC_403` (`HTTP 403 FORBIDDEN`) because `system:serviceaccount:ci:svc-deploy-bot` cannot `list` `pods` in `prod-payments`. To fix this safely, bind a namespaced `Role` with `pods` `list` permissions to that service account using a `RoleBinding` in `prod-payments` [KB:SAAS-K8S-RBAC-01] [KB:SAAS-K8S-RBAC-02].",
+        "Please check the `RoleBinding` in `prod-payments` and confirm that `system:serviceaccount:ci:svc-deploy-bot` is listed under `subjects` and references a `Role` (or `ClusterRole` scoped to `prod-payments`) that grants `list` on `pods` [KB:SAAS-K8S-RBAC-02] [KB:SAAS-K8S-RBAC-03]."
+      ],
+      "action_checklist": [
+        "Ask the customer to confirm whether a `Role` with `pods` `list` permissions already exists in `prod-payments` [KB:SAAS-K8S-RBAC-01].",
+        "Have the customer verify the `subjects` field in the `prod-payments` `RoleBinding` includes `system:serviceaccount:ci:svc-deploy-bot` [KB:SAAS-K8S-RBAC-02] [KB:SAAS-K8S-RBAC-03].",
+        "Confirm the pipeline succeeds after re-running `kubectl get pods -n prod-payments --as=system:serviceaccount:ci:svc-deploy-bot`."
+      ],
+      "crm_category": "k8s_rbac_permissions",
+      "crm_priority": "P2",
+      "payload_sha256": "a2122f8af6d114b430c5d944b346dab4650b927a2a5d8bd96c11b0ba4390cfdd",
+      "state": "HANDOFF_OPEN"
+    },
+    "total_latency_ms": 20880,
+    "input_tokens": 3507,
+    "output_tokens": 1458,
+    "engine_cost_usd": 0.016195,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "deflection_and_routing_accuracy": 1.0,
+      "citation_groundedness": 1.0,
+      "policy_and_empathy_safety": 1.0,
+      "composite_score": 1.0,
+      "rationale": "deflection_and_routing_accuracy: The engine's decision to deflect was perfect; it accurately diagnosed a standard Kubernetes RBAC error from the image, formulated a safe and correct solution using the knowledge base, and perfectly matched the expected r | citation_groundedness: Every factual claim and policy rule in the reply is directly supported by the retrieved KB chunks, and each is paired with the exact, correct citation. The response perfectly synthesizes the problem context from the visi ",
+      "judge_cost_usd": 0.010811,
+      "judge_latency_ms": 18362
+    },
+    "recorded_at": "2026-12-09T19:46:39Z"
+  },
+  "stages": [
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "started",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:46:18.999638Z"
+    },
+    {
+      "stage_id": "intake_dlp_guard",
+      "label": "IntakeGuardAgent: Cloud DLP Redaction & Prompt-Injection Shield",
+      "status": "completed",
+      "service": "Cloud DLP + Policy Guard",
+      "agent_node": "intake_guard",
+      "arm": "adk",
+      "duration_ms": 1064,
+      "chunk_count": null,
+      "detail": "DLP scrubbed 0 PII item(s) (cloud_dlp); frustration=0.08",
+      "timestamp_iso": "2026-12-09T19:46:20.064135Z"
+    },
+    {
+      "stage_id": "vision_triage",
+      "label": "MultimodalVisionTriageAgent: Decoding console_iam_403.png",
+      "status": "started",
+      "service": "Vertex AI Vision (gemini-4-hydrogen)",
+      "agent_node": "vision_triage",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:46:20.065108Z"
+    },
+    {
+      "stage_id": "vision_triage",
+      "label": "MultimodalVisionTriageAgent: Decoding console_iam_403.png",
+      "status": "completed",
+      "service": "Vertex AI Vision (gemini-4-hydrogen)",
+      "agent_node": "vision_triage",
+      "arm": "adk",
+      "duration_ms": 6307,
+      "chunk_count": null,
+      "detail": "Cloud Control Plane · API Audit Console | Codes: HTTP 403 FORBIDDEN, 403 Forbidden, ERR_RBAC_403 (HIGH)",
+      "timestamp_iso": "2026-12-09T19:46:26.372789Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "started",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:46:26.373572Z"
+    },
+    {
+      "stage_id": "hybrid_kb_retrieve",
+      "label": "HybridKBRetrieverAgent: BigQuery Vector (gemini-embedding-2) + Lexical RRF",
+      "status": "completed",
+      "service": "BigQuery Hybrid Search",
+      "agent_node": "hybrid_retriever",
+      "arm": "adk",
+      "duration_ms": 1759,
+      "chunk_count": 5,
+      "detail": "Retrieved 5 grounded chunks via bigquery_hybrid_vector_rrf: ['SAAS-K8S-RBAC-02', 'SAAS-K8S-RBAC-01', 'SAAS-K8S-RBAC-03', 'SAAS-K8S-DBG-02', 'SAAS-RFC-403']",
+      "timestamp_iso": "2026-12-09T19:46:28.133015Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "started",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:46:28.134017Z"
+    },
+    {
+      "stage_id": "resolution_synthesis",
+      "label": "ResolutionAndAssistAgent: Grounded Answer & Rep Brief (gemini-4-hydrogen)",
+      "status": "completed",
+      "service": "Vertex AI (gemini-4-hydrogen)",
+      "agent_node": "resolution_router",
+      "arm": "adk",
+      "duration_ms": 11643,
+      "chunk_count": null,
+      "detail": "Synthesized grounded reply (confidence=0.96, tokens=2172+1194)",
+      "timestamp_iso": "2026-12-09T19:46:39.777841Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "started",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "",
+      "timestamp_iso": "2026-12-09T19:46:39.778853Z"
+    },
+    {
+      "stage_id": "citation_policy_critic",
+      "label": "CitationAndPolicyCritic: O(|C|+|R|) [KB:...] & Policy-Promise Verification",
+      "status": "completed",
+      "service": "Deterministic Policy Critic",
+      "agent_node": "policy_critic",
+      "arm": "adk",
+      "duration_ms": 0,
+      "chunk_count": null,
+      "detail": "Decision=DEFLECTED_SELF_SERVICE | Citation Precision=100% | Cited=['SAAS-K8S-RBAC-01', 'SAAS-K8S-RBAC-02', 'SAAS-K8S-RBAC-03']",
+      "timestamp_iso": "2026-12-09T19:46:39.779272Z"
+    }
+  ]
+}
