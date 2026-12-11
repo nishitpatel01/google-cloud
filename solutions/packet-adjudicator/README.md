@@ -2,7 +2,7 @@
 
 **Automate high-stakes multimodal packet review, cross-modal contradiction detection, and Active-Learning Vertex AI SFT distillation on Google Cloud using Google ADK `2.16`, Vertex AI Gemini 4 (`global`), Document AI Layout Parser *(with PyMuPDF BBox fallback)*, BigQuery Hybrid Search (`gemini-embedding-2`), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: Phase 4 Live Benchmarks (v0.5.0)](https://img.shields.io/badge/status-Phase%204%20Live%20Benchmarks%20(v0.5.0)-4285F4.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20Document%20AI%20%C2%B7%20BigQuery%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Production Ready (v0.6.0)](https://img.shields.io/badge/status-Production%20Ready%20(v0.6.0)-34A853.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20Document%20AI%20%C2%B7%20BigQuery%20%C2%B7%20DLP%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -114,10 +114,30 @@ All `32` runs (`16` multimodal packets across `4` real-public US Gov eCFR packs 
 
 ---
 
+## Walkthrough Gallery (React 19 Adjudication Workbench & SFT Factory)
+
+### 1. 3-Pane Multimodal Adjudication Workbench (`Claim #C-904` SVG Bounding Boxes & Vision Contradiction)
+![Adjudication Workbench with Clickable SVG Bounding Boxes](docs/images/01_adjudication_workbench_bbox_vision.png)
+
+### 2. Active-Learning SFT Factory (`J/K/Enter` Review Queue & Vertex AI Distillation Pareto Curve)
+![Active-Learning SFT Factory and Pareto Curve](docs/images/02_active_learning_sft_factory_pareto.png)
+
+### 3. Head-to-Head Evaluation: ADK `2.16` Multimodal Adjudicator vs. Single-Shot Baseline (`judge != synthesis`)
+![Head-to-Head Evaluation](docs/images/03_head_to_head_adk_vs_baseline.png)
+
+### 4. Monthly GCP Tier-1 / Tier-2 ROI Modeler + `32`-Run Live Benchmark Leaderboard
+![ROI Modeler and 32-Run Live Benchmark Leaderboard](docs/images/04_roi_tco_and_live_benchmarks.png)
+
+---
+
 ## Project Structure
 
 ```text
 solutions/packet-adjudicator/
+├── Dockerfile                   # Multi-stage Node 22 + Python 3.12 non-root (UID 10001) container
+├── NOTICE                       # Public-domain regulatory & open-source attributions
+├── .env.example                 # Local runtime configuration template (never commit .env)
+├── deploy/cloudrun.env.example  # Cloud Run deployment configuration template (deploy/cloudrun.env is git-ignored)
 ├── backend/
 │   ├── app/
 │   │   ├── api/                 # 23 FastAPI HTTP & SSE endpoints (/adjudicate/stream, /compare/stream, /hitl/*, /sft/*, /ingest/*, /benchmarks/summary, /tco/estimate)
@@ -127,11 +147,13 @@ solutions/packet-adjudicator/
 │   │   ├── ingestion/           # Sandboxed BYO policy & multimodal PDF packet ingestor with Cloud DLP preview & hidden-PDF scan
 │   │   ├── packs/               # Declarative PackRegistry with SHA-256 MANIFEST verification
 │   │   └── main.py              # FastAPI app factory with CORS, SecurityMiddleware & SPA static serving
-│   ├── tests/                   # Foundation, engine, API/SSE, security (CSP/IAP/429/SSRF/DLP/traversal), SFT flywheel & AST FinOps guardrail tests
-│   └── requirements.txt
+│   ├── tests/                   # Foundation, engine, API/SSE, security (CSP/IAP/429/SSRF/DLP/traversal), SFT flywheel, 32-fixture Replay & AST FinOps guardrail tests
+│   ├── requirements.txt         # Direct Python dependencies
+│   └── requirements.lock        # Frozen production dependency lockfile for reproducible containers
 ├── data/
 │   ├── recordings/              # 32 live-executed, identifier-scrubbed Gemini 4 + Vertex Eval Replay fixtures
 │   └── releases.json            # In-app release changelog
+├── docs/images/                 # Verified UI walkthrough screenshots
 ├── frontend/
 │   ├── src/
 │   │   ├── components/          # 6 tabs (Workbench, SFT Factory, Compare, BYO Ingest, ROI & Benchmarks, Releases) + strict-CSP SVG BBox & Pareto charts
@@ -140,14 +162,17 @@ solutions/packet-adjudicator/
 │   │   └── styles.css           # Strict style-src 'self' stylesheet
 │   └── tests/frontend.test.ts   # Automated strict-CSP, zero web-storage & security invariant suite
 ├── infra/
-│   └── sql/bigquery_schema.sql  # BigQuery DDL (policy_chunks, ledger, runs, golden_corrections, sft_jobs)
+│   ├── sql/bigquery_schema.sql  # BigQuery DDL (policy_chunks, ledger, runs, golden_corrections, sft_jobs)
+│   └── terraform/               # Modular Tier-1 Serverless & optional Tier-2 Enterprise IaC (DocAI, Cloud Run, BQ, Firestore, GCS, FHIR R4, Cloud IAP)
 ├── packs/                       # 4 verified real-public eCFR industry packs + 16 PDFs + PNGs + photos
-├── scripts/
-│   ├── fetch_public_datasets.py # Reproducible live US Gov eCFR fetcher & deterministic PDF/PNG generator
-│   ├── record_live_benchmarks.py # 32-run live Gemini 4 + Document AI + Vertex Eval Replay recorder
-│   └── seed_data.py             # Idempotent GCP seeder (GCS, DocAI Layout Parser, BQ 3072-d vectors, Firestore Native DB)
-├── .env.example                 # Template configuration (never commit .env)
-└── NOTICE                       # Public-domain regulatory & open-source attributions
+└── scripts/
+    ├── fetch_public_datasets.py # Reproducible live US Gov eCFR fetcher & deterministic PDF/PNG generator
+    ├── seed_data.py             # Idempotent GCP seeder (GCS, DocAI Layout Parser, BQ 3072-d vectors, Firestore Native DB)
+    ├── record_live_benchmarks.py # 32-run live Gemini 4 + Document AI + Vertex Eval Replay recorder
+    ├── provision_model_armor.py # Dedicated $0/mo Google Cloud Model Armor template provisioner
+    ├── deploy.sh                # 1-command Cloud Build + dual Cloud Run (Live + Replay) deployer with IAP support
+    ├── inventory_resources.sh   # Cloud Asset Inventory + Model Armor + Document AI resource auditor
+    └── teardown.sh              # Safe compute & optional --purge-data cleanup script
 ```
 
 ---
@@ -161,19 +186,51 @@ solutions/packet-adjudicator/
 
 ---
 
-## Local Verification & Live GCP Seeding
+## Quickstart (Local Replay & Production Cloud Run Deployment)
+
+### Option A — Instant Zero-Credential Local Demo (`DEMO_MODE=replay`)
 
 ```bash
 cd solutions/packet-adjudicator
+
+# 1. Create an isolated Python 3.12 virtual environment and install dependencies
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r backend/requirements.txt
 
-# 1. Refresh all 4 real-public eCFR packs + 16 multimodal PDF/PNG packets
-.venv/bin/python scripts/fetch_public_datasets.py
-
-# 2. Run foundation, engine, hidden-PDF injection, SFT flywheel & AST FinOps tests
+# 2. Build the React 19 UI and run frontend strict-CSP + backend security & 32-fixture Replay tests
+(cd frontend && npm install --no-package-lock && npm test && npm run build)
 PYTHONPATH=backend .venv/bin/pytest -v backend/tests/
 
-# 3. Seed GCS, Document AI Layout Parser, BigQuery 3072-d policy vectors & Firestore Native DB
-GCP_PROJECT_ID=your-gcp-project .venv/bin/python scripts/seed_data.py
+# 3. Launch the unified FastAPI + React UI (http://127.0.0.1:8080)
+PYTHONPATH=backend DEMO_MODE=replay .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8080
+```
+
+### Option B — Turnkey Google Cloud Deployment (`< 15 min`, Tier-1 Serverless)
+
+```bash
+cd solutions/packet-adjudicator
+
+# 1. Configure target project and Cloud IAP allowlist (deploy/cloudrun.env is git-ignored)
+cp deploy/cloudrun.env.example deploy/cloudrun.env
+# Edit deploy/cloudrun.env: set GCP_PROJECT_ID and IAP_MEMBERS
+
+# 2. Preview APIs, IAM, Document AI, Model Armor, and label plan (zero GCP calls)
+./scripts/deploy.sh --dry-run
+
+# 3. Provision APIs, Artifact Registry, Model Armor, Document AI, GCS/BQ/Firestore seed, and dual Cloud Run services
+./scripts/deploy.sh --yes
+
+# 4. Audit deployed resources or tear down cleanly when finished
+GCP_PROJECT_ID=<your-project-id> ./scripts/inventory_resources.sh
+./scripts/teardown.sh --dry-run
+./scripts/teardown.sh --yes            # Add --purge-data to also delete BQ, GCS, and Firestore
+```
+
+### Option C — Modular Terraform (`Tier-1` Default or `Tier-2 Enterprise`)
+
+```bash
+cd solutions/packet-adjudicator/infra/terraform
+cp terraform.tfvars.example terraform.tfvars
+# Set project_id, image_uri, and optional enable_enterprise_scale = true (warm Cloud Run + Cloud Healthcare FHIR R4 + Cloud IAP)
+terraform init && terraform plan && terraform apply
 ```

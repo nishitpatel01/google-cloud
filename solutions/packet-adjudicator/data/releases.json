@@ -3,6 +3,17 @@
   "solution_name": "Multimodal Packet, Claim & Policy Adjudication Accelerator",
   "releases": [
     {
+      "version": "0.6.0",
+      "date": "2026-12-10",
+      "stage": "Phase 5 · Production Ready — Multi-Stage Container, Tier-1/Tier-2 Terraform, Model Armor & Live Cloud Run + IAP Deployment",
+      "highlights": [
+        "Packaged multi-stage non-root (UID 10001) Dockerfile with pinned backend/requirements.lock, compiled React 19 SPA, .dockerignore, .gcloudignore, and /api/v1/health container probe.",
+        "Added modular Tier-1 Serverless & optional Tier-2 Enterprise Terraform IaC (infra/terraform/: Artifact Registry, least-privilege Runtime SA + role-less Replay SA, hardened GCS UBLA+PAP bucket, Document AI Layout Parser, BigQuery dataset, dedicated Firestore Native DB, dual Cloud Run v2 services, plus optional Tier-2 Cloud Healthcare FHIR R4 store & Cloud IAP bindings) stamping all 6 FinOps attribution labels.",
+        "Shipped turnkey 1-command deployment & lifecycle scripts (scripts/deploy.sh with auto Document AI discovery and automatic Cloud IAP fallback, scripts/provision_model_armor.py, scripts/inventory_resources.sh, and safe scripts/teardown.sh).",
+        "Verified live dual Cloud Run + Cloud IAP deployment (Live + zero-credential Replay), captured 4 walkthrough screenshots against the 32-fixture Replay catalog, and completed end-to-end security & repository hygiene verification."
+      ]
+    },
+    {
       "version": "0.5.0",
       "date": "2026-12-10",
       "stage": "Phase 4 · 32 Live Gemini 4 Hydrogen + Vertex AI GenAI Evaluation Benchmark Replay Fixtures",

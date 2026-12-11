@@ -95,7 +95,7 @@ export default function App() {
         </div>
 
         <div className="topbar-controls">
-          <span className="badge badge-sage">v{config?.version ?? "0.4.0"}</span>
+          <span className="badge badge-sage">v{config?.version ?? "0.6.0"}</span>
           <div className="segmented" role="group" aria-label="Execution Mode">
             <button
               type="button"

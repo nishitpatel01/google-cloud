@@ -1,0 +1,10 @@
+project_id              = "your-gcp-project-id"
+region                  = "us-central1"
+bq_location             = "US"
+docai_location          = "us"
+env                     = "demo"
+image_uri               = "us-central1-docker.pkg.dev/your-gcp-project-id/acc01-packet-adjudicator/packet-adjudicator:v0.6.0"
+enable_enterprise_scale = false
+deploy_replay_service   = true
+model_armor_template_id = "acc01-packet-adjudicator-guardrail"
+iap_members             = []
