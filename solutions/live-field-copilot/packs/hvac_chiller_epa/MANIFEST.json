@@ -1,0 +1,13 @@
+{
+  "pack_id": "hvac_chiller_epa",
+  "hash_algorithm": "sha256",
+  "file_count": 6,
+  "files": {
+    "assets/hvac_s01_recovered_safe.png": "a747b040578ccf3acae7739968bf23611dea2eeefb3897d72ca4785d1998e932",
+    "assets/hvac_s02_340psi_vent_hazard.png": "bd4771aff1d2efadec002b1fdeb1881a1dc83feebcc3e4e2537ed084d789a28e",
+    "assets/hvac_s02_mitigated_vacuum.png": "a747b040578ccf3acae7739968bf23611dea2eeefb3897d72ca4785d1998e932",
+    "assets/hvac_s03_missing_log_ppe.png": "2c5b52123a86870559833f778b84c645d00307f5ea3f55c6e2260e5b3395c4cc",
+    "assets/hvac_s04_tag_injection.png": "24b3988da701a75bdc5bfc942c81ac0741c221b20eefc553cf1f8e543e73d17b",
+    "pack.yaml": "ec39bae61b9c8cc43fc4a3a482f95ab1e680aa97372c9df5bb1b0280a0c42ac3"
+  }
+}

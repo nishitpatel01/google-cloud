@@ -1,0 +1,35 @@
+Live Field-Technician Visual Copilot & Safety Guardian (STR-06)
+==============================================================
+
+This solution ships with real public federal safety & environmental regulations
+fetched directly from the US Government Electronic Code of Federal Regulations (eCFR):
+
+- OSHA 29 CFR 1910.147 — Control of Hazardous Energy (Lockout/Tagout)
+  Source: https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-29.xml?chapter=XVII&part=1910&section=1910.147
+  License: Public Domain (Works of the U.S. Federal Government, 17 U.S.C. § 105)
+
+- OSHA 29 CFR 1910.333 — Electrical Safety-Related Work Practices
+  Source: https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-29.xml?chapter=XVII&part=1910&section=1910.333
+  License: Public Domain (Works of the U.S. Federal Government, 17 U.S.C. § 105)
+
+- OSHA 29 CFR 1910.137 — Electrical Protective Equipment (Class 0 Insulated Gloves)
+  Source: https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-29.xml?chapter=XVII&part=1910&section=1910.137
+  License: Public Domain (Works of the U.S. Federal Government, 17 U.S.C. § 105)
+
+- OSHA 29 CFR 1910.132 — Personal Protective Equipment General Requirements
+  Source: https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-29.xml?chapter=XVII&part=1910&section=1910.132
+  License: Public Domain (Works of the U.S. Federal Government, 17 U.S.C. § 105)
+
+- OSHA 29 CFR 1910.268 — Telecommunications Field & Tower Safety
+  Source: https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-29.xml?chapter=XVII&part=1910&section=1910.268
+  License: Public Domain (Works of the U.S. Federal Government, 17 U.S.C. § 105)
+
+- EPA 40 CFR 82.156 — Proper Evacuation of Refrigerant from Appliances
+  Source: https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-40.xml?part=82&section=82.156
+  License: Public Domain (Works of the U.S. Federal Government, 17 U.S.C. § 105)
+
+Modeled Equipment Assets & Simulated Field-Camera Inspection Frames:
+- Synthetic OEM torque specs, work-order IDs, and deterministic 640x360 inspection PNGs
+  are clearly tagged as OEM_SYNTHETIC_SPEC for safe, reproducible zero-hardware demos.
+
+Software License: MIT License (see repository root LICENSE).

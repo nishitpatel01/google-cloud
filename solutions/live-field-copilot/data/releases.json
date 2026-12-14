@@ -1,0 +1,17 @@
+{
+  "solution_id": "str06",
+  "solution_name": "Live Field-Technician Visual Copilot & Safety Guardian",
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "stage": "Phase 0 · Foundation, Fail-Closed Safety Interlock FSMs, Security Guards & Real Public OSHA/EPA eCFR Packs",
+      "highlights": [
+        "Defined illegal-states-unrepresentable FieldSafetyState (no UNSAFE_BYPASS_APPROVED state) and Two-Click SHA-256 WorkOrderSignOffState FSMs with strict allow_unsafe_override=False enforcement outside the LLM.",
+        "Built deterministic O(|H|+|S|+|R|) Pure-Python Safety Interlock Gate, Equipment Sticker & Base64 Prompt-Injection Guard, Cloud DLP PII/badge redactor, and HTTPS-only SSRF CMMS webhook validator.",
+        "Configured Vertex AI Gemini Live API (gemini-live-2.5-flash-native-audio, us-central1) + Gemini 4 family (gemini-4-hydrogen default, neon, argon, carbon) + Anthropic Claude Opus 5.5 catalog, judge != synthesis guard, and Monthly GCP Tier-1/Tier-2 Truck-Roll Avoidance ROI modeler.",
+        "Curated 3 verified real-public US Gov eCFR safety packs (OSHA 29 CFR 1910.147 LOTO, 1910.333 Electrical, 1910.137 Class 0 PPE, 1910.132 General PPE, 1910.268 Telecom, EPA 40 CFR 82.156 HVAC Refrigerant Recovery) with 15 deterministic 640x360 field-camera frames, pixel-aligned normalized [0..1] bounding boxes, SHA-256 MANIFEST verification, and NOTICE."
+      ]
+    }
+  ]
+}
