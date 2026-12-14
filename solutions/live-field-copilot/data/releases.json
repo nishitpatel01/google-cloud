@@ -3,6 +3,17 @@
   "solution_name": "Live Field-Technician Visual Copilot & Safety Guardian",
   "releases": [
     {
+      "version": "0.2.0",
+      "date": "2026-12-14",
+      "stage": "Phase 1 · Vertex AI Gemini Live WebSocket Bridge, ADK 2.16 Parallel Safety Guardian, BigQuery Hybrid RRF & Firestore EHS PDF Broker",
+      "highlights": [
+        "Implemented full-duplex Vertex AI Gemini Live API bridge (gemini-live-2.5-flash-native-audio, us-central1) with bounded drop-oldest frame backpressure queue, 16kHz/24kHz PCM streaming, ContextWindowCompressionConfig, synchronous BigQuery manual tool calling, and priority HAZARD_BARGE_IN audio flush.",
+        "Built Google ADK 2.16 SequentialAgent + ParallelAgent Safety Copilot (IntakeDlpAndStickerGuardAgent -> Parallel[SafetyMonitorVisionAgent (Gemini 4 Vision), RepairGuidanceRagAgent (BigQuery Hybrid gemini-embedding-2 RRF)] -> GuidanceSynthesisAgent -> DeterministicSafetyInterlockAgent) with BigQuery telemetry persistence.",
+        "Built Firestore Native DB Two-Click SHA-256 EHS Compliance Sign-Off & Incident Ledger Broker with pre-mutation SSRF webhook validation and PyMuPDF printable PDF EHS Certificate rendering, plus Naive Single-Shot Baseline and Identifier-Scrubbed Replay Store.",
+        "Built idempotent live GCP seeder (scripts/seed_data.py) and verified live GCS, BigQuery 3072-d OSHA/EPA vectors, Firestore Native DB seeding, live ADK + Gemini Live native audio smoke execution, and AST 6-key str06 FinOps label guardrails."
+      ]
+    },
+    {
       "version": "0.1.0",
       "date": "2026-12-14",
       "stage": "Phase 0 · Foundation, Fail-Closed Safety Interlock FSMs, Security Guards & Real Public OSHA/EPA eCFR Packs",

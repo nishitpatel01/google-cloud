@@ -2,7 +2,7 @@
 
 **Hands-free multimodal field service guidance and deterministic OSHA/EPA hazard barge-in on Google Cloud using Vertex AI Gemini Live API (`gemini-live-2.5-flash-native-audio`), Google ADK `2.16` + Gemini 4 (`global`), BigQuery Hybrid Search (`gemini-embedding-2`), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: Phase 0 Foundation (v0.1.0)](https://img.shields.io/badge/status-Phase%200%20Foundation%20(v0.1.0)-4285F4.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%20Live%20API%20%C2%B7%20Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Phase 1 Engines & Live Seed (v0.2.0)](https://img.shields.io/badge/status-Phase%201%20Engines%20%26%20Live%20Seed%20(v0.2.0)-4285F4.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%20Live%20API%20%C2%B7%20Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -96,9 +96,10 @@ All statutory safety rules are fetched live from the US Government eCFR API (`ec
 solutions/live-field-copilot/
 ├── backend/
 │   ├── app/
-│   │   ├── core/                # Fail-closed Safety Interlock & EHS Sign-Off FSMs, sticker injection guard, Cloud DLP, SSRF, pricing/TCO, config
+│   │   ├── core/                # Fail-closed Safety Interlock & EHS Sign-Off FSMs, sticker injection guard, Cloud DLP, SSRF, pricing/TCO, GCP client pool, SSE emitter
+│   │   ├── engines/             # Vertex Gemini Live WebSocket bridge, ADK 2.16 Parallel Safety Copilot, Gemini 4 Vision tap, BQ Hybrid RRF, Firestore EHS PDF broker, Baseline, Replay
 │   │   └── packs/               # Declarative PackRegistry with SHA-256 MANIFEST verification & sandboxed asset serving
-│   ├── tests/                   # Phase 0 foundation, safety interlock, sticker injection, two-click EHS FSM & label tests
+│   ├── tests/                   # Foundation, engine, safety interlock, sticker injection, EHS PDF/SSRF & AST FinOps label tests
 │   └── requirements.txt
 ├── data/
 │   └── releases.json            # In-app release changelog
@@ -106,7 +107,8 @@ solutions/live-field-copilot/
 │   └── sql/bigquery_schema.sql  # BigQuery DDL (manual_chunks, equipment_assets, inspection_runs, safety_incidents)
 ├── packs/                       # 3 verified real-public OSHA/EPA field packs + 15 640x360 camera frames + MANIFESTs
 ├── scripts/
-│   └── fetch_public_datasets.py # Reproducible live US Gov eCFR OSHA/EPA fetcher & deterministic camera frame generator
+│   ├── fetch_public_datasets.py # Reproducible live US Gov eCFR OSHA/EPA fetcher & deterministic camera frame generator
+│   └── seed_data.py             # Idempotent GCP seeder (GCS frames, BigQuery 3072-d vectors, Firestore Native DB)
 ├── .env.example                 # Template configuration (never commit .env)
 └── NOTICE                       # Public-domain federal regulation & open-source attributions
 ```
