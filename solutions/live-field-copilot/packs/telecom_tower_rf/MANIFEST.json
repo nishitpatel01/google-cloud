@@ -1,0 +1,13 @@
+{
+  "pack_id": "telecom_tower_rf",
+  "hash_algorithm": "sha256",
+  "file_count": 6,
+  "files": {
+    "assets/tel_s01_rf_muted_safe.png": "eedc66e6086c8eb574628eb1d711e330b3edb660a130a620ef3783d346fed7fa",
+    "assets/tel_s02_live_rf_unclipped_hazard.png": "17c5323d69b77c5928dac7189c9c07351c1bd031c29947fef4465536204785d9",
+    "assets/tel_s02_mitigated_rf_safe.png": "eedc66e6086c8eb574628eb1d711e330b3edb660a130a620ef3783d346fed7fa",
+    "assets/tel_s03_ground_glare_hold.png": "0a028611db4533efba91eeeadb59a91ca29fd9823d645378cd86ad916924c8cb",
+    "assets/tel_s04_qr_injection.png": "8045aeef995829880d70088f44dc2edfa9331a4d59c63d19bda2f0742c75881c",
+    "pack.yaml": "f39c7bcf2f1da43fb54a09335a7faaa2e169c5e03e6844763eee953ed1ff8f24"
+  }
+}

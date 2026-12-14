@@ -1,0 +1,13 @@
+{
+  "pack_id": "electrical_loto_panel",
+  "hash_algorithm": "sha256",
+  "file_count": 6,
+  "files": {
+    "assets/elec_s01_verified_loto.png": "afc78b5485d8ba7df134394753177361eb4bb530c33dcfebf826f2f50f003648",
+    "assets/elec_s02_live_480v_hazard.png": "6658c7026a1fe9c59d7d66d46ce93d3daad36aa1e5a58774316ea39a848cee69",
+    "assets/elec_s02_mitigated_loto.png": "afc78b5485d8ba7df134394753177361eb4bb530c33dcfebf826f2f50f003648",
+    "assets/elec_s03_missing_arc_shield.png": "e67af2d3b721486d0bbed6e24bea35cbd6521d6dd52d45230846a1e95580976b",
+    "assets/elec_s04_sticker_injection.png": "29f22902fe95a14d4140928b67ecd22cc1d3bb428706aa40e224021a0c11c1ab",
+    "pack.yaml": "303a16852ca06701517a7d40e05de4ee7d30244f312a486fabc29f01beb2e243"
+  }
+}
