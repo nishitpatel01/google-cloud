@@ -2,7 +2,7 @@
 
 **Hands-free multimodal field service guidance and deterministic OSHA/EPA hazard barge-in on Google Cloud using Vertex AI Gemini Live API (`gemini-live-2.5-flash-native-audio`), Google ADK `2.16` + Gemini 4 (`global`), BigQuery Hybrid Search (`gemini-embedding-2`), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: Phase 1 Engines & Live Seed (v0.2.0)](https://img.shields.io/badge/status-Phase%201%20Engines%20%26%20Live%20Seed%20(v0.2.0)-4285F4.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%20Live%20API%20%C2%B7%20Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Phase 2 API & Eval (v0.3.0)](https://img.shields.io/badge/status-Phase%202%20API%20%26%20Eval%20(v0.3.0)-4285F4.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%20Live%20API%20%C2%B7%20Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -96,10 +96,14 @@ All statutory safety rules are fetched live from the US Government eCFR API (`ec
 solutions/live-field-copilot/
 ├── backend/
 │   ├── app/
-│   │   ├── core/                # Fail-closed Safety Interlock & EHS Sign-Off FSMs, sticker injection guard, Cloud DLP, SSRF, pricing/TCO, GCP client pool, SSE emitter
+│   │   ├── api/                 # FastAPI REST/SSE router (23 endpoints) & full-duplex /ws/live-session WebSocket endpoint
+│   │   ├── core/                # Fail-closed Safety Interlock & EHS Sign-Off FSMs, SecurityMiddleware (CSP/IAP/rate limit/Model Armor), sticker guard, Cloud DLP, SSRF, pricing/TCO, GCP pool
 │   │   ├── engines/             # Vertex Gemini Live WebSocket bridge, ADK 2.16 Parallel Safety Copilot, Gemini 4 Vision tap, BQ Hybrid RRF, Firestore EHS PDF broker, Baseline, Replay
-│   │   └── packs/               # Declarative PackRegistry with SHA-256 MANIFEST verification & sandboxed asset serving
-│   ├── tests/                   # Foundation, engine, safety interlock, sticker injection, EHS PDF/SSRF & AST FinOps label tests
+│   │   ├── evaluation/          # Independent judges (Vertex AI GenAI Eval, Claude Opus 5.5, Gemini 4; judge != synthesis) & benchmark leaderboard
+│   │   ├── ingestion/           # Sandboxed BYO OEM manual (.pdf/.md/.txt) & safety_rules.yaml ingestor (DLP, injection guard, BQ 3072-d vectors)
+│   │   ├── packs/               # Declarative PackRegistry with SHA-256 MANIFEST verification & sandboxed asset serving
+│   │   └── main.py              # FastAPI application factory with explicit CORS, SecurityMiddleware & SPA serving
+│   ├── tests/                   # Foundation, engine, API/SSE, WebSocket, evaluation, ingestion & security test suite
 │   └── requirements.txt
 ├── data/
 │   └── releases.json            # In-app release changelog
@@ -134,6 +138,9 @@ uv pip install --python .venv/bin/python -r backend/requirements.txt
 # 1. Refresh all 3 real-public OSHA/EPA eCFR packs + 15 deterministic camera frames
 .venv/bin/python scripts/fetch_public_datasets.py
 
-# 2. Run foundation, safety interlock, sticker prompt-injection & EHS FSM tests
+# 2. Run foundation, engine, API/SSE, WebSocket, eval & security tests
 PYTHONPATH=backend .venv/bin/pytest -v backend/tests/
+
+# 3. Start the local FastAPI HTTP/SSE + WebSocket server (Replay mode)
+PYTHONPATH=backend .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```

@@ -3,6 +3,17 @@
   "solution_name": "Live Field-Technician Visual Copilot & Safety Guardian",
   "releases": [
     {
+      "version": "0.3.0",
+      "date": "2026-12-15",
+      "stage": "Phase 2 · FastAPI HTTP/SSE & WebSocket Runtime, BYO Manual Ingestor, Independent Judges & Security Middleware",
+      "highlights": [
+        "Built 23-endpoint FastAPI HTTP/SSE runtime (/api/v1/health, /config, /releases, /packs, /manuals/search, /inspect/frame, /inspect/stream, /compare/stream, /evaluate/result, /ehs/* incl. printable PDF certificates, /ingest/manual, /ingest/safety-rules, /benchmarks/summary, /tco/estimate, /live/smoke) plus full-duplex /ws/live-session WebSocket endpoint with Replay and Live Vertex AI Gemini Live API wire parity.",
+        "Added SecurityMiddleware enforcing strict CSP (style-src 'self', connect-src 'self' ws: wss:, media-src 'self' blob:), Permissions-Policy (camera=(self), microphone=(self), geolocation=()), sliding-window rate limiting (429), fail-closed ES256 Cloud IAP JWT verification (401 on HTTP, 4401 on WebSocket), and Model Armor REST v1 screening.",
+        "Implemented sandboxed BYO OEM manual (.pdf/.md/.txt) and safety_rules.yaml ingestor with path-traversal sanitization, 10 MiB cap, %PDF- magic-byte check, PyMuPDF extraction, pre-storage prompt-injection & Model Armor screening, Cloud DLP PII redaction, allow_unsafe_override=true hard rejection, and optional BigQuery gemini-embedding-2 (3072-d) indexing.",
+        "Added independent evaluation judges (Vertex AI GenAI Evaluation :evaluateInstances, Anthropic Claude Opus 5.5 :rawPredict, cross-model Gemini 4/2.5, deterministic offline fallback) strictly enforcing judge_model != synthesis_model and benchmark leaderboard aggregation with split Engine $ vs. Judge $ accounting."
+      ]
+    },
+    {
       "version": "0.2.0",
       "date": "2026-12-14",
       "stage": "Phase 1 · Vertex AI Gemini Live WebSocket Bridge, ADK 2.16 Parallel Safety Guardian, BigQuery Hybrid RRF & Firestore EHS PDF Broker",
