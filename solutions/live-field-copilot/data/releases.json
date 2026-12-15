@@ -3,6 +3,17 @@
   "solution_name": "Live Field-Technician Visual Copilot & Safety Guardian",
   "releases": [
     {
+      "version": "0.6.0",
+      "date": "2026-12-15",
+      "stage": "Phase 5 · Production Ready — Multi-Stage Docker, Tier-1/Tier-2 Terraform, Dual Cloud Run + IAP & Walkthrough Gallery",
+      "highlights": [
+        "Added hardened multi-stage Dockerfile (Node 22 SPA builder -> Python 3.12 non-root UID 10001 runtime with WebSocket keepalive flags), pinned backend/requirements.lock (81 packages), .dockerignore, and .gcloudignore.",
+        "Added modular Tier-1 Serverless / Tier-2 Enterprise Terraform (infra/terraform/: versions, variables, main, enterprise_tier, outputs, terraform.tfvars.example) with --timeout=3600s WebSocket Cloud Run + session affinity, hardened GCS (UBLA + PAP + 7d soft delete), optional 7-year OSHA/EPA EHS audit archive bucket lifecycle, BigQuery dataset, Firestore Native DB, and optional Cloud IAP IAM bindings.",
+        "Added turnkey lifecycle scripts: scripts/deploy.sh (supporting both direct Cloud Run ACCESS_MODE=iap|public and Org Policy v2 INGRESS_MODE=internal-and-cloud-load-balancing + Backend-Service IAP audience overrides), scripts/provision_model_armor.py, scripts/inventory_resources.sh, and scripts/teardown.sh (data-preserving default + --purge-data).",
+        "Captured and visually verified 4 walkthrough screenshots (docs/images/) against all 24 live-recorded Replay fixtures with zero console/CSP errors, provisioned Model Armor template, and verified live dual Cloud Run deployment (str06-copilot-ui + str06-copilot-replay) behind Global External ALB + Backend-Service IAP."
+      ]
+    },
+    {
       "version": "0.5.0",
       "date": "2026-12-15",
       "stage": "Phase 4 · 24 Live-Executed Gemini 4 Hydrogen + Vertex AI GenAI Eval Replay Fixtures & Benchmarks",
