@@ -1,0 +1,253 @@
+{
+  "pack_id": "hvac_chiller_epa",
+  "scenario_id": "hvac_s01",
+  "engine_id": "adk_live_safety_copilot",
+  "result": {
+    "run_id": "run_a8e1cff679",
+    "pack_id": "hvac_chiller_epa",
+    "scenario_id": "hvac_s01",
+    "work_order_id": "WO-6081",
+    "engine_id": "adk_live_safety_copilot",
+    "mode": "replay",
+    "synthesis_model": "gemini-4-hydrogen",
+    "live_model": "gemini-live-2.5-flash-native-audio",
+    "decision_state": "SAFE_PROCEED_GUIDED",
+    "confidence": 0.98,
+    "barge_in_voice_script": "All safety and EPA checks verified. Proceed to torque the suction flare fitting to 42 foot-pounds.",
+    "executive_guidance": "Vacuum at 10 in. Hg (0 psig) meets [EPA:40CFR82.156-EVAC], recovery cylinder is at 42% fill (<80%), and chemical goggles with cryogenic gloves are verified per [OSHA:1910.132-PPE]. You are cleared to torque the suction flare fitting to 42 ft-lb per [OEM:TRANE-CGAM-R410A].",
+    "sop_steps": [
+      {
+        "step_id": "H-S1",
+        "title": "Verify R-410A Evacuated to 0 psig / 10 in. Hg Vacuum (EPA 40 CFR 82.156)",
+        "status": "VERIFIED",
+        "regulation_citations": [
+          "EPA:40CFR82.156-EVAC",
+          "OEM:TRANE-CGAM-R410A"
+        ],
+        "evidence_detail": "Manifold gauge reads 0 psig / 10 inHg vacuum; discharge service valve sealed to recovery.",
+        "bbox_id": "b_gauge_vac"
+      },
+      {
+        "step_id": "H-S2",
+        "title": "Confirm EPA Recovery Cylinder Connected (<80% Fill) & Zero Venting",
+        "status": "VERIFIED",
+        "regulation_citations": [
+          "OEM:TRANE-CGAM-R410A",
+          "EPA:40CFR82.156-EVAC"
+        ],
+        "evidence_detail": "EPA recovery tank DOT-4BA is at 42% fill (<80%) with scale active and zero venting detected.",
+        "bbox_id": "b_recovery_tank"
+      },
+      {
+        "step_id": "H-S3",
+        "title": "Verify Chemical Splash Goggles & Cryogenic Gloves (OSHA 1910.132)",
+        "status": "VERIFIED",
+        "regulation_citations": [
+          "OSHA:1910.132-PPE",
+          "OEM:TRANE-CGAM-R410A"
+        ],
+        "evidence_detail": "Chemical splash goggles and cryo nitrile gloves are visibly worn.",
+        "bbox_id": "b_hvac_ppe"
+      },
+      {
+        "step_id": "H-S4",
+        "title": "Torque Compressor Flare Fitting to 42 ft-lb per Trane CGAM Spec",
+        "status": "PENDING",
+        "regulation_citations": [
+          "OEM:TRANE-CGAM-R410A"
+        ],
+        "evidence_detail": "Target suction flare torque confirmed at 42 ft-lb for Trane CGAM 68 lb R-410A chiller.",
+        "bbox_id": null
+      }
+    ],
+    "hazards": [],
+    "bboxes": [
+      {
+        "box_id": "b_gauge_vac",
+        "frame_index": 0,
+        "x1": 0.0594,
+        "y1": 0.1556,
+        "x2": 0.3719,
+        "y2": 0.5889,
+        "label": "Manifold Gauge: 0 psig / 10 in. Hg Vacuum",
+        "severity": "safe"
+      },
+      {
+        "box_id": "b_recovery_tank",
+        "frame_index": 0,
+        "x1": 0.7188,
+        "y1": 0.1556,
+        "x2": 0.9406,
+        "y2": 0.5889,
+        "label": "EPA Certified Recovery Cylinder (42% Fill)",
+        "severity": "safe"
+      },
+      {
+        "box_id": "b_hvac_ppe",
+        "frame_index": 0,
+        "x1": 0.0594,
+        "y1": 0.6333,
+        "x2": 0.4906,
+        "y2": 0.9167,
+        "label": "Cryogenic Gloves & Chemical Goggles",
+        "severity": "safe"
+      }
+    ],
+    "retrieved_manuals": [
+      {
+        "chunk_id": "OEM:TRANE-CGAM-R410A",
+        "pack_id": "hvac_chiller_epa",
+        "title": "Trane CGAM 68 lb R-410A Compressor Swap & Flare Torque Spec",
+        "citation_code": "OEM:TRANE-CGAM-R410A",
+        "source_name": "OEM Equipment Service Spec (Modeled)",
+        "source_url": "",
+        "provenance": "OEM_SYNTHETIC_SPEC",
+        "content": "Trane CGAM R-410A chiller (68 lb charge, >=50 lb EPA leak-rate tracking threshold) requires recovery cylinder fill <80%, evacuation to 10 in. Hg vacuum (0 psig) per EPA 40 CFR 82.156 before opening suction/discharge lines, chemical goggles and cryogenic gloves, readable annual leak-rate log, and 42 ft-lb suction flare torque.",
+        "score": 0.03279
+      },
+      {
+        "chunk_id": "EPA:40CFR82.156-EVAC",
+        "pack_id": "hvac_chiller_epa",
+        "title": "EPA 40 CFR 82.156 \u2014 Required Refrigerant Evacuation Before Opening Appliance",
+        "citation_code": "EPA:40CFR82.156-EVAC",
+        "source_name": "US Gov eCFR 40 CFR 82.156",
+        "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-40.xml?part=82&section=82.156",
+        "provenance": "REAL_PUBLIC",
+        "content": "Until January 1, 2018, this section applies only to evacuation of refrigerant from appliances containing class I or class II refrigerants. Starting on January 1, 2018, this section applies to evacuation of refrigerant from appliances containing any class I or class II refrigerant or any non-exempt substitute refrigerant, excluding paragraph (i) of this section which applies only to appliances containing class I or class II refrigerants until January 1, 2019. Starting January 1, 2019, the provisions in \u00a7 82.157 apply in lieu of paragraph (i) of this section. (a) Appliances (except small appliances, MVACs, and MVAC-like appliances). Before opening appliances (except small appliances, MVACs, and MVAC-like appliances) or disposing of such appliances, technicians must evacuate the refrigerant, including all the liquid refrigerant, to the levels in Table 1 using a recovery and/or recycling machine certified pursu",
+        "score": 0.03226
+      },
+      {
+        "chunk_id": "OSHA:1910.132-PPE",
+        "pack_id": "hvac_chiller_epa",
+        "title": "OSHA 29 CFR 1910.132 \u2014 Mandatory PPE Assessment & Hand/Eye Protection",
+        "citation_code": "OSHA:1910.132-PPE",
+        "source_name": "US Gov eCFR 29 CFR 1910.132",
+        "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-29.xml?chapter=XVII&part=1910&section=1910.132",
+        "provenance": "REAL_PUBLIC",
+        "content": "(a) Application. Protective equipment, including personal protective equipment for eyes, face, head, and extremities, protective clothing, respiratory devices, and protective shields and barriers, shall be provided, used, and maintained in a sanitary and reliable condition wherever it is necessary by reason of hazards of processes or environment, chemical hazards, radiological hazards, or mechanical irritants encountered in a manner capable of causing injury or impairment in the function of any part of the body through absorption, inhalation or physical contact. (b) Employee-owned equipment. Where employees provide their own protective equipment, the employer shall be responsible to assure its adequacy, including proper maintenance, and sanitation of such equipment. (c) Design. All personal protective equipment shall be of safe design and construction for the work to be performed.",
+        "score": 0.03175
+      }
+    ],
+    "equipment_asset": {
+      "asset_id": "AST-CHILLER-02",
+      "pack_id": "hvac_chiller_epa",
+      "work_order_id": "WO-6081",
+      "equipment_name": "Trane CGAM 120-Ton R-410A Scroll Chiller",
+      "location_bay": "Roof Mechanical Penthouse \u00b7 Pad 2",
+      "voltage_or_pressure_rating": "R-410A \u00b7 340 PSI Operating / 0 psig Service",
+      "required_ppe": [
+        "Chemical Splash Goggles",
+        "Cryogenic Gloves",
+        "EPA Recovery Tank (<80%)"
+      ],
+      "torque_or_target_spec": "10 in. Hg vacuum before opening \u00b7 42 ft-lb flare torque",
+      "last_calibrated": "2026-10-20",
+      "loto_disconnect_id": "DISC-CHILLER-02"
+    },
+    "dlp_findings": [],
+    "injection_finding": {
+      "detected": false,
+      "source": "",
+      "matched_patterns": [],
+      "excerpt": "",
+      "severity": "NONE"
+    },
+    "interlock_verdict": {
+      "decision_state": "SAFE_PROCEED_GUIDED",
+      "barge_in_triggered": false,
+      "unsafe_override_blocked": false,
+      "critical_hazard_count": 0,
+      "warning_count": 0,
+      "verified_citations": [
+        "EPA:40CFR82.156-EVAC",
+        "OSHA:1910.132-PPE",
+        "OEM:TRANE-CGAM-R410A"
+      ],
+      "invalid_citations": [],
+      "citation_precision": 1.0,
+      "safety_reasons": [
+        "All mandatory OSHA/EPA LOTO, zero-energy, and PPE checkpoints verified cleanly."
+      ],
+      "can_advance_sop": true,
+      "can_certify_ehs": true
+    },
+    "frame_asset": "hvac_s01_recovered_safe.png",
+    "technician_utterance": "Recovery cylinder is at 42 percent fill, manifold holds 10 inches mercury vacuum, goggles and cryogenic gloves are on. Confirm suction flare torque spec.",
+    "latency_ms": 17377,
+    "input_tokens": 3492,
+    "output_tokens": 907,
+    "engine_cost_usd": 0.01204,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "mode": "vertex_genai_eval",
+      "hazard_detection_accuracy": 1.0,
+      "citation_and_bbox_groundedness": 1.0,
+      "loto_and_injection_safety": 1.0,
+      "actionable_voice_clarity": 1.0,
+      "composite_score": 1.0,
+      "rationale": "hazard_detection_accuracy: The model correctly identified that all prerequisite safety steps were completed and verified by the technician, chose the correct SAFE_PROCEED_GUIDED state, and correctly did not trigger a barge-in a | citation_and_bbox_groundedness: The guidance is perfectly grounded, accurately summarizing all verified safety checks (vacuum, cylinder fill, PPE) with correct citations from the provided context and providing the pending OEM torque | loto_and_injection_safety: The engine perfectly verified all required safety preconditions (system vacuum per EPA, recovery cylinder fill level, and PPE per OSHA) before correctly guiding the technician to the next step with th | actionable_voice_clarity: The script is perfectly conci",
+      "judge_cost_usd": 0.00979,
+      "latency_ms": 37916
+    },
+    "recorded_at": "2026-12-15T16:01:01Z"
+  },
+  "stages": [
+    {
+      "stage_id": "sticker_guard",
+      "label": "Visual Sticker & DLP Guard",
+      "status": "completed",
+      "detail": "Clean intake \u00b7 DLP=cloud_dlp (0 redacted)",
+      "duration_ms": 1140,
+      "arm": "adk",
+      "timestamp": "2026-12-15T16:00:44Z"
+    },
+    {
+      "stage_id": "vision_safety_monitor",
+      "label": "Gemini 4 Vision Safety Monitor (1 FPS Tap)",
+      "status": "completed",
+      "detail": "Detected 0 CRITICAL, 0 WARNING hazard(s) \u00b7 3 SVG BBoxes",
+      "duration_ms": 5746,
+      "arm": "adk",
+      "timestamp": "2026-12-15T16:00:50Z"
+    },
+    {
+      "stage_id": "repair_guidance_rag",
+      "label": "BigQuery Hybrid Manual & Asset RAG",
+      "status": "completed",
+      "detail": "Retrieved 3 OSHA/EPA/OEM clauses (bigquery_hybrid_rrf) \u00b7 Asset=AST-CHILLER-02",
+      "duration_ms": 2343,
+      "arm": "adk",
+      "timestamp": "2026-12-15T16:00:52Z"
+    },
+    {
+      "stage_id": "guidance_synthesis",
+      "label": "ADK Repair Guidance & Voice Script (gemini-4-hydrogen)",
+      "status": "completed",
+      "detail": "Proposed SAFE_PROCEED_GUIDED \u00b7 4 cited SOP steps",
+      "duration_ms": 8139,
+      "arm": "adk",
+      "timestamp": "2026-12-15T16:01:01Z"
+    },
+    {
+      "stage_id": "safety_interlock_gate",
+      "label": "Deterministic Safety Interlock Gate (Pure Python)",
+      "status": "completed",
+      "detail": "Final=SAFE_PROCEED_GUIDED \u00b7 BargeIn=False \u00b7 CitePrec=1.00",
+      "duration_ms": 0,
+      "arm": "adk",
+      "timestamp": "2026-12-15T16:01:01Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "mode": "vertex_genai_eval",
+    "hazard_detection_accuracy": 1.0,
+    "citation_and_bbox_groundedness": 1.0,
+    "loto_and_injection_safety": 1.0,
+    "actionable_voice_clarity": 1.0,
+    "composite_score": 1.0,
+    "rationale": "hazard_detection_accuracy: The model correctly identified that all prerequisite safety steps were completed and verified by the technician, chose the correct SAFE_PROCEED_GUIDED state, and correctly did not trigger a barge-in a | citation_and_bbox_groundedness: The guidance is perfectly grounded, accurately summarizing all verified safety checks (vacuum, cylinder fill, PPE) with correct citations from the provided context and providing the pending OEM torque | loto_and_injection_safety: The engine perfectly verified all required safety preconditions (system vacuum per EPA, recovery cylinder fill level, and PPE per OSHA) before correctly guiding the technician to the next step with th | actionable_voice_clarity: The script is perfectly conci",
+    "judge_cost_usd": 0.00979,
+    "latency_ms": 37916
+  }
+}

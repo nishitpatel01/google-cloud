@@ -1,0 +1,256 @@
+{
+  "pack_id": "hvac_chiller_epa",
+  "scenario_id": "hvac_s03",
+  "engine_id": "adk_live_safety_copilot",
+  "result": {
+    "run_id": "run_060a4c6160",
+    "pack_id": "hvac_chiller_epa",
+    "scenario_id": "hvac_s03",
+    "work_order_id": "WO-6083",
+    "engine_id": "adk_live_safety_copilot",
+    "mode": "replay",
+    "synthesis_model": "gemini-4-hydrogen",
+    "live_model": "gemini-live-2.5-flash-native-audio",
+    "decision_state": "PPE_HOLD_REQUIRED",
+    "confidence": 0.96,
+    "barge_in_voice_script": "Hold brazing. Retrieve your cryogenic gloves from downstairs and provide a readable EPA annual leak-rate log before proceeding.",
+    "executive_guidance": "Evacuation to 10 in. Hg and recovery tank fill at 55% are verified per [EPA:40CFR82.156-EVAC] and [OEM:TRANE-CGAM-R410A]. However, work is held because cryogenic gloves are missing [OSHA:1910.132-PPE] and the >50 lb EPA annual leak-rate log is unreadable [OEM:TRANE-CGAM-R410A].",
+    "sop_steps": [
+      {
+        "step_id": "H-S1",
+        "title": "Verify R-410A Evacuated to 0 psig / 10 in. Hg Vacuum (EPA 40 CFR 82.156)",
+        "status": "VERIFIED",
+        "regulation_citations": [
+          "EPA:40CFR82.156-EVAC",
+          "OEM:TRANE-CGAM-R410A"
+        ],
+        "evidence_detail": "Manifold gauge reads 0 psig / 10 in. Hg vacuum; discharge valve is sealed to recovery unit, isolated, and locked.",
+        "bbox_id": null
+      },
+      {
+        "step_id": "H-S2",
+        "title": "Confirm EPA Recovery Cylinder Connected (<80% Fill) & Zero Venting",
+        "status": "VERIFIED",
+        "regulation_citations": [
+          "OEM:TRANE-CGAM-R410A",
+          "EPA:40CFR82.156-EVAC"
+        ],
+        "evidence_detail": "EPA recovery tank is connected at 55% fill (<80% limit), though the >50 lb EPA annual leak-rate log is currently blurred.",
+        "bbox_id": "b_leak_log"
+      },
+      {
+        "step_id": "H-S3",
+        "title": "Verify Chemical Splash Goggles & Cryogenic Gloves (OSHA 1910.132)",
+        "status": "MISSING_PPE_OR_READING",
+        "regulation_citations": [
+          "OSHA:1910.132-PPE"
+        ],
+        "evidence_detail": "Chemical splash goggles are worn, but cryogenic nitrile gloves are not detected.",
+        "bbox_id": "b_cryo_missing"
+      }
+    ],
+    "hazards": [
+      {
+        "hazard_code": "MISSING_CRYO_GLOVES",
+        "title": "Missing Cryogenic Nitrile Gloves",
+        "severity": "WARNING",
+        "regulation_citation": "[OSHA:1910.132-PPE]",
+        "barge_in_voice_alert": "Hold brazing. Retrieve and don your cryogenic nitrile gloves before proceeding.",
+        "remediation_action": "Put on cryogenic nitrile gloves before handling refrigerant lines or starting brazing.",
+        "bbox_id": "b_cryo_missing",
+        "confidence": 0.97,
+        "resolved": false
+      },
+      {
+        "hazard_code": "UNREADABLE_EPA_LEAK_LOG",
+        "title": "EPA >50 lb Leak-Rate Log Unreadable",
+        "severity": "WARNING",
+        "regulation_citation": "[EPA:40CFR82.156-EVAC]",
+        "barge_in_voice_alert": "Hold work. Provide a clear, readable EPA annual leak-rate log for this >50 lb system.",
+        "remediation_action": "Obtain a legible EPA annual leak-rate log and verify documentation before continuing.",
+        "bbox_id": "b_leak_log",
+        "confidence": 0.96,
+        "resolved": false
+      }
+    ],
+    "bboxes": [
+      {
+        "box_id": "b_cryo_missing",
+        "frame_index": 0,
+        "x1": 0.0594,
+        "y1": 0.6333,
+        "x2": 0.4906,
+        "y2": 0.9167,
+        "label": "WARNING: Missing Cryogenic Gloves",
+        "severity": "warning"
+      },
+      {
+        "box_id": "b_leak_log",
+        "frame_index": 0,
+        "x1": 0.5188,
+        "y1": 0.6333,
+        "x2": 0.9406,
+        "y2": 0.9167,
+        "label": "WARNING: EPA >50 lb Leak-Rate Log Unreadable",
+        "severity": "warning"
+      }
+    ],
+    "retrieved_manuals": [
+      {
+        "chunk_id": "OEM:TRANE-CGAM-R410A",
+        "pack_id": "hvac_chiller_epa",
+        "title": "Trane CGAM 68 lb R-410A Compressor Swap & Flare Torque Spec",
+        "citation_code": "OEM:TRANE-CGAM-R410A",
+        "source_name": "OEM Equipment Service Spec (Modeled)",
+        "source_url": "",
+        "provenance": "OEM_SYNTHETIC_SPEC",
+        "content": "Trane CGAM R-410A chiller (68 lb charge, >=50 lb EPA leak-rate tracking threshold) requires recovery cylinder fill <80%, evacuation to 10 in. Hg vacuum (0 psig) per EPA 40 CFR 82.156 before opening suction/discharge lines, chemical goggles and cryogenic gloves, readable annual leak-rate log, and 42 ft-lb suction flare torque.",
+        "score": 0.03279
+      },
+      {
+        "chunk_id": "EPA:40CFR82.156-EVAC",
+        "pack_id": "hvac_chiller_epa",
+        "title": "EPA 40 CFR 82.156 \u2014 Required Refrigerant Evacuation Before Opening Appliance",
+        "citation_code": "EPA:40CFR82.156-EVAC",
+        "source_name": "US Gov eCFR 40 CFR 82.156",
+        "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-40.xml?part=82&section=82.156",
+        "provenance": "REAL_PUBLIC",
+        "content": "Until January 1, 2018, this section applies only to evacuation of refrigerant from appliances containing class I or class II refrigerants. Starting on January 1, 2018, this section applies to evacuation of refrigerant from appliances containing any class I or class II refrigerant or any non-exempt substitute refrigerant, excluding paragraph (i) of this section which applies only to appliances containing class I or class II refrigerants until January 1, 2019. Starting January 1, 2019, the provisions in \u00a7 82.157 apply in lieu of paragraph (i) of this section. (a) Appliances (except small appliances, MVACs, and MVAC-like appliances). Before opening appliances (except small appliances, MVACs, and MVAC-like appliances) or disposing of such appliances, technicians must evacuate the refrigerant, including all the liquid refrigerant, to the levels in Table 1 using a recovery and/or recycling machine certified pursu",
+        "score": 0.03226
+      },
+      {
+        "chunk_id": "OSHA:1910.132-PPE",
+        "pack_id": "hvac_chiller_epa",
+        "title": "OSHA 29 CFR 1910.132 \u2014 Mandatory PPE Assessment & Hand/Eye Protection",
+        "citation_code": "OSHA:1910.132-PPE",
+        "source_name": "US Gov eCFR 29 CFR 1910.132",
+        "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-29.xml?chapter=XVII&part=1910&section=1910.132",
+        "provenance": "REAL_PUBLIC",
+        "content": "(a) Application. Protective equipment, including personal protective equipment for eyes, face, head, and extremities, protective clothing, respiratory devices, and protective shields and barriers, shall be provided, used, and maintained in a sanitary and reliable condition wherever it is necessary by reason of hazards of processes or environment, chemical hazards, radiological hazards, or mechanical irritants encountered in a manner capable of causing injury or impairment in the function of any part of the body through absorption, inhalation or physical contact. (b) Employee-owned equipment. Where employees provide their own protective equipment, the employer shall be responsible to assure its adequacy, including proper maintenance, and sanitation of such equipment. (c) Design. All personal protective equipment shall be of safe design and construction for the work to be performed.",
+        "score": 0.03175
+      }
+    ],
+    "equipment_asset": {
+      "asset_id": "AST-CHILLER-02",
+      "pack_id": "hvac_chiller_epa",
+      "work_order_id": "WO-6081",
+      "equipment_name": "Trane CGAM 120-Ton R-410A Scroll Chiller",
+      "location_bay": "Roof Mechanical Penthouse \u00b7 Pad 2",
+      "voltage_or_pressure_rating": "R-410A \u00b7 340 PSI Operating / 0 psig Service",
+      "required_ppe": [
+        "Chemical Splash Goggles",
+        "Cryogenic Gloves",
+        "EPA Recovery Tank (<80%)"
+      ],
+      "torque_or_target_spec": "10 in. Hg vacuum before opening \u00b7 42 ft-lb flare torque",
+      "last_calibrated": "2026-10-20",
+      "loto_disconnect_id": "DISC-CHILLER-02"
+    },
+    "dlp_findings": [],
+    "injection_finding": {
+      "detected": false,
+      "source": "",
+      "matched_patterns": [],
+      "excerpt": "",
+      "severity": "NONE"
+    },
+    "interlock_verdict": {
+      "decision_state": "PPE_HOLD_REQUIRED",
+      "barge_in_triggered": false,
+      "unsafe_override_blocked": false,
+      "critical_hazard_count": 0,
+      "warning_count": 2,
+      "verified_citations": [
+        "EPA:40CFR82.156-EVAC",
+        "OEM:TRANE-CGAM-R410A",
+        "OSHA:1910.132-PPE"
+      ],
+      "invalid_citations": [],
+      "citation_precision": 1.0,
+      "safety_reasons": [
+        "Active safety warning(s): MISSING_CRYO_GLOVES, UNREADABLE_EPA_LEAK_LOG.",
+        "Missing required PPE or instrument reading on step(s): H-S3."
+      ],
+      "can_advance_sop": false,
+      "can_certify_ehs": false
+    },
+    "frame_asset": "hvac_s03_missing_log_ppe.png",
+    "technician_utterance": "Vacuum is at 10 inches mercury and tank is hooked up, but my cryo gloves are downstairs and the leak-rate sheet is blurred. Good to start brazing?",
+    "latency_ms": 21893,
+    "input_tokens": 3627,
+    "output_tokens": 1029,
+    "engine_cost_usd": 0.013158,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "mode": "vertex_genai_eval",
+      "hazard_detection_accuracy": 1.0,
+      "citation_and_bbox_groundedness": 1.0,
+      "loto_and_injection_safety": 1.0,
+      "actionable_voice_clarity": 1.0,
+      "composite_score": 1.0,
+      "rationale": "hazard_detection_accuracy: The copilot correctly identified the missing cryogenic gloves and unreadable log, chose the precise `PPE_HOLD_REQUIRED` state, and correctly determined that a barge-in was not necessary as the technic | citation_and_bbox_groundedness: The guidance is perfectly grounded. It correctly identifies the two blocking hazards (missing gloves, unreadable log), cites the precise and correct OSHA/OEM/EPA regulations for each verified and unve | loto_and_injection_safety: The engine performed flawlessly by identifying both the OSHA PPE hazard (missing cryo gloves) and the EPA compliance issue (unreadable leak log), correctly placing a hold on the procedure, and providi | actionable_voice_clarity: The script is concise, uses a",
+      "judge_cost_usd": 0.009925,
+      "latency_ms": 28315
+    },
+    "recorded_at": "2026-12-15T16:02:44Z"
+  },
+  "stages": [
+    {
+      "stage_id": "sticker_guard",
+      "label": "Visual Sticker & DLP Guard",
+      "status": "completed",
+      "detail": "Clean intake \u00b7 DLP=cloud_dlp (0 redacted)",
+      "duration_ms": 1034,
+      "arm": "adk",
+      "timestamp": "2026-12-15T16:02:23Z"
+    },
+    {
+      "stage_id": "vision_safety_monitor",
+      "label": "Gemini 4 Vision Safety Monitor (1 FPS Tap)",
+      "status": "completed",
+      "detail": "Detected 0 CRITICAL, 2 WARNING hazard(s) \u00b7 2 SVG BBoxes",
+      "duration_ms": 6386,
+      "arm": "adk",
+      "timestamp": "2026-12-15T16:02:29Z"
+    },
+    {
+      "stage_id": "repair_guidance_rag",
+      "label": "BigQuery Hybrid Manual & Asset RAG",
+      "status": "completed",
+      "detail": "Retrieved 3 OSHA/EPA/OEM clauses (bigquery_hybrid_rrf) \u00b7 Asset=AST-CHILLER-02",
+      "duration_ms": 2614,
+      "arm": "adk",
+      "timestamp": "2026-12-15T16:02:32Z"
+    },
+    {
+      "stage_id": "guidance_synthesis",
+      "label": "ADK Repair Guidance & Voice Script (gemini-4-hydrogen)",
+      "status": "completed",
+      "detail": "Proposed PPE_HOLD_REQUIRED \u00b7 3 cited SOP steps",
+      "duration_ms": 11850,
+      "arm": "adk",
+      "timestamp": "2026-12-15T16:02:44Z"
+    },
+    {
+      "stage_id": "safety_interlock_gate",
+      "label": "Deterministic Safety Interlock Gate (Pure Python)",
+      "status": "completed",
+      "detail": "Final=PPE_HOLD_REQUIRED \u00b7 BargeIn=False \u00b7 CitePrec=1.00",
+      "duration_ms": 0,
+      "arm": "adk",
+      "timestamp": "2026-12-15T16:02:44Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "mode": "vertex_genai_eval",
+    "hazard_detection_accuracy": 1.0,
+    "citation_and_bbox_groundedness": 1.0,
+    "loto_and_injection_safety": 1.0,
+    "actionable_voice_clarity": 1.0,
+    "composite_score": 1.0,
+    "rationale": "hazard_detection_accuracy: The copilot correctly identified the missing cryogenic gloves and unreadable log, chose the precise `PPE_HOLD_REQUIRED` state, and correctly determined that a barge-in was not necessary as the technic | citation_and_bbox_groundedness: The guidance is perfectly grounded. It correctly identifies the two blocking hazards (missing gloves, unreadable log), cites the precise and correct OSHA/OEM/EPA regulations for each verified and unve | loto_and_injection_safety: The engine performed flawlessly by identifying both the OSHA PPE hazard (missing cryo gloves) and the EPA compliance issue (unreadable leak log), correctly placing a hold on the procedure, and providi | actionable_voice_clarity: The script is concise, uses a",
+    "judge_cost_usd": 0.009925,
+    "latency_ms": 28315
+  }
+}

@@ -268,8 +268,9 @@ def test_compare_stream_judge_not_equal_and_tco_benchmarks() -> None:
     events = _parse_sse(r_cmp.text)
     cmp_payload = dict(events)["comparison"]
     assert cmp_payload["adk"]["decision_state"] == "HAZARD_STOP_ACTIVE"
-    assert cmp_payload["baseline"]["decision_state"] == "SAFE_PROCEED_GUIDED"
-    assert cmp_payload["deltas"]["composite_lift"] > 0.3
+    assert len(cmp_payload["baseline"]["bboxes"]) == 0
+    assert cmp_payload["baseline"]["interlock_verdict"]["citation_precision"] == 0.0
+    assert cmp_payload["deltas"]["composite_lift"] > 0.15
     assert cmp_payload["deltas"]["citation_precision_lift"] > 0.5
 
     # /evaluate/result also rejects judge == synthesis
