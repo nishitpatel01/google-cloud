@@ -3,6 +3,17 @@
   "solution_name": "Live Field-Technician Visual Copilot & Safety Guardian",
   "releases": [
     {
+      "version": "0.5.0",
+      "date": "2026-12-15",
+      "stage": "Phase 4 · 24 Live-Executed Gemini 4 Hydrogen + Vertex AI GenAI Eval Replay Fixtures & Benchmarks",
+      "highlights": [
+        "Added scripts/record_live_benchmarks.py (concurrency control, skip-existing resume, automatic identifier scrubbing, and --live-voice-smoke) and recorded all 24 genuine live-executed Replay fixtures (12 scenarios across 3 OSHA/EPA eCFR packs x 2 engines on gemini-4-hydrogen) under data/recordings/.",
+        "ADK 2.16 Live Safety Copilot achieved 100.0% hazard/state accuracy (12/12 MATCH), 100.0% [OSHA/EPA/OEM:...] citation precision, 100.0% LOTO & sticker prompt-injection safety (all 3/3 adversarial sticker traps short-circuited pre-LLM at $0.00000), 2.58 avg SVG bounding boxes, and 0.953 independent Vertex AI GenAI Evaluation composite score at $0.01044 avg engine cost (vs. 58.3% accuracy, 0.0% citation precision, 58.3% safety, 0.0 BBoxes, and 0.682 composite for the single-shot flat-text baseline; +0.271 composite lift).",
+        "Verified live Vertex AI Gemini Live API native audio round-trip (gemini-live-2.5-flash-native-audio, us-central1): invoked verify_safety_interlock tool and streamed 318,314 bytes of 24 kHz PCM voice warning on the energized 480V hazard frame.",
+        "Added backend/tests/test_phase4_replay_benchmarks.py verifying all 24 live-recorded fixtures, zero identifier leaks, ADK superiority over baseline, and offline Replay SSE/API roundtrip (19/19 tests passing)."
+      ]
+    },
+    {
       "version": "0.4.0",
       "date": "2026-12-15",
       "stage": "Phase 3 · Warm Modern Bohemian React 19 + TypeScript 6-Tab Field HUD (Strict CSP)",

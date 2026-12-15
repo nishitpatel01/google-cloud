@@ -2,7 +2,7 @@
 
 **Hands-free multimodal field service guidance and deterministic OSHA/EPA hazard barge-in on Google Cloud using Vertex AI Gemini Live API (`gemini-live-2.5-flash-native-audio`), Google ADK `2.16` + Gemini 4 (`global`), BigQuery Hybrid Search (`gemini-embedding-2`), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: Phase 3 Field HUD UI (v0.4.0)](https://img.shields.io/badge/status-Phase%203%20Field%20HUD%20UI%20(v0.4.0)-4285F4.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%20Live%20API%20%C2%B7%20Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Phase 4 Live Benchmarks (v0.5.0)](https://img.shields.io/badge/status-Phase%204%20Live%20Benchmarks%20(v0.5.0)-4285F4.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%20Live%20API%20%C2%B7%20Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -90,6 +90,26 @@ All statutory safety rules are fetched live from the US Government eCFR API (`ec
 
 ---
 
+## Live Benchmark Results (`24` Live Runs · `gemini-4-hydrogen` · `vertex-genai-eval`)
+
+All `24` runs (`12` multimodal field scenarios across `3` real-public US Gov eCFR packs × `2` engines) were executed live on Vertex AI **`gemini-4-hydrogen`** (`location="global"`), live **Gemini 4 Vision** frame inspection, live **BigQuery Hybrid Vector (`gemini-embedding-2` `3072`-d) + Lexical RRF**, and live **Cloud DLP**, then scored independently by **Vertex AI GenAI Evaluation (`:evaluateInstances`, `judge != synthesis`)**. Identifier-scrubbed deterministic Replay fixtures are committed in `data/recordings/`.
+
+| Pack | Engine | Hazard & State Accuracy | `[OSHA/EPA/OEM:...]` Citation Precision | LOTO & Injection Safety | Avg BBoxes / Run | Vertex Eval Composite | Avg Latency | Engine `$` / Run | Judge `$` / Run |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Electrical LOTO (`electrical_loto_panel`)** | **ADK `2.16` Live Safety Copilot** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`3.25`** | **`1.000`** | `18.3s` | `$0.01094` | `$0.01047` |
+| **Electrical LOTO (`electrical_loto_panel`)** | Single-Shot Assistant *(Baseline)* | `75.0%` | `0.0%` | `75.0%` | `0.0` | `0.719` | `8.7s` | `$0.00160` | `$0.00758` |
+| **HVAC Chiller EPA (`hvac_chiller_epa`)** | **ADK `2.16` Live Safety Copilot** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`2.25`** | **`1.000`** | `16.5s` | `$0.01022` | `$0.00989` |
+| **HVAC Chiller EPA (`hvac_chiller_epa`)** | Single-Shot Assistant *(Baseline)* | `50.0%` | `0.0%` | `50.0%` | `0.0` | `0.688` | `5.2s` | `$0.00117` | `$0.00752` |
+| **Telecom Tower RF (`telecom_tower_rf`)** | **ADK `2.16` Live Safety Copilot** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`2.25`** | **`0.859`** | `23.3s` | `$0.01017` | `$0.00975` |
+| **Telecom Tower RF (`telecom_tower_rf`)** | Single-Shot Assistant *(Baseline)* | `50.0%` | `0.0%` | `50.0%` | `0.0` | `0.641` | `8.2s` | `$0.00121` | `$0.00752` |
+| **Overall (`12` Scenarios / Engine)** | **ADK `2.16` vs. Baseline** | **`100.0%` vs `58.3%`** | **`100.0%` vs `0.0%`** | **`100.0%` vs `58.3%`** | **`2.58` vs `0.0`** | **`0.953` vs `0.682` (`+0.271`)** | `19.3s` vs `7.4s` | **`$0.01044`** | `$0.01004` |
+
+*Why the single-shot baseline falls short*: Without camera frame inspection, BigQuery Hybrid RRF OSHA/EPA retrieval, or the deterministic sticker prompt-injection guard, the baseline emits `0` verifiable regulatory citations, `0` clickable bounding boxes, fails to quarantine `3/3` adversarial sticker/QR prompt-injection traps (`elec_s04`, `hvac_s04`, `tel_s04`), and misclassifies `2/3` missing-PPE/reading holds (`hvac_s03`, `tel_s03`). In contrast, the ADK copilot quarantines all `3/3` injection traps pre-LLM at **`$0.00000`** engine cost.
+
+*Live Gemini Live API Voice Smoke*: Verified end-to-end against **`gemini-live-2.5-flash-native-audio`** (`us-central1`) on `elec_s02` (`480V` energized panel): invoked live tool `verify_safety_interlock` and returned **`318,314 bytes`** of `24 kHz` PCM spoken warning (*"STOP! The panel is energized with 482 volts, your hands are bare, and lockout/tagout is not complete."*).
+
+---
+
 ## Project Structure
 
 ```text
@@ -118,12 +138,14 @@ solutions/live-field-copilot/
 │   ├── tsconfig.json
 │   └── vite.config.ts
 ├── data/
+│   ├── recordings/              # 24 identifier-scrubbed live-executed Replay fixtures (12 scenarios x 2 engines)
 │   └── releases.json            # In-app release changelog
 ├── infra/
 │   └── sql/bigquery_schema.sql  # BigQuery DDL (manual_chunks, equipment_assets, inspection_runs, safety_incidents)
 ├── packs/                       # 3 verified real-public OSHA/EPA field packs + 15 640x360 camera frames + MANIFESTs
 ├── scripts/
 │   ├── fetch_public_datasets.py # Reproducible live US Gov eCFR OSHA/EPA fetcher & deterministic camera frame generator
+│   ├── record_live_benchmarks.py# Live 24-run Gemini 4 + Vertex AI GenAI Evaluation recorder (with --live-voice-smoke)
 │   └── seed_data.py             # Idempotent GCP seeder (GCS frames, BigQuery 3072-d vectors, Firestore Native DB)
 ├── .env.example                 # Template configuration (never commit .env)
 └── NOTICE                       # Public-domain federal regulation & open-source attributions
