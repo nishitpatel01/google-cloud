@@ -2,7 +2,7 @@
 
 **Hands-free multimodal field service guidance and deterministic OSHA/EPA hazard barge-in on Google Cloud using Vertex AI Gemini Live API (`gemini-live-2.5-flash-native-audio`), Google ADK `2.16` + Gemini 4 (`global`), BigQuery Hybrid Search (`gemini-embedding-2`), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: Phase 4 Live Benchmarks (v0.5.0)](https://img.shields.io/badge/status-Phase%204%20Live%20Benchmarks%20(v0.5.0)-4285F4.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%20Live%20API%20%C2%B7%20Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Production Ready (v0.6.0)](https://img.shields.io/badge/status-Production%20Ready%20(v0.6.0)-34A853.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%20Live%20API%20%C2%B7%20Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -110,6 +110,22 @@ All `24` runs (`12` multimodal field scenarios across `3` real-public US Gov eCF
 
 ---
 
+## Walkthrough Gallery (React 19 + TypeScript Strict-CSP Field HUD)
+
+### 1. 3-Pane Live Field HUD (`WO-4802` Energized `480V` Hazard Barge-In & SVG Bounding Boxes)
+![Field HUD 480V Hazard Barge-In](docs/images/01_field_hud_live_480v_barge_in.png)
+
+### 2. Post-Mitigation Verification & Two-Click SHA-256 EHS Sign-Off (`0.0V · LOTO LOCKED`)
+![Post-Mitigation Verification and EHS Sign-Off](docs/images/02_field_hud_mitigated_and_ehs_signoff.png)
+
+### 3. Head-to-Head Evaluation: ADK `2.16` Live Safety Copilot vs. Single-Shot Baseline (`judge != synthesis`)
+![Head-to-Head Evaluation](docs/images/03_head_to_head_adk_vs_baseline.png)
+
+### 4. Monthly GCP 7-Model TCO Matrix & `24`-Run Live Benchmark Leaderboard
+![TCO Matrix and 24-Run Live Benchmark Leaderboard](docs/images/04_roi_tco_and_live_benchmarks.png)
+
+---
+
 ## Project Structure
 
 ```text
@@ -123,8 +139,13 @@ solutions/live-field-copilot/
 │   │   ├── ingestion/           # Sandboxed BYO OEM manual (.pdf/.md/.txt) & safety_rules.yaml ingestor (DLP, injection guard, BQ 3072-d vectors)
 │   │   ├── packs/               # Declarative PackRegistry with SHA-256 MANIFEST verification & sandboxed asset serving
 │   │   └── main.py              # FastAPI application factory with explicit CORS, SecurityMiddleware & SPA serving
-│   ├── tests/                   # Foundation, engine, API/SSE, WebSocket, evaluation, ingestion & security test suite
+│   ├── tests/                   # Foundation, engine, API/SSE, WebSocket, evaluation, ingestion, replay & security test suite
+│   ├── requirements.lock        # Pinned production runtime dependencies (81 packages)
 │   └── requirements.txt
+├── deploy/
+│   └── cloudrun.env.example     # Cloud Run deployment template (copy to git-ignored deploy/cloudrun.env)
+├── docs/
+│   └── images/                  # 4 walkthrough screenshots verified against live-recorded Replay fixtures
 ├── frontend/
 │   ├── src/
 │   │   ├── components/          # FieldHudTab (3-pane WS/SSE + 2-click EHS), CompareTab, IncidentLedgerTab, IngestTab, ROIBenchmarksTab, ReleasesTab, CameraBBoxSVG, ROICostBarSVG, ScoreBarSVG
@@ -141,12 +162,20 @@ solutions/live-field-copilot/
 │   ├── recordings/              # 24 identifier-scrubbed live-executed Replay fixtures (12 scenarios x 2 engines)
 │   └── releases.json            # In-app release changelog
 ├── infra/
-│   └── sql/bigquery_schema.sql  # BigQuery DDL (manual_chunks, equipment_assets, inspection_runs, safety_incidents)
+│   ├── sql/bigquery_schema.sql  # BigQuery DDL (manual_chunks, equipment_assets, inspection_runs, safety_incidents)
+│   └── terraform/               # Modular Tier-1 Serverless & Tier-2 Enterprise Terraform (enable_enterprise_scale)
 ├── packs/                       # 3 verified real-public OSHA/EPA field packs + 15 640x360 camera frames + MANIFESTs
 ├── scripts/
+│   ├── deploy.sh                # 1-command Cloud Run deployer (--dry-run | --yes; direct IAP, public, or ALB ingress)
 │   ├── fetch_public_datasets.py # Reproducible live US Gov eCFR OSHA/EPA fetcher & deterministic camera frame generator
+│   ├── inventory_resources.sh   # Cloud Asset Inventory & Model Armor resource auditor (--portfolio | --verify-clean)
+│   ├── provision_model_armor.py # Dedicated Model Armor template provisioner (PI/jailbreak, URI, RAI)
 │   ├── record_live_benchmarks.py# Live 24-run Gemini 4 + Vertex AI GenAI Evaluation recorder (with --live-voice-smoke)
-│   └── seed_data.py             # Idempotent GCP seeder (GCS frames, BigQuery 3072-d vectors, Firestore Native DB)
+│   ├── seed_data.py             # Idempotent GCP seeder (GCS frames, BigQuery 3072-d vectors, Firestore Native DB)
+│   └── teardown.sh              # Safe teardown (preserves BigQuery/GCS/Firestore unless --purge-data)
+├── Dockerfile                   # Multi-stage Node 22 -> Python 3.12 non-root (UID 10001) container with WS keepalive
+├── .dockerignore
+├── .gcloudignore
 ├── .env.example                 # Template configuration (never commit .env)
 └── NOTICE                       # Public-domain federal regulation & open-source attributions
 ```
@@ -159,6 +188,39 @@ solutions/live-field-copilot/
 - **Equipment Sticker & QR Prompt-Injection Defense**: Deterministic pattern + Base64 decoder paired with Google Cloud Model Armor blocks adversarial labels before guidance synthesis.
 - **Two-Click SHA-256 EHS Compliance Sign-Off & SSRF-Safe CMMS Webhooks**: Issuing an EHS certificate requires matching `payload_sha256` + `approval_token` and zero unresolved hazards; optional CMMS webhooks reject non-HTTPS, loopback, private RFC 1918, and metadata IPs.
 - **Cloud DLP Badge & PII Scrubbing**: Redacts technician badge numbers, SSNs, phone numbers, emails, and secrets before prompts and audit logs.
+
+---
+
+## Deploy to Google Cloud (`< 15 min` · Tier-1 Serverless or Tier-2 Enterprise)
+
+### Option A: One-Command Cloud Run Deploy (`scripts/deploy.sh`)
+
+```bash
+cd solutions/live-field-copilot
+cp deploy/cloudrun.env.example deploy/cloudrun.env   # Set GCP_PROJECT_ID and IAP_MEMBERS (git-ignored)
+
+# 1. Preview configuration and planned Google Cloud resources (no mutations)
+./scripts/deploy.sh --dry-run
+
+# 2. Enable APIs, build container via Cloud Build, provision Model Armor, seed data & deploy Live + Replay services
+./scripts/deploy.sh --yes
+
+# 3. Audit deployed resources or safely tear down (preserves data unless --purge-data)
+GCP_PROJECT_ID=your-gcp-project-id ./scripts/inventory_resources.sh
+./scripts/teardown.sh --dry-run
+```
+
+> **Enterprise Ingress / Global ALB (`run.allowedIngress`)**: Set `INGRESS_MODE=internal-and-cloud-load-balancing` in `deploy/cloudrun.env` to deploy both services without direct internet ingress, then attach Serverless NEGs + Global External ALB Backend Services (omit `--timeout` on Serverless NEG backend services; Cloud Run already enforces `TIMEOUT=3600` for WebSockets) with Backend-Service IAP enabled and pass each backend service audience via `IAP_BACKEND_SERVICE_AUDIENCE` / `REPLAY_IAP_BACKEND_SERVICE_AUDIENCE`.
+
+### Option B: Modular Terraform (`infra/terraform/`)
+
+```bash
+cd solutions/live-field-copilot/infra/terraform
+cp terraform.tfvars.example terraform.tfvars   # Set project_id and image_uri
+terraform init
+terraform plan                                 # Tier-1 Serverless default (scale-to-zero)
+terraform apply                                # Add -var="enable_enterprise_scale=true" for Tier-2 (warm + 7-yr EHS archive)
+```
 
 ---
 

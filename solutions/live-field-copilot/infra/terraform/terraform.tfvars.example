@@ -1,0 +1,10 @@
+project_id              = "your-gcp-project-id"
+region                  = "us-central1"
+bq_location             = "US"
+env                     = "demo"
+image_uri               = "us-central1-docker.pkg.dev/your-gcp-project-id/str06-live-field-copilot/live-field-copilot:v0.6.0"
+ingress                 = "INGRESS_TRAFFIC_ALL"
+enable_enterprise_scale = false
+deploy_replay_service   = true
+model_armor_template_id = "str06-live-field-copilot-guardrail"
+iap_members             = []
