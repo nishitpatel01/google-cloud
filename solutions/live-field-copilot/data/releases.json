@@ -3,6 +3,17 @@
   "solution_name": "Live Field-Technician Visual Copilot & Safety Guardian",
   "releases": [
     {
+      "version": "0.4.0",
+      "date": "2026-12-15",
+      "stage": "Phase 3 · Warm Modern Bohemian React 19 + TypeScript 6-Tab Field HUD (Strict CSP)",
+      "highlights": [
+        "Built full-width React 19 + TypeScript 6-tab Field HUD (Light, Dark & System themes, zero inline styles, zero web storage, zero external CDN links) matching strict style-src 'self' CSP.",
+        "Implemented 3-pane Field HUD workbench: industry pack & work-order scenario switcher, equipment asset telemetry, Red/Amber/Green/Violet Safety Barge-In banner, Simulated Camera Feed vs. Live Webcam (1 FPS JPEG) + Mic (16kHz PCM16) WebSocket capture with 24kHz PCM16 playback & barge-in audio flush, clickable strict-CSP SVG bounding-box overlays, real-time voice transcript & tool-call stream, post-mitigation verification, interactive SOP checklist, and two-click SHA-256 EHS PDF Sign-Off.",
+        "Added AI Comparison tab (ADK Live Safety Copilot vs. Naive Single-Shot Baseline via SSE with disabled judge_model === synthesis_model guard and SVG metric bars), EHS Incident Ledger & Certificates tab, BYO Manuals & safety_rules.yaml upload + Hybrid RRF search tester tab, Monthly GCP TCO & Truck-Roll Avoidance ROI Modeler + Benchmark Leaderboard tab, and Releases tab.",
+        "Verified strict-CSP & security automated tests (frontend/tests/frontend.test.ts), clean TypeScript + Vite production build, and headless Chrome 1440x900 interactive QA across tabs with zero console or CSP errors."
+      ]
+    },
+    {
       "version": "0.3.0",
       "date": "2026-12-15",
       "stage": "Phase 2 · FastAPI HTTP/SSE & WebSocket Runtime, BYO Manual Ingestor, Independent Judges & Security Middleware",

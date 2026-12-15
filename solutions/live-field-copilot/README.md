@@ -2,7 +2,7 @@
 
 **Hands-free multimodal field service guidance and deterministic OSHA/EPA hazard barge-in on Google Cloud using Vertex AI Gemini Live API (`gemini-live-2.5-flash-native-audio`), Google ADK `2.16` + Gemini 4 (`global`), BigQuery Hybrid Search (`gemini-embedding-2`), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: Phase 2 API & Eval (v0.3.0)](https://img.shields.io/badge/status-Phase%202%20API%20%26%20Eval%20(v0.3.0)-4285F4.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%20Live%20API%20%C2%B7%20Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Phase 3 Field HUD UI (v0.4.0)](https://img.shields.io/badge/status-Phase%203%20Field%20HUD%20UI%20(v0.4.0)-4285F4.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%20Live%20API%20%C2%B7%20Gemini%204%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore%20%C2%B7%20Model%20Armor-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -105,6 +105,18 @@ solutions/live-field-copilot/
 │   │   └── main.py              # FastAPI application factory with explicit CORS, SecurityMiddleware & SPA serving
 │   ├── tests/                   # Foundation, engine, API/SSE, WebSocket, evaluation, ingestion & security test suite
 │   └── requirements.txt
+├── frontend/
+│   ├── src/
+│   │   ├── components/          # FieldHudTab (3-pane WS/SSE + 2-click EHS), CompareTab, IncidentLedgerTab, IngestTab, ROIBenchmarksTab, ReleasesTab, CameraBBoxSVG, ROICostBarSVG, ScoreBarSVG
+│   │   ├── api.ts               # Typed REST, SSE streaming & WebSocket client
+│   │   ├── App.tsx              # 6-tab shell (Replay | Live mode, Light | Dark | System theme)
+│   │   ├── styles.css           # Strict-CSP (style-src 'self') full-width theme
+│   │   └── types.ts             # Shared TypeScript contracts
+│   ├── tests/frontend.test.ts   # Automated strict-CSP, SVG BBox, two-click EHS & zero-storage audit
+│   ├── index.html
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── vite.config.ts
 ├── data/
 │   └── releases.json            # In-app release changelog
 ├── infra/
@@ -141,6 +153,9 @@ uv pip install --python .venv/bin/python -r backend/requirements.txt
 # 2. Run foundation, engine, API/SSE, WebSocket, eval & security tests
 PYTHONPATH=backend .venv/bin/pytest -v backend/tests/
 
-# 3. Start the local FastAPI HTTP/SSE + WebSocket server (Replay mode)
+# 3. Build & verify the React 19 + TypeScript strict-CSP frontend
+(cd frontend && npm install --no-package-lock && npm test && npm run build)
+
+# 4. Start the local FastAPI HTTP/SSE + WebSocket server (serves frontend/dist in Replay mode)
 PYTHONPATH=backend .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
