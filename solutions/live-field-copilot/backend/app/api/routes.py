@@ -201,7 +201,20 @@ def _build_mitigated_replay_result(
         can_advance_sop=True,
         can_certify_ehs=True,
     )
-    safe_bboxes = [b.model_copy(update={"severity": "safe"}) for b in sc.default_bboxes]
+    safe_sc = next((s for s in pack.scenarios if s.expected_state == FieldSafetyState.SAFE_PROCEED_GUIDED), None)
+    safe_bboxes = (
+        list(safe_sc.default_bboxes)
+        if safe_sc and safe_sc.default_bboxes
+        else [
+            b.model_copy(
+                update={
+                    "severity": "safe",
+                    "label": b.label.replace("CRITICAL:", "VERIFIED:").replace("WARNING:", "VERIFIED:"),
+                }
+            )
+            for b in sc.default_bboxes
+        ]
+    )
     result = FieldInspectionResult(
         run_id=f"replay_mit_{scenario_id}",
         pack_id=pack_id,
@@ -263,6 +276,7 @@ async def _execute_inspection(
     resolved_mode: Literal["replay", "live"],
     frame_bytes: bytes | None,
     emitter: StageEmitter,
+    record_incident: bool = True,
 ) -> tuple[FieldInspectionResult, list[StageEvent]]:
     sc = services.registry.get_scenario(req.pack_id, req.scenario_id)
 
@@ -284,7 +298,8 @@ async def _execute_inspection(
                 duration_ms=ev.duration_ms,
                 arm=ev.arm,
             )
-        _maybe_record_safety_incident(services, result)
+        if record_incident:
+            _maybe_record_safety_incident(services, result)
         return result, stages
 
     # Live Vertex AI execution
@@ -327,7 +342,8 @@ async def _execute_inspection(
         )
     if req.use_mitigated and sc.mitigated_frame_asset:
         result = result.model_copy(update={"frame_asset": sc.mitigated_frame_asset})
-    _maybe_record_safety_incident(services, result)
+    if record_incident:
+        _maybe_record_safety_incident(services, result)
     return result, emitter.events
 
 
@@ -585,6 +601,7 @@ def build_api_router(services: AppServices) -> APIRouter:
                     resolved_mode=resolved_mode,
                     frame_bytes=None,
                     emitter=emitter,
+                    record_incident=False,
                 )
                 scores = await evaluate_inspection_result(
                     settings=settings,
