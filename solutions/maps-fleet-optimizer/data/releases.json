@@ -3,6 +3,17 @@
   "solution_name": "Grounded Fleet, Home-Health & Field-Visit Optimizer",
   "releases": [
     {
+      "version": "0.4.0",
+      "date": "2026-12-16",
+      "stage": "Phase 3 · Warm Modern Bohemian React 19 + TypeScript 6-Tab Dispatch Studio (Strict CSP)",
+      "highlights": [
+        "Built full-width React 19 + TypeScript 6-tab Dispatch Studio (Light, Dark & System themes, persistent .tab-pane-hidden tab state, zero inline style={{, zero dangerouslySetInnerHTML, zero web storage, zero external CDN links) matching strict style-src 'self' CSP.",
+        "Implemented 3-pane Dispatch Studio: industry pack & scenario switcher, traffic surge slider, collapsible Inject Urgent Visit modal, interactive Mercator-projected SVG Route Map (Optimized vs. Baseline toggle, unit filters, clickable stop pins, clickable Google Maps directions links, and translate='no' Google Maps Platform attribution), synchronized Staff & Vehicle Gantt Shift Timeline SVG (drive legs, service blocks, amber 30m breaks), ADK 2.16 SSE telemetry stream, and Two-Click SHA-256 Dispatch Publish + Driver Manifest PDF download.",
+        "Added AI Comparison tab (concurrent ADK vs. Single-Shot SSE with disabled judge_model === synthesis_model guard, global Gemini 4 autorater badge, and ScoreBarSVG metric bars), Dispatch Ledger tab, BYO Fleet & Stops tab (CSV/YAML/PDF uploads + Hybrid Policy RRF & Places search testers), ROI & Benchmarks tab (interactive Fleet Mileage/Overtime/CO2 ROI modeler, ROICostBarSVG, 5-model Gemini 4 + Claude Opus 5.5 TCO matrix, and benchmark leaderboard), and Releases tab.",
+        "Verified strict-CSP & zero-legacy-LLM frontend tests (frontend/tests/frontend.test.ts), clean TypeScript + Vite production build, and headless Chrome 1440x900 interactive QA with zero console or CSP errors."
+      ]
+    },
+    {
       "version": "0.3.0",
       "date": "2026-12-16",
       "stage": "Phase 2 · FastAPI HTTP/SSE Runtime, BYO Fleet CSV/YAML Ingestor, Global Vertex AI GenAI Eval & Security Middleware",

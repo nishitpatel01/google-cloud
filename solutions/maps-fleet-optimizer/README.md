@@ -2,7 +2,7 @@
 
 **Grounded multi-stop route optimization, skill/certification matching, and deterministic FMCSA/CMS/FDA compliance gating on Google Cloud using Vertex AI Gemini 4 (`global`), Google Maps Platform (Places API New, Routes API v2, Maps Grounding), Google ADK `2.16`, BigQuery Hybrid Search (`gemini-embedding-2`), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: In Progress (v0.3.0)](https://img.shields.io/badge/status-In%20Progress%20(v0.3.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20Google%20Maps%20Platform%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: In Progress (v0.4.0)](https://img.shields.io/badge/status-In%20Progress%20(v0.4.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20Google%20Maps%20Platform%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -92,7 +92,7 @@ All federal regulatory clauses are fetched reproducibly from the US Government e
 
 ---
 
-## Project Structure (`v0.3.0`)
+## Project Structure (`v0.4.0`)
 
 ```text
 solutions/maps-fleet-optimizer/
@@ -107,6 +107,18 @@ solutions/maps-fleet-optimizer/
 │   │   └── main.py              # FastAPI application factory with explicit CORS, SecurityMiddleware & SPA serving
 │   ├── tests/                   # Foundation, solver invariants, ADK/PDF engines, API/SSE, evaluation, ingestion, security, AST label & Gemini 4 policy tests
 │   └── requirements.txt
+├── frontend/
+│   ├── src/
+│   │   ├── components/          # DispatchStudioTab (3-pane + 2-click publish), CompareTab, DispatchLedgerTab, IngestTab, ROIBenchmarksTab, ReleasesTab, RouteMapSVG, GanttTimelineSVG, ROICostBarSVG, ScoreBarSVG
+│   │   ├── api.ts               # Typed REST & SSE streaming client
+│   │   ├── App.tsx              # 6-tab persistent shell (Replay | Live mode, Light | Dark | System theme)
+│   │   ├── styles.css           # Strict-CSP (style-src 'self') full-width theme
+│   │   └── types.ts             # Shared TypeScript contracts
+│   ├── tests/frontend.test.ts   # Automated strict-CSP, SVG map/Gantt, Maps attribution, two-click publish & zero-legacy-LLM audit
+│   ├── index.html
+│   ├── package.json
+│   ├── tsconfig.json
+│   └── vite.config.ts
 ├── data/
 │   └── releases.json            # In-app release changelog
 ├── infra/
@@ -147,4 +159,10 @@ GCP_PROJECT_ID=your-gcp-project-id .venv/bin/python scripts/seed_data.py
 
 # 3. Run foundation, constraint solver, ADK engine, FSM, guard & Gemini 4 policy tests
 PYTHONPATH=backend .venv/bin/pytest -v backend/tests/
+
+# 4. Build & verify the React 19 + TypeScript strict-CSP frontend
+(cd frontend && npm install --no-package-lock && npm test && npm run build)
+
+# 5. Start the local FastAPI server (serves frontend/dist in Replay mode)
+PYTHONPATH=backend .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```

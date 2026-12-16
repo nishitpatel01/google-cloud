@@ -32,7 +32,7 @@ def test_core_read_endpoints_and_strict_security_headers() -> None:
     r_health = client.get("/api/v1/health")
     assert r_health.status_code == 200
     assert r_health.json()["solution_id"] == "str07"
-    assert r_health.json()["version"] == "0.3.0"
+    assert r_health.json()["version"] == Settings().app_version
     assert r_health.json()["packs_loaded"] == 3
     assert r_health.headers["content-security-policy"] == STRICT_CSP_HEADER
     assert r_health.headers["x-content-type-options"] == "nosniff"
