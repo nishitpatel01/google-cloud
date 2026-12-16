@@ -3,6 +3,17 @@
   "solution_name": "Grounded Fleet, Home-Health & Field-Visit Optimizer",
   "releases": [
     {
+      "version": "0.3.0",
+      "date": "2026-12-16",
+      "stage": "Phase 2 · FastAPI HTTP/SSE Runtime, BYO Fleet CSV/YAML Ingestor, Global Vertex AI GenAI Eval & Security Middleware",
+      "highlights": [
+        "Built 24-endpoint FastAPI HTTP/SSE runtime (/api/v1/health, /config, /releases, /packs, /policies/search, /places/search, /optimize, /optimize/stream, /compare/stream, /evaluate/result, /dispatch/* incl. printable PDF manifests, /ingest/{technicians,stops,dispatch-rules,policy}, /benchmarks/summary, /tco/estimate).",
+        "Added SecurityMiddleware enforcing strict CSP (style-src 'self', connect-src 'self'), Permissions-Policy, Cache-Control: no-store on API responses, sliding-window rate limiting (429), fail-closed ES256 Cloud IAP JWT verification (401), and Model Armor REST v1 screening.",
+        "Implemented sandboxed BYO Fleet Ingestor for technicians.csv & stops.csv (with CSV formula-injection neutralization, HH:MM parsing, 200-row cap, DLP scrubbing), dispatch_rules.yaml (hard HTTP 400 rejection of allow_constraint_violation: true), and policy PDF/MD/TXT uploads (with %PDF- magic-byte check and optional BigQuery gemini-embedding-2 indexing).",
+        "Added independent evaluation judges using Vertex AI GenAI Evaluation on locations/global:evaluateInstances with a Gemini 4 Neon autorater (switching to Gemini 4 Argon when synthesis is Gemini 4 Neon), Anthropic Claude Opus 5.5, cross-model Gemini 4, and deterministic offline fallback — strictly enforcing judge_model != synthesis_model and split Engine/Maps/Judge cost accounting."
+      ]
+    },
+    {
       "version": "0.2.0",
       "date": "2026-12-16",
       "stage": "Phase 1 · Google ADK 2.16 Parallel Fleet Optimizer, Google Maps Platform Client, BigQuery Hybrid RRF & Firestore Publish Broker",
