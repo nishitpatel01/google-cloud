@@ -88,6 +88,22 @@ class PackRegistry:
         pack = self.get_pack(pack_id)
         pack.policy_chunks = [c for c in pack.policy_chunks if c.chunk_id != chunk.chunk_id] + [chunk]
 
+    def upsert_vehicles(self, pack_id: str, vehicles: list[VehicleOrStaff]) -> int:
+        pack = self.get_pack(pack_id)
+        by_id = {v.vehicle_id: v for v in pack.vehicles}
+        for v in vehicles:
+            by_id[v.vehicle_id] = v
+        pack.vehicles = list(by_id.values())
+        return len(vehicles)
+
+    def upsert_stops(self, pack_id: str, stops: list[VisitStop]) -> int:
+        pack = self.get_pack(pack_id)
+        by_id = {s.stop_id: s for s in pack.stops}
+        for s in stops:
+            by_id[s.stop_id] = s
+        pack.stops = list(by_id.values())
+        return len(stops)
+
     def resolve_pack_file(self, pack_id: str, rel_filename: str) -> Path:
         """Strictly resolve a file inside packs/<pack_id>/ against path traversal."""
         self.get_pack(pack_id)

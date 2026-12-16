@@ -2,7 +2,7 @@
 
 **Grounded multi-stop route optimization, skill/certification matching, and deterministic FMCSA/CMS/FDA compliance gating on Google Cloud using Vertex AI Gemini 4 (`global`), Google Maps Platform (Places API New, Routes API v2, Maps Grounding), Google ADK `2.16`, BigQuery Hybrid Search (`gemini-embedding-2`), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: In Progress (v0.2.0)](https://img.shields.io/badge/status-In%20Progress%20(v0.2.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20Google%20Maps%20Platform%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: In Progress (v0.3.0)](https://img.shields.io/badge/status-In%20Progress%20(v0.3.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20Google%20Maps%20Platform%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -92,16 +92,20 @@ All federal regulatory clauses are fetched reproducibly from the US Government e
 
 ---
 
-## Project Structure (`v0.2.0`)
+## Project Structure (`v0.3.0`)
 
 ```text
 solutions/maps-fleet-optimizer/
 ├── backend/
 │   ├── app/
-│   │   ├── core/                # Fail-closed Dispatch FSMs, deterministic constraint solver (insertion + 2-opt), injection/DLP/SSRF guards, Gemini 4 config, ROI pricing, GCP pool, stage emitter
+│   │   ├── api/                 # FastAPI REST/SSE router (24 endpoints: optimize, compare, dispatch publish + PDF, ingest, eval, TCO)
+│   │   ├── core/                # Fail-closed Dispatch FSMs, deterministic constraint solver, SecurityMiddleware (CSP/IAP/rate limit/Model Armor), injection/DLP/SSRF guards, Gemini 4 config, ROI pricing, GCP pool, stage emitter
 │   │   ├── engines/             # ADK 2.16 Sequential+Parallel coordinator, MapsGroundingClient (Vertex Maps + Places New + Routes v2), BQ Hybrid RRF retriever, Firestore publish broker + PDF manifest, single-shot baseline, ReplayStore
-│   │   └── packs/               # Declarative PackRegistry with SHA-256 MANIFEST verification & traversal-safe path lookup
-│   ├── tests/                   # Foundation, solver invariants, engine/ADK/PDF, injection/DLP/SSRF, FSM, AST label & Gemini 4 policy tests
+│   │   ├── evaluation/          # Independent judges (Vertex AI GenAI Eval global with Gemini 4 Neon/Argon autorater, Claude Opus 5.5, Gemini 4; judge != synthesis) & benchmark leaderboard
+│   │   ├── ingestion/           # Sandboxed BYO technicians/stops CSV (formula-injection neutralization), dispatch_rules.yaml & policy PDF/MD/TXT ingestor
+│   │   ├── packs/               # Declarative PackRegistry with SHA-256 MANIFEST verification & traversal-safe path lookup
+│   │   └── main.py              # FastAPI application factory with explicit CORS, SecurityMiddleware & SPA serving
+│   ├── tests/                   # Foundation, solver invariants, ADK/PDF engines, API/SSE, evaluation, ingestion, security, AST label & Gemini 4 policy tests
 │   └── requirements.txt
 ├── data/
 │   └── releases.json            # In-app release changelog
