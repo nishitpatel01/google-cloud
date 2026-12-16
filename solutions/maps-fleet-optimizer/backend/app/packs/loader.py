@@ -77,7 +77,7 @@ class PackRegistry:
                 vehicles.append(base_v.model_copy(deep=True))
 
         stop_map = {s.stop_id: s for s in pack.stops}
-        stop_ids = sc.stop_ids or [s.stop_id for s in pack.stops]
+        stop_ids = list(sc.stop_ids) if (sc.stop_ids or sc.urgent_stop is not None) else [s.stop_id for s in pack.stops]
         stops: list[VisitStop] = [stop_map[sid].model_copy(deep=True) for sid in stop_ids if sid in stop_map]
         if sc.urgent_stop is not None:
             stops.append(sc.urgent_stop.model_copy(deep=True))

@@ -3,6 +3,17 @@
   "solution_name": "Grounded Fleet, Home-Health & Field-Visit Optimizer",
   "releases": [
     {
+      "version": "0.2.0",
+      "date": "2026-12-16",
+      "stage": "Phase 1 · Google ADK 2.16 Parallel Fleet Optimizer, Google Maps Platform Client, BigQuery Hybrid RRF & Firestore Publish Broker",
+      "highlights": [
+        "Implemented Google ADK 2.16 SequentialAgent + ParallelAgent coordinator (IntakeDlpAndInjectionGuardAgent -> DispatchIntentAgent -> Parallel[PlacesValidationAgent, RoutesMatrixAgent, PolicyComplianceRagAgent] -> DeterministicConstraintSolverAgent -> DispatchExplanationAgent) running strictly on Gemini 4 (location='global') with pre-LLM injection short-circuiting and optional BigQuery telemetry persistence.",
+        "Built server-side MapsGroundingClient (zero browser-exposed API keys) supporting OAuth2 ADC + X-Goog-User-Project and optional Secret Manager MAPS_API_KEY, Vertex AI Grounding with Google Maps (Tool(google_maps=GoogleMaps())), field-masked Places API (New) textSearch, and batched Routes API v2 computeRouteMatrix (capped at max_matrix_elements=100) with deterministic Haversine urban fallback.",
+        "Implemented BigQuery Hybrid Policy Retriever (gemini-embedding-2 3072-d cosine + lexical RRF k=60) over FMCSA/CMS/FDA eCFR clauses with offline fallback, Naive Single-Shot Route Planner baseline, and identifier-scrubbed ReplayStore.",
+        "Built Firestore Native DB (str07-maps-fleet-optimizer) Two-Click SHA-256 Dispatch Publish Broker with pre-mutation SSRF webhook validation and PyMuPDF wrapped-textbox Driver Route & Compliance Manifest PDF rendering, plus idempotent scripts/seed_data.py and AST FinOps label guardrails."
+      ]
+    },
+    {
       "version": "0.1.0",
       "date": "2026-12-16",
       "stage": "Phase 0 · Foundation, Deterministic Constraint Solver, Fail-Closed Dispatch FSMs & Real-Public eCFR + Maps Packs",
