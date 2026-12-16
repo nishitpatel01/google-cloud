@@ -1,0 +1,112 @@
+{
+  "atx_central": {
+    "address": "1201 W 38th St, Austin, TX 78705, USA",
+    "close_min": 1080,
+    "google_maps_uri": "https://maps.google.com/?cid=1039491115513651059&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 30.305208,
+    "lng": -97.74643,
+    "name": "Ascension Seton Medical Center Austin",
+    "open_min": 420,
+    "place_id": "ChIJ44CyyYbKRIYRc59df6kDbQ4",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "atx_depot": {
+    "address": "1500 Red River St, Austin, TX 78701, USA",
+    "close_min": 1260,
+    "google_maps_uri": "https://maps.google.com/?cid=1180798402976466894&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 30.27651,
+    "lng": -97.733835,
+    "name": "Dell Seton Medical Center at The University of Texas",
+    "open_min": 360,
+    "place_id": "ChIJV1Wle6K1RIYRzsfCMOQJYxA",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "atx_east": {
+    "address": "211 Comal St, Austin, TX 78702, USA",
+    "close_min": 1020,
+    "google_maps_uri": "https://maps.google.com/?cid=13752009470306004370&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 30.259676,
+    "lng": -97.727708,
+    "name": "CommUnityCare: East Austin Health Center",
+    "open_min": 450,
+    "place_id": "ChIJ1QY8fbG1RIYRkq1lgcDz2L4",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "atx_hancock": {
+    "address": "1000 E 41st St Ste 700, Austin, TX 78751, USA",
+    "close_min": 1020,
+    "google_maps_uri": "https://maps.google.com/?cid=13634630504274331583&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 30.299874,
+    "lng": -97.717272,
+    "name": "CommUnityCare: Hancock Health Center",
+    "open_min": 450,
+    "place_id": "ChIJ0S8wChDKRIYRvwf6SjTwN70",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "atx_heart": {
+    "address": "3801 N Lamar Blvd, Austin, TX 78756, USA",
+    "close_min": 1080,
+    "google_maps_uri": "https://maps.google.com/?cid=15872197694421424496&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 30.305855,
+    "lng": -97.741473,
+    "name": "St. David's Heart Hospital of Austin",
+    "open_min": 420,
+    "place_id": "ChIJ21hN8n3KRIYRcFnDZLVfRdw",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "atx_mueller": {
+    "address": "4900 Mueller Blvd, Austin, TX 78723, USA",
+    "close_min": 1080,
+    "google_maps_uri": "https://maps.google.com/?cid=6750152274739389613&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 30.303197,
+    "lng": -97.706434,
+    "name": "Dell Children's Medical Center",
+    "open_min": 420,
+    "place_id": "ChIJY6OBqQfKRIYRreSi47pbrV0",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "atx_north": {
+    "address": "12221 N Mopac Expy, Austin, TX 78758, USA",
+    "close_min": 1080,
+    "google_maps_uri": "https://maps.google.com/?cid=10544292098349353162&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 30.411613,
+    "lng": -97.706429,
+    "name": "St. David's North Austin Medical Center",
+    "open_min": 420,
+    "place_id": "ChIJC8wxpxnMRIYRykgSIszZVJI",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "atx_oak_hill": {
+    "address": "2529 S 1st St, Austin, TX 78704, USA",
+    "close_min": 990,
+    "google_maps_uri": "https://maps.google.com/?cid=17930527885051931689&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 30.239442,
+    "lng": -97.7606,
+    "name": "CommUnityCare: South Austin Health Center",
+    "open_min": 450,
+    "place_id": "ChIJ0VD3Yui0RIYRKazBhxwI1vg",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "atx_round_rock": {
+    "address": "2400 Round Rock Ave, Round Rock, TX 78681, USA",
+    "close_min": 1080,
+    "google_maps_uri": "https://maps.google.com/?cid=16432499809723635143&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 30.51049,
+    "lng": -97.714014,
+    "name": "St. David's Round Rock Medical Center",
+    "open_min": 420,
+    "place_id": "ChIJOVVimz7SRIYRx1VAioP3C-Q",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "atx_south": {
+    "address": "901 W Ben White Blvd, Austin, TX 78704, USA",
+    "close_min": 1080,
+    "google_maps_uri": "https://maps.google.com/?cid=17650142985562363979&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 30.226039,
+    "lng": -97.774569,
+    "name": "St. David's South Austin Medical Center",
+    "open_min": 420,
+    "place_id": "ChIJ_47yiLe0RIYRSxhM6Yfn8fQ",
+    "provenance": "REAL_PUBLIC_PLACES"
+  }
+}

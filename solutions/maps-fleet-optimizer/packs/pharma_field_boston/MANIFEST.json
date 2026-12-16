@@ -1,0 +1,10 @@
+{
+  "files": {
+    "pack.yaml": "51eb60fb5b4af4eb3c974c6c355afb64b90ecec3dec4d4236ced7d8b7839dc2a",
+    "places_grounded.json": "5f83725d767ee61618b463f1ffd9b1f5b8ec3131f69b638ec7817cef2484dc64",
+    "raw_ecfr/fda_203_30.txt": "f51d9f856448eb82457ab544f02e2a3ef713f076e94a9c95de9a3c850866399a",
+    "raw_ecfr/fda_203_34.txt": "0c335185d4d408e7f50ede4ecfc812570feb04c1f89df44dceba0c0360e503a3"
+  },
+  "pack_id": "pharma_field_boston",
+  "schema_version": "1.0"
+}

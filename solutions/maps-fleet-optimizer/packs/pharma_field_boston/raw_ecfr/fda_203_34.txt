@@ -1,0 +1,16 @@
+# FDA 21 CFR 203.34 — Drug Sample Policies, Procedures & Reconciliation
+# Source: https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-21.xml?part=203&section=203.34
+
+Each manufacturer or authorized distributor of record that distributes drug samples shall establish, maintain, and adhere to written policies and procedures describing its administrative systems for the following:
+
+(a) Distributing drug samples by mail or common carrier, including methodology for reconciliation of requests and receipts;
+
+(b) Distributing drug samples by means other than mail or common carrier including the methodology for:
+
+(1) Reconciling requests and receipts, identifying patterns of nonresponse, and the manufacturer's or distributor's response when such patterns are found;
+
+(2) Conducting the annual physical inventory and preparation of the reconciliation report;
+
+(3) Implementing a sample distribution security and audit system, including conducting random and for-cause audits of sales representatives by personnel independent of the sales force; and
+
+(c) Identifying any significant loss of drug samples and notifying FDA of the loss; and

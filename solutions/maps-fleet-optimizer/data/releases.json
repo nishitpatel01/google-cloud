@@ -1,0 +1,18 @@
+{
+  "solution_id": "str07",
+  "solution_name": "Grounded Fleet, Home-Health & Field-Visit Optimizer",
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-16",
+      "stage": "Phase 0 · Foundation, Deterministic Constraint Solver, Fail-Closed Dispatch FSMs & Real-Public eCFR + Maps Packs",
+      "highlights": [
+        "Defined illegal-states-unrepresentable DispatchPlanState (no OVERLAP_OR_UNQUALIFIED_APPROVED state) and Two-Click SHA-256 DispatchPublishState FSMs with strict allow_constraint_violation=False enforcement outside the LLM.",
+        "Built deterministic pure-Python Fleet Constraint Solver (core/constraint_solver.py) enforcing time windows, place operating hours, skill/certification subsets, payload capacity caps, and mandatory FMCSA 30-minute rest breaks with O(|V|*|S|^2) cheapest-feasible insertion and bounded 2-opt intra-route refinement.",
+        "Implemented Adversarial Dispatch Note / Manifest / CRM Prompt-Injection Guard (regex + Base64 + zero-width obfuscation), Cloud DLP PII/MRN/CDL redactor with offline fallback, HTTPS-only SSRF dispatch webhook validator, and Fleet Mileage & Overtime ROI modeler.",
+        "Configured strictly Gemini 4 family model catalog (gemini-4-hydrogen default, gemini-4-neon, gemini-4-argon, gemini-4-carbon on location='global') plus Anthropic Claude Opus 5.5 and Vertex AI GenAI Evaluation (:evaluateInstances on global with Gemini 4 Neon/Argon autorater), enforcing judge != synthesis.",
+        "Curated 3 real-public US Gov eCFR + Google Maps Platform Places-grounded industry packs (home_health_austin, last_mile_chicago, pharma_field_boston; 12 dispatch scenarios) with SHA-256 MANIFEST verification and NOTICE."
+      ]
+    }
+  ]
+}

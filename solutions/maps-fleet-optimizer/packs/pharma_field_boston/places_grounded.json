@@ -1,0 +1,112 @@
+{
+  "bos_auburn": {
+    "address": "330 Mt Auburn St, Cambridge, MA 02138, USA",
+    "close_min": 990,
+    "google_maps_uri": "https://maps.google.com/?cid=9690202803242197736&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 42.374204,
+    "lng": -71.134218,
+    "name": "Mount Auburn Hospital",
+    "open_min": 480,
+    "place_id": "ChIJjTkTtxB544kR6OK-0BuEeoY",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "bos_bidmc": {
+    "address": "330 Brookline Ave, Boston, MA 02215, USA",
+    "close_min": 990,
+    "google_maps_uri": "https://maps.google.com/?cid=14779065514423896743&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 42.339949,
+    "lng": -71.104973,
+    "name": "Beth Israel Deaconess Medical Center",
+    "open_min": 480,
+    "place_id": "ChIJx9tfo41544kRp0p2U8jJGc0",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "bos_bmc": {
+    "address": "1 Boston Medical Center Pl, Boston, MA 02118, USA",
+    "close_min": 990,
+    "google_maps_uri": "https://maps.google.com/?cid=7816361754218664337&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 42.334766,
+    "lng": -71.073462,
+    "name": "Boston Medical Center",
+    "open_min": 480,
+    "place_id": "ChIJjSse9T9644kRkREnRJpLeWw",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "bos_bwh": {
+    "address": "75 Francis St, Boston, MA 02115, USA",
+    "close_min": 990,
+    "google_maps_uri": "https://maps.google.com/?cid=2838076614897860675&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 42.335952,
+    "lng": -71.106662,
+    "name": "Brigham and Women's Hospital",
+    "open_min": 480,
+    "place_id": "ChIJLZ31ZI5544kRQ4BU_KTfYic",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "bos_cha": {
+    "address": "1493 Cambridge St, Cambridge, MA 02139, USA",
+    "close_min": 990,
+    "google_maps_uri": "https://maps.google.com/?cid=14459811686680462319&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 42.374865,
+    "lng": -71.104404,
+    "name": "CHA Cambridge Hospital",
+    "open_min": 480,
+    "place_id": "ChIJpX4eTUl344kR74OhHx6Sq8g",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "bos_depot": {
+    "address": "Kendall Square, Cambridge, MA, USA",
+    "close_min": 1140,
+    "google_maps_uri": "https://maps.google.com/?cid=16299448240303821978&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 42.365669,
+    "lng": -71.082396,
+    "name": "Kendall Square",
+    "open_min": 420,
+    "place_id": "ChIJF3-Ltq5w44kRmtQs_tBFM-I",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "bos_dfci": {
+    "address": "450 Brookline Ave, Boston, MA 02215, USA",
+    "close_min": 960,
+    "google_maps_uri": "https://maps.google.com/?cid=2920354497829949208&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 42.337556,
+    "lng": -71.108336,
+    "name": "Dana-Farber Cancer Institute",
+    "open_min": 480,
+    "place_id": "ChIJzfyB5o1544kRGE9ebfEuhyg",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "bos_mgh": {
+    "address": "55 Fruit St, Boston, MA 02114, USA",
+    "close_min": 990,
+    "google_maps_uri": "https://maps.google.com/?cid=1653338456928523551&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 42.362577,
+    "lng": -71.068753,
+    "name": "Massachusetts General Hospital",
+    "open_min": 480,
+    "place_id": "ChIJTaRc5plw44kRH5W3GpHW8RY",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "bos_newton": {
+    "address": "2014 Washington St, Newton, MA 02462, USA",
+    "close_min": 960,
+    "google_maps_uri": "https://maps.google.com/?cid=9118442461011425372&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 42.331649,
+    "lng": -71.245577,
+    "name": "Newton-Wellesley Hospital - Main Campus",
+    "open_min": 480,
+    "place_id": "ChIJk3ClmbaD44kRXLhsURs3i34",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "bos_tufts": {
+    "address": "800 Washington St, Boston, MA 02111, USA",
+    "close_min": 990,
+    "google_maps_uri": "https://maps.google.com/?cid=279553353060170734&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 42.349435,
+    "lng": -71.06292,
+    "name": "Tufts Medical Center",
+    "open_min": 480,
+    "place_id": "ChIJ3fHNHZN744kR7rvrIEss4QM",
+    "provenance": "REAL_PUBLIC_PLACES"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "chi_depot": {
+    "address": "Fulton Market District, Chicago, IL, USA",
+    "close_min": 1320,
+    "google_maps_uri": "https://maps.google.com/?cid=7155217861961690803&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 41.886758,
+    "lng": -87.652197,
+    "name": "Fulton Market District",
+    "open_min": 300,
+    "place_id": "ChIJneTjidAsDogRs67BSLxwTGM",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "chi_evanston": {
+    "address": "2650 Ridge Ave, Evanston, IL 60201, USA",
+    "close_min": 1080,
+    "google_maps_uri": "https://maps.google.com/?cid=14795878253498711156&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 42.065547,
+    "lng": -87.684374,
+    "name": "Endeavor Health Evanston Hospital",
+    "open_min": 360,
+    "place_id": "ChIJA4YTXjPRD4gRdLy3L-GEVc0",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "chi_loyola": {
+    "address": "2160 1st Ave, Maywood, IL 60153, USA",
+    "close_min": 1080,
+    "google_maps_uri": "https://maps.google.com/?cid=13786498696274191075&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 41.860221,
+    "lng": -87.834714,
+    "name": "Loyola University Medical Center",
+    "open_min": 360,
+    "place_id": "ChIJg7zXYgs1DogR4yLPL4V7U78",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "chi_lurie": {
+    "address": "225 E Chicago Ave, Chicago, IL 60611, USA",
+    "close_min": 1080,
+    "google_maps_uri": "https://maps.google.com/?cid=10631804541478560253&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 41.896713,
+    "lng": -87.622148,
+    "name": "Ann & Robert H. Lurie Children's Hospital of Chicago",
+    "open_min": 360,
+    "place_id": "ChIJk6Jp6FTTD4gR_eE2mObBi5M",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "chi_masonic": {
+    "address": "836 W Wellington Ave, Chicago, IL 60657, USA",
+    "close_min": 1080,
+    "google_maps_uri": "https://maps.google.com/?cid=73255958113353495&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 41.936904,
+    "lng": -87.651817,
+    "name": "Advocate Illinois Masonic Medical Center",
+    "open_min": 360,
+    "place_id": "ChIJLydUwqnTD4gRF_8G4edBBAE",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "chi_nwm": {
+    "address": "251 E Huron St, Chicago, IL 60611, USA",
+    "close_min": 1080,
+    "google_maps_uri": "https://maps.google.com/?cid=11575345919551925303&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 41.894941,
+    "lng": -87.621438,
+    "name": "Northwestern Memorial Hospital",
+    "open_min": 360,
+    "place_id": "ChIJa7pTLKssDogRN-wo98jjo6A",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "chi_rush": {
+    "address": "1620 W Harrison St, Chicago, IL 60612, USA",
+    "close_min": 1080,
+    "google_maps_uri": "https://maps.google.com/?cid=5089565919147152555&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 41.874575,
+    "lng": -87.668836,
+    "name": "Rush University Medical Center",
+    "open_min": 360,
+    "place_id": "ChIJ7WVzcxctDogRq1Sz3zzFoUY",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "chi_sinai": {
+    "address": "1500 S Fairfield Ave, Chicago, IL 60608, USA",
+    "close_min": 1080,
+    "google_maps_uri": "https://maps.google.com/?cid=14050719928973329945&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 41.861202,
+    "lng": -87.694837,
+    "name": "Mount Sinai Hospital",
+    "open_min": 360,
+    "place_id": "ChIJ5QTW934tDogRGQb13FQv_sI",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "chi_swedish": {
+    "address": "5140 N California Ave Ste 545-GMP, Chicago, IL 60625, USA",
+    "close_min": 1080,
+    "google_maps_uri": "https://maps.google.com/?cid=11227084122317935294&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 41.975269,
+    "lng": -87.699509,
+    "name": "Endeavor Health Swedish Hospital",
+    "open_min": 360,
+    "place_id": "ChIJcVLZyP_ND4gRvlIwjoadzps",
+    "provenance": "REAL_PUBLIC_PLACES"
+  },
+  "chi_uchicago": {
+    "address": "5841 S Maryland Ave, Chicago, IL 60637, USA",
+    "close_min": 1080,
+    "google_maps_uri": "https://maps.google.com/?cid=13306841653964067001&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+    "lat": 41.789272,
+    "lng": -87.603605,
+    "name": "UChicago Medicine",
+    "open_min": 360,
+    "place_id": "ChIJSb3R6jspDogRuVDmSvtlq7g",
+    "provenance": "REAL_PUBLIC_PLACES"
+  }
+}

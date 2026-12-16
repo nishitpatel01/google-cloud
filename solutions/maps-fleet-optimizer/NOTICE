@@ -1,0 +1,43 @@
+Grounded Fleet, Home-Health & Field-Visit Optimizer (STR-07)
+============================================================
+
+This solution ships with real public federal healthcare, transportation, and
+pharmaceutical regulations fetched directly from the US Government Electronic
+Code of Federal Regulations (eCFR):
+
+- CMS 42 CFR 484.60 — Care Planning, Coordination of Services, and Quality of Care
+  Source: https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-42.xml?part=484&section=484.60
+  License: Public Domain (Works of the U.S. Federal Government, 17 U.S.C. § 105)
+
+- CMS 42 CFR 484.80 — Home Health Aide Services & Qualifications
+  Source: https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-42.xml?part=484&section=484.80
+  License: Public Domain (Works of the U.S. Federal Government, 17 U.S.C. § 105)
+
+- FMCSA 49 CFR 395.3 — Maximum Driving Time for Property-Carrying Vehicles
+  Source: https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-49.xml?part=395&section=395.3
+  License: Public Domain (Works of the U.S. Federal Government, 17 U.S.C. § 105)
+
+- FMCSA 49 CFR 395.5 — Maximum Driving Time for Passenger-Carrying Vehicles
+  Source: https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-49.xml?part=395&section=395.5
+  License: Public Domain (Works of the U.S. Federal Government, 17 U.S.C. § 105)
+
+- FDA 21 CFR 203.30 — Drug Sample Distribution & Written Requests
+  Source: https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-21.xml?part=203&section=203.30
+  License: Public Domain (Works of the U.S. Federal Government, 17 U.S.C. § 105)
+
+- FDA 21 CFR 203.34 — Drug Sample Policies, Procedures & Reconciliation
+  Source: https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-21.xml?part=203&section=203.34
+  License: Public Domain (Works of the U.S. Federal Government, 17 U.S.C. § 105)
+
+Google Maps Platform Grounded Locations:
+- Real hospital, clinic, and regional hub names, coordinates, and Google Maps URIs
+  are fetched reproducibly via Google Maps Platform Places API (New) and displayed
+  with Google Maps attribution and clickable maps.google.com links in accordance with
+  Google Maps Platform grounding guidelines. Map data © Google.
+
+Modeled Operational Scenarios:
+- Synthetic staff/vehicle shift rosters, visit time windows, payload weights, and
+  SOP bridge policies are clearly tagged as MODELED_BRIDGE for safe, reproducible
+  demos with zero real patient PHI or employee PII.
+
+Software License: MIT License (see repository root LICENSE).
