@@ -2,7 +2,7 @@
 
 **Grounded multi-stop route optimization, skill/certification matching, and deterministic FMCSA/CMS/FDA compliance gating on Google Cloud using Vertex AI Gemini 4 (`global`), Google Maps Platform (Places API New, Routes API v2, Maps Grounding), Google ADK `2.16`, BigQuery Hybrid Search (`gemini-embedding-2`), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: In Progress (v0.1.0)](https://img.shields.io/badge/status-In%20Progress%20(v0.1.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20Google%20Maps%20Platform%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: In Progress (v0.2.0)](https://img.shields.io/badge/status-In%20Progress%20(v0.2.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20Google%20Maps%20Platform%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -92,15 +92,16 @@ All federal regulatory clauses are fetched reproducibly from the US Government e
 
 ---
 
-## Project Structure (`v0.1.0` Foundation)
+## Project Structure (`v0.2.0`)
 
 ```text
 solutions/maps-fleet-optimizer/
 ├── backend/
 │   ├── app/
-│   │   ├── core/                # Fail-closed Dispatch FSMs, deterministic constraint solver (insertion + 2-opt), injection/DLP/SSRF guards, Gemini 4 config, ROI pricing
+│   │   ├── core/                # Fail-closed Dispatch FSMs, deterministic constraint solver (insertion + 2-opt), injection/DLP/SSRF guards, Gemini 4 config, ROI pricing, GCP pool, stage emitter
+│   │   ├── engines/             # ADK 2.16 Sequential+Parallel coordinator, MapsGroundingClient (Vertex Maps + Places New + Routes v2), BQ Hybrid RRF retriever, Firestore publish broker + PDF manifest, single-shot baseline, ReplayStore
 │   │   └── packs/               # Declarative PackRegistry with SHA-256 MANIFEST verification & traversal-safe path lookup
-│   ├── tests/                   # Foundation, solver invariants, injection/DLP/SSRF, FSM & Gemini 4 policy tests
+│   ├── tests/                   # Foundation, solver invariants, engine/ADK/PDF, injection/DLP/SSRF, FSM, AST label & Gemini 4 policy tests
 │   └── requirements.txt
 ├── data/
 │   └── releases.json            # In-app release changelog
@@ -108,7 +109,8 @@ solutions/maps-fleet-optimizer/
 │   └── sql/bigquery_schema.sql  # BigQuery DDL (policy_chunks, dispatch_runs, fleet_telemetry, dispatch_manifests)
 ├── packs/                       # 3 verified real-public eCFR + Places-grounded fleet packs + SHA-256 MANIFESTs
 ├── scripts/
-│   └── fetch_public_datasets.py # Reproducible live US Gov eCFR + Places API (New) fetcher
+│   ├── fetch_public_datasets.py # Reproducible live US Gov eCFR + Places API (New) fetcher
+│   └── seed_data.py             # Idempotent GCP seeder (GCS pack assets, BigQuery 3072-d policy vectors, Firestore Native DB)
 ├── .env.example                 # Template configuration (never commit .env)
 └── NOTICE                       # Public-domain federal regulation & Google Maps attribution notices
 ```
@@ -136,6 +138,9 @@ uv pip install --python .venv/bin/python -r backend/requirements.txt
 #    (Set GCP_PROJECT_ID with ADC for live Places API New; otherwise uses verified coordinate seeds)
 .venv/bin/python scripts/fetch_public_datasets.py
 
-# 2. Run foundation, constraint solver, FSM, guard & Gemini 4 policy tests
+# 2. Seed GCS, BigQuery 3072-d policy vectors, and Firestore Native DB (optional; requires GCP_PROJECT_ID + ADC)
+GCP_PROJECT_ID=your-gcp-project-id .venv/bin/python scripts/seed_data.py
+
+# 3. Run foundation, constraint solver, ADK engine, FSM, guard & Gemini 4 policy tests
 PYTHONPATH=backend .venv/bin/pytest -v backend/tests/
 ```
