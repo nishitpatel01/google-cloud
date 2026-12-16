@@ -7,6 +7,7 @@ to quantify the exact feasibility, safety, and groundedness lift of the ADK Flee
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import time
 import uuid
@@ -96,7 +97,8 @@ class SingleShotRoutePlanner:
             "thinking_config": types.ThinkingConfig(thinking_level="LOW"),
             "labels": self.settings.gcp_labels(component="single_shot_baseline"),
         }
-        resp = client.models.generate_content(
+        resp = await asyncio.to_thread(
+            client.models.generate_content,
             model=synthesis_model,
             contents=prompt,
             config=types.GenerateContentConfig(**cfg_kwargs),
