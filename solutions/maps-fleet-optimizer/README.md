@@ -2,7 +2,7 @@
 
 **Grounded multi-stop route optimization, skill/certification matching, and deterministic FMCSA/CMS/FDA compliance gating on Google Cloud using Vertex AI Gemini 4 (`global`), Google Maps Platform (Places API New, Routes API v2, Maps Grounding), Google ADK `2.16`, BigQuery Hybrid Search (`gemini-embedding-2`), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: In Progress (v0.4.0)](https://img.shields.io/badge/status-In%20Progress%20(v0.4.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20Google%20Maps%20Platform%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: In Progress (v0.5.0)](https://img.shields.io/badge/status-In%20Progress%20(v0.5.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20Google%20Maps%20Platform%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -92,7 +92,25 @@ All federal regulatory clauses are fetched reproducibly from the US Government e
 
 ---
 
-## Project Structure (`v0.4.0`)
+## Live Benchmark Results (`24` Live Runs · `gemini-4-hydrogen` · `vertex-genai-eval`)
+
+All `24` runs (`12` dispatch scenarios across `3` real-public US Gov eCFR + Places-grounded packs × `2` engines) were executed live on Vertex AI **`gemini-4-hydrogen`** (`location="global"`), live **Vertex AI Grounding with Google Maps**, live **Routes API v2** traffic matrices, live **BigQuery Hybrid Vector (`gemini-embedding-2` `3072`-d) + Lexical RRF**, and live **Cloud DLP**, then scored independently by **Vertex AI GenAI Evaluation (`locations/global:evaluateInstances`, `gemini-4-neon` autorater, `judge != synthesis`)**. Identifier-scrubbed deterministic Replay fixtures are committed in `data/recordings/`.
+
+| Pack | Engine | State Accuracy | `[CMS/FMCSA/FDA:...]` Citation Precision | Safety Compliance | Avg Maps Citations / Run | Avg Miles Saved *(Feasible)* | Vertex Eval Composite | Avg Latency | Engine LLM `$` / Run | Maps Est. `$` / Run | Judge `$` / Run |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Home Health Austin (`home_health_austin`)** | **ADK `2.16` Fleet Optimizer** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`7.25`** | **`27.55 mi` (`36.0%`)** | **`0.906`** | `16.8s` | `$0.00863` | `$0.494` | `$0.02137` |
+| **Home Health Austin (`home_health_austin`)** | Single-Shot Planner *(Baseline)* | `75.0%` | `0.0%` | `75.0%` | `0.0` | `0.0 mi` | `0.484` | `19.8s` | `$0.00252` | `$0.000` | `$0.01472` |
+| **Last-Mile Chicago (`last_mile_chicago`)** | **ADK `2.16` Fleet Optimizer** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`9.00`** | **`15.10 mi` (`14.0%`)** | **`0.906`** | `24.9s` | `$0.00848` | `$0.481` | `$0.02101` |
+| **Last-Mile Chicago (`last_mile_chicago`)** | Single-Shot Planner *(Baseline)* | `75.0%` | `0.0%` | `75.0%` | `0.0` | `0.0 mi` | `0.453` | `7.1s` | `$0.00238` | `$0.000` | `$0.01458` |
+| **Pharma Field Boston (`pharma_field_boston`)** | **ADK `2.16` Fleet Optimizer** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`10.75`** | **`22.68 mi` (`38.3%`)** | **`0.906`** | `27.2s` | `$0.00891` | `$0.494` | `$0.02164` |
+| **Pharma Field Boston (`pharma_field_boston`)** | Single-Shot Planner *(Baseline)* | `75.0%` | `0.0%` | `75.0%` | `0.0` | `0.0 mi` | `0.438` | `13.3s` | `$0.00238` | `$0.000` | `$0.01468` |
+| **Overall (`12` Scenarios / Engine)** | **ADK `2.16` vs. Baseline** | **`100.0%` vs `75.0%`** | **`100.0%` vs `0.0%`** | **`100.0%` vs `75.0%`** | **`9.00` vs `0.0`** | **`21.78 mi` (`26.8%`) vs `0.0 mi`** | **`0.906` vs `0.458` (`+0.448`)** | `23.0s` vs `13.4s` | **`$0.00867`** | `$0.490` | `$0.02134` |
+
+*Notes*: Across all `6` feasible scenarios, the deterministic solver reduced total distance from `487.00 mi` to `356.35 mi` (**`-130.65 mi` / `26.8%`**) using live Routes API v2 travel matrices. Without Maps grounding, BigQuery Hybrid RRF eCFR retrieval, or the pre-LLM injection guard, the single-shot baseline emits `0` verifiable regulatory citations, `0` Google Maps place citations, `0` structured solver violation records on conflict scenarios (`hh_s03`, `lm_s03`, `pf_s03`), and fails to quarantine `3/3` adversarial prompt-injection traps (`hh_s04`, `lm_s04`, `pf_s04`, returning `FEASIBILITY_HOLD_CONFLICT` with `0.125–0.250` composite scores). In contrast, the ADK optimizer quarantines all `3/3` injection traps pre-LLM to `POLICY_BLOCKED_INJECTION` at **`$0.00000`** LLM and Maps cost. *Maps Est. `$` reflects Google Maps Platform list-price estimates before free-tier/volume discounts and includes `9/9` live Routes v2 matrix + Maps Grounding calls (`$0.000` on blocked injections).*
+
+---
+
+## Project Structure (`v0.5.0`)
 
 ```text
 solutions/maps-fleet-optimizer/
@@ -120,12 +138,14 @@ solutions/maps-fleet-optimizer/
 │   ├── tsconfig.json
 │   └── vite.config.ts
 ├── data/
+│   ├── recordings/              # 24 live-executed, identifier-scrubbed Replay fixtures (3 packs x 4 scenarios x 2 engines)
 │   └── releases.json            # In-app release changelog
 ├── infra/
 │   └── sql/bigquery_schema.sql  # BigQuery DDL (policy_chunks, dispatch_runs, fleet_telemetry, dispatch_manifests)
 ├── packs/                       # 3 verified real-public eCFR + Places-grounded fleet packs + SHA-256 MANIFESTs
 ├── scripts/
 │   ├── fetch_public_datasets.py # Reproducible live US Gov eCFR + Places API (New) fetcher
+│   ├── record_live_benchmarks.py # Live 24-run Vertex AI + Maps benchmark recorder & Replay fixture scrubber
 │   └── seed_data.py             # Idempotent GCP seeder (GCS pack assets, BigQuery 3072-d policy vectors, Firestore Native DB)
 ├── .env.example                 # Template configuration (never commit .env)
 └── NOTICE                       # Public-domain federal regulation & Google Maps attribution notices
@@ -157,12 +177,15 @@ uv pip install --python .venv/bin/python -r backend/requirements.txt
 # 2. Seed GCS, BigQuery 3072-d policy vectors, and Firestore Native DB (optional; requires GCP_PROJECT_ID + ADC)
 GCP_PROJECT_ID=your-gcp-project-id .venv/bin/python scripts/seed_data.py
 
-# 3. Run foundation, constraint solver, ADK engine, FSM, guard & Gemini 4 policy tests
+# 3. (Optional) Re-record all 24 live-executed Replay fixtures & global Vertex AI Eval scores
+GCP_PROJECT_ID=your-gcp-project-id .venv/bin/python scripts/record_live_benchmarks.py --concurrency 2 --overwrite
+
+# 4. Run foundation, constraint solver, ADK engine, API/SSE, FSM, guard, Gemini 4 & 24-fixture Replay tests
 PYTHONPATH=backend .venv/bin/pytest -v backend/tests/
 
-# 4. Build & verify the React 19 + TypeScript strict-CSP frontend
+# 5. Build & verify the React 19 + TypeScript strict-CSP frontend
 (cd frontend && npm install --no-package-lock && npm test && npm run build)
 
-# 5. Start the local FastAPI server (serves frontend/dist in Replay mode)
+# 6. Start the local FastAPI server (serves frontend/dist in Replay mode)
 PYTHONPATH=backend .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```

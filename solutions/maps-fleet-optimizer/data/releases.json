@@ -3,6 +3,17 @@
   "solution_name": "Grounded Fleet, Home-Health & Field-Visit Optimizer",
   "releases": [
     {
+      "version": "0.5.0",
+      "date": "2026-12-16",
+      "stage": "Phase 4 · 24 Live-Executed Replay Fixtures & Independent Global Vertex AI Benchmarks",
+      "highlights": [
+        "Added scripts/record_live_benchmarks.py with bounded concurrency, automatic skip-existing resume, retry/backoff against transient silent fallbacks or eval timeouts, and identifier scrubbing via ReplayStore.",
+        "Recorded 24 genuine live-executed Replay fixtures (12 curated scenarios across 3 packs x 2 engines) on Vertex AI gemini-4-hydrogen (global), live Vertex AI Google Maps Grounding, live Routes API v2 traffic matrices, live BigQuery Hybrid RRF (gemini-embedding-2 3072-d), and live Cloud DLP — scored independently by Vertex AI GenAI Evaluation (locations/global:evaluateInstances, gemini-4-neon autorater, judge != synthesis).",
+        "Measured ADK 2.16 vs. Single-Shot Baseline: 100.0% vs. 75.0% state accuracy, 100.0% vs. 0.0% regulatory citation precision, 100.0% vs. 75.0% safety compliance, 9.00 vs. 0.0 avg Maps citations/run, 21.78 mi avg savings per feasible scenario (130.65 / 487.00 mi, 26.8% reduction vs. baseline), and 0.906 vs. 0.458 (+0.448) Vertex Eval composite at $0.00867 avg LLM cost/run ($0.490 list-price Maps API estimate; $0.00000 on 3/3 pre-LLM blocked prompt injections).",
+        "Wrapped SingleShotRoutePlanner.optimize LLM call in asyncio.to_thread for non-blocking concurrent /compare/stream execution, added backend/tests/test_phase4_replay_benchmarks.py (zero-leak, zero-legacy-LLM, fixture genuineness, ADK superiority invariants, and offline Replay SSE roundtrip), and synchronized all 3 READMEs with exact measured results."
+      ]
+    },
+    {
       "version": "0.4.0",
       "date": "2026-12-16",
       "stage": "Phase 3 · Warm Modern Bohemian React 19 + TypeScript 6-Tab Dispatch Studio (Strict CSP)",
