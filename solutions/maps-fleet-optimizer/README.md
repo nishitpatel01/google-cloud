@@ -2,7 +2,7 @@
 
 **Grounded multi-stop route optimization, skill/certification matching, and deterministic FMCSA/CMS/FDA compliance gating on Google Cloud using Vertex AI Gemini 4 (`global`), Google Maps Platform (Places API New, Routes API v2, Maps Grounding), Google ADK `2.16`, BigQuery Hybrid Search (`gemini-embedding-2`), Firestore, Cloud DLP, and Model Armor.**
 
-![Status: In Progress (v0.5.0)](https://img.shields.io/badge/status-In%20Progress%20(v0.5.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20Google%20Maps%20Platform%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: Production Ready (v0.6.0)](https://img.shields.io/badge/status-Production%20Ready%20(v0.6.0)-34A853.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20Google%20Maps%20Platform%20%C2%B7%20ADK%202.16%20%C2%B7%20BigQuery%20%C2%B7%20Firestore-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%242%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -110,7 +110,23 @@ All `24` runs (`12` dispatch scenarios across `3` real-public US Gov eCFR + Plac
 
 ---
 
-## Project Structure (`v0.5.0`)
+## Walkthrough Gallery (React 19 + TypeScript Strict-CSP Dispatch Studio)
+
+### 1. 3-Pane Dispatch Studio (`hh_s02` Urgent IV-Infusion · Interactive Mercator SVG Route Map)
+![Dispatch Studio Route Map](docs/images/01_dispatch_studio_route_map.png)
+
+### 2. Synchronized Gantt Shift Timeline, ADK Telemetry & Two-Click SHA-256 Dispatch Draft
+![Gantt Shift Timeline and Two-Click SHA-256 Dispatch Draft](docs/images/02_gantt_timeline_and_publish.png)
+
+### 3. Head-to-Head Evaluation: ADK `2.16` Fleet Optimizer vs. Single-Shot Baseline (`judge != synthesis`)
+![Head-to-Head Evaluation](docs/images/03_head_to_head_adk_vs_baseline.png)
+
+### 4. Monthly GCP 5-Model TCO Matrix & `24`-Run Live Benchmark Leaderboard
+![5-Model TCO Matrix and 24-Run Live Benchmark Leaderboard](docs/images/04_roi_tco_and_live_benchmarks.png)
+
+---
+
+## Project Structure
 
 ```text
 solutions/maps-fleet-optimizer/
@@ -123,8 +139,13 @@ solutions/maps-fleet-optimizer/
 │   │   ├── ingestion/           # Sandboxed BYO technicians/stops CSV (formula-injection neutralization), dispatch_rules.yaml & policy PDF/MD/TXT ingestor
 │   │   ├── packs/               # Declarative PackRegistry with SHA-256 MANIFEST verification & traversal-safe path lookup
 │   │   └── main.py              # FastAPI application factory with explicit CORS, SecurityMiddleware & SPA serving
-│   ├── tests/                   # Foundation, solver invariants, ADK/PDF engines, API/SSE, evaluation, ingestion, security, AST label & Gemini 4 policy tests
+│   ├── tests/                   # Foundation, solver invariants, ADK/PDF engines, API/SSE, evaluation, ingestion, security, AST label, Gemini 4 & 24-fixture Replay tests
+│   ├── requirements.lock        # Pinned production runtime dependencies (84 packages)
 │   └── requirements.txt
+├── deploy/
+│   └── cloudrun.env.example     # Cloud Run deployment template (copy to git-ignored deploy/cloudrun.env)
+├── docs/
+│   └── images/                  # 4 walkthrough screenshots verified against the 24 live-recorded Replay fixtures
 ├── frontend/
 │   ├── src/
 │   │   ├── components/          # DispatchStudioTab (3-pane + 2-click publish), CompareTab, DispatchLedgerTab, IngestTab, ROIBenchmarksTab, ReleasesTab, RouteMapSVG, GanttTimelineSVG, ROICostBarSVG, ScoreBarSVG
@@ -141,12 +162,20 @@ solutions/maps-fleet-optimizer/
 │   ├── recordings/              # 24 live-executed, identifier-scrubbed Replay fixtures (3 packs x 4 scenarios x 2 engines)
 │   └── releases.json            # In-app release changelog
 ├── infra/
-│   └── sql/bigquery_schema.sql  # BigQuery DDL (policy_chunks, dispatch_runs, fleet_telemetry, dispatch_manifests)
+│   ├── sql/bigquery_schema.sql  # BigQuery DDL (policy_chunks, dispatch_runs, fleet_telemetry, dispatch_manifests)
+│   └── terraform/               # Modular Tier-1 Serverless & Tier-2 Enterprise Terraform (enable_enterprise_scale, routeoptimization.googleapis.com)
 ├── packs/                       # 3 verified real-public eCFR + Places-grounded fleet packs + SHA-256 MANIFESTs
 ├── scripts/
+│   ├── deploy.sh                # 1-command Cloud Run deployer (--dry-run | --yes; direct IAP, public, or ALB ingress)
 │   ├── fetch_public_datasets.py # Reproducible live US Gov eCFR + Places API (New) fetcher
+│   ├── inventory_resources.sh   # Cloud Asset Inventory & Model Armor resource auditor (--portfolio | --verify-clean)
+│   ├── provision_model_armor.py # Dedicated Model Armor template provisioner (PI/jailbreak, URI, RAI)
 │   ├── record_live_benchmarks.py # Live 24-run Vertex AI + Maps benchmark recorder & Replay fixture scrubber
-│   └── seed_data.py             # Idempotent GCP seeder (GCS pack assets, BigQuery 3072-d policy vectors, Firestore Native DB)
+│   ├── seed_data.py             # Idempotent GCP seeder (GCS pack assets, BigQuery 3072-d policy vectors, Firestore Native DB)
+│   └── teardown.sh              # Safe teardown (preserves BigQuery/GCS/Firestore unless --purge-data)
+├── Dockerfile                   # Multi-stage Node 22 -> Python 3.12 non-root (UID 10001) container
+├── .dockerignore
+├── .gcloudignore
 ├── .env.example                 # Template configuration (never commit .env)
 └── NOTICE                       # Public-domain federal regulation & Google Maps attribution notices
 ```
@@ -160,6 +189,41 @@ solutions/maps-fleet-optimizer/
 - **Two-Click SHA-256 Dispatch Publish FSM & SSRF-Safe Webhooks**: Drafting a dispatch plan fails closed when `violation_count > 0`; approving and publishing require matching `payload_sha256` + `approval_token` via `secrets.compare_digest`. Optional dispatch webhooks reject non-HTTPS, embedded credentials, loopback, private RFC 1918, and cloud metadata endpoints.
 - **Cloud DLP PII/PHI Scrubbing**: Redacts patient MRNs, driver IDs, SSNs, emails, phone numbers, and API secrets with deterministic offline fallback.
 - **No Browser-Exposed Maps API Keys**: Server-side ADC + `X-Goog-User-Project` is used by default, with clickable Google Maps attribution/directions links in the UI.
+
+---
+
+## Deploy to Google Cloud (`< 15 min` · Tier-1 Serverless or Tier-2 Enterprise)
+
+### Option A: One-Command Cloud Run Deploy (`scripts/deploy.sh`)
+
+```bash
+cd solutions/maps-fleet-optimizer
+cp deploy/cloudrun.env.example deploy/cloudrun.env   # Set GCP_PROJECT_ID and IAP_MEMBERS (git-ignored)
+
+# 1. Preview configuration and planned Google Cloud resources (no mutations)
+./scripts/deploy.sh --dry-run
+
+# 2. Enable APIs, build container via Cloud Build, provision Model Armor, seed data & deploy Live + Replay services
+./scripts/deploy.sh --yes
+
+# 3. Audit deployed resources or safely tear down (preserves data unless --purge-data)
+GCP_PROJECT_ID=your-gcp-project-id ./scripts/inventory_resources.sh
+./scripts/teardown.sh --dry-run
+```
+
+> **Enterprise Ingress / Global ALB (`run.allowedIngress`)**: Set `INGRESS_MODE=internal-and-cloud-load-balancing` in `deploy/cloudrun.env` to deploy both services without direct internet ingress, then attach Serverless NEGs + Global External ALB Backend Services (omit `--timeout` on Serverless NEG backend services; Cloud Run already enforces `TIMEOUT=600`) with Backend-Service IAP enabled and pass each backend service audience via `IAP_BACKEND_SERVICE_AUDIENCE` / `REPLAY_IAP_BACKEND_SERVICE_AUDIENCE`.
+
+> **Google Maps Platform Auth**: By default the runtime service account calls Places API (New) and Routes API v2 server-side via OAuth2 ADC + `X-Goog-User-Project` (granted `roles/serviceusage.serviceUsageConsumer`). To use a customer-managed API key instead, store it in Secret Manager and set `MAPS_API_KEY_SECRET_NAME` in `deploy/cloudrun.env` (never pass a Maps API key to the browser).
+
+### Option B: Modular Terraform (`infra/terraform/`)
+
+```bash
+cd solutions/maps-fleet-optimizer/infra/terraform
+cp terraform.tfvars.example terraform.tfvars   # Set project_id and image_uri
+terraform init
+terraform plan                                 # Tier-1 Serverless default (scale-to-zero)
+terraform apply                                # Add -var="enable_enterprise_scale=true" for Tier-2 (warm + Route Optimization API + 7-yr archive)
+```
 
 ---
 
