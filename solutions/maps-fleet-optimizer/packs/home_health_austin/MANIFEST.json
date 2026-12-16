@@ -1,0 +1,10 @@
+{
+  "files": {
+    "pack.yaml": "5c6ce2f779f1b05fdf2ee3e5477c11e37e15ee450e8e570e3d8949d66b12f180",
+    "places_grounded.json": "ea97aba0d9cc084629ccd70a07d2b093b7317e238e25fafe7b014c2a4378a0df",
+    "raw_ecfr/cms_484_60.txt": "69bbf811b734ba03f9ede02a1868173d2a1371da83f2f81f7e1f5815f12fbef5",
+    "raw_ecfr/cms_484_80.txt": "61ac948b88ab5a34bf35ad4277b35d992af52f589aa6ceec3a61bd3d926c582f"
+  },
+  "pack_id": "home_health_austin",
+  "schema_version": "1.0"
+}

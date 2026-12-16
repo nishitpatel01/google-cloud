@@ -1,0 +1,10 @@
+{
+  "files": {
+    "pack.yaml": "7ba448ef708a447f905433fc84d4bc0ea2804e9122d4d312b33aa72842f09a1b",
+    "places_grounded.json": "421bbadbd229d384110bbfcbc433510d2d8f87a702a5c531f384327dc858ade1",
+    "raw_ecfr/fmcsa_395_3.txt": "4d8398e23b7538ff49b9974be166c0c709e7a6f04535f9e957911138ea536495",
+    "raw_ecfr/fmcsa_395_5.txt": "3011f52bb7ab49a444db10ac28c663ae851c96feeaed91fe7e77da75cfea03de"
+  },
+  "pack_id": "last_mile_chicago",
+  "schema_version": "1.0"
+}
