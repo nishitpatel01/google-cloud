@@ -1,0 +1,12 @@
+project_id                      = "your-gcp-project-id"
+region                          = "us-central1"
+bq_location                     = "US"
+env                             = "demo"
+image_uri                       = "us-central1-docker.pkg.dev/your-gcp-project-id/str07-maps-fleet-optimizer/maps-fleet-optimizer:v0.6.0"
+ingress                         = "INGRESS_TRAFFIC_ALL"
+enable_enterprise_scale         = false
+enable_route_optimization_tier2 = false
+deploy_replay_service           = true
+model_armor_template_id         = "str07-maps-fleet-optimizer-guardrail"
+maps_api_key_secret_name        = ""
+iap_members                     = []

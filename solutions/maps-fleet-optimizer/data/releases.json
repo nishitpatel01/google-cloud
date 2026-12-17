@@ -3,6 +3,17 @@
   "solution_name": "Grounded Fleet, Home-Health & Field-Visit Optimizer",
   "releases": [
     {
+      "version": "0.6.0",
+      "date": "2026-12-16",
+      "stage": "Phase 5 · Production Release — Docker, Tier-1/Tier-2 Terraform, Lifecycle Scripts & Live Cloud Run",
+      "highlights": [
+        "Added multi-stage Dockerfile (Node 22 -> Python 3.12 non-root UID 10001), pinned 84-package backend/requirements.lock, .dockerignore, .gcloudignore, and deploy/cloudrun.env.example.",
+        "Added modular Tier-1 Serverless / Tier-2 Enterprise Terraform (infra/terraform/{versions,variables,main,enterprise_tier,outputs}.tf, terraform.tfvars.example) supporting Google Maps Platform APIs, dedicated least-privilege runtime SA (including serviceusage.serviceUsageConsumer for ADC + X-Goog-User-Project), role-less companion Replay SA, optional routeoptimization.googleapis.com Tier-2 toggle, 7-year compliance archive lifecycle bucket, and Cloud IAP allowlists.",
+        "Added turnkey lifecycle scripts: scripts/deploy.sh (--dry-run | --yes, direct IAP / public / Global External ALB ingress modes), scripts/provision_model_armor.py (str07-maps-fleet-optimizer-guardrail), scripts/inventory_resources.sh (Cloud Asset Inventory + Model Armor auditor), and scripts/teardown.sh (preserves data unless --purge-data).",
+        "Captured 4 verified 1440x900 walkthrough screenshots against the 24 live-recorded Replay fixtures in docs/images/, deployed both str07-fleet-ui and str07-fleet-replay behind Cloud Run + Global External ALB + Cloud Armor WAF + Backend-Service IAP, and finalized all 3 READMEs to Production Ready (v0.6.0)."
+      ]
+    },
+    {
       "version": "0.5.0",
       "date": "2026-12-16",
       "stage": "Phase 4 · 24 Live-Executed Replay Fixtures & Independent Global Vertex AI Benchmarks",
