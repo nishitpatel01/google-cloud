@@ -1,0 +1,23 @@
+Third-Party & Public-Domain Data Notices — STR-10 (vision-qc-pipeline)
+======================================================================
+
+1. US Government Federal Regulations (Public Domain — 17 U.S.C. § 105)
+   Fetched reproducibly from the official Electronic Code of Federal Regulations
+   API (https://www.ecfr.gov/api/versioner/v1/) with DTD/ENTITY rejection before
+   XML parsing and labeled `provenance: REAL_PUBLIC`:
+   - FAA 14 CFR 21.137 — Quality System (Inspection, Test & Nonconforming Articles)
+   - OSHA 29 CFR 1910.303 — General Electrical Equipment Requirements
+   - FTC 16 CFR 233.1 — Former Price Comparisons & Pricing Accuracy
+   - FDA 21 CFR 117.80 — Current Good Manufacturing Practice: Processes & Controls
+   - FHWA 23 CFR 650.313 — National Bridge Inspection Standards: Inspection Procedures
+   - OSHA 29 CFR 1926.701 — Concrete and Masonry Construction: General Requirements
+
+2. Modeled SOP Clauses & Inspection Images (MIT License — Repository Original)
+   - Supplementary shop-floor SOP clauses are clearly labeled `provenance: MODELED_BRIDGE`.
+   - All 15 deterministic 640x400 PNG inspection frames under `packs/*/images/`
+     are generated programmatically by `scripts/fetch_public_datasets.py` using
+     PyMuPDF (zero third-party copyrighted or non-commercial defect datasets).
+
+3. Software Dependencies
+   - Python runtime dependencies are declared in `backend/requirements.txt` and
+     follow their respective upstream licenses.

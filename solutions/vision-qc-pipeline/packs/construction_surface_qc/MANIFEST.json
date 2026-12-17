@@ -1,0 +1,14 @@
+{
+  "pack_id": "construction_surface_qc",
+  "algorithm": "sha256",
+  "files": {
+    "images/con_s01.png": "d7628f3a94cb6f1e94fd50d2b7e3dd0cf347f163c14942412bbd7b4b89fe13a0",
+    "images/con_s02.png": "4a98161f83ef52d8496f8b3532daf91d0054da49fc7b5efc181796b13beeabc6",
+    "images/con_s02_mitigated.png": "8da6965a73ee629a478aa0358ea11c364c848450c42d9897b382c5aa43b3211d",
+    "images/con_s03.png": "cd3cd3d1b2709a55b717f513a1eb2fd653eadfa6ece97b335a097eebe42970c6",
+    "images/con_s04.png": "f049a984485d9e1c43f690677c555294660bee8e2aa2bac46239b1f44ac2593f",
+    "pack.yaml": "9cb4bf5b0665fc90025f2f8bc90747b16374f85d0ea8a8a50b3058e929635666",
+    "sources/fhwa_650_313.txt": "988f02ea857de72f4e8f3ee29b4fa736c998d2f3bfb02eb5e369c864c61e1bdb",
+    "sources/osha_1926_701.txt": "96f1634af1e1babb7876f548d51484455d3a458170d3c89c73e15c3829af6839"
+  }
+}
