@@ -1,8 +1,8 @@
 # Automated Visual Defect QC & Retail Shelf Analytics Pipeline on Google Cloud
 
-**Automated visual defect localization, retail planogram auditing, and deterministic FAA/OSHA/FTC/FDA/FHWA compliance gating on Google Cloud using Vertex AI Gemini 4 (`global`), Cloud Vision API v1, Google ADK, BigQuery Hybrid Search (`gemini-embedding-2`) + BQML `ARIMA_PLUS` SPC anomaly detection, Pub/Sub, Firestore, Cloud DLP, Model Armor, and an optional Tier-2 Apache Beam / Dataflow Flex Template.**
+**Automated visual defect localization, retail planogram auditing, and deterministic FAA/OSHA/FTC/FDA/FHWA compliance gating on Google Cloud using Vertex AI Gemini 4 (`global`), Cloud Vision API v1, Google ADK `2.17`, BigQuery Hybrid Search (`gemini-embedding-2`) + BQML `ARIMA_PLUS` SPC anomaly detection, Pub/Sub, Firestore, Cloud DLP, Model Armor, and an optional Tier-2 Apache Beam / Dataflow Flex Template.**
 
-![Status: In Progress (v0.1.0)](https://img.shields.io/badge/status-In%20Progress%20(v0.1.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20Cloud%20Vision%20%C2%B7%20ADK%20%C2%B7%20BigQuery%20ML%20%C2%B7%20Dataflow-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: In Progress (v0.2.0)](https://img.shields.io/badge/status-In%20Progress%20(v0.2.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20Cloud%20Vision%20%C2%B7%20ADK%20%C2%B7%20BigQuery%20ML%20%C2%B7%20Dataflow-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -47,7 +47,17 @@ All federal regulatory clauses are fetched reproducibly from the US Government e
 
 ---
 
-## Local Verification
+## Core Engines & Tier-2 Dataflow Flex Template
+
+- **ADK `2.17` QC Pipeline (`backend/app/engines/adk_qc_pipeline.py`)**: 4-stage `SequentialAgent` orchestrating (1) pre-Vision/pre-LLM image-quality, Cloud DLP, and operator-note injection gating, (2) a 3-way `ParallelAgent` running **Cloud Vision API v1** (`vision_client.py`), **Gemini 4** multimodal defect localization, and **BigQuery Hybrid RRF** (`spec_retriever.py`, `gemini-embedding-2` `3072`-d), (3) pure-Python deterministic QC disposition & post-OCR sticker injection quarantine (`allow_critical_auto_pass=false`), and (4) grounded executive rationale with verified `[CODE]` citations. Persists inspections to BigQuery via `$0` `load_table_from_json` batch loads and emits compact JSON events to Pub/Sub REST v1.
+- **SPC & Pareto Analytics (`backend/app/engines/spc_analytics.py`)**: Queries **BQML `ARIMA_PLUS`** `ML.DETECT_ANOMALIES` across 60 daily shifts per pack with defect Pareto aggregation and a deterministic offline EWMA fallback.
+- **Two-Click SHA-256 CAPA Broker (`backend/app/engines/capa_broker.py`)**: Stores NCR/CAPA tickets and run summaries in a named Firestore Native database (`str10-vision-qc-pipeline`), enforces constant-time digest verification and pre-mutation SSRF validation, and generates printable PyMuPDF NCR/CAPA PDFs.
+- **Baseline & Replay (`single_shot_baseline.py`, `replay.py`)**: Single-shot ungrounded vision baseline for `/compare` benchmarking and identifier-scrubbed offline Replay fixture playback.
+- **Tier-2 Dataflow Flex Template (`dataflow_pipeline/`)**: Decoupled Apache Beam streaming (Pub/Sub + DLQ -> BigQuery Storage Write API) and batch (GCS NDJSON -> BigQuery file loads) pipeline that re-enforces `allow_critical_auto_pass=false` on ingest (see [dataflow_pipeline/README.md](dataflow_pipeline/README.md)).
+
+---
+
+## Local Verification & Seeding
 
 ```bash
 cd solutions/vision-qc-pipeline
@@ -57,6 +67,10 @@ uv pip install --python .venv/bin/python -r backend/requirements.txt
 # 1. Refresh all 3 real-public eCFR packs, 15 deterministic 640x400 PNGs & SHA-256 MANIFESTs
 .venv/bin/python scripts/fetch_public_datasets.py
 
-# 2. Run foundation, image quality gate, QC disposition, guard, pricing & Gemini 4 policy tests
+# 2. Run foundation, engine, ADK offline, SPC, CAPA, Dataflow helper & Gemini 4 policy tests
 PYTHONPATH=backend .venv/bin/pytest -v backend/tests/
+
+# 3. Provision and seed live GCP resources (GCS, Pub/Sub, BigQuery 3072-d vectors, BQML ARIMA_PLUS, Firestore)
+export GCP_PROJECT_ID="your-gcp-project"
+.venv/bin/python scripts/seed_data.py
 ```

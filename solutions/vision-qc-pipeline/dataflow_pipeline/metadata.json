@@ -1,0 +1,41 @@
+{
+  "name": "STR-10 Vision QC Pipeline",
+  "description": "High-throughput streaming (Pub/Sub + DLQ) and batch (GCS) Vision QC ingestion pipeline enforcing allow_critical_auto_pass=false before writing to BigQuery.",
+  "parameters": [
+    {
+      "name": "mode",
+      "label": "Pipeline mode",
+      "helpText": "Execution mode: 'stream' (Pub/Sub -> Storage Write API) or 'batch' (GCS NDJSON -> File Loads).",
+      "isOptional": true,
+      "regexes": ["^(stream|batch)$"]
+    },
+    {
+      "name": "input_subscription",
+      "label": "Pub/Sub input subscription",
+      "helpText": "Required when mode=stream (projects/<PROJECT>/subscriptions/<SUB>).",
+      "isOptional": true,
+      "regexes": ["^projects/[^/]+/subscriptions/[^/]+$"]
+    },
+    {
+      "name": "input_gcs_pattern",
+      "label": "GCS input NDJSON pattern",
+      "helpText": "Required when mode=batch (gs://<BUCKET>/batches/*.ndjson).",
+      "isOptional": true,
+      "regexes": ["^gs://.+$"]
+    },
+    {
+      "name": "output_table",
+      "label": "BigQuery output table",
+      "helpText": "Destination inspections table (PROJECT:str10_vision_qc_pipeline.inspections).",
+      "isOptional": false,
+      "regexes": ["^[^:]+:[^.]+\\.[^.]+$"]
+    },
+    {
+      "name": "dlq_topic",
+      "label": "Pub/Sub dead-letter topic",
+      "helpText": "Optional DLQ topic for malformed QC events (projects/<PROJECT>/topics/str10-vision-qc-dlq).",
+      "isOptional": true,
+      "regexes": ["^projects/[^/]+/topics/[^/]+$"]
+    }
+  ]
+}
