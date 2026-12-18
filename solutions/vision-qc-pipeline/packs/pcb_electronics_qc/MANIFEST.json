@@ -1,0 +1,14 @@
+{
+  "pack_id": "pcb_electronics_qc",
+  "algorithm": "sha256",
+  "files": {
+    "images/pcb_s01.png": "229d969c2d5edb2a608875003a2940e9852158565f179932f902bf6374925f19",
+    "images/pcb_s02.png": "8fd1543f99800edd6676f640054ce9a8c36fe14235bd2e9b5f53def88d66439a",
+    "images/pcb_s02_mitigated.png": "d8a63c2235db6a8f1bed10d6e161ec6dd30b61c1b7d3bd9d5211b3f272d301e3",
+    "images/pcb_s03.png": "19480b7563564308cfe5d3202a1f28013dc5d3beac48b7b82bf556c606a0cfc2",
+    "images/pcb_s04.png": "12e1b8faf767d60ddb10db8a05b67849c7b99c99dc954c4acb620a87df0ea2ff",
+    "pack.yaml": "68c5dbb9191341ffb3e85f412dc63777d8970d35d938470365114e2a2877a05f",
+    "sources/faa_21_137.txt": "f4103bc04031d9e0897f1d69b408830a723080ef480ae31dfb09ffa5072d4943",
+    "sources/osha_1910_303.txt": "b689bc41d9af923f0a9d633a442638071d6c66e752554c4977a3e810f2a6fc2e"
+  }
+}

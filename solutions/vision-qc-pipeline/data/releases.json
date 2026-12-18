@@ -1,0 +1,18 @@
+{
+  "solution_id": "str10",
+  "solution_name": "Automated Visual Defect QC & Retail Shelf Analytics Pipeline",
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-17",
+      "stage": "Phase 0 · Foundation, Deterministic QC Gate, Image Quality Pre-Check & Real-Public eCFR Packs",
+      "highlights": [
+        "Defined illegal-states-unrepresentable QCDispositionState (no CRITICAL_DEFECT_AUTO_PASSED state) and Two-Click SHA-256 QCOverrideState CAPA FSMs with strict allow_critical_auto_pass=False enforcement outside the LLM.",
+        "Built deterministic pure-PyMuPDF pre-LLM/pre-Vision image quality gate (core/image_quality.py — zero Pillow, zero OpenCV) measuring brightness, contrast, clipping, and Laplacian-variance sharpness (~20 ms) to reject dark/blurry frames at $0.00000.",
+        "Implemented adversarial sticker/barcode OCR & operator-note prompt-injection guard (regex + padding-safe Base64 + zero-width obfuscation), Cloud DLP PII/badge scrubber with offline fallback, HTTPS-only SSRF QMS webhook validator, BBox IoU matcher, retail planogram compliance %, and Scrap/OOS/Labor ROI + Tier-2 Dataflow TCO modeler.",
+        "Configured strictly Gemini 4 family model catalog (gemini-4-hydrogen default, gemini-4-neon, gemini-4-argon, gemini-4-carbon on location='global') plus Anthropic Claude Opus 5.5 and Vertex AI GenAI Evaluation (:evaluateInstances on global with Gemini 4 Neon/Argon autorater), enforcing judge != synthesis.",
+        "Curated 3 real-public US Gov eCFR QC industry packs (pcb_electronics_qc, retail_shelf_planogram, construction_surface_qc; 12 scenarios + 15 deterministic 640x400 PyMuPDF PNG frames with exact ground-truth normalized bounding boxes) with SHA-256 MANIFEST verification and NOTICE."
+      ]
+    }
+  ]
+}

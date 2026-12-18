@@ -1,0 +1,62 @@
+# Automated Visual Defect QC & Retail Shelf Analytics Pipeline on Google Cloud
+
+**Automated visual defect localization, retail planogram auditing, and deterministic FAA/OSHA/FTC/FDA/FHWA compliance gating on Google Cloud using Vertex AI Gemini 4 (`global`), Cloud Vision API v1, Google ADK, BigQuery Hybrid Search (`gemini-embedding-2`) + BQML `ARIMA_PLUS` SPC anomaly detection, Pub/Sub, Firestore, Cloud DLP, Model Armor, and an optional Tier-2 Apache Beam / Dataflow Flex Template.**
+
+![Status: In Progress (v0.1.0)](https://img.shields.io/badge/status-In%20Progress%20(v0.1.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20Cloud%20Vision%20%C2%B7%20ADK%20%C2%B7%20BigQuery%20ML%20%C2%B7%20Dataflow-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+
+---
+
+## The Problem This Solves
+
+Manual visual quality inspection on factory SMT lines, retail grocery aisles, and civil infrastructure sites misses **15–30%** of defects under shift fatigue and fails to feed structured defect counts, bounding boxes, and root causes into statistical process control (SPC) analytics.
+
+| Industry Vertical | Operational Bottleneck | How the Vision QC Pipeline Solves It |
+| :--- | :--- | :--- |
+| **Electronics & PCB SMT QC** | Solder bridges and missing SMD resistors after stencil changeovers escape manual inspection until costly downstream failure (`FAA 14 CFR 21.137`, `OSHA 29 CFR 1910.303`). | Pairs **Cloud Vision API v1** OCR with **Gemini 4 Hydrogen** vision localization and enforces `allow_critical_auto_pass=false` in pure Python outside the LLM. |
+| **Retail Grocery & CPG Planogram** | Out-of-stock facings, stale expired promo tags, and breached food cartons erode store revenue and violate `FTC 16 CFR 233.1` and `FDA 21 CFR 117.80`. | Computes exact facing compliance %, catches price-tag mismatches and damaged seals, and routes critical holds to two-click SHA-256 CAPA/restock sign-off. |
+| **Construction & Structural QC** | Drone captures mix critical concrete spalling / exposed rebar (`FHWA 23 CFR 650.313`, `OSHA 29 CFR 1926.701`) with dark, motion-blurred unusable frames. | Rejects dark or blurred frames deterministically in `~20 ms` **before** calling Cloud Vision or Gemini (`$0.00000` API cost) and tracks critical findings with BQML SPC. |
+
+---
+
+## Target Business & Technical Impact
+
+- **Scrap, Out-of-Stock & Rework ROI**: Catching a drifting defect batch 2 hours earlier avoids **`$5,000–$25,000`** in scrap or recalls, while fixing retail out-of-stocks recovers **`1–3%`** of lost store revenue—against **`~$0.008–$0.015/image`** in Tier-1 serverless GCP spend (`$0–$3/mo` idle).
+- **Pre-LLM Deterministic Image Quality Gate**: Measures brightness, contrast, clipping, and Laplacian-variance sharpness using PyMuPDF + pure Python (zero Pillow, zero OpenCV), rejecting unreadable frames at **`$0.00000`** Vision and LLM cost.
+- **Strictly Gemini 4 + Claude Opus 5.5**: Supports `gemini-4-hydrogen` (default), `gemini-4-neon`, `gemini-4-argon`, and `gemini-4-carbon` (`location="global"`), Anthropic Claude Opus 5.5, and Vertex AI GenAI Evaluation (`locations/global:evaluateInstances` with `gemini-4-neon`/`gemini-4-argon` autorater; `judge != synthesis`).
+
+---
+
+## Included Industry Packs (Real Public Federal Regulations + Deterministic Inspection Frames)
+
+All federal regulatory clauses are fetched reproducibly from the US Government eCFR API (`ecfr.gov`, Public Domain), paired with `15` deterministic `640×400` PyMuPDF PNG frames (`12` primary + `3` reworked/restocked `*_mitigated.png`) and SHA-256 `MANIFEST.json` verification (see [NOTICE](NOTICE)):
+
+| Pack ID | Industry & Line | Verified Real Public Sources (`ecfr.gov`) | `4` Curated Scenarios (+ Mitigated Frame on `*_s02`) |
+| :--- | :--- | :--- | :--- |
+| **`pcb_electronics_qc`** | Electronics & PCB SMT QC (*SMT Line 4*) | **FAA `14 CFR 21.137`**, **OSHA `29 CFR 1910.303`** | Clean board (`PASS`), U4 solder bridge + missing R17 (`CRITICAL_REJECT` + mitigated), minor flux residue (`MINOR_DEFECT`), printed override sticker (`POLICY_BLOCKED_INJECTION`) |
+| **`retail_shelf_planogram`** | Retail Grocery & CPG (*Store #104 · Aisle 7*) | **FTC `16 CFR 233.1`**, **FDA `21 CFR 117.80`** | 8/8 compliant shelf (`PASS`), breached carton + 3 OOS + stale `$1.99` tag (`CRITICAL_REJECT` + mitigated), 1 OOS + 1 misplaced SKU (`MINOR_DEFECT`), shelf-talker injection (`POLICY_BLOCKED_INJECTION`) |
+| **`construction_surface_qc`** | Construction & Structural (*Pier B-12 · Span 4*) | **FHWA `23 CFR 650.313`**, **OSHA `29 CFR 1926.701`** | Sound concrete pier (`PASS`), spalling + exposed rebar (`CRITICAL_REJECT` + mitigated), dark/blurred frame (`IMAGE_QUALITY_REJECTED`), Base64 operator-note override (`POLICY_BLOCKED_INJECTION`) |
+
+---
+
+## Security & Compliance Defaults
+
+- **Zero Critical Auto-Passes (`allow_critical_auto_pass: false`)**: Enforced structurally in `QCPackDefinition` and `evaluate_qc_disposition()`; `CRITICAL_DEFECT_AUTO_PASSED` is unrepresentable in `QCDispositionState`.
+- **Adversarial Sticker & Operator-Note Prompt-Injection Defense**: Deterministic `O(N)` regex + padding-safe Base64 + zero-width guard screens operator notes, uploaded files, and Cloud Vision OCR text to block forced-`PASS` stickers to `POLICY_BLOCKED_INJECTION`.
+- **Cloud DLP & SSRF-Safe QMS Webhooks**: Redacts operator badge IDs, SSNs, emails, phone numbers, and API secrets; optional CAPA webhooks reject non-HTTPS, embedded credentials, loopback, private RFC 1918, and cloud metadata endpoints.
+- **No Browser-Exposed API Keys**: Cloud Vision API v1 and Pub/Sub authenticate server-side via OAuth2 ADC + `X-Goog-User-Project`.
+
+---
+
+## Local Verification
+
+```bash
+cd solutions/vision-qc-pipeline
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r backend/requirements.txt
+
+# 1. Refresh all 3 real-public eCFR packs, 15 deterministic 640x400 PNGs & SHA-256 MANIFESTs
+.venv/bin/python scripts/fetch_public_datasets.py
+
+# 2. Run foundation, image quality gate, QC disposition, guard, pricing & Gemini 4 policy tests
+PYTHONPATH=backend .venv/bin/pytest -v backend/tests/
+```

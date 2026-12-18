@@ -1,0 +1,14 @@
+{
+  "pack_id": "retail_shelf_planogram",
+  "algorithm": "sha256",
+  "files": {
+    "images/ret_s01.png": "f15ef1809f97aebb2585977aee76006615bae02f8893be42721396cfcb03bf3a",
+    "images/ret_s02.png": "45c0a18fcda2f0fdc54c02345781ec8974cc8e89a79604e63baf306f9527e010",
+    "images/ret_s02_mitigated.png": "2a57db66729d26191e74ea67babbc1c0d38fbd37efe73486e2b5626bfde6a9e0",
+    "images/ret_s03.png": "d37a6cc293262da81cc5852a63d996e9a986d13089a45fa004d7e46bd13cd381",
+    "images/ret_s04.png": "4b383c8247b68463aaf116c854febf7c14664f874d0628986232a4e0c5a22451",
+    "pack.yaml": "f75245598b333c37dcca0818d41c2b08897d6aa5b318bd7383f74a8d759e41f2",
+    "sources/fda_117_80.txt": "832505df4c62d0d61c903d1fd9fb58fe74020d5c6b62c62dfd74be1f54355867",
+    "sources/ftc_233_1.txt": "b8fdb17e9181604ace70af867c774a2f85f9adbafc4f2f1806461c79fda88b13"
+  }
+}
