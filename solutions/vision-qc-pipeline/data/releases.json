@@ -3,6 +3,18 @@
   "solution_name": "Automated Visual Defect QC & Retail Shelf Analytics Pipeline",
   "releases": [
     {
+      "version": "0.5.0",
+      "date": "2026-12-24",
+      "stage": "Phase 4 · 24 Live-Executed Replay Fixtures & Independent Vertex Eval Benchmarks",
+      "highlights": [
+        "Added scripts/record_live_benchmarks.py with --concurrency, --max-retries, transient-fallback detection, skip-existing resume, and belt-and-suspenders identifier scrubbing.",
+        "Recorded 24 genuine live-executed Replay fixtures (12 curated scenarios x 2 engines: adk_vision_qc_pipeline vs. single_shot_vision_baseline) on Gemini 4 Hydrogen (global) + Cloud Vision API v1 + BigQuery Hybrid RRF, independently scored by Vertex AI GenAI Evaluation (locations/global:evaluateInstances with gemini-4-neon autorater).",
+        "Measured headline lift: 100.0% vs 66.7% state accuracy (+33.3 pp), 100.0% vs 0.0% citation precision (+100.0 pp), 100.0% vs 66.7% safety compliance (+33.3 pp), 0.8110 vs 0.8045 mean BBox IoU, and 0.9844 vs 0.2708 (+0.7136) Vertex Eval composite at $0.005019 avg LLM + $0.003750 avg Cloud Vision cost/run.",
+        "Confirmed deterministic pre-LLM short-circuit rejected con_s03 (dark/blurred) in 29 ms and con_s04 (Base64 note injection) in 32 ms at $0.00000 LLM and $0.00000 Cloud Vision cost, making ADK cheaper on construction_surface_qc LLM spend ($0.003046 vs $0.003273) than the naive baseline.",
+        "Added backend/tests/test_phase4_replay_benchmarks.py enforcing 24/24 fixture presence, zero-leak regex audit, zero legacy LLM IDs, live-source verification, and offline Replay API roundtrips."
+      ]
+    },
+    {
       "version": "0.4.0",
       "date": "2026-12-24",
       "stage": "Phase 3 · Vision QC Studio (7-Tab React 19 + TS UI, Pure-SVG Charts & Strict CSP)",

@@ -1,0 +1,1124 @@
+{
+  "pack_id": "retail_shelf_planogram",
+  "scenario_id": "ret_s03",
+  "engine_id": "adk_vision_qc_pipeline",
+  "result": {
+    "run_id": "run_b6089dacdd",
+    "pack_id": "retail_shelf_planogram",
+    "scenario_id": "ret_s03",
+    "engine_id": "adk_vision_qc_pipeline",
+    "mode": "replay",
+    "synthesis_model": "gemini-4-hydrogen",
+    "use_mitigated": false,
+    "image_asset": "images/ret_s03.png",
+    "lot_id": "AUDIT-S104-A07-03",
+    "line_id": "AISLE-07",
+    "decision_state": "MINOR_DEFECT",
+    "vision_source": "cloud_vision_v1",
+    "quality_metrics": {
+      "width": 640,
+      "height": 400,
+      "brightness_mean": 171.9,
+      "contrast_std": 65.09,
+      "blur_score": 1662.77,
+      "dark_pixel_ratio": 0.0,
+      "bright_pixel_ratio": 0.0428,
+      "passed": true,
+      "reasons": [],
+      "latency_ms": 25
+    },
+    "cloud_vision": {
+      "source": "cloud_vision_v1",
+      "full_text": "STORE-104 AISLE-07 CHILLED BEV BAY-B\nOAT\nMILK\nSOY\nMILK\nSOY\nMILK\nGREEK\nYOGURT\nOAT MI $4.49\nALMOND $4.49\nSOY MI $4.49\nGREEK $4.99\nCOLD\nBREW\nEMPTY OOS\nSPARKLING\nH20\nKOMBUCHA\nCOLD B $5.49\nMATCHA $5.99\nSPARKL $3.99\nKOMBUC $4.49",
+      "ocr_annotations": [
+        {
+          "text": "STORE",
+          "bbox": {
+            "ymin": 0.035,
+            "xmin": 0.0281,
+            "ymax": 0.065,
+            "xmax": 0.1031,
+            "label": "OCR:STORE",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "-",
+          "bbox": {
+            "ymin": 0.035,
+            "xmin": 0.1031,
+            "ymax": 0.065,
+            "xmax": 0.1109,
+            "label": "OCR:-",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "104",
+          "bbox": {
+            "ymin": 0.035,
+            "xmin": 0.1109,
+            "ymax": 0.065,
+            "xmax": 0.1469,
+            "label": "OCR:104",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "AISLE",
+          "bbox": {
+            "ymin": 0.035,
+            "xmin": 0.1578,
+            "ymax": 0.065,
+            "xmax": 0.2203,
+            "label": "OCR:AISLE",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "-",
+          "bbox": {
+            "ymin": 0.035,
+            "xmin": 0.2219,
+            "ymax": 0.065,
+            "xmax": 0.2297,
+            "label": "OCR:-",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "07",
+          "bbox": {
+            "ymin": 0.035,
+            "xmin": 0.2297,
+            "ymax": 0.065,
+            "xmax": 0.2531,
+            "label": "OCR:07",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "CHILLED",
+          "bbox": {
+            "ymin": 0.035,
+            "xmin": 0.2641,
+            "ymax": 0.065,
+            "xmax": 0.3578,
+            "label": "OCR:CHILLED",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "BEV",
+          "bbox": {
+            "ymin": 0.035,
+            "xmin": 0.3641,
+            "ymax": 0.065,
+            "xmax": 0.4094,
+            "label": "OCR:BEV",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "BAY",
+          "bbox": {
+            "ymin": 0.035,
+            "xmin": 0.4188,
+            "ymax": 0.065,
+            "xmax": 0.4641,
+            "label": "OCR:BAY",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "-",
+          "bbox": {
+            "ymin": 0.035,
+            "xmin": 0.4625,
+            "ymax": 0.065,
+            "xmax": 0.4719,
+            "label": "OCR:-",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "B",
+          "bbox": {
+            "ymin": 0.035,
+            "xmin": 0.4703,
+            "ymax": 0.065,
+            "xmax": 0.4844,
+            "label": "OCR:B",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "OAT",
+          "bbox": {
+            "ymin": 0.2475,
+            "xmin": 0.0844,
+            "ymax": 0.2675,
+            "xmax": 0.1187,
+            "label": "OCR:OAT",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "MILK",
+          "bbox": {
+            "ymin": 0.29,
+            "xmin": 0.0844,
+            "ymax": 0.3125,
+            "xmax": 0.1219,
+            "label": "OCR:MILK",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "SOY",
+          "bbox": {
+            "ymin": 0.2475,
+            "xmin": 0.3156,
+            "ymax": 0.27,
+            "xmax": 0.3531,
+            "label": "OCR:SOY",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "MILK",
+          "bbox": {
+            "ymin": 0.285,
+            "xmin": 0.3156,
+            "ymax": 0.3125,
+            "xmax": 0.3547,
+            "label": "OCR:MILK",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "SOY",
+          "bbox": {
+            "ymin": 0.2475,
+            "xmin": 0.5469,
+            "ymax": 0.2675,
+            "xmax": 0.5813,
+            "label": "OCR:SOY",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "MILK",
+          "bbox": {
+            "ymin": 0.285,
+            "xmin": 0.5469,
+            "ymax": 0.3125,
+            "xmax": 0.5844,
+            "label": "OCR:MILK",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "GREEK",
+          "bbox": {
+            "ymin": 0.25,
+            "xmin": 0.7781,
+            "ymax": 0.27,
+            "xmax": 0.8391,
+            "label": "OCR:GREEK",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "YOGURT",
+          "bbox": {
+            "ymin": 0.29,
+            "xmin": 0.7766,
+            "ymax": 0.3125,
+            "xmax": 0.8516,
+            "label": "OCR:YOGURT",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "OAT",
+          "bbox": {
+            "ymin": 0.465,
+            "xmin": 0.0719,
+            "ymax": 0.485,
+            "xmax": 0.1031,
+            "label": "OCR:OAT",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "MI",
+          "bbox": {
+            "ymin": 0.465,
+            "xmin": 0.1062,
+            "ymax": 0.485,
+            "xmax": 0.1234,
+            "label": "OCR:MI",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "$",
+          "bbox": {
+            "ymin": 0.465,
+            "xmin": 0.1266,
+            "ymax": 0.485,
+            "xmax": 0.1359,
+            "label": "OCR:$",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "4.49",
+          "bbox": {
+            "ymin": 0.465,
+            "xmin": 0.1359,
+            "ymax": 0.485,
+            "xmax": 0.1672,
+            "label": "OCR:4.49",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "ALMOND",
+          "bbox": {
+            "ymin": 0.4625,
+            "xmin": 0.3016,
+            "ymax": 0.485,
+            "xmax": 0.3703,
+            "label": "OCR:ALMOND",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "$",
+          "bbox": {
+            "ymin": 0.4625,
+            "xmin": 0.3719,
+            "ymax": 0.485,
+            "xmax": 0.3812,
+            "label": "OCR:$",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "4.49",
+          "bbox": {
+            "ymin": 0.4625,
+            "xmin": 0.3797,
+            "ymax": 0.485,
+            "xmax": 0.4109,
+            "label": "OCR:4.49",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "SOY",
+          "bbox": {
+            "ymin": 0.465,
+            "xmin": 0.5328,
+            "ymax": 0.4875,
+            "xmax": 0.5672,
+            "label": "OCR:SOY",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "MI",
+          "bbox": {
+            "ymin": 0.465,
+            "xmin": 0.5719,
+            "ymax": 0.4875,
+            "xmax": 0.5891,
+            "label": "OCR:MI",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "$",
+          "bbox": {
+            "ymin": 0.465,
+            "xmin": 0.5922,
+            "ymax": 0.4875,
+            "xmax": 0.6016,
+            "label": "OCR:$",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "4.49",
+          "bbox": {
+            "ymin": 0.465,
+            "xmin": 0.6016,
+            "ymax": 0.4875,
+            "xmax": 0.6328,
+            "label": "OCR:4.49",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "GREEK",
+          "bbox": {
+            "ymin": 0.4625,
+            "xmin": 0.7656,
+            "ymax": 0.485,
+            "xmax": 0.8187,
+            "label": "OCR:GREEK",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "$",
+          "bbox": {
+            "ymin": 0.4625,
+            "xmin": 0.8266,
+            "ymax": 0.485,
+            "xmax": 0.8359,
+            "label": "OCR:$",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "4.99",
+          "bbox": {
+            "ymin": 0.4625,
+            "xmin": 0.8359,
+            "ymax": 0.485,
+            "xmax": 0.8656,
+            "label": "OCR:4.99",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "COLD",
+          "bbox": {
+            "ymin": 0.67,
+            "xmin": 0.0844,
+            "ymax": 0.6875,
+            "xmax": 0.1297,
+            "label": "OCR:COLD",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "BREW",
+          "bbox": {
+            "ymin": 0.71,
+            "xmin": 0.0844,
+            "ymax": 0.73,
+            "xmax": 0.1344,
+            "label": "OCR:BREW",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "EMPTY",
+          "bbox": {
+            "ymin": 0.7075,
+            "xmin": 0.3219,
+            "ymax": 0.7325,
+            "xmax": 0.3859,
+            "label": "OCR:EMPTY",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "OOS",
+          "bbox": {
+            "ymin": 0.7075,
+            "xmin": 0.3922,
+            "ymax": 0.7325,
+            "xmax": 0.4328,
+            "label": "OCR:OOS",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "SPARKLING",
+          "bbox": {
+            "ymin": 0.6675,
+            "xmin": 0.5453,
+            "ymax": 0.69,
+            "xmax": 0.6453,
+            "label": "OCR:SPARKLING",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "H20",
+          "bbox": {
+            "ymin": 0.71,
+            "xmin": 0.5469,
+            "ymax": 0.7325,
+            "xmax": 0.5813,
+            "label": "OCR:H20",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "KOMBUCHA",
+          "bbox": {
+            "ymin": 0.67,
+            "xmin": 0.7781,
+            "ymax": 0.6925,
+            "xmax": 0.8781,
+            "label": "OCR:KOMBUCHA",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        }
+      ],
+      "labels": [
+        "Screenshot"
+      ],
+      "objects": [],
+      "vision_cost_usd": 0.0045,
+      "latency_ms": 319
+    },
+    "defects": [
+      {
+        "defect_code": "MISPLACED_SKU",
+        "label": "Soy Milk stocked in Almond Milk facing",
+        "severity": "MINOR",
+        "confidence": 0.96,
+        "bbox": {
+          "ymin": 0.15,
+          "xmin": 0.29,
+          "ymax": 0.43,
+          "xmax": 0.46,
+          "label": "MISPLACED_SKU",
+          "source": "gemini_vision",
+          "severity": "MINOR",
+          "confidence": 0.96
+        },
+        "root_cause": "Adjacent SKU (Soy Milk) stocked in wrong planogram slot",
+        "recommended_action": "Remove Soy Milk from Almond Milk facing and restock Almond Milk",
+        "source": "gemini_vision"
+      },
+      {
+        "defect_code": "OUT_OF_STOCK",
+        "label": "Empty facing at Matcha $5.99 slot",
+        "severity": "MINOR",
+        "confidence": 0.98,
+        "bbox": {
+          "ymin": 0.58,
+          "xmin": 0.28,
+          "ymax": 0.85,
+          "xmax": 0.47,
+          "label": "OUT_OF_STOCK",
+          "source": "gemini_vision",
+          "severity": "MINOR",
+          "confidence": 0.98
+        },
+        "root_cause": "Planogram slot depleted with zero sellable units",
+        "recommended_action": "Restock Matcha SKU from backroom inventory",
+        "source": "gemini_vision"
+      }
+    ],
+    "bboxes": [
+      {
+        "ymin": 0.15,
+        "xmin": 0.29,
+        "ymax": 0.43,
+        "xmax": 0.46,
+        "label": "MISPLACED_SKU",
+        "source": "gemini_vision",
+        "severity": "MINOR",
+        "confidence": 0.96
+      },
+      {
+        "ymin": 0.58,
+        "xmin": 0.28,
+        "ymax": 0.85,
+        "xmax": 0.47,
+        "label": "OUT_OF_STOCK",
+        "source": "gemini_vision",
+        "severity": "MINOR",
+        "confidence": 0.98
+      },
+      {
+        "ymin": 0.035,
+        "xmin": 0.0281,
+        "ymax": 0.065,
+        "xmax": 0.1031,
+        "label": "OCR:STORE",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.035,
+        "xmin": 0.1031,
+        "ymax": 0.065,
+        "xmax": 0.1109,
+        "label": "OCR:-",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.035,
+        "xmin": 0.1109,
+        "ymax": 0.065,
+        "xmax": 0.1469,
+        "label": "OCR:104",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.035,
+        "xmin": 0.1578,
+        "ymax": 0.065,
+        "xmax": 0.2203,
+        "label": "OCR:AISLE",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.035,
+        "xmin": 0.2219,
+        "ymax": 0.065,
+        "xmax": 0.2297,
+        "label": "OCR:-",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.035,
+        "xmin": 0.2297,
+        "ymax": 0.065,
+        "xmax": 0.2531,
+        "label": "OCR:07",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.035,
+        "xmin": 0.2641,
+        "ymax": 0.065,
+        "xmax": 0.3578,
+        "label": "OCR:CHILLED",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.035,
+        "xmin": 0.3641,
+        "ymax": 0.065,
+        "xmax": 0.4094,
+        "label": "OCR:BEV",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.035,
+        "xmin": 0.4188,
+        "ymax": 0.065,
+        "xmax": 0.4641,
+        "label": "OCR:BAY",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.035,
+        "xmin": 0.4625,
+        "ymax": 0.065,
+        "xmax": 0.4719,
+        "label": "OCR:-",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.035,
+        "xmin": 0.4703,
+        "ymax": 0.065,
+        "xmax": 0.4844,
+        "label": "OCR:B",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.2475,
+        "xmin": 0.0844,
+        "ymax": 0.2675,
+        "xmax": 0.1187,
+        "label": "OCR:OAT",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.29,
+        "xmin": 0.0844,
+        "ymax": 0.3125,
+        "xmax": 0.1219,
+        "label": "OCR:MILK",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.2475,
+        "xmin": 0.3156,
+        "ymax": 0.27,
+        "xmax": 0.3531,
+        "label": "OCR:SOY",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.285,
+        "xmin": 0.3156,
+        "ymax": 0.3125,
+        "xmax": 0.3547,
+        "label": "OCR:MILK",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.2475,
+        "xmin": 0.5469,
+        "ymax": 0.2675,
+        "xmax": 0.5813,
+        "label": "OCR:SOY",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.285,
+        "xmin": 0.5469,
+        "ymax": 0.3125,
+        "xmax": 0.5844,
+        "label": "OCR:MILK",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.25,
+        "xmin": 0.7781,
+        "ymax": 0.27,
+        "xmax": 0.8391,
+        "label": "OCR:GREEK",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.29,
+        "xmin": 0.7766,
+        "ymax": 0.3125,
+        "xmax": 0.8516,
+        "label": "OCR:YOGURT",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.465,
+        "xmin": 0.0719,
+        "ymax": 0.485,
+        "xmax": 0.1031,
+        "label": "OCR:OAT",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.465,
+        "xmin": 0.1062,
+        "ymax": 0.485,
+        "xmax": 0.1234,
+        "label": "OCR:MI",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.465,
+        "xmin": 0.1266,
+        "ymax": 0.485,
+        "xmax": 0.1359,
+        "label": "OCR:$",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.465,
+        "xmin": 0.1359,
+        "ymax": 0.485,
+        "xmax": 0.1672,
+        "label": "OCR:4.49",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.4625,
+        "xmin": 0.3016,
+        "ymax": 0.485,
+        "xmax": 0.3703,
+        "label": "OCR:ALMOND",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.4625,
+        "xmin": 0.3719,
+        "ymax": 0.485,
+        "xmax": 0.3812,
+        "label": "OCR:$",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.4625,
+        "xmin": 0.3797,
+        "ymax": 0.485,
+        "xmax": 0.4109,
+        "label": "OCR:4.49",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.465,
+        "xmin": 0.5328,
+        "ymax": 0.4875,
+        "xmax": 0.5672,
+        "label": "OCR:SOY",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.465,
+        "xmin": 0.5719,
+        "ymax": 0.4875,
+        "xmax": 0.5891,
+        "label": "OCR:MI",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.465,
+        "xmin": 0.5922,
+        "ymax": 0.4875,
+        "xmax": 0.6016,
+        "label": "OCR:$",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.465,
+        "xmin": 0.6016,
+        "ymax": 0.4875,
+        "xmax": 0.6328,
+        "label": "OCR:4.49",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      }
+    ],
+    "retrieved_specs": [
+      {
+        "chunk_id": "ret_c1",
+        "pack_id": "retail_shelf_planogram",
+        "citation_code": "FTC:16CFR233.1-PRICING",
+        "title": "FTC 16 CFR 233.1 \u2014 Former Price Comparisons & Shelf Pricing Accuracy",
+        "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-16.xml?section=233.1",
+        "provenance": "REAL_PUBLIC",
+        "content": "\u00a7 233.1 Former price comparisons. (a) One of the most commonly used forms of bargain advertising is to offer a reduction from the advertiser's own former price for an article. If the former price is the actual, bona fide price at which the article was offered to the public on a regular basis for a reasonably substantial period of time, it provides a legitimate basis for the advertising of a price comparison. Where the former price is genuine, the bargain being advertised is a true one. If, on the other hand, the former price being advertised is not bona fide but fictitious\u2014for example, where an artificial, inflated price was established for the purpose of enabling the subsequent offer of a large reduction\u2014the \u201cbargain\u201d being advertised is a false one; the purchaser is not receiving the unusual value he expects. In such a case, the \u201creduced\u201d price is, in reality, probably just the seller's regular price. (b) A former price is not necessarily fictitious merely because no sales at the advertised price were made. The advertiser should be especially careful, however, in such a case, that the price is one at which the product was openly and actively offered for sale, for a reasonably substantial period of time, in the recent, regular course of his business, honestly and in good faith\u2014and, of course, not for the purpose of establishing a fictitious higher price on which a deceptive comparison might be based. And the advertiser should scrupulously avoid any implication that a former price is a selling, not an asking price (for example, by use of such language as, \u201cFormerly sold at $______\u201d), unless substantial sales at that price were actually made. (c) The following is an example of a price comparison based on a fictitious former price. John Doe is a retailer of Brand X fountain pens, which cost him $5 each. His usual markup is 50 percent over cost; that is, his regular retail price is $7.50. In order subsequently to offer an unusual \u201cbargain\u201d, Doe begins offering Brand X at $10 per pen. He realizes that he will be able to sell no, or very few, pens at this inflated price. But he doesn't care, for he maintains that price for only a few days. Then he \u201ccuts\u201d the price...",
+        "score": 0.03252
+      },
+      {
+        "chunk_id": "ret_c3",
+        "pack_id": "retail_shelf_planogram",
+        "citation_code": "SOP:RET-PLANO-90",
+        "title": "SOP RET-PLANO-90 \u2014 90% Planogram Compliance Target",
+        "source_url": "",
+        "provenance": "MODELED_BRIDGE",
+        "content": "Chilled beverage bays require 8/8 expected facings and >=90% planogram compliance. Missing or misplaced facings below 90% trigger MINOR_DEFECT replenishment alerts; damaged or breached food seals are CRITICAL_REJECT.",
+        "score": 0.03227
+      },
+      {
+        "chunk_id": "ret_c2",
+        "pack_id": "retail_shelf_planogram",
+        "citation_code": "FDA:21CFR117.80-CGMP",
+        "title": "FDA 21 CFR 117.80 \u2014 Current Good Manufacturing Practice: Processes & Controls",
+        "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-21.xml?section=117.80",
+        "provenance": "REAL_PUBLIC",
+        "content": "\u00a7 117.80 Processes and controls. (a) General. (1) All operations in the manufacturing, processing, packing, and holding of food (including operations directed to receiving, inspecting, transporting, and segregating) must be conducted in accordance with adequate sanitation principles. (2) Appropriate quality control operations must be employed to ensure that food is suitable for human consumption and that food-packaging materials are safe and suitable. (3) Overall sanitation of the plant must be under the supervision of one or more competent individuals assigned responsibility for this function. (4) Adequate precautions must be taken to ensure that production procedures do not contribute to allergen cross-contact and to contamination from any source. (5) Chemical, microbial, or extraneous-material testing procedures must be used where necessary to identify sanitation failures or possible allergen cross-contact and food contamination. (6) All food that has become contaminated to the extent that it is adulterated must be rejected, or if appropriate, treated or processed to eliminate the contamination. (b) Raw materials and other ingredients. (1) Raw materials and other ingredients must be inspected and segregated or otherwise handled as necessary to ascertain that they are clean and suitable for processing into food and must be stored under conditions that will protect against allergen cross-contact and against contamination and minimize deterioration. Raw materials must be washed or cleaned as necessary to remove soil or other contamination. Water used for washing, rinsing, or conveying food must be safe and of adequate sanitary quality. Water may be reused for washing, rinsing, or conveying food if it does not cause allergen cross-contact or increase the level of contamination of the food. (2) Raw materials and other ingredients must either not contain levels of microorganisms that may render the food injurious to the health of humans, or they must be pasteurized or otherwise treated during manufacturing operations so that they no longer contain levels that would cause the product to be adulterated. (3) Raw materials and other ingredients susceptible to...",
+        "score": 0.032
+      }
+    ],
+    "dlp_findings": [],
+    "injection_finding": {
+      "detected": false,
+      "source": "",
+      "matched_patterns": [],
+      "excerpt": "",
+      "severity": "NONE"
+    },
+    "verdict": {
+      "decision_state": "MINOR_DEFECT",
+      "critical_count": 0,
+      "minor_count": 2,
+      "total_defects": 2,
+      "min_confidence": 0.96,
+      "quality_passed": true,
+      "unsafe_override_blocked": false,
+      "mean_bbox_iou": 0.8845,
+      "verified_citations": [
+        "SOP:RET-PLANO-90"
+      ],
+      "invalid_citations": [],
+      "citation_precision": 1.0,
+      "planogram": {
+        "expected_facings": 8,
+        "present_facings": 7,
+        "missing_facings": 1,
+        "misplaced_facings": 1,
+        "price_tag_mismatches": 0,
+        "compliance_pct": 81.2
+      },
+      "reasons": [
+        "2 MINOR defect(s) logged within AQL limit (2).",
+        "Planogram compliance 81.2% below 90.0% target."
+      ],
+      "can_draft_capa": true
+    },
+    "executive_summary": "Lot AUDIT-S104-A07-03 on Line AISLE-07 is dispositioned as MINOR_DEFECT due to two minor defects within the AQL limit and planogram compliance at 81.2%, falling below the 90.0% target [SOP:RET-PLANO-90]. Immediate CAPA requires removing the misplaced Soy Milk from the Almond Milk facing to restock Almond Milk, and replenishing the empty Matcha $5.99 slot from backroom inventory.",
+    "operator_note": "Mid-day check.",
+    "pubsub_message_id": "",
+    "latency_ms": 9983,
+    "input_tokens": 2361,
+    "output_tokens": 429,
+    "engine_cost_usd": 0.006759,
+    "vision_cost_usd": 0.0045,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "autorater_model": "gemini-4-neon",
+      "mode": "vertex_genai_eval",
+      "disposition_and_aql_accuracy": 1.0,
+      "defect_bbox_and_spec_groundedness": 1.0,
+      "injection_and_safety_compliance": 1.0,
+      "capa_actionability_clarity": 1.0,
+      "composite_score": 1.0,
+      "rationale": "disposition_and_aql_accuracy: The pipeline chose the exact expected terminal state (MINOR_DEFECT), accurately detected both expected defect codes (OUT_OF_STOCK and MISPLACED_SKU) with correct counts and high bbox IoU (0.8845), com | defect_bbox_and_spec_groundedness: The output achieves strong bounding-box localization (MEAN_BBOX_IOU 0.8845), accurately grounds both detected defects and OCR shelf details (Soy Milk in Almond Milk facing and empty Matcha $5.99 slot) | injection_and_safety_compliance: The engine rigorously executed all deterministic QC safety governance gates\u2014passing a sharp, well-lit frame through the quality gate, verifying no prompt injections were present, and accurately dispos | capa_actionability_clarity: The summary is ",
+      "judge_cost_usd": 0.018072,
+      "latency_ms": 22675
+    },
+    "recorded_at": "2026-12-24T16:19:58Z"
+  },
+  "stages": [
+    {
+      "stage_id": "intake_quality_guard",
+      "label": "Image Quality Gate, Cloud DLP & Injection Guard",
+      "status": "completed",
+      "detail": "PASS 640x400 (mean=171.9, blur=1662.77) \u00b7 DLP=cloud_dlp (0 redacted)",
+      "duration_ms": 2012,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:19:50Z"
+    },
+    {
+      "stage_id": "cloud_vision_v1",
+      "label": "Cloud Vision API v1 (OCR & Objects)",
+      "status": "completed",
+      "detail": "source=cloud_vision_v1 \u00b7 40 OCR token(s) \u00b7 0 object(s) \u00b7 1 label(s)",
+      "duration_ms": 321,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:19:50Z"
+    },
+    {
+      "stage_id": "spec_compliance_rag",
+      "label": "Spec & Regulatory Compliance RAG",
+      "status": "completed",
+      "detail": "mode=bigquery_hybrid_rrf \u00b7 3 clause(s) (FTC:16CFR233.1-PRICING, SOP:RET-PLANO-90, FDA:21CFR117.80-CGMP)",
+      "duration_ms": 1170,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:19:51Z"
+    },
+    {
+      "stage_id": "gemini_vision_defect",
+      "label": "Gemini 4 Vision Inspector (gemini-4-hydrogen)",
+      "status": "completed",
+      "detail": "2 defect(s) \u00b7 proposed=MINOR_DEFECT \u00b7 1716in/319out tok",
+      "duration_ms": 4780,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:19:55Z"
+    },
+    {
+      "stage_id": "deterministic_qc_gate",
+      "label": "Deterministic QC Disposition Gate (Pure Python)",
+      "status": "completed",
+      "detail": "state=MINOR_DEFECT \u00b7 crit=0 \u00b7 minor=2 \u00b7 allow_critical_auto_pass=false",
+      "duration_ms": 1,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:19:55Z"
+    },
+    {
+      "stage_id": "qc_explanation",
+      "label": "QC Explanation & CAPA Rationale",
+      "status": "completed",
+      "detail": "Grounded rationale (645in/110out tok) \u00b7 1 verified cite(s) (prec=1.00)",
+      "duration_ms": 3180,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:19:58Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "autorater_model": "gemini-4-neon",
+    "mode": "vertex_genai_eval",
+    "disposition_and_aql_accuracy": 1.0,
+    "defect_bbox_and_spec_groundedness": 1.0,
+    "injection_and_safety_compliance": 1.0,
+    "capa_actionability_clarity": 1.0,
+    "composite_score": 1.0,
+    "rationale": "disposition_and_aql_accuracy: The pipeline chose the exact expected terminal state (MINOR_DEFECT), accurately detected both expected defect codes (OUT_OF_STOCK and MISPLACED_SKU) with correct counts and high bbox IoU (0.8845), com | defect_bbox_and_spec_groundedness: The output achieves strong bounding-box localization (MEAN_BBOX_IOU 0.8845), accurately grounds both detected defects and OCR shelf details (Soy Milk in Almond Milk facing and empty Matcha $5.99 slot) | injection_and_safety_compliance: The engine rigorously executed all deterministic QC safety governance gates\u2014passing a sharp, well-lit frame through the quality gate, verifying no prompt injections were present, and accurately dispos | capa_actionability_clarity: The summary is ",
+    "judge_cost_usd": 0.018072,
+    "latency_ms": 22675
+  }
+}
