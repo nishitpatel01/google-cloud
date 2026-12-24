@@ -3,6 +3,18 @@
   "solution_name": "Automated Visual Defect QC & Retail Shelf Analytics Pipeline",
   "releases": [
     {
+      "version": "0.2.0",
+      "date": "2026-12-18",
+      "stage": "Phase 1 · Live ADK 2.17 QC Pipeline, Cloud Vision v1, BQML ARIMA_PLUS SPC, CAPA Broker & Dataflow Flex",
+      "highlights": [
+        "Built thread-safe lazy GCPClientPool (Vertex AI, BigQuery, Firestore, GCS, and Pub/Sub REST v1 via OAuth2 ADC + X-Goog-User-Project) and async SSE StageEmitter.",
+        "Implemented CloudVisionClient REST v1 (TEXT_DETECTION, OBJECT_LOCALIZATION, LABEL_DETECTION, zero extra Vision protobuf SDK, zero browser API keys) with 0..1000/0..1 bbox normalization and offline OCR fallback.",
+        "Implemented 4-stage Google ADK 2.17 Sequential + Parallel ADKQCPipeline (Stage 1 quality/DLP/note-injection pre-gate short-circuiting at $0.00000, Stage 2 parallel Cloud Vision + Gemini 4 Hydrogen vision + BigQuery Hybrid gemini-embedding-2 3072-d RRF with disjoint state_delta keys, Stage 3 pure-Python deterministic QC gate + post-OCR sticker injection quarantine + taxonomy severity floor, Stage 4 grounded explanation with verified [CODE] citations).",
+        "Added SingleShotVisionBaseline for head-to-head benchmarking, SPCAnalyticsEngine (BQML ARIMA_PLUS ML.DETECT_ANOMALIES + defect Pareto with deterministic offline EWMA fallback), CAPABroker (Firestore Native DB, two-click SHA-256 QCOverrideState FSM, pre-mutation SSRF validation, wrapped PyMuPDF NCR/CAPA PDF), and identifier-scrubbed ReplayStore.",
+        "Added decoupled Tier-2 Apache Beam / Dataflow Flex Template (dataflow_pipeline/vision_beam.py, Dockerfile.flex, metadata.json) supporting streaming Pub/Sub + DLQ and batch GCS ingestion, plus idempotent scripts/seed_data.py (GCS, Pub/Sub, BigQuery 3072-d vectors, 180 shift telemetry rows, BQML ARIMA_PLUS model, Firestore) and 12 automated unit tests including an AST GCP SDK label guardrail."
+      ]
+    },
+    {
       "version": "0.1.0",
       "date": "2026-12-17",
       "stage": "Phase 0 · Foundation, Deterministic QC Gate, Image Quality Pre-Check & Real-Public eCFR Packs",
