@@ -3,6 +3,18 @@
   "solution_name": "Automated Visual Defect QC & Retail Shelf Analytics Pipeline",
   "releases": [
     {
+      "version": "0.3.0",
+      "date": "2026-12-24",
+      "stage": "Phase 2 · FastAPI REST/SSE Runtime, Security Middleware, BYO Ingestor & Independent Judges",
+      "highlights": [
+        "Built 27-endpoint FastAPI HTTP/SSE runtime (backend/app/api/routes.py & main.py) including /inspect, /inspect/stream, /batch/stream, /compare/stream (record_run=false), /evaluate/result, /spc/summary, /capa/* (draft/approve/dispatch/ncr.pdf), /ingest/*, traversal-safe /packs/{pack_id}/assets/{filename}, /benchmarks/summary, and /tco/estimate.",
+        "Added SecurityMiddleware (backend/app/core/security.py) enforcing strict style-src 'self' CSP, Permissions-Policy, X-Content-Type-Options: nosniff, X-Frame-Options: DENY, Referrer-Policy: no-referrer, per-client sliding-window 429 rate limiting, fail-closed ES256 Cloud IAP JWT verification, and Google Cloud Model Armor v1 prompt/response screening.",
+        "Implemented sandboxed BYOQCIngestor (backend/app/ingestion/qc_ingestor.py) supporting customer PNG/JPEG/WEBP frames (magic-byte + extension match + pre-storage quality check), qc_rules.yaml (rejecting allow_critical_auto_pass=true with HTTP 400), SOP/spec PDF/MD/TXT (%PDF- magic-byte check, chunking, optional live BigQuery 3072-d indexing), and batch CSVs (formula-injection neutralization, 200-row cap) with DLP & prompt-injection screening.",
+        "Added independent evaluation judges (backend/app/evaluation/judge.py) supporting Vertex AI GenAI Evaluation (locations/global:evaluateInstances with Gemini 4 Neon/Argon autorater), Anthropic Claude Opus 5.5, cross-model Gemini 4, and deterministic offline fallback with strict judge != synthesis enforcement, plus split Engine/Vision/Judge cost leaderboard aggregation (leaderboard.py).",
+        "Added 5 Phase 2 integration test suites (17/17 total passing) and verified live Vertex AI GenAI Evaluation on locations/global."
+      ]
+    },
+    {
       "version": "0.2.0",
       "date": "2026-12-18",
       "stage": "Phase 1 · Live ADK 2.17 QC Pipeline, Cloud Vision v1, BQML ARIMA_PLUS SPC, CAPA Broker & Dataflow Flex",

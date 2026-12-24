@@ -2,7 +2,7 @@
 
 **Automated visual defect localization, retail planogram auditing, and deterministic FAA/OSHA/FTC/FDA/FHWA compliance gating on Google Cloud using Vertex AI Gemini 4 (`global`), Cloud Vision API v1, Google ADK `2.17`, BigQuery Hybrid Search (`gemini-embedding-2`) + BQML `ARIMA_PLUS` SPC anomaly detection, Pub/Sub, Firestore, Cloud DLP, Model Armor, and an optional Tier-2 Apache Beam / Dataflow Flex Template.**
 
-![Status: In Progress (v0.2.0)](https://img.shields.io/badge/status-In%20Progress%20(v0.2.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20Cloud%20Vision%20%C2%B7%20ADK%20%C2%B7%20BigQuery%20ML%20%C2%B7%20Dataflow-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: In Progress (v0.3.0)](https://img.shields.io/badge/status-In%20Progress%20(v0.3.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20Cloud%20Vision%20%C2%B7%20ADK%20%C2%B7%20BigQuery%20ML%20%C2%B7%20Dataflow-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -54,6 +54,9 @@ All federal regulatory clauses are fetched reproducibly from the US Government e
 - **Two-Click SHA-256 CAPA Broker (`backend/app/engines/capa_broker.py`)**: Stores NCR/CAPA tickets and run summaries in a named Firestore Native database (`str10-vision-qc-pipeline`), enforces constant-time digest verification and pre-mutation SSRF validation, and generates printable PyMuPDF NCR/CAPA PDFs.
 - **Baseline & Replay (`single_shot_baseline.py`, `replay.py`)**: Single-shot ungrounded vision baseline for `/compare` benchmarking and identifier-scrubbed offline Replay fixture playback.
 - **Tier-2 Dataflow Flex Template (`dataflow_pipeline/`)**: Decoupled Apache Beam streaming (Pub/Sub + DLQ -> BigQuery Storage Write API) and batch (GCS NDJSON -> BigQuery file loads) pipeline that re-enforces `allow_critical_auto_pass=false` on ingest (see [dataflow_pipeline/README.md](dataflow_pipeline/README.md)).
+- **FastAPI REST/SSE Runtime & Security (`backend/app/main.py`, `api/routes.py`, `core/security.py`)**: 27 `/api/v1` endpoints covering streaming inspection (`/inspect/stream`), batch auditing (`/batch/stream`), head-to-head comparison (`/compare/stream`), BQML SPC (`/spc/summary`), two-click CAPA & PDF export (`/capa/*`), traversal-safe image asset serving, strict `style-src 'self'` CSP, per-client `429` rate limiting, fail-closed `ES256` Cloud IAP JWT verification, and Model Armor v1 screening.
+- **Sandboxed BYO Ingestion (`backend/app/ingestion/qc_ingestor.py`)**: Upload custom PNG/JPEG/WEBP frames (magic-byte + quality gate), `qc_rules.yaml` (rejecting `allow_critical_auto_pass=true` with `HTTP 400`), SOP/spec PDF/MD/TXT (`%PDF-` check + optional live BigQuery `3072`-d indexing), and batch CSVs (formula-injection neutralization, `200`-row cap).
+- **Independent Judges & Leaderboard (`backend/app/evaluation/`)**: Scores runs on 4 rubrics via **Vertex AI GenAI Evaluation** (`locations/global:evaluateInstances`, `gemini-4-neon`/`argon` autorater), **Claude Opus 5.5**, cross-model Gemini 4, or offline fallback (`judge != synthesis`), aggregating split Engine LLM, Cloud Vision, and Judge costs.
 
 ---
 
