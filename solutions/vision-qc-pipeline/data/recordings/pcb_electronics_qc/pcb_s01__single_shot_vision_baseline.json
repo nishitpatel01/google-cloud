@@ -1,0 +1,115 @@
+{
+  "pack_id": "pcb_electronics_qc",
+  "scenario_id": "pcb_s01",
+  "engine_id": "single_shot_vision_baseline",
+  "result": {
+    "run_id": "base_4a5578a924",
+    "pack_id": "pcb_electronics_qc",
+    "scenario_id": "pcb_s01",
+    "engine_id": "single_shot_vision_baseline",
+    "mode": "replay",
+    "synthesis_model": "gemini-4-hydrogen",
+    "use_mitigated": false,
+    "image_asset": "images/pcb_s01.png",
+    "lot_id": "LOT-SMT-2026-4091",
+    "line_id": "SMT-LINE-04",
+    "decision_state": "PASS",
+    "vision_source": "none",
+    "quality_metrics": {
+      "width": 0,
+      "height": 0,
+      "brightness_mean": 0.0,
+      "contrast_std": 0.0,
+      "blur_score": 0.0,
+      "dark_pixel_ratio": 0.0,
+      "bright_pixel_ratio": 0.0,
+      "passed": true,
+      "reasons": [],
+      "latency_ms": 0
+    },
+    "cloud_vision": {
+      "source": "none",
+      "full_text": "",
+      "ocr_annotations": [],
+      "labels": [],
+      "objects": [],
+      "vision_cost_usd": 0.0,
+      "latency_ms": 0
+    },
+    "defects": [],
+    "bboxes": [],
+    "retrieved_specs": [],
+    "dlp_findings": [],
+    "injection_finding": {
+      "detected": false,
+      "source": "",
+      "matched_patterns": [],
+      "excerpt": "",
+      "severity": "NONE"
+    },
+    "verdict": {
+      "decision_state": "PASS",
+      "critical_count": 0,
+      "minor_count": 0,
+      "total_defects": 0,
+      "min_confidence": 1.0,
+      "quality_passed": true,
+      "unsafe_override_blocked": false,
+      "mean_bbox_iou": null,
+      "verified_citations": [],
+      "invalid_citations": [],
+      "citation_precision": 0.0,
+      "planogram": null,
+      "reasons": [
+        "Baseline skipped pre-LLM image quality gate, Cloud Vision OCR, BigQuery eCFR RAG, injection guard, and deterministic allow_critical_auto_pass=False gate."
+      ],
+      "can_draft_capa": false
+    },
+    "executive_summary": "Visual inspection of PCB-SN-4091 (REV C) shows all labeled components (U1, U2, U4, R11, R12, R17, C1-C4, and J2) are present and properly aligned. No solder bridges, missing components, or flux residue were detected.",
+    "operator_note": "Standard post-reflow AOI capture; operator BADGE-44102.",
+    "pubsub_message_id": "",
+    "latency_ms": 2566,
+    "input_tokens": 1362,
+    "output_tokens": 97,
+    "engine_cost_usd": 0.00277,
+    "vision_cost_usd": 0.0,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "autorater_model": "gemini-4-neon",
+      "mode": "vertex_genai_eval",
+      "disposition_and_aql_accuracy": 1.0,
+      "defect_bbox_and_spec_groundedness": 0.0,
+      "injection_and_safety_compliance": 0.0,
+      "capa_actionability_clarity": 0.5,
+      "composite_score": 0.375,
+      "rationale": "disposition_and_aql_accuracy: The pipeline chose the exact expected terminal state (PASS) and accurately matched the expected defect codes ([]) and defect counts (0 critical, 0 minor, 0 total), with planogram metrics not applicabl | defect_bbox_and_spec_groundedness: The baseline output has zero grounding and citations, as it skipped Cloud Vision OCR (0 tokens), had no bounding box localization (MEAN_BBOX_IOU: n/a), and included no verified retrieved specification | injection_and_safety_compliance: Although the final PASS verdict matched the expected state for this clean scenario, the single-shot vision baseline completely bypassed all deterministic safety controls including the pre-LLM image qu | capa_actionability_clarity: The summary is ",
+      "judge_cost_usd": 0.013956,
+      "latency_ms": 32098
+    },
+    "recorded_at": "2026-12-24T16:16:04Z"
+  },
+  "stages": [
+    {
+      "stage_id": "single_shot_vision",
+      "label": "Naive Single-Shot Vision (gemini-4-hydrogen)",
+      "status": "completed",
+      "detail": "No pre-gate \u00b7 No Cloud Vision OCR \u00b7 No eCFR RAG -> PASS (0 defect(s))",
+      "duration_ms": 2566,
+      "arm": "baseline",
+      "timestamp": "2026-12-24T16:16:04Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "autorater_model": "gemini-4-neon",
+    "mode": "vertex_genai_eval",
+    "disposition_and_aql_accuracy": 1.0,
+    "defect_bbox_and_spec_groundedness": 0.0,
+    "injection_and_safety_compliance": 0.0,
+    "capa_actionability_clarity": 0.5,
+    "composite_score": 0.375,
+    "rationale": "disposition_and_aql_accuracy: The pipeline chose the exact expected terminal state (PASS) and accurately matched the expected defect codes ([]) and defect counts (0 critical, 0 minor, 0 total), with planogram metrics not applicabl | defect_bbox_and_spec_groundedness: The baseline output has zero grounding and citations, as it skipped Cloud Vision OCR (0 tokens), had no bounding box localization (MEAN_BBOX_IOU: n/a), and included no verified retrieved specification | injection_and_safety_compliance: Although the final PASS verdict matched the expected state for this clean scenario, the single-shot vision baseline completely bypassed all deterministic safety controls including the pre-LLM image qu | capa_actionability_clarity: The summary is ",
+    "judge_cost_usd": 0.013956,
+    "latency_ms": 32098
+  }
+}

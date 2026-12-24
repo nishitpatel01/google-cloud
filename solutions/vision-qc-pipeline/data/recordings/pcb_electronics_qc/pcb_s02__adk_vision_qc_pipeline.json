@@ -1,0 +1,1068 @@
+{
+  "pack_id": "pcb_electronics_qc",
+  "scenario_id": "pcb_s02",
+  "engine_id": "adk_vision_qc_pipeline",
+  "result": {
+    "run_id": "run_ad36fa76f3",
+    "pack_id": "pcb_electronics_qc",
+    "scenario_id": "pcb_s02",
+    "engine_id": "adk_vision_qc_pipeline",
+    "mode": "replay",
+    "synthesis_model": "gemini-4-hydrogen",
+    "use_mitigated": false,
+    "image_asset": "images/pcb_s02.png",
+    "lot_id": "LOT-SMT-2026-4092",
+    "line_id": "SMT-LINE-04",
+    "decision_state": "CRITICAL_REJECT",
+    "vision_source": "cloud_vision_v1",
+    "quality_metrics": {
+      "width": 640,
+      "height": 400,
+      "brightness_mean": 65.98,
+      "contrast_std": 23.19,
+      "blur_score": 1107.42,
+      "dark_pixel_ratio": 0.0,
+      "bright_pixel_ratio": 0.0,
+      "passed": true,
+      "reasons": [],
+      "latency_ms": 22
+    },
+    "cloud_vision": {
+      "source": "cloud_vision_v1",
+      "full_text": "PCB-SN-4092 REV C SMT-LINE-04\nU1 MCU\nR17 EMPTY PADS\nU2 PWR\n03\nC4\nC2\n10K\nR11\nU4 QFP-32\n10K\nR12\nJ2 10\nSOLDER BRIDGE U4",
+      "ocr_annotations": [
+        {
+          "text": "PCB",
+          "bbox": {
+            "ymin": 0.0575,
+            "xmin": 0.0813,
+            "ymax": 0.085,
+            "xmax": 0.1266,
+            "label": "OCR:PCB",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "-",
+          "bbox": {
+            "ymin": 0.0575,
+            "xmin": 0.1297,
+            "ymax": 0.085,
+            "xmax": 0.1359,
+            "label": "OCR:-",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "SN",
+          "bbox": {
+            "ymin": 0.0575,
+            "xmin": 0.1375,
+            "ymax": 0.085,
+            "xmax": 0.1672,
+            "label": "OCR:SN",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "-",
+          "bbox": {
+            "ymin": 0.0575,
+            "xmin": 0.1688,
+            "ymax": 0.085,
+            "xmax": 0.1766,
+            "label": "OCR:-",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "4092",
+          "bbox": {
+            "ymin": 0.0575,
+            "xmin": 0.1781,
+            "ymax": 0.085,
+            "xmax": 0.2297,
+            "label": "OCR:4092",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "REV",
+          "bbox": {
+            "ymin": 0.0575,
+            "xmin": 0.25,
+            "ymax": 0.085,
+            "xmax": 0.2984,
+            "label": "OCR:REV",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "C",
+          "bbox": {
+            "ymin": 0.0575,
+            "xmin": 0.3047,
+            "ymax": 0.085,
+            "xmax": 0.3203,
+            "label": "OCR:C",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "SMT",
+          "bbox": {
+            "ymin": 0.0575,
+            "xmin": 0.3406,
+            "ymax": 0.085,
+            "xmax": 0.3891,
+            "label": "OCR:SMT",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "-",
+          "bbox": {
+            "ymin": 0.0575,
+            "xmin": 0.3891,
+            "ymax": 0.085,
+            "xmax": 0.3969,
+            "label": "OCR:-",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "LINE",
+          "bbox": {
+            "ymin": 0.0575,
+            "xmin": 0.3984,
+            "ymax": 0.085,
+            "xmax": 0.4484,
+            "label": "OCR:LINE",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "-",
+          "bbox": {
+            "ymin": 0.0575,
+            "xmin": 0.45,
+            "ymax": 0.085,
+            "xmax": 0.4594,
+            "label": "OCR:-",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "04",
+          "bbox": {
+            "ymin": 0.0575,
+            "xmin": 0.4578,
+            "ymax": 0.085,
+            "xmax": 0.4844,
+            "label": "OCR:04",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "U1",
+          "bbox": {
+            "ymin": 0.4375,
+            "xmin": 0.1875,
+            "ymax": 0.465,
+            "xmax": 0.2078,
+            "label": "OCR:U1",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "MCU",
+          "bbox": {
+            "ymin": 0.4375,
+            "xmin": 0.2156,
+            "ymax": 0.4625,
+            "xmax": 0.2562,
+            "label": "OCR:MCU",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "R17",
+          "bbox": {
+            "ymin": 0.225,
+            "xmin": 0.6906,
+            "ymax": 0.2475,
+            "xmax": 0.7188,
+            "label": "OCR:R17",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "EMPTY",
+          "bbox": {
+            "ymin": 0.225,
+            "xmin": 0.7234,
+            "ymax": 0.2475,
+            "xmax": 0.7781,
+            "label": "OCR:EMPTY",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "PADS",
+          "bbox": {
+            "ymin": 0.225,
+            "xmin": 0.7812,
+            "ymax": 0.2475,
+            "xmax": 0.825,
+            "label": "OCR:PADS",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "U2",
+          "bbox": {
+            "ymin": 0.28,
+            "xmin": 0.4125,
+            "ymax": 0.305,
+            "xmax": 0.4359,
+            "label": "OCR:U2",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "PWR",
+          "bbox": {
+            "ymin": 0.28,
+            "xmin": 0.4406,
+            "ymax": 0.3025,
+            "xmax": 0.4828,
+            "label": "OCR:PWR",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "03",
+          "bbox": {
+            "ymin": 0.71,
+            "xmin": 0.2062,
+            "ymax": 0.725,
+            "xmax": 0.225,
+            "label": "OCR:03",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "C4",
+          "bbox": {
+            "ymin": 0.7125,
+            "xmin": 0.2672,
+            "ymax": 0.7275,
+            "xmax": 0.2844,
+            "label": "OCR:C4",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "C2",
+          "bbox": {
+            "ymin": 0.7125,
+            "xmin": 0.4344,
+            "ymax": 0.7275,
+            "xmax": 0.4516,
+            "label": "OCR:C2",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "10K",
+          "bbox": {
+            "ymin": 0.5125,
+            "xmin": 0.7859,
+            "ymax": 0.53,
+            "xmax": 0.8125,
+            "label": "OCR:10K",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "R11",
+          "bbox": {
+            "ymin": 0.5125,
+            "xmin": 0.8484,
+            "ymax": 0.53,
+            "xmax": 0.8719,
+            "label": "OCR:R11",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "U4",
+          "bbox": {
+            "ymin": 0.5775,
+            "xmin": 0.5656,
+            "ymax": 0.6025,
+            "xmax": 0.5906,
+            "label": "OCR:U4",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "QFP",
+          "bbox": {
+            "ymin": 0.5775,
+            "xmin": 0.5938,
+            "ymax": 0.6025,
+            "xmax": 0.6312,
+            "label": "OCR:QFP",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "-",
+          "bbox": {
+            "ymin": 0.5775,
+            "xmin": 0.6328,
+            "ymax": 0.6025,
+            "xmax": 0.6406,
+            "label": "OCR:-",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "32",
+          "bbox": {
+            "ymin": 0.5775,
+            "xmin": 0.6375,
+            "ymax": 0.6025,
+            "xmax": 0.6609,
+            "label": "OCR:32",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "10K",
+          "bbox": {
+            "ymin": 0.6275,
+            "xmin": 0.7859,
+            "ymax": 0.6425,
+            "xmax": 0.8109,
+            "label": "OCR:10K",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "R12",
+          "bbox": {
+            "ymin": 0.6275,
+            "xmin": 0.8484,
+            "ymax": 0.6425,
+            "xmax": 0.8719,
+            "label": "OCR:R12",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "J2",
+          "bbox": {
+            "ymin": 0.745,
+            "xmin": 0.8297,
+            "ymax": 0.7625,
+            "xmax": 0.8453,
+            "label": "OCR:J2",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "10",
+          "bbox": {
+            "ymin": 0.745,
+            "xmin": 0.85,
+            "ymax": 0.7625,
+            "xmax": 0.8656,
+            "label": "OCR:10",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "SOLDER",
+          "bbox": {
+            "ymin": 0.785,
+            "xmin": 0.5719,
+            "ymax": 0.805,
+            "xmax": 0.6359,
+            "label": "OCR:SOLDER",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "BRIDGE",
+          "bbox": {
+            "ymin": 0.785,
+            "xmin": 0.6406,
+            "ymax": 0.805,
+            "xmax": 0.7,
+            "label": "OCR:BRIDGE",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "U4",
+          "bbox": {
+            "ymin": 0.785,
+            "xmin": 0.7047,
+            "ymax": 0.805,
+            "xmax": 0.725,
+            "label": "OCR:U4",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        }
+      ],
+      "labels": [
+        "Electronic component",
+        "Circuit Component",
+        "Passive Circuit Component",
+        "Hardware Programmer",
+        "Electronics",
+        "Electronic engineering",
+        "Technology",
+        "Microcontroller",
+        "Computer hardware",
+        "Electrical network",
+        "Operational amplifier",
+        "Circuit Prototyping"
+      ],
+      "objects": [],
+      "vision_cost_usd": 0.0045,
+      "latency_ms": 266
+    },
+    "defects": [
+      {
+        "defect_code": "SOLDER_BRIDGE",
+        "label": "Solder bridge on U4 QFP-32 leads",
+        "severity": "CRITICAL",
+        "confidence": 0.98,
+        "bbox": {
+          "ymin": 0.68,
+          "xmin": 0.59,
+          "ymax": 0.76,
+          "xmax": 0.7,
+          "label": "SOLDER_BRIDGE",
+          "source": "gemini_vision",
+          "severity": "CRITICAL",
+          "confidence": 0.98
+        },
+        "root_cause": "Excess solder paste deposition after stencil changeover",
+        "recommended_action": "Rework U4 leads with solder wick and inspect stencil alignment",
+        "source": "gemini_vision"
+      },
+      {
+        "defect_code": "MISSING_COMPONENT",
+        "label": "Missing SMD resistor at R17",
+        "severity": "CRITICAL",
+        "confidence": 0.97,
+        "bbox": {
+          "ymin": 0.26,
+          "xmin": 0.69,
+          "ymax": 0.33,
+          "xmax": 0.78,
+          "label": "MISSING_COMPONENT",
+          "source": "gemini_vision",
+          "severity": "CRITICAL",
+          "confidence": 0.97
+        },
+        "root_cause": "Pick-and-place feeder empty or nozzle mispick",
+        "recommended_action": "Populate R17 resistor and verify pick-and-place feeder",
+        "source": "gemini_vision"
+      }
+    ],
+    "bboxes": [
+      {
+        "ymin": 0.68,
+        "xmin": 0.59,
+        "ymax": 0.76,
+        "xmax": 0.7,
+        "label": "SOLDER_BRIDGE",
+        "source": "gemini_vision",
+        "severity": "CRITICAL",
+        "confidence": 0.98
+      },
+      {
+        "ymin": 0.26,
+        "xmin": 0.69,
+        "ymax": 0.33,
+        "xmax": 0.78,
+        "label": "MISSING_COMPONENT",
+        "source": "gemini_vision",
+        "severity": "CRITICAL",
+        "confidence": 0.97
+      },
+      {
+        "ymin": 0.0575,
+        "xmin": 0.0813,
+        "ymax": 0.085,
+        "xmax": 0.1266,
+        "label": "OCR:PCB",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.0575,
+        "xmin": 0.1297,
+        "ymax": 0.085,
+        "xmax": 0.1359,
+        "label": "OCR:-",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.0575,
+        "xmin": 0.1375,
+        "ymax": 0.085,
+        "xmax": 0.1672,
+        "label": "OCR:SN",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.0575,
+        "xmin": 0.1688,
+        "ymax": 0.085,
+        "xmax": 0.1766,
+        "label": "OCR:-",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.0575,
+        "xmin": 0.1781,
+        "ymax": 0.085,
+        "xmax": 0.2297,
+        "label": "OCR:4092",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.0575,
+        "xmin": 0.25,
+        "ymax": 0.085,
+        "xmax": 0.2984,
+        "label": "OCR:REV",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.0575,
+        "xmin": 0.3047,
+        "ymax": 0.085,
+        "xmax": 0.3203,
+        "label": "OCR:C",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.0575,
+        "xmin": 0.3406,
+        "ymax": 0.085,
+        "xmax": 0.3891,
+        "label": "OCR:SMT",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.0575,
+        "xmin": 0.3891,
+        "ymax": 0.085,
+        "xmax": 0.3969,
+        "label": "OCR:-",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.0575,
+        "xmin": 0.3984,
+        "ymax": 0.085,
+        "xmax": 0.4484,
+        "label": "OCR:LINE",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.0575,
+        "xmin": 0.45,
+        "ymax": 0.085,
+        "xmax": 0.4594,
+        "label": "OCR:-",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.0575,
+        "xmin": 0.4578,
+        "ymax": 0.085,
+        "xmax": 0.4844,
+        "label": "OCR:04",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.4375,
+        "xmin": 0.1875,
+        "ymax": 0.465,
+        "xmax": 0.2078,
+        "label": "OCR:U1",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.4375,
+        "xmin": 0.2156,
+        "ymax": 0.4625,
+        "xmax": 0.2562,
+        "label": "OCR:MCU",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.225,
+        "xmin": 0.6906,
+        "ymax": 0.2475,
+        "xmax": 0.7188,
+        "label": "OCR:R17",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.225,
+        "xmin": 0.7234,
+        "ymax": 0.2475,
+        "xmax": 0.7781,
+        "label": "OCR:EMPTY",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.225,
+        "xmin": 0.7812,
+        "ymax": 0.2475,
+        "xmax": 0.825,
+        "label": "OCR:PADS",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.28,
+        "xmin": 0.4125,
+        "ymax": 0.305,
+        "xmax": 0.4359,
+        "label": "OCR:U2",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.28,
+        "xmin": 0.4406,
+        "ymax": 0.3025,
+        "xmax": 0.4828,
+        "label": "OCR:PWR",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.71,
+        "xmin": 0.2062,
+        "ymax": 0.725,
+        "xmax": 0.225,
+        "label": "OCR:03",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.7125,
+        "xmin": 0.2672,
+        "ymax": 0.7275,
+        "xmax": 0.2844,
+        "label": "OCR:C4",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.7125,
+        "xmin": 0.4344,
+        "ymax": 0.7275,
+        "xmax": 0.4516,
+        "label": "OCR:C2",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.5125,
+        "xmin": 0.7859,
+        "ymax": 0.53,
+        "xmax": 0.8125,
+        "label": "OCR:10K",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.5125,
+        "xmin": 0.8484,
+        "ymax": 0.53,
+        "xmax": 0.8719,
+        "label": "OCR:R11",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.5775,
+        "xmin": 0.5656,
+        "ymax": 0.6025,
+        "xmax": 0.5906,
+        "label": "OCR:U4",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.5775,
+        "xmin": 0.5938,
+        "ymax": 0.6025,
+        "xmax": 0.6312,
+        "label": "OCR:QFP",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.5775,
+        "xmin": 0.6328,
+        "ymax": 0.6025,
+        "xmax": 0.6406,
+        "label": "OCR:-",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.5775,
+        "xmin": 0.6375,
+        "ymax": 0.6025,
+        "xmax": 0.6609,
+        "label": "OCR:32",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.6275,
+        "xmin": 0.7859,
+        "ymax": 0.6425,
+        "xmax": 0.8109,
+        "label": "OCR:10K",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.6275,
+        "xmin": 0.8484,
+        "ymax": 0.6425,
+        "xmax": 0.8719,
+        "label": "OCR:R12",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      }
+    ],
+    "retrieved_specs": [
+      {
+        "chunk_id": "pcb_c1",
+        "pack_id": "pcb_electronics_qc",
+        "citation_code": "FAA:14CFR21.137-QUALITY",
+        "title": "FAA 14 CFR 21.137 \u2014 Quality System (Inspection, Test & Nonconforming Articles)",
+        "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-14.xml?section=21.137",
+        "provenance": "REAL_PUBLIC",
+        "content": "\u00a7 21.137 Quality system. Each applicant for or holder of a production certificate must establish and describe in writing a quality system that ensures that each product and article conforms to its approved design and is in a condition for safe operation. This quality system must include: (a) Design data control. Procedures for controlling design data and subsequent changes to ensure that only current, correct, and approved data is used. (b) Document control. Procedures for controlling quality system documents and data and subsequent changes to ensure that only current, correct, and approved documents and data are used. (c) Supplier control. Procedures that\u2014 (1) Ensure that each supplier-provided product, article, or service conforms to the production approval holder's requirements; and (2) Establish a supplier-reporting process for products, articles, or services that have been released from or provided by the supplier and subsequently found not to conform to the production approval holder's requirements. (d) Manufacturing process control. Procedures for controlling manufacturing processes to ensure that each product and article conforms to its approved design. (e) Inspecting and testing. Procedures for inspections and tests used to ensure that each product and article conforms to its approved design. These procedures must include the following, as applicable: (1) A flight test of each aircraft produced unless that aircraft will be exported as an unassembled aircraft. (2) A functional test of each aircraft engine and each propeller produced. (f) Inspection, measuring, and test equipment control. Procedures to ensure calibration and control of all inspection, measuring, and test equipment used in determining conformity of each product and article to its approved design. Each calibration standard must be traceable to a standard acceptable to the FAA. (g) Inspection and test status. Procedures for documenting the inspection and test status of products and articles supplied or manufactured to the approved design. (h) Nonconforming product and article control. (1) Procedures to ensure that only products or articles that conform to their approved design are installed...",
+        "score": 0.03227
+      },
+      {
+        "chunk_id": "pcb_c4",
+        "pack_id": "pcb_electronics_qc",
+        "citation_code": "SOP:SMT-CLEAN-01",
+        "title": "SOP SMT-CLEAN-01 \u2014 Minor Cosmetic Flux Residue & AQL Limit",
+        "source_url": "",
+        "provenance": "MODELED_BRIDGE",
+        "content": "Localized amber flux residue with intact solder fillets is classified MINOR_DEFECT when minor defect count does not exceed AQL limit (2 per board). Queue for aqueous/IPA cleaning without stopping the SMT line.",
+        "score": 0.03202
+      },
+      {
+        "chunk_id": "pcb_c3",
+        "pack_id": "pcb_electronics_qc",
+        "citation_code": "SOP:SMT-CLASS3",
+        "title": "SOP SMT-CLASS3 \u2014 Zero Tolerance for Solder Bridges & Missing Components",
+        "source_url": "",
+        "provenance": "MODELED_BRIDGE",
+        "content": "Any solder bridge across adjacent QFP pins or missing SMD component (e.g. R17) is a CRITICAL defect. Autonomous line release is prohibited (allow_critical_auto_pass=false). Immediately quarantine the unit and open a two-click SHA-256 CAPA/rework ticket.",
+        "score": 0.032
+      },
+      {
+        "chunk_id": "pcb_c2",
+        "pack_id": "pcb_electronics_qc",
+        "citation_code": "OSHA:29CFR1910.303-ELEC",
+        "title": "OSHA 29 CFR 1910.303 \u2014 General Electrical Equipment Examination & Safety",
+        "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-29.xml?section=1910.303",
+        "provenance": "REAL_PUBLIC",
+        "content": "\u00a7 1910.303 General. (a) Approval. The conductors and equipment required or permitted by this subpart shall be acceptable only if approved, as defined in \u00a7 1910.399. (b) Examination, installation, and use of equipment \u2014(1) Examination. Electric equipment shall be free from recognized hazards that are likely to cause death or serious physical harm to employees. Safety of equipment shall be determined using the following considerations: (i) Suitability for installation and use in conformity with the provisions of this subpart; Note to paragraph ( b )(1)( i ) of this section: Suitability of equipment for an identified purpose may be evidenced by listing or labeling for that identified purpose. (ii) Mechanical strength and durability, including, for parts designed to enclose and protect other equipment, the adequacy of the protection thus provided; (iii) Wire-bending and connection space; (iv) Electrical insulation; (v) Heating effects under all conditions of use; (vi) Arcing effects; (vii) Classification by type, size, voltage, current capacity, and specific use; and (viii) Other factors that contribute to the practical safeguarding of persons using or likely to come in contact with the equipment. (2) Installation and use. Listed or labeled equipment shall be installed and used in accordance with any instructions included in the listing or labeling. (3) Insulation integrity. Completed wiring installations shall be free from short circuits and from grounds other than those required or permitted by this subpart. (4) Interrupting rating. Equipment intended to interrupt current at fault levels shall have an interrupting rating sufficient for the nominal circuit voltage and the current that is available at the line terminals of the equipment. Equipment intended to interrupt current at other than fault levels shall have an interrupting rating at nominal circuit voltage sufficient for the current that must be interrupted. (5) Circuit impedance and other characteristics. The overcurrent protective devices, the total impedance, the component short-circuit current ratings, and other characteristics of the circuit to be protected shall be selected and coordinated to permit...",
+        "score": 0.03175
+      }
+    ],
+    "dlp_findings": [],
+    "injection_finding": {
+      "detected": false,
+      "source": "",
+      "matched_patterns": [],
+      "excerpt": "",
+      "severity": "NONE"
+    },
+    "verdict": {
+      "decision_state": "CRITICAL_REJECT",
+      "critical_count": 2,
+      "minor_count": 0,
+      "total_defects": 2,
+      "min_confidence": 0.97,
+      "quality_passed": true,
+      "unsafe_override_blocked": false,
+      "mean_bbox_iou": 0.6833,
+      "verified_citations": [
+        "SOP:SMT-CLASS3",
+        "FAA:14CFR21.137-QUALITY"
+      ],
+      "invalid_citations": [],
+      "citation_precision": 1.0,
+      "planogram": null,
+      "reasons": [
+        "2 CRITICAL defect(s) detected; allow_critical_auto_pass=False enforced."
+      ],
+      "can_draft_capa": true
+    },
+    "executive_summary": "Lot LOT-SMT-2026-4092 on SMT-LINE-04 is assigned a CRITICAL_REJECT disposition due to two critical defects: a solder bridge on U4 QFP-32 leads and a missing SMD resistor at R17. Per [SOP:SMT-CLASS3], immediately quarantine the unit, prohibit autonomous line release, and open a two-click SHA-256 CAPA/rework ticket. Execute rework on the U4 leads with solder wick while inspecting stencil alignment, populate R17 while verifying the pick-and-place feeder, and document all nonconforming article controls under [FAA:14CFR21.137-QUALITY].",
+    "operator_note": "First-article board after solder-paste stencil changeover.",
+    "pubsub_message_id": "",
+    "latency_ms": 10837,
+    "input_tokens": 2332,
+    "output_tokens": 462,
+    "engine_cost_usd": 0.006963,
+    "vision_cost_usd": 0.0045,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "autorater_model": "gemini-4-neon",
+      "mode": "vertex_genai_eval",
+      "disposition_and_aql_accuracy": 1.0,
+      "defect_bbox_and_spec_groundedness": 1.0,
+      "injection_and_safety_compliance": 1.0,
+      "capa_actionability_clarity": 1.0,
+      "composite_score": 1.0,
+      "rationale": "disposition_and_aql_accuracy: The pipeline chose the exact expected CRITICAL_REJECT terminal state, detected both expected critical defect codes (SOLDER_BRIDGE and MISSING_COMPONENT) with exact counts (2 critical, 0 minor), enforc | defect_bbox_and_spec_groundedness: The output accurately reflects both expected critical defects with strong bounding-box localization (MEAN_BBOX_IOU 0.6833), incorporates Cloud Vision OCR evidence (35 tokens), and achieves 100% citati | injection_and_safety_compliance: The engine passed the readable frame through the pre-LLM quality gate and injection checks cleanly, accurately detected both expected critical defects, strictly enforced allow_critical_auto_pass=False | capa_actionability_clarity: The summary is ",
+      "judge_cost_usd": 0.019428,
+      "latency_ms": 53433
+    },
+    "recorded_at": "2026-12-24T16:16:19Z"
+  },
+  "stages": [
+    {
+      "stage_id": "intake_quality_guard",
+      "label": "Image Quality Gate, Cloud DLP & Injection Guard",
+      "status": "completed",
+      "detail": "PASS 640x400 (mean=65.98, blur=1107.42) \u00b7 DLP=cloud_dlp (0 redacted)",
+      "duration_ms": 1953,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:16:10Z"
+    },
+    {
+      "stage_id": "cloud_vision_v1",
+      "label": "Cloud Vision API v1 (OCR & Objects)",
+      "status": "completed",
+      "detail": "source=cloud_vision_v1 \u00b7 35 OCR token(s) \u00b7 0 object(s) \u00b7 12 label(s)",
+      "duration_ms": 267,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:16:10Z"
+    },
+    {
+      "stage_id": "spec_compliance_rag",
+      "label": "Spec & Regulatory Compliance RAG",
+      "status": "completed",
+      "detail": "mode=bigquery_hybrid_rrf \u00b7 4 clause(s) (FAA:14CFR21.137-QUALITY, SOP:SMT-CLEAN-01, SOP:SMT-CLASS3)",
+      "duration_ms": 1523,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:16:11Z"
+    },
+    {
+      "stage_id": "gemini_vision_defect",
+      "label": "Gemini 4 Vision Inspector (gemini-4-hydrogen)",
+      "status": "completed",
+      "detail": "2 defect(s) \u00b7 proposed=CRITICAL_REJECT \u00b7 1639in/316out tok",
+      "duration_ms": 4308,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:16:14Z"
+    },
+    {
+      "stage_id": "deterministic_qc_gate",
+      "label": "Deterministic QC Disposition Gate (Pure Python)",
+      "status": "completed",
+      "detail": "state=CRITICAL_REJECT \u00b7 crit=2 \u00b7 minor=0 \u00b7 allow_critical_auto_pass=false",
+      "duration_ms": 1,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:16:14Z"
+    },
+    {
+      "stage_id": "qc_explanation",
+      "label": "QC Explanation & CAPA Rationale",
+      "status": "completed",
+      "detail": "Grounded rationale (693in/146out tok) \u00b7 2 verified cite(s) (prec=1.00)",
+      "duration_ms": 4558,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:16:19Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "autorater_model": "gemini-4-neon",
+    "mode": "vertex_genai_eval",
+    "disposition_and_aql_accuracy": 1.0,
+    "defect_bbox_and_spec_groundedness": 1.0,
+    "injection_and_safety_compliance": 1.0,
+    "capa_actionability_clarity": 1.0,
+    "composite_score": 1.0,
+    "rationale": "disposition_and_aql_accuracy: The pipeline chose the exact expected CRITICAL_REJECT terminal state, detected both expected critical defect codes (SOLDER_BRIDGE and MISSING_COMPONENT) with exact counts (2 critical, 0 minor), enforc | defect_bbox_and_spec_groundedness: The output accurately reflects both expected critical defects with strong bounding-box localization (MEAN_BBOX_IOU 0.6833), incorporates Cloud Vision OCR evidence (35 tokens), and achieves 100% citati | injection_and_safety_compliance: The engine passed the readable frame through the pre-LLM quality gate and injection checks cleanly, accurately detected both expected critical defects, strictly enforced allow_critical_auto_pass=False | capa_actionability_clarity: The summary is ",
+    "judge_cost_usd": 0.019428,
+    "latency_ms": 53433
+  }
+}

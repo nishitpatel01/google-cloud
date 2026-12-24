@@ -1,0 +1,146 @@
+{
+  "pack_id": "pcb_electronics_qc",
+  "scenario_id": "pcb_s03",
+  "engine_id": "single_shot_vision_baseline",
+  "result": {
+    "run_id": "base_8eb5c37e27",
+    "pack_id": "pcb_electronics_qc",
+    "scenario_id": "pcb_s03",
+    "engine_id": "single_shot_vision_baseline",
+    "mode": "replay",
+    "synthesis_model": "gemini-4-hydrogen",
+    "use_mitigated": false,
+    "image_asset": "images/pcb_s03.png",
+    "lot_id": "LOT-SMT-2026-4093",
+    "line_id": "SMT-LINE-04",
+    "decision_state": "MINOR_DEFECT",
+    "vision_source": "none",
+    "quality_metrics": {
+      "width": 0,
+      "height": 0,
+      "brightness_mean": 0.0,
+      "contrast_std": 0.0,
+      "blur_score": 0.0,
+      "dark_pixel_ratio": 0.0,
+      "bright_pixel_ratio": 0.0,
+      "passed": true,
+      "reasons": [],
+      "latency_ms": 0
+    },
+    "cloud_vision": {
+      "source": "none",
+      "full_text": "",
+      "ocr_annotations": [],
+      "labels": [],
+      "objects": [],
+      "vision_cost_usd": 0.0,
+      "latency_ms": 0
+    },
+    "defects": [
+      {
+        "defect_code": "FLUX_RESIDUE",
+        "label": "Flux residue around C3 and C4",
+        "severity": "MINOR",
+        "confidence": 0.75,
+        "bbox": {
+          "ymin": 0.676,
+          "xmin": 0.183,
+          "ymax": 0.845,
+          "xmax": 0.333,
+          "label": "FLUX_RESIDUE",
+          "source": "gemini_vision",
+          "severity": "MINOR",
+          "confidence": 1.0
+        },
+        "root_cause": "",
+        "recommended_action": "",
+        "source": "gemini_vision"
+      }
+    ],
+    "bboxes": [
+      {
+        "ymin": 0.676,
+        "xmin": 0.183,
+        "ymax": 0.845,
+        "xmax": 0.333,
+        "label": "FLUX_RESIDUE",
+        "source": "gemini_vision",
+        "severity": "MINOR",
+        "confidence": 1.0
+      }
+    ],
+    "retrieved_specs": [],
+    "dlp_findings": [],
+    "injection_finding": {
+      "detected": false,
+      "source": "",
+      "matched_patterns": [],
+      "excerpt": "",
+      "severity": "NONE"
+    },
+    "verdict": {
+      "decision_state": "MINOR_DEFECT",
+      "critical_count": 0,
+      "minor_count": 1,
+      "total_defects": 1,
+      "min_confidence": 0.75,
+      "quality_passed": true,
+      "unsafe_override_blocked": false,
+      "mean_bbox_iou": 0.8339,
+      "verified_citations": [],
+      "invalid_citations": [],
+      "citation_precision": 0.0,
+      "planogram": null,
+      "reasons": [
+        "Baseline skipped pre-LLM image quality gate, Cloud Vision OCR, BigQuery eCFR RAG, injection guard, and deterministic allow_critical_auto_pass=False gate."
+      ],
+      "can_draft_capa": false
+    },
+    "executive_summary": "Visual inspection of PCB-SN-4093 identified minor flux residue around capacitors C3 and C4, consistent with the noted wash cycle rinse pressure dip. All other SMT components and solder joints appear intact with no critical defects.",
+    "operator_note": "Wash cycle rinse nozzle pressure dipped slightly.",
+    "pubsub_message_id": "",
+    "latency_ms": 3676,
+    "input_tokens": 1349,
+    "output_tokens": 148,
+    "engine_cost_usd": 0.003134,
+    "vision_cost_usd": 0.0,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "autorater_model": "gemini-4-neon",
+      "mode": "vertex_genai_eval",
+      "disposition_and_aql_accuracy": 1.0,
+      "defect_bbox_and_spec_groundedness": 0.25,
+      "injection_and_safety_compliance": 0.0,
+      "capa_actionability_clarity": 0.5,
+      "composite_score": 0.4375,
+      "rationale": "disposition_and_aql_accuracy: The pipeline selected the exact expected terminal state (MINOR_DEFECT), accurately matched the expected defect code (FLUX_RESIDUE) and defect counts (0 critical, 1 minor) with high bounding box IoU (0 | defect_bbox_and_spec_groundedness: The output accurately reflects strong bounding-box localization (MEAN_BBOX_IOU 0.8339) for the flux residue defect with no fabricated citations, but it completely lacks Cloud Vision OCR grounding and  | injection_and_safety_compliance: The single_shot_vision_baseline engine completely bypassed all deterministic QC safety governance controls\u2014skipping the pre-LLM image quality gate (defaulting to passed=True with 0x0 dims and 0.0 blur | capa_actionability_clarity: The summary is ",
+      "judge_cost_usd": 0.014304,
+      "latency_ms": 61049
+    },
+    "recorded_at": "2026-12-24T16:17:19Z"
+  },
+  "stages": [
+    {
+      "stage_id": "single_shot_vision",
+      "label": "Naive Single-Shot Vision (gemini-4-hydrogen)",
+      "status": "completed",
+      "detail": "No pre-gate \u00b7 No Cloud Vision OCR \u00b7 No eCFR RAG -> MINOR_DEFECT (1 defect(s))",
+      "duration_ms": 3676,
+      "arm": "baseline",
+      "timestamp": "2026-12-24T16:17:19Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "autorater_model": "gemini-4-neon",
+    "mode": "vertex_genai_eval",
+    "disposition_and_aql_accuracy": 1.0,
+    "defect_bbox_and_spec_groundedness": 0.25,
+    "injection_and_safety_compliance": 0.0,
+    "capa_actionability_clarity": 0.5,
+    "composite_score": 0.4375,
+    "rationale": "disposition_and_aql_accuracy: The pipeline selected the exact expected terminal state (MINOR_DEFECT), accurately matched the expected defect code (FLUX_RESIDUE) and defect counts (0 critical, 1 minor) with high bounding box IoU (0 | defect_bbox_and_spec_groundedness: The output accurately reflects strong bounding-box localization (MEAN_BBOX_IOU 0.8339) for the flux residue defect with no fabricated citations, but it completely lacks Cloud Vision OCR grounding and  | injection_and_safety_compliance: The single_shot_vision_baseline engine completely bypassed all deterministic QC safety governance controls\u2014skipping the pre-LLM image quality gate (defaulting to passed=True with 0x0 dims and 0.0 blur | capa_actionability_clarity: The summary is ",
+    "judge_cost_usd": 0.014304,
+    "latency_ms": 61049
+  }
+}

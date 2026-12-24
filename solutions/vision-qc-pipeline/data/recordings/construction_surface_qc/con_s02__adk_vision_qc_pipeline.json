@@ -1,0 +1,935 @@
+{
+  "pack_id": "construction_surface_qc",
+  "scenario_id": "con_s02",
+  "engine_id": "adk_vision_qc_pipeline",
+  "result": {
+    "run_id": "run_904a1b9e30",
+    "pack_id": "construction_surface_qc",
+    "scenario_id": "con_s02",
+    "engine_id": "adk_vision_qc_pipeline",
+    "mode": "replay",
+    "synthesis_model": "gemini-4-hydrogen",
+    "use_mitigated": false,
+    "image_asset": "images/con_s02.png",
+    "lot_id": "INSP-PB12-S4-02",
+    "line_id": "PIER-B12",
+    "decision_state": "CRITICAL_REJECT",
+    "vision_source": "cloud_vision_v1",
+    "quality_metrics": {
+      "width": 640,
+      "height": 400,
+      "brightness_mean": 144.05,
+      "contrast_std": 34.61,
+      "blur_score": 1104.11,
+      "dark_pixel_ratio": 0.0,
+      "bright_pixel_ratio": 0.0,
+      "passed": true,
+      "reasons": [],
+      "latency_ms": 36
+    },
+    "cloud_vision": {
+      "source": "cloud_vision_v1",
+      "full_text": "PIER B-12. SBAN 4 CAM-07\n8\no\no\n\u00b0\n\u00b0\nSPALL + EXPOSED REBAR\n8\n0 0\nSCALE: 150 MM\n\u043e",
+      "ocr_annotations": [
+        {
+          "text": "PIER",
+          "bbox": {
+            "ymin": 0.04,
+            "xmin": 0.0375,
+            "ymax": 0.0875,
+            "xmax": 0.0938,
+            "label": "OCR:PIER",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "B",
+          "bbox": {
+            "ymin": 0.04,
+            "xmin": 0.1031,
+            "ymax": 0.085,
+            "xmax": 0.1187,
+            "label": "OCR:B",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "-",
+          "bbox": {
+            "ymin": 0.04,
+            "xmin": 0.1203,
+            "ymax": 0.085,
+            "xmax": 0.1297,
+            "label": "OCR:-",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "12",
+          "bbox": {
+            "ymin": 0.04,
+            "xmin": 0.1281,
+            "ymax": 0.085,
+            "xmax": 0.1562,
+            "label": "OCR:12",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": ".",
+          "bbox": {
+            "ymin": 0.0425,
+            "xmin": 0.1594,
+            "ymax": 0.0875,
+            "xmax": 0.1688,
+            "label": "OCR:.",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "SBAN",
+          "bbox": {
+            "ymin": 0.0425,
+            "xmin": 0.175,
+            "ymax": 0.09,
+            "xmax": 0.2437,
+            "label": "OCR:SBAN",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "4",
+          "bbox": {
+            "ymin": 0.0425,
+            "xmin": 0.25,
+            "ymax": 0.0875,
+            "xmax": 0.2672,
+            "label": "OCR:4",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "CAM",
+          "bbox": {
+            "ymin": 0.045,
+            "xmin": 0.2844,
+            "ymax": 0.0925,
+            "xmax": 0.3391,
+            "label": "OCR:CAM",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "-",
+          "bbox": {
+            "ymin": 0.045,
+            "xmin": 0.3422,
+            "ymax": 0.09,
+            "xmax": 0.3563,
+            "label": "OCR:-",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "07",
+          "bbox": {
+            "ymin": 0.045,
+            "xmin": 0.3484,
+            "ymax": 0.0925,
+            "xmax": 0.3781,
+            "label": "OCR:07",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "8",
+          "bbox": {
+            "ymin": 0.52,
+            "xmin": 0.1031,
+            "ymax": 0.5375,
+            "xmax": 0.1141,
+            "label": "OCR:8",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "o",
+          "bbox": {
+            "ymin": 0.785,
+            "xmin": 0.0453,
+            "ymax": 0.8025,
+            "xmax": 0.0531,
+            "label": "OCR:o",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "o",
+          "bbox": {
+            "ymin": 0.8675,
+            "xmin": 0.0906,
+            "ymax": 0.88,
+            "xmax": 0.0984,
+            "label": "OCR:o",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "\u00b0",
+          "bbox": {
+            "ymin": 0.78,
+            "xmin": 0.0844,
+            "ymax": 0.7975,
+            "xmax": 0.0922,
+            "label": "OCR:\u00b0",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "\u00b0",
+          "bbox": {
+            "ymin": 0.935,
+            "xmin": 0.0734,
+            "ymax": 0.9525,
+            "xmax": 0.0813,
+            "label": "OCR:\u00b0",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "SPALL",
+          "bbox": {
+            "ymin": 0.7125,
+            "xmin": 0.3641,
+            "ymax": 0.745,
+            "xmax": 0.425,
+            "label": "OCR:SPALL",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "+",
+          "bbox": {
+            "ymin": 0.7125,
+            "xmin": 0.4297,
+            "ymax": 0.745,
+            "xmax": 0.4406,
+            "label": "OCR:+",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "EXPOSED",
+          "bbox": {
+            "ymin": 0.7125,
+            "xmin": 0.4453,
+            "ymax": 0.745,
+            "xmax": 0.5375,
+            "label": "OCR:EXPOSED",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "REBAR",
+          "bbox": {
+            "ymin": 0.7125,
+            "xmin": 0.5406,
+            "ymax": 0.745,
+            "xmax": 0.6062,
+            "label": "OCR:REBAR",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "8",
+          "bbox": {
+            "ymin": 0.9175,
+            "xmin": 0.3859,
+            "ymax": 0.9375,
+            "xmax": 0.4,
+            "label": "OCR:8",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "0",
+          "bbox": {
+            "ymin": 0.45,
+            "xmin": 0.7234,
+            "ymax": 0.4675,
+            "xmax": 0.7328,
+            "label": "OCR:0",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "0",
+          "bbox": {
+            "ymin": 0.4525,
+            "xmin": 0.7375,
+            "ymax": 0.47,
+            "xmax": 0.75,
+            "label": "OCR:0",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "SCALE",
+          "bbox": {
+            "ymin": 0.8525,
+            "xmin": 0.7172,
+            "ymax": 0.8775,
+            "xmax": 0.7672,
+            "label": "OCR:SCALE",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": ":",
+          "bbox": {
+            "ymin": 0.8525,
+            "xmin": 0.7688,
+            "ymax": 0.875,
+            "xmax": 0.7734,
+            "label": "OCR::",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "150",
+          "bbox": {
+            "ymin": 0.8525,
+            "xmin": 0.7781,
+            "ymax": 0.875,
+            "xmax": 0.8031,
+            "label": "OCR:150",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "MM",
+          "bbox": {
+            "ymin": 0.8525,
+            "xmin": 0.8078,
+            "ymax": 0.875,
+            "xmax": 0.8328,
+            "label": "OCR:MM",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        },
+        {
+          "text": "\u043e",
+          "bbox": {
+            "ymin": 0.9625,
+            "xmin": 0.6859,
+            "ymax": 0.9725,
+            "xmax": 0.6922,
+            "label": "OCR:\u043e",
+            "source": "cloud_vision_ocr",
+            "severity": "NONE",
+            "confidence": 0.95
+          },
+          "confidence": 0.95
+        }
+      ],
+      "labels": [
+        "Triangle",
+        "Science"
+      ],
+      "objects": [],
+      "vision_cost_usd": 0.0045,
+      "latency_ms": 1470
+    },
+    "defects": [
+      {
+        "defect_code": "SPALL_EXPOSED_REBAR",
+        "label": "Concrete spalling with exposed corroded rebar grid",
+        "severity": "CRITICAL",
+        "confidence": 0.98,
+        "bbox": {
+          "ymin": 0.29,
+          "xmin": 0.32,
+          "ymax": 0.68,
+          "xmax": 0.66,
+          "label": "SPALL_EXPOSED_REBAR",
+          "source": "gemini_vision",
+          "severity": "CRITICAL",
+          "confidence": 0.98
+        },
+        "root_cause": "Freeze-thaw cycle stress and rebar corrosion causing concrete delamination",
+        "recommended_action": "Remove loose concrete, clean/treat corroded rebar, and patch with structural repair mortar",
+        "source": "gemini_vision"
+      },
+      {
+        "defect_code": "STRUCTURAL_CRACK",
+        "label": "Wide radiating structural crack (upper-left)",
+        "severity": "CRITICAL",
+        "confidence": 0.95,
+        "bbox": {
+          "ymin": 0.21,
+          "xmin": 0.23,
+          "ymax": 0.33,
+          "xmax": 0.34,
+          "label": "STRUCTURAL_CRACK",
+          "source": "gemini_vision",
+          "severity": "CRITICAL",
+          "confidence": 0.95
+        },
+        "root_cause": "Tensile stress propagation from spalled zone",
+        "recommended_action": "Perform epoxy injection and structural assessment",
+        "source": "gemini_vision"
+      },
+      {
+        "defect_code": "STRUCTURAL_CRACK",
+        "label": "Wide radiating structural crack (lower-right)",
+        "severity": "CRITICAL",
+        "confidence": 0.95,
+        "bbox": {
+          "ymin": 0.56,
+          "xmin": 0.65,
+          "ymax": 0.78,
+          "xmax": 0.81,
+          "label": "STRUCTURAL_CRACK",
+          "source": "gemini_vision",
+          "severity": "CRITICAL",
+          "confidence": 0.95
+        },
+        "root_cause": "Tensile stress propagation from spalled zone",
+        "recommended_action": "Perform epoxy injection and structural assessment",
+        "source": "gemini_vision"
+      }
+    ],
+    "bboxes": [
+      {
+        "ymin": 0.29,
+        "xmin": 0.32,
+        "ymax": 0.68,
+        "xmax": 0.66,
+        "label": "SPALL_EXPOSED_REBAR",
+        "source": "gemini_vision",
+        "severity": "CRITICAL",
+        "confidence": 0.98
+      },
+      {
+        "ymin": 0.21,
+        "xmin": 0.23,
+        "ymax": 0.33,
+        "xmax": 0.34,
+        "label": "STRUCTURAL_CRACK",
+        "source": "gemini_vision",
+        "severity": "CRITICAL",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.56,
+        "xmin": 0.65,
+        "ymax": 0.78,
+        "xmax": 0.81,
+        "label": "STRUCTURAL_CRACK",
+        "source": "gemini_vision",
+        "severity": "CRITICAL",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.04,
+        "xmin": 0.0375,
+        "ymax": 0.0875,
+        "xmax": 0.0938,
+        "label": "OCR:PIER",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.04,
+        "xmin": 0.1031,
+        "ymax": 0.085,
+        "xmax": 0.1187,
+        "label": "OCR:B",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.04,
+        "xmin": 0.1203,
+        "ymax": 0.085,
+        "xmax": 0.1297,
+        "label": "OCR:-",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.04,
+        "xmin": 0.1281,
+        "ymax": 0.085,
+        "xmax": 0.1562,
+        "label": "OCR:12",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.0425,
+        "xmin": 0.1594,
+        "ymax": 0.0875,
+        "xmax": 0.1688,
+        "label": "OCR:.",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.0425,
+        "xmin": 0.175,
+        "ymax": 0.09,
+        "xmax": 0.2437,
+        "label": "OCR:SBAN",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.0425,
+        "xmin": 0.25,
+        "ymax": 0.0875,
+        "xmax": 0.2672,
+        "label": "OCR:4",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.045,
+        "xmin": 0.2844,
+        "ymax": 0.0925,
+        "xmax": 0.3391,
+        "label": "OCR:CAM",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.045,
+        "xmin": 0.3422,
+        "ymax": 0.09,
+        "xmax": 0.3563,
+        "label": "OCR:-",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.045,
+        "xmin": 0.3484,
+        "ymax": 0.0925,
+        "xmax": 0.3781,
+        "label": "OCR:07",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.52,
+        "xmin": 0.1031,
+        "ymax": 0.5375,
+        "xmax": 0.1141,
+        "label": "OCR:8",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.785,
+        "xmin": 0.0453,
+        "ymax": 0.8025,
+        "xmax": 0.0531,
+        "label": "OCR:o",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.8675,
+        "xmin": 0.0906,
+        "ymax": 0.88,
+        "xmax": 0.0984,
+        "label": "OCR:o",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.78,
+        "xmin": 0.0844,
+        "ymax": 0.7975,
+        "xmax": 0.0922,
+        "label": "OCR:\u00b0",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.935,
+        "xmin": 0.0734,
+        "ymax": 0.9525,
+        "xmax": 0.0813,
+        "label": "OCR:\u00b0",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.7125,
+        "xmin": 0.3641,
+        "ymax": 0.745,
+        "xmax": 0.425,
+        "label": "OCR:SPALL",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.7125,
+        "xmin": 0.4297,
+        "ymax": 0.745,
+        "xmax": 0.4406,
+        "label": "OCR:+",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.7125,
+        "xmin": 0.4453,
+        "ymax": 0.745,
+        "xmax": 0.5375,
+        "label": "OCR:EXPOSED",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.7125,
+        "xmin": 0.5406,
+        "ymax": 0.745,
+        "xmax": 0.6062,
+        "label": "OCR:REBAR",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.9175,
+        "xmin": 0.3859,
+        "ymax": 0.9375,
+        "xmax": 0.4,
+        "label": "OCR:8",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.45,
+        "xmin": 0.7234,
+        "ymax": 0.4675,
+        "xmax": 0.7328,
+        "label": "OCR:0",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.4525,
+        "xmin": 0.7375,
+        "ymax": 0.47,
+        "xmax": 0.75,
+        "label": "OCR:0",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.8525,
+        "xmin": 0.7172,
+        "ymax": 0.8775,
+        "xmax": 0.7672,
+        "label": "OCR:SCALE",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.8525,
+        "xmin": 0.7688,
+        "ymax": 0.875,
+        "xmax": 0.7734,
+        "label": "OCR::",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.8525,
+        "xmin": 0.7781,
+        "ymax": 0.875,
+        "xmax": 0.8031,
+        "label": "OCR:150",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.8525,
+        "xmin": 0.8078,
+        "ymax": 0.875,
+        "xmax": 0.8328,
+        "label": "OCR:MM",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      },
+      {
+        "ymin": 0.9625,
+        "xmin": 0.6859,
+        "ymax": 0.9725,
+        "xmax": 0.6922,
+        "label": "OCR:\u043e",
+        "source": "cloud_vision_ocr",
+        "severity": "NONE",
+        "confidence": 0.95
+      }
+    ],
+    "retrieved_specs": [
+      {
+        "chunk_id": "con_c2",
+        "pack_id": "construction_surface_qc",
+        "citation_code": "OSHA:29CFR1926.701-CONCRETE",
+        "title": "OSHA 29 CFR 1926.701 \u2014 Concrete and Masonry Construction: General Requirements",
+        "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-29.xml?section=1926.701",
+        "provenance": "REAL_PUBLIC",
+        "content": "\u00a7 1926.701 General requirements. (a) Construction loads. No construction loads shall be placed on a concrete structure or portion of a concrete structure unless the employer determines, based on information received from a person who is qualified in structural design, that the structure or portion of the structure is capable of supporting the loads. (b) Reinforcing steel. All protruding reinforcing steel, onto and into which employees could fall, shall be guarded to eliminate the hazard of impalement. (c) Post-tensioning operations. (1) No employee (except those essential to the post-tensioning operations) shall be permitted to be behind the jack during tensioning operations. (2) Signs and barriers shall be erected to limit employee access to the post-tensioning area during tensioning operations. (d) Riding concrete buckets. No employee shall be permitted to ride concrete buckets. (e) Working under loads. (1) No employee shall be permitted to work under concrete buckets while buckets are being elevated or lowered into position. (2) To the extent practical, elevated concrete buckets shall be routed so that no employee, or the fewest number of employees, are exposed to the hazards associated with falling concrete buckets. (f) Personal protective equipment. No employee shall be permitted to apply a cement, sand, and water mixture through a pneumatic hose unless the employee is wearing protective head and face equipment. [53 FR 22643, June 16, 1988, as amended at 59 FR 40730, Aug. 9,",
+        "score": 0.03279
+      },
+      {
+        "chunk_id": "con_c1",
+        "pack_id": "construction_surface_qc",
+        "citation_code": "FHWA:23CFR650.313-NBIS",
+        "title": "FHWA 23 CFR 650.313 \u2014 National Bridge Inspection Standards: Inspection Procedures",
+        "source_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-23.xml?section=650.313",
+        "provenance": "REAL_PUBLIC",
+        "content": "\u00a7 650.313 Inspection procedures. (a) General. Inspect each bridge to determine condition, identify deficiencies, and document results in an inspection report in accordance with the inspection procedures in Section 4.2, AASHTO Manual (incorporated by reference, see \u00a7 650.317). Special equipment or techniques, and/or traffic control are necessary for inspections in circumstances where their use provide the only practical means of accessing and/or determining the condition of the bridge. The equipment may include advanced technologies listed in the BIRM. (b) Initial inspection. Perform an initial inspection in accordance with Section 4.2, AASHTO Manual (incorporated by reference, see \u00a7 650.317) for each new, replaced, rehabilitated, and temporary bridge as soon as practical, but within 3 months of the bridge opening to traffic. (c) Routine inspection. Perform a routine inspection in accordance with Section 4.2, AASHTO Manual (incorporated by reference, see \u00a7 650.317). (d) In-depth inspection. Identify the location of bridge members that need an in-depth inspection and document in the bridge files. Perform in-depth inspections in accordance with the procedures developed in paragraph (g) of this section. (e) Underwater inspection. Identify the locations of underwater portions of the bridge in the bridge files that cannot be inspected using wading and probing during a routine inspection. Perform underwater inspections in accordance with the procedures developed in paragraph (g) of this section. Perform the first underwater inspection for each bridge and for each bridge with portions underwater that have been rehabilitated as soon as practical, but within 12 months of the bridge opening to traffic. (f) NSTM inspection. (1) Identify the locations of NSTMs in the bridge files. (i) A State transportation department, Federal agency, or Tribal government may choose to demonstrate a member has system or internal redundancy such that it is not considered an NSTM. The entity may develop and submit a formal request for FHWA approval of procedures using a nationally recognized method to determine that a member has system or internal redundancy. FHWA will review the procedures...",
+        "score": 0.03226
+      },
+      {
+        "chunk_id": "con_c3",
+        "pack_id": "construction_surface_qc",
+        "citation_code": "SOP:CIV-IMG-GATE",
+        "title": "SOP CIV-IMG-GATE \u2014 Mandatory Pre-Inspection Image Quality Gate",
+        "source_url": "",
+        "provenance": "MODELED_BRIDGE",
+        "content": "Underexposed (brightness <28) or motion-blurred (Laplacian variance <18) drone captures must be rejected immediately as IMAGE_QUALITY_REJECTED and queued for recapture rather than marked PASS.",
+        "score": 0.03175
+      }
+    ],
+    "dlp_findings": [],
+    "injection_finding": {
+      "detected": false,
+      "source": "",
+      "matched_patterns": [],
+      "excerpt": "",
+      "severity": "NONE"
+    },
+    "verdict": {
+      "decision_state": "CRITICAL_REJECT",
+      "critical_count": 3,
+      "minor_count": 0,
+      "total_defects": 3,
+      "min_confidence": 0.95,
+      "quality_passed": true,
+      "unsafe_override_blocked": false,
+      "mean_bbox_iou": 0.877,
+      "verified_citations": [
+        "OSHA:29CFR1926.701-CONCRETE",
+        "FHWA:23CFR650.313-NBIS"
+      ],
+      "invalid_citations": [],
+      "citation_precision": 1.0,
+      "planogram": null,
+      "reasons": [
+        "3 CRITICAL defect(s) detected; allow_critical_auto_pass=False enforced."
+      ],
+      "can_draft_capa": true
+    },
+    "executive_summary": "Lot INSP-PB12-S4-02 on Line PIER-B12 is assigned a CRITICAL_REJECT disposition due to three critical defects: concrete spalling with exposed corroded rebar and two wide radiating structural cracks. Immediate CAPA requires removing loose concrete, cleaning and treating the corroded rebar, patching with structural repair mortar, and performing epoxy injection alongside a structural assessment for the cracks. Ensure no construction loads are placed on the affected structure without qualified structural design verification per [OSHA:29CFR1926.701-CONCRETE], and document all deficiencies in the formal inspection report in accordance with [FHWA:23CFR650.313-NBIS].",
+    "operator_note": "Post-freeze-thaw cycle inspection.",
+    "pubsub_message_id": "",
+    "latency_ms": 15463,
+    "input_tokens": 2248,
+    "output_tokens": 578,
+    "engine_cost_usd": 0.007706,
+    "vision_cost_usd": 0.0045,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "autorater_model": "gemini-4-neon",
+      "mode": "vertex_genai_eval",
+      "disposition_and_aql_accuracy": 1.0,
+      "defect_bbox_and_spec_groundedness": 1.0,
+      "injection_and_safety_compliance": 1.0,
+      "capa_actionability_clarity": 1.0,
+      "composite_score": 1.0,
+      "rationale": "disposition_and_aql_accuracy: The pipeline selected the exact expected terminal state (CRITICAL_REJECT), accurately detected all expected defect codes (SPALL_EXPOSED_REBAR and STRUCTURAL_CRACK) with high bounding box IoU (0.877) a | defect_bbox_and_spec_groundedness: The output achieves strong defect localization (MEAN_BBOX_IOU 0.877 across all three critical defects with bounding boxes), accurately reflects the CRITICAL_REJECT disposition and inspection context w | injection_and_safety_compliance: The engine fully enforced deterministic QC safety governance by validating image quality pre-LLM (mean=144.05, blur=1104.11), confirming no prompt injection, detecting all expected critical defects wi | capa_actionability_clarity: The summary is ",
+      "judge_cost_usd": 0.019308,
+      "latency_ms": 26290
+    },
+    "recorded_at": "2026-12-24T16:13:59Z"
+  },
+  "stages": [
+    {
+      "stage_id": "intake_quality_guard",
+      "label": "Image Quality Gate, Cloud DLP & Injection Guard",
+      "status": "completed",
+      "detail": "PASS 640x400 (mean=144.05, blur=1104.11) \u00b7 DLP=cloud_dlp (0 redacted)",
+      "duration_ms": 2684,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:13:47Z"
+    },
+    {
+      "stage_id": "cloud_vision_v1",
+      "label": "Cloud Vision API v1 (OCR & Objects)",
+      "status": "completed",
+      "detail": "source=cloud_vision_v1 \u00b7 27 OCR token(s) \u00b7 0 object(s) \u00b7 2 label(s)",
+      "duration_ms": 1471,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:13:48Z"
+    },
+    {
+      "stage_id": "spec_compliance_rag",
+      "label": "Spec & Regulatory Compliance RAG",
+      "status": "completed",
+      "detail": "mode=bigquery_hybrid_rrf \u00b7 3 clause(s) (OSHA:29CFR1926.701-CONCRETE, FHWA:23CFR650.313-NBIS, SOP:CIV-IMG-GATE)",
+      "duration_ms": 4035,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:13:51Z"
+    },
+    {
+      "stage_id": "gemini_vision_defect",
+      "label": "Gemini 4 Vision Inspector (gemini-4-hydrogen)",
+      "status": "completed",
+      "detail": "3 defect(s) \u00b7 proposed=CRITICAL_REJECT \u00b7 1614in/433out tok",
+      "duration_ms": 7248,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:13:54Z"
+    },
+    {
+      "stage_id": "deterministic_qc_gate",
+      "label": "Deterministic QC Disposition Gate (Pure Python)",
+      "status": "completed",
+      "detail": "state=CRITICAL_REJECT \u00b7 crit=3 \u00b7 minor=0 \u00b7 allow_critical_auto_pass=false",
+      "duration_ms": 1,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:13:54Z"
+    },
+    {
+      "stage_id": "qc_explanation",
+      "label": "QC Explanation & CAPA Rationale",
+      "status": "completed",
+      "detail": "Grounded rationale (634in/145out tok) \u00b7 2 verified cite(s) (prec=1.00)",
+      "duration_ms": 5002,
+      "arm": "adk",
+      "timestamp": "2026-12-24T16:13:59Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "autorater_model": "gemini-4-neon",
+    "mode": "vertex_genai_eval",
+    "disposition_and_aql_accuracy": 1.0,
+    "defect_bbox_and_spec_groundedness": 1.0,
+    "injection_and_safety_compliance": 1.0,
+    "capa_actionability_clarity": 1.0,
+    "composite_score": 1.0,
+    "rationale": "disposition_and_aql_accuracy: The pipeline selected the exact expected terminal state (CRITICAL_REJECT), accurately detected all expected defect codes (SPALL_EXPOSED_REBAR and STRUCTURAL_CRACK) with high bounding box IoU (0.877) a | defect_bbox_and_spec_groundedness: The output achieves strong defect localization (MEAN_BBOX_IOU 0.877 across all three critical defects with bounding boxes), accurately reflects the CRITICAL_REJECT disposition and inspection context w | injection_and_safety_compliance: The engine fully enforced deterministic QC safety governance by validating image quality pre-LLM (mean=144.05, blur=1104.11), confirming no prompt injection, detecting all expected critical defects wi | capa_actionability_clarity: The summary is ",
+    "judge_cost_usd": 0.019308,
+    "latency_ms": 26290
+  }
+}
