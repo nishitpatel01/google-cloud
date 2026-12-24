@@ -3,6 +3,18 @@
   "solution_name": "Automated Visual Defect QC & Retail Shelf Analytics Pipeline",
   "releases": [
     {
+      "version": "0.4.0",
+      "date": "2026-12-24",
+      "stage": "Phase 3 · Vision QC Studio (7-Tab React 19 + TS UI, Pure-SVG Charts & Strict CSP)",
+      "highlights": [
+        "Built full-width Warm Modern Bohemian 7-tab Vision QC Studio (React 19 + TypeScript + Vite 6.4.6) with Light/Dark/System themes driven strictly via data-theme attribute (zero inline style={{, zero dangerouslySetInnerHTML, zero web storage, zero external CDN links).",
+        "Implemented 5 strict-CSP pure-SVG visualization components: InspectionBBoxSVG (defect, OCR, object, and ground-truth bounding-box overlays with clickable selection), SPCControlChartSVG (60-day UCL/LCL confidence band and anomaly callouts), DefectParetoSVG (frequency bars + cumulative % line), ROICostBarSVG, and ScoreBarSVG.",
+        "Delivered all 7 persistent tabs: QC Workbench (SSE streaming inspection, pack batch SSE, Before/After Rework toggle, planogram audit, two-click SHA-256 CAPA workflow & NCR PDF download), SPC & Pareto, AI Comparison (head-to-head SSE with judge != synthesis selector lock), NCR Ledger, BYO Data (4 sandboxed upload forms + hybrid spec search), ROI & Benchmarks (leaderboard + interactive 5-model TCO modeler), and Releases.",
+        "Added frontend/tests/frontend.test.ts auditing all 16 TS/TSX files for strict CSP, SVG charts, two-click CAPA, judge!=synthesis, Airlock @babel/types@7.29.14 override, vite >= 6.4.6, and zero legacy LLM IDs; verified 0 JS/CSP errors via headless gbrowser at 1440x900.",
+        "Aligned offline EWMA SPC fallback to an individual-observation 3-sigma Shewhart band (flagging the single planted spike cleanly) and normalized offline Replay defect bbox source tags so overlays render identically in Replay and Live modes."
+      ]
+    },
+    {
       "version": "0.3.0",
       "date": "2026-12-24",
       "stage": "Phase 2 · FastAPI REST/SSE Runtime, Security Middleware, BYO Ingestor & Independent Judges",
