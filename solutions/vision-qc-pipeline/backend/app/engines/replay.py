@@ -206,7 +206,15 @@ class ReplayStore:
                     else None
                 )
             else:
-                defects = list(sc.ground_truth_defects)
+                defects = [
+                    d.model_copy(
+                        update={
+                            "source": "gemini_vision",
+                            "bbox": d.bbox.model_copy(update={"source": "gemini_vision"}) if d.bbox else None,
+                        }
+                    )
+                    for d in sc.ground_truth_defects
+                ]
                 planogram = (
                     compute_planogram_metrics(
                         expected_facings=sc.expected_facings,

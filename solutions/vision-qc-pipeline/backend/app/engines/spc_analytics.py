@@ -145,11 +145,11 @@ def _compute_offline_ewma(rows: list[dict[str, Any]]) -> list[SPCPoint]:
     points: list[SPCPoint] = []
     for idx, r in enumerate(rows):
         rate = float(r["defect_rate"])
-        factor = math.sqrt((lam / (2.0 - lam)) * (1.0 - (1.0 - lam) ** (2 * (idx + 1))))
-        half_band = 3.0 * sigma * max(0.65, factor * 1.45)
+        # Individual-observation +/- 3-sigma Shewhart band around the EWMA centerline
+        half_band = max(0.008, 3.0 * sigma)
         lower = round(max(0.0, ewma - half_band), 5)
         upper = round(min(1.0, ewma + half_band), 5)
-        z = abs(rate - ewma) / max(0.001, half_band / 3.0)
+        z = abs(rate - ewma) / max(0.001, sigma)
         is_anom = rate > upper or rate < lower
         prob = round(min(0.9999, max(0.05, math.erf(z / math.sqrt(2.0)))), 4)
         points.append(
