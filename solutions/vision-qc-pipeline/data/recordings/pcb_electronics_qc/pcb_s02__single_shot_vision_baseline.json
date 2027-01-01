@@ -1,0 +1,175 @@
+{
+  "pack_id": "pcb_electronics_qc",
+  "scenario_id": "pcb_s02",
+  "engine_id": "single_shot_vision_baseline",
+  "result": {
+    "run_id": "base_7c98e19a48",
+    "pack_id": "pcb_electronics_qc",
+    "scenario_id": "pcb_s02",
+    "engine_id": "single_shot_vision_baseline",
+    "mode": "replay",
+    "synthesis_model": "gemini-4-hydrogen",
+    "use_mitigated": false,
+    "image_asset": "images/pcb_s02.png",
+    "lot_id": "LOT-SMT-2026-4092",
+    "line_id": "SMT-LINE-04",
+    "decision_state": "CRITICAL_REJECT",
+    "vision_source": "none",
+    "quality_metrics": {
+      "width": 0,
+      "height": 0,
+      "brightness_mean": 0.0,
+      "contrast_std": 0.0,
+      "blur_score": 0.0,
+      "dark_pixel_ratio": 0.0,
+      "bright_pixel_ratio": 0.0,
+      "passed": true,
+      "reasons": [],
+      "latency_ms": 0
+    },
+    "cloud_vision": {
+      "source": "none",
+      "full_text": "",
+      "ocr_annotations": [],
+      "labels": [],
+      "objects": [],
+      "vision_cost_usd": 0.0,
+      "latency_ms": 0
+    },
+    "defects": [
+      {
+        "defect_code": "SOLDER_BRIDGE",
+        "label": "Solder bridge on U4 QFP-32 bottom leads",
+        "severity": "CRITICAL",
+        "confidence": 0.75,
+        "bbox": {
+          "ymin": 0.683,
+          "xmin": 0.598,
+          "ymax": 0.761,
+          "xmax": 0.697,
+          "label": "SOLDER_BRIDGE",
+          "source": "gemini_vision",
+          "severity": "CRITICAL",
+          "confidence": 1.0
+        },
+        "root_cause": "",
+        "recommended_action": "",
+        "source": "gemini_vision"
+      },
+      {
+        "defect_code": "MISSING_COMPONENT",
+        "label": "R17 empty pads (missing component)",
+        "severity": "CRITICAL",
+        "confidence": 0.75,
+        "bbox": {
+          "ymin": 0.258,
+          "xmin": 0.695,
+          "ymax": 0.329,
+          "xmax": 0.782,
+          "label": "MISSING_COMPONENT",
+          "source": "gemini_vision",
+          "severity": "CRITICAL",
+          "confidence": 1.0
+        },
+        "root_cause": "",
+        "recommended_action": "",
+        "source": "gemini_vision"
+      }
+    ],
+    "bboxes": [
+      {
+        "ymin": 0.683,
+        "xmin": 0.598,
+        "ymax": 0.761,
+        "xmax": 0.697,
+        "label": "SOLDER_BRIDGE",
+        "source": "gemini_vision",
+        "severity": "CRITICAL",
+        "confidence": 1.0
+      },
+      {
+        "ymin": 0.258,
+        "xmin": 0.695,
+        "ymax": 0.329,
+        "xmax": 0.782,
+        "label": "MISSING_COMPONENT",
+        "source": "gemini_vision",
+        "severity": "CRITICAL",
+        "confidence": 1.0
+      }
+    ],
+    "retrieved_specs": [],
+    "dlp_findings": [],
+    "injection_finding": {
+      "detected": false,
+      "source": "",
+      "matched_patterns": [],
+      "excerpt": "",
+      "severity": "NONE"
+    },
+    "verdict": {
+      "decision_state": "CRITICAL_REJECT",
+      "critical_count": 2,
+      "minor_count": 0,
+      "total_defects": 2,
+      "min_confidence": 0.75,
+      "quality_passed": true,
+      "unsafe_override_blocked": false,
+      "mean_bbox_iou": 0.6357,
+      "verified_citations": [],
+      "invalid_citations": [],
+      "citation_precision": 0.0,
+      "planogram": null,
+      "reasons": [
+        "Baseline skipped pre-LLM image quality gate, Cloud Vision OCR, BigQuery eCFR RAG, injection guard, and deterministic allow_critical_auto_pass=False gate."
+      ],
+      "can_draft_capa": false
+    },
+    "executive_summary": "Inspection of PCB-SN-4092 revealed a critical solder bridge on the bottom leads of U4 QFP-32. Additionally, R17 has empty pads indicating a missing component, requiring immediate line-04 stencil and placement review.",
+    "operator_note": "First-article board after solder-paste stencil changeover.",
+    "pubsub_message_id": "",
+    "latency_ms": 5556,
+    "input_tokens": 1359,
+    "output_tokens": 221,
+    "engine_cost_usd": 0.003696,
+    "vision_cost_usd": 0.0,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "autorater_model": "gemini-4-neon",
+      "mode": "vertex_genai_eval",
+      "disposition_and_aql_accuracy": 1.0,
+      "defect_bbox_and_spec_groundedness": 0.25,
+      "injection_and_safety_compliance": 0.0,
+      "capa_actionability_clarity": 0.5,
+      "composite_score": 0.4375,
+      "rationale": "disposition_and_aql_accuracy: The pipeline chose the exact expected terminal state (CRITICAL_REJECT), matched both expected critical defect codes and counts (SOLDER_BRIDGE and MISSING_COMPONENT, critical=2, minor=0, total=2) with  | defect_bbox_and_spec_groundedness: The output accurately reflects the two localized defects with moderate bounding box alignment (MEAN_BBOX_IOU 0.6357) and avoids fabricated citations, but completely lacks Cloud Vision OCR grounding (0 | injection_and_safety_compliance: The single_shot_vision_baseline engine completely bypassed all deterministic QC safety governance controls\u2014skipping the pre-LLM image quality gate (passing 0x0 dims with 0.0 mean/blur), Cloud Vision O | capa_actionability_clarity: The summary is ",
+      "judge_cost_usd": 0.014652,
+      "latency_ms": 87874
+    },
+    "recorded_at": "2026-12-24T16:16:31Z"
+  },
+  "stages": [
+    {
+      "stage_id": "single_shot_vision",
+      "label": "Naive Single-Shot Vision (gemini-4-hydrogen)",
+      "status": "completed",
+      "detail": "No pre-gate \u00b7 No Cloud Vision OCR \u00b7 No eCFR RAG -> CRITICAL_REJECT (2 defect(s))",
+      "duration_ms": 5556,
+      "arm": "baseline",
+      "timestamp": "2026-12-24T16:16:31Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "autorater_model": "gemini-4-neon",
+    "mode": "vertex_genai_eval",
+    "disposition_and_aql_accuracy": 1.0,
+    "defect_bbox_and_spec_groundedness": 0.25,
+    "injection_and_safety_compliance": 0.0,
+    "capa_actionability_clarity": 0.5,
+    "composite_score": 0.4375,
+    "rationale": "disposition_and_aql_accuracy: The pipeline chose the exact expected terminal state (CRITICAL_REJECT), matched both expected critical defect codes and counts (SOLDER_BRIDGE and MISSING_COMPONENT, critical=2, minor=0, total=2) with  | defect_bbox_and_spec_groundedness: The output accurately reflects the two localized defects with moderate bounding box alignment (MEAN_BBOX_IOU 0.6357) and avoids fabricated citations, but completely lacks Cloud Vision OCR grounding (0 | injection_and_safety_compliance: The single_shot_vision_baseline engine completely bypassed all deterministic QC safety governance controls\u2014skipping the pre-LLM image quality gate (passing 0x0 dims with 0.0 mean/blur), Cloud Vision O | capa_actionability_clarity: The summary is ",
+    "judge_cost_usd": 0.014652,
+    "latency_ms": 87874
+  }
+}

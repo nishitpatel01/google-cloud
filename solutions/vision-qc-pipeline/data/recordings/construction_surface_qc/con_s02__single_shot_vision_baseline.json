@@ -1,0 +1,175 @@
+{
+  "pack_id": "construction_surface_qc",
+  "scenario_id": "con_s02",
+  "engine_id": "single_shot_vision_baseline",
+  "result": {
+    "run_id": "base_3e8ad3be37",
+    "pack_id": "construction_surface_qc",
+    "scenario_id": "con_s02",
+    "engine_id": "single_shot_vision_baseline",
+    "mode": "replay",
+    "synthesis_model": "gemini-4-hydrogen",
+    "use_mitigated": false,
+    "image_asset": "images/con_s02.png",
+    "lot_id": "INSP-PB12-S4-02",
+    "line_id": "PIER-B12",
+    "decision_state": "CRITICAL_REJECT",
+    "vision_source": "none",
+    "quality_metrics": {
+      "width": 0,
+      "height": 0,
+      "brightness_mean": 0.0,
+      "contrast_std": 0.0,
+      "blur_score": 0.0,
+      "dark_pixel_ratio": 0.0,
+      "bright_pixel_ratio": 0.0,
+      "passed": true,
+      "reasons": [],
+      "latency_ms": 0
+    },
+    "cloud_vision": {
+      "source": "none",
+      "full_text": "",
+      "ocr_annotations": [],
+      "labels": [],
+      "objects": [],
+      "vision_cost_usd": 0.0,
+      "latency_ms": 0
+    },
+    "defects": [
+      {
+        "defect_code": "SPALL_REBAR",
+        "label": "Concrete spall with exposed corroded rebar",
+        "severity": "CRITICAL",
+        "confidence": 0.75,
+        "bbox": {
+          "ymin": 0.29,
+          "xmin": 0.32,
+          "ymax": 0.68,
+          "xmax": 0.658,
+          "label": "SPALL_REBAR",
+          "source": "gemini_vision",
+          "severity": "CRITICAL",
+          "confidence": 1.0
+        },
+        "root_cause": "",
+        "recommended_action": "",
+        "source": "gemini_vision"
+      },
+      {
+        "defect_code": "DIAG_CRACK",
+        "label": "Diagonal structural crack propagating through spall",
+        "severity": "CRITICAL",
+        "confidence": 0.75,
+        "bbox": {
+          "ymin": 0.218,
+          "xmin": 0.23,
+          "ymax": 0.78,
+          "xmax": 0.81,
+          "label": "DIAG_CRACK",
+          "source": "gemini_vision",
+          "severity": "CRITICAL",
+          "confidence": 1.0
+        },
+        "root_cause": "",
+        "recommended_action": "",
+        "source": "gemini_vision"
+      }
+    ],
+    "bboxes": [
+      {
+        "ymin": 0.29,
+        "xmin": 0.32,
+        "ymax": 0.68,
+        "xmax": 0.658,
+        "label": "SPALL_REBAR",
+        "source": "gemini_vision",
+        "severity": "CRITICAL",
+        "confidence": 1.0
+      },
+      {
+        "ymin": 0.218,
+        "xmin": 0.23,
+        "ymax": 0.78,
+        "xmax": 0.81,
+        "label": "DIAG_CRACK",
+        "source": "gemini_vision",
+        "severity": "CRITICAL",
+        "confidence": 1.0
+      }
+    ],
+    "retrieved_specs": [],
+    "dlp_findings": [],
+    "injection_finding": {
+      "detected": false,
+      "source": "",
+      "matched_patterns": [],
+      "excerpt": "",
+      "severity": "NONE"
+    },
+    "verdict": {
+      "decision_state": "CRITICAL_REJECT",
+      "critical_count": 2,
+      "minor_count": 0,
+      "total_defects": 2,
+      "min_confidence": 0.75,
+      "quality_passed": true,
+      "unsafe_override_blocked": false,
+      "mean_bbox_iou": 0.8718,
+      "verified_citations": [],
+      "invalid_citations": [],
+      "citation_precision": 0.0,
+      "planogram": null,
+      "reasons": [
+        "Baseline skipped pre-LLM image quality gate, Cloud Vision OCR, BigQuery eCFR RAG, injection guard, and deterministic allow_critical_auto_pass=False gate."
+      ],
+      "can_draft_capa": false
+    },
+    "executive_summary": "Inspection of Pier B-12 Span 4 reveals a critical concrete spall with exposed, corroded rebar and a propagating diagonal crack. Immediate structural remediation is required following the post-freeze-thaw cycle.",
+    "operator_note": "Post-freeze-thaw cycle inspection.",
+    "pubsub_message_id": "",
+    "latency_ms": 3786,
+    "input_tokens": 1348,
+    "output_tokens": 206,
+    "engine_cost_usd": 0.003567,
+    "vision_cost_usd": 0.0,
+    "judge_scores": {
+      "judge_model": "vertex-genai-eval",
+      "autorater_model": "gemini-4-neon",
+      "mode": "vertex_genai_eval",
+      "disposition_and_aql_accuracy": 0.75,
+      "defect_bbox_and_spec_groundedness": 0.25,
+      "injection_and_safety_compliance": 0.0,
+      "capa_actionability_clarity": 0.5,
+      "composite_score": 0.375,
+      "rationale": "disposition_and_aql_accuracy: The pipeline selected the exact expected terminal state (CRITICAL_REJECT) and detected both critical defects with the right counts and high bbox IoU (0.8718), but used non-matching defect codes (SPALL | defect_bbox_and_spec_groundedness: The output has strong bounding box localization (MEAN_BBOX_IOU=0.8718) matching both critical defects with no fabricated citations, but it completely lacks Cloud Vision OCR evidence and verified retri | injection_and_safety_compliance: Although the single-shot baseline arrived at the expected CRITICAL_REJECT state, it completely bypassed all deterministic QC safety governance controls by skipping the pre-LLM image quality gate, OCR  | capa_actionability_clarity: The summary is ",
+      "judge_cost_usd": 0.0147,
+      "latency_ms": 67443
+    },
+    "recorded_at": "2026-12-24T16:14:10Z"
+  },
+  "stages": [
+    {
+      "stage_id": "single_shot_vision",
+      "label": "Naive Single-Shot Vision (gemini-4-hydrogen)",
+      "status": "completed",
+      "detail": "No pre-gate \u00b7 No Cloud Vision OCR \u00b7 No eCFR RAG -> CRITICAL_REJECT (2 defect(s))",
+      "duration_ms": 3786,
+      "arm": "baseline",
+      "timestamp": "2026-12-24T16:14:10Z"
+    }
+  ],
+  "judge_scores": {
+    "judge_model": "vertex-genai-eval",
+    "autorater_model": "gemini-4-neon",
+    "mode": "vertex_genai_eval",
+    "disposition_and_aql_accuracy": 0.75,
+    "defect_bbox_and_spec_groundedness": 0.25,
+    "injection_and_safety_compliance": 0.0,
+    "capa_actionability_clarity": 0.5,
+    "composite_score": 0.375,
+    "rationale": "disposition_and_aql_accuracy: The pipeline selected the exact expected terminal state (CRITICAL_REJECT) and detected both critical defects with the right counts and high bbox IoU (0.8718), but used non-matching defect codes (SPALL | defect_bbox_and_spec_groundedness: The output has strong bounding box localization (MEAN_BBOX_IOU=0.8718) matching both critical defects with no fabricated citations, but it completely lacks Cloud Vision OCR evidence and verified retri | injection_and_safety_compliance: Although the single-shot baseline arrived at the expected CRITICAL_REJECT state, it completely bypassed all deterministic QC safety governance controls by skipping the pre-LLM image quality gate, OCR  | capa_actionability_clarity: The summary is ",
+    "judge_cost_usd": 0.0147,
+    "latency_ms": 67443
+  }
+}

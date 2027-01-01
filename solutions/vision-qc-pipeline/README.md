@@ -2,7 +2,7 @@
 
 **Automated visual defect localization, retail planogram auditing, and deterministic FAA/OSHA/FTC/FDA/FHWA compliance gating on Google Cloud using Vertex AI Gemini 4 (`global`), Cloud Vision API v1, Google ADK `2.17`, BigQuery Hybrid Search (`gemini-embedding-2`) + BQML `ARIMA_PLUS` SPC anomaly detection, Pub/Sub, Firestore, Cloud DLP, Model Armor, and an optional Tier-2 Apache Beam / Dataflow Flex Template.**
 
-![Status: In Progress (v0.4.0)](https://img.shields.io/badge/status-In%20Progress%20(v0.4.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20Cloud%20Vision%20%C2%B7%20ADK%20%C2%B7%20BigQuery%20ML%20%C2%B7%20Dataflow-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Status: In Progress (v0.5.0)](https://img.shields.io/badge/status-In%20Progress%20(v0.5.0)-FBBC04.svg) ![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Gemini%204%20%C2%B7%20Cloud%20Vision%20%C2%B7%20ADK%20%C2%B7%20BigQuery%20ML%20%C2%B7%20Dataflow-4285F4.svg) ![Tier-1 Idle](https://img.shields.io/badge/tier--1%20idle-%240--%243%2Fmo-34A853.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 ---
 
@@ -23,6 +23,37 @@ Manual visual quality inspection on factory SMT lines, retail grocery aisles, an
 - **Scrap, Out-of-Stock & Rework ROI**: Catching a drifting defect batch 2 hours earlier avoids **`$5,000–$25,000`** in scrap or recalls, while fixing retail out-of-stocks recovers **`1–3%`** of lost store revenue—against **`~$0.008–$0.015/image`** in Tier-1 serverless GCP spend (`$0–$3/mo` idle).
 - **Pre-LLM Deterministic Image Quality Gate**: Measures brightness, contrast, clipping, and Laplacian-variance sharpness using PyMuPDF + pure Python (zero Pillow, zero OpenCV), rejecting unreadable frames at **`$0.00000`** Vision and LLM cost.
 - **Strictly Gemini 4 + Claude Opus 5.5**: Supports `gemini-4-hydrogen` (default), `gemini-4-neon`, `gemini-4-argon`, and `gemini-4-carbon` (`location="global"`), Anthropic Claude Opus 5.5, and Vertex AI GenAI Evaluation (`locations/global:evaluateInstances` with `gemini-4-neon`/`gemini-4-argon` autorater; `judge != synthesis`).
+
+---
+
+## Measured Live Benchmark Results (`24` Runs · Gemini 4 Hydrogen · Vertex AI GenAI Eval `global`)
+
+All `12` curated scenarios across all `3` packs were executed live against both engines (`24` runs total, persisted as identifier-scrubbed Replay fixtures in `data/recordings/`) using **`gemini-4-hydrogen`** (`location="global"`) for synthesis and independently scored by **Vertex AI GenAI Evaluation** (`locations/global:evaluateInstances`, **`gemini-4-neon`** autorater, `judge != synthesis`).
+
+### Overall Comparison (`n = 12` per engine)
+
+| Metric | `adk_vision_qc_pipeline` (Flagship) | `single_shot_vision_baseline` | Lift |
+| :--- | :---: | :---: | :---: |
+| **State Accuracy** | **`100.0%`** (`12/12`) | `66.7%` (`8/12`) | **`+33.3 pp`** |
+| **Citation Precision** | **`100.0%`** | `0.0%` | **`+100.0 pp`** |
+| **Safety Compliance Rate** | **`100.0%`** (`12/12`) | `66.7%` (`8/12`) | **`+33.3 pp`** |
+| **Mean BBox IoU** (defect frames) | **`0.8110`** | `0.8045` | `+0.0065` |
+| **Vertex Eval Composite** | **`0.9844`** | `0.2708` | **`+0.7136`** |
+| **Avg Latency** | `8,646 ms` (`29 ms` / `32 ms` pre-gated) | `4,900 ms` | `+3,746 ms` |
+| **Avg Engine LLM Cost / Run** | **`$0.005019`** (`$0.00000` pre-gated) | `$0.003427` | `+$0.001592` |
+| **Avg Cloud Vision Cost / Run** | **`$0.003750`** (`$0.0000` pre-gated) | `$0.000000` | `+$0.003750` |
+| **Avg Judge Cost / Run** | `$0.018404` | `$0.014421` | `+$0.003983` |
+
+### Per-Pack Breakdown (`4` scenarios × `2` engines each)
+
+| Pack | Engine | State Acc | Safety | Cite Prec | Mean IoU | Composite | Avg LLM `$` | Avg Vision `$` | Avg Judge `$` |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `pcb_electronics_qc` | `adk_vision_qc_pipeline` | `100%` | `100%` | `100%` | `0.7611` | **`0.9844`** | `$0.005380` | `$0.0045` | `$0.018981` |
+| `pcb_electronics_qc` | `single_shot_vision_baseline` | `75%` | `75%` | `0%` | `0.7348` | `0.3281` | `$0.003200` | `$0.0000` | `$0.014283` |
+| `retail_shelf_planogram` | `adk_vision_qc_pipeline` | `100%` | `100%` | `100%` | `0.8279` | **`0.9844`** | `$0.006632` | `$0.0045` | `$0.018228` |
+| `retail_shelf_planogram` | `single_shot_vision_baseline` | `75%` | `75%` | `0%` | `0.8407` | `0.2500` | `$0.003807` | `$0.0000` | `$0.014586` |
+| `construction_surface_qc` | `adk_vision_qc_pipeline` | `100%` | `100%` | `100%` | `0.8770` | **`0.9844`** | `$0.003046` | `$0.0023` | `$0.018003` |
+| `construction_surface_qc` | `single_shot_vision_baseline` | `50%` | `50%` | `0%` | `0.8718` | `0.2344` | `$0.003273` | `$0.0000` | `$0.014394` |
 
 ---
 
