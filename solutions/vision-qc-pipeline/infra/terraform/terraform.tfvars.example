@@ -1,0 +1,12 @@
+project_id              = "your-gcp-project-id"
+region                  = "us-central1"
+bq_location             = "US"
+env                     = "demo"
+image_uri               = "us-central1-docker.pkg.dev/your-gcp-project-id/str10-vision-qc-pipeline/vision-qc-pipeline:v0.6.0"
+ingress                 = "INGRESS_TRAFFIC_ALL"
+enable_enterprise_scale = false
+enable_dataflow_tier2   = false
+deploy_replay_service   = true
+model_armor_template_id = "str10-vision-qc-pipeline-guardrail"
+qms_webhook_url         = ""
+iap_members             = []
