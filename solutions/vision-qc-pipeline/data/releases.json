@@ -3,6 +3,18 @@
   "solution_name": "Automated Visual Defect QC & Retail Shelf Analytics Pipeline",
   "releases": [
     {
+      "version": "0.6.0",
+      "date": "2027-01-01",
+      "stage": "Phase 5 · Production Container, Modular Tier-1/Tier-2 Terraform & Dual Cloud Run + IAP Deploy",
+      "highlights": [
+        "Added multi-stage non-root Dockerfile (Node 22 Vite build -> Python 3.12 runtime as UID 10001), pinned backend/requirements.lock, and .dockerignore/.gcloudignore excluding dataflow_pipeline/, .venv/, node_modules/, env files, docs/, and tests.",
+        "Added modular Tier-1 Serverless & Tier-2 Enterprise Terraform (infra/terraform/) with enable_enterprise_scale and enable_dataflow_tier2 toggles (enabling dataflow.googleapis.com, Pub/Sub DLQ topic str10-vision-qc-dlq + dead-letter subscription, least-privilege Dataflow worker SA, 7-year QC/CAPA archive bucket lifecycle, and optional Cloud IAP allowlist).",
+        "Added turnkey lifecycle scripts: scripts/deploy.sh (--dry-run | --yes; supports direct Cloud Run IAP/public or internal-and-cloud-load-balancing behind a Global External ALB + Backend-Service IAP), scripts/provision_model_armor.py, scripts/inventory_resources.sh (Cloud Asset Inventory + Model Armor), and scripts/teardown.sh (preserves data stores unless --purge-data).",
+        "Added 4 visually verified 1440x900 walkthrough screenshots under docs/images/ captured against all 24 live-recorded Replay fixtures with zero JS/CSP errors.",
+        "Deployed dual Cloud Run services (live str10-vision-ui with least-privilege runtime SA + zero-credential str10-vision-replay with role-less SA) behind a Global External ALB, Cloud Armor WAF, Backend-Service Cloud IAP (ES256 JWT verification), and Google-managed TLS certificate."
+      ]
+    },
+    {
       "version": "0.5.0",
       "date": "2026-12-24",
       "stage": "Phase 4 · 24 Live-Executed Replay Fixtures & Independent Vertex Eval Benchmarks",
